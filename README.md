@@ -7,7 +7,7 @@
 ## 今天先跑起来（不用等 API Key）
 
 ```bash
-git clone <你的仓库地址>
+git clone https://github.com/body-cmd/campus-agent.git
 cd campus-agent
 python -m venv .venv
 # Windows: .venv\Scripts\activate
