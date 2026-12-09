@@ -1,10 +1,19 @@
-# campus-agent — 第 1 周作品（Day 1 可跑通的骨架）
+# campus-agent
 
-会调用工具的聊天机器人：FastAPI + DeepSeek API（OpenAI 兼容接口）。
-第 1 周目标：`POST /chat` 流式返回 + 至少 2 个本地工具 + GitHub 公开仓库 + README，
-全新 clone 后 10 分钟内跑起来。
+A campus assistant chatbot with **tool calling**, built with FastAPI and an OpenAI-compatible LLM API.
+It streams answers over SSE, decides when to call local tools, and runs in a demo mode with no API key — clone it and see it working in minutes.
 
-## 今天先跑起来（不用等 API Key）
+> 校园助手聊天机器人：FastAPI + 工具调用 + 流式返回。无 Key 也能以演示模式跑通全流程。
+
+## Features
+
+- **Streaming chat** — `POST /chat` returns Server-Sent Events (SSE) tokens as they are generated
+- **Tool calling** — the model can invoke local tools (currently `get_time` and `calculator`), with tool definitions passed in OpenAI function-calling format
+- **Demo mode, zero config** — with no API key set, the service still runs end-to-end and demonstrates the tool-calling flow
+- **Provider-agnostic** — any OpenAI-compatible endpoint works (DeepSeek, Qwen, …) via environment variables; no code changes needed
+- **Health check** — `GET /health` for deployment probes
+
+## Quick start
 
 ```bash
 git clone https://github.com/body-cmd/campus-agent.git
@@ -16,44 +25,55 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-打开 http://127.0.0.1:8000/docs 试 `POST /chat`。
-没配 Key 也能跑：默认是演示模式（不调大模型，只演示工具调用流程），
-先把“服务能起、工具能调、流式能回”这三件事验通。
+Open http://127.0.0.1:8000/docs and try `POST /chat` — no key required.
 
-## 接 DeepSeek（第 1 天下午，第 2 步）
+## Connect a real model
 
-1. 去 DeepSeek 开放平台建一个 Key（按量计费，先充少量测试即可，
-   具体价格以官网结账页为准，别一次充多）。
-2. 复制 `.env.example` 为 `.env`，填 `DEEPSEEK_API_KEY=sk-...`。
-3. 重启服务，再调一次 `/chat`，看模型是否真的走了工具调用。
+1. Copy `.env.example` to `.env`.
+2. Set your key and endpoint, for example:
 
-Qwen 也一样：把 `.env` 里的 `LLM_BASE_URL` 换成 Qwen 的兼容地址、
-`LLM_MODEL` 换成对应模型名即可，代码不用改。
+```bash
+DEEPSEEK_API_KEY=<your-key>
+LLM_BASE_URL=https://api.deepseek.com
+LLM_MODEL=deepseek-chat
+```
 
-## 自测（验收标准，和简历 v1 草稿里写的一致）
+Any OpenAI-compatible provider works — for Qwen, just change `LLM_BASE_URL` and `LLM_MODEL`.
+
+3. Restart the server and call the API:
 
 ```bash
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
-  -d '{"message": "现在几点了？再算 128*46"}'
-# 10 秒内开始流式返回，且回复里出现工具调用结果（时间和计算结果）
+  -d '{"message": "What time is it now? And what is 128*46?"}'
+# Streaming starts within seconds, and the reply includes the tool results
+# (current time and the calculated answer).
 
 curl http://127.0.0.1:8000/health
 # {"status": "ok", ...}
 ```
 
-## 结构
+## Project structure
 
 ```
 app/
-  main.py    FastAPI 入口：/health、POST /chat（SSE 流式）
-  tools.py   本地工具：get_time、calculator（只做这两件，别一上来堆工具）
-  llm.py     DeepSeek 调用 + 无 Key 时的演示模式
+  main.py    FastAPI entry point: /health, POST /chat (SSE streaming)
+  tools.py   Local tools: get_time, calculator
+  llm.py     LLM client (OpenAI-compatible) + demo mode when no key is set
 ```
 
-## 第 1 周剩下的路（别在 Day 1 全做完）
+## Roadmap
 
-- Day 2–3：把工具调用从“关键词触发”换成“模型自主决定调哪个工具”
-  （llm.py 里已留好 `tools` 定义，按 OpenAI function calling 格式传给模型）。
-- Day 4：写 README + 推到 GitHub 公开仓库，简历里就能写这一行。
-- 第 2–3 周再上 RAG / LangGraph，别提前堆复杂度。
+- [x] Streaming `/chat` with tool calling and demo mode
+- [ ] Fully model-driven tool selection (in progress)
+- [ ] RAG over campus documents (course schedules, campus FAQ)
+- [ ] More campus tools: timetable lookup, deadline reminders
+- [ ] Public deployment with a small web UI
+
+## Status
+
+Early-stage, actively developed. Built and maintained by [Mingde Chen](https://github.com/body-cmd), an Automation undergraduate at Guangdong University of Technology, learning AI application development in public. Issues and suggestions are welcome.
+
+## License
+
+[MIT](LICENSE)
