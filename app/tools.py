@@ -1,7 +1,7 @@
-"""本地工具：只做两件小事，先把“模型调工具”这条链路跑通。
+"""Local tools for the agent: small, pure, testable functions.
 
-规则：工具函数必须是纯函数、可测试、不碰网络、不碰文件系统。
-第 1 周别加更多工具；新工具先写测试再接进来。
+Rules: tool functions are pure (no network, no filesystem) so they can
+be unit-tested directly. New tools should land with tests first.
 """
 from __future__ import annotations
 
@@ -19,41 +19,60 @@ _ALLOWED_OPS = {
     ast.USub: operator.neg,
 }
 
+# Safety limits so a hostile expression cannot hang the service
+# (e.g. 9**9**9 would otherwise try to build an astronomically
+# large integer and never return).
+_MAX_EXPRESSION_LEN = 200
+_MAX_ABS_VALUE = 1e15
+_MAX_EXPONENT = 64
+
 
 def get_time() -> str:
-    """返回当前本地时间（ISO 格式）。"""
-    return datetime.now().isoformat(timespec="seconds")
+    """Return the current local time as ISO 8601 with UTC offset."""
+    return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
 def calculator(expression: str) -> str:
-    """只算四则运算表达式，如 "128*46"。不用 eval，防注入。"""
+    """Evaluate an arithmetic expression like "128*46" without eval()."""
+    if len(expression) > _MAX_EXPRESSION_LEN:
+        return "expression too long"
     try:
         tree = ast.parse(expression, mode="eval")
         result = _eval(tree.body)
-    except Exception as exc:  # noqa: BLE001 - 工具层要把错误变成可读回复
-        return f"算式解析失败：{exc}"
+    except Exception as exc:  # noqa: BLE001 - tools return readable errors
+        return f"could not parse expression: {exc}"
     return str(result)
+
+
+def _check(value: float) -> float:
+    if abs(value) > _MAX_ABS_VALUE:
+        raise ValueError("result too large")
+    return value
 
 
 def _eval(node: ast.AST) -> float:
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-        return node.value
+        return _check(node.value)
     if isinstance(node, ast.BinOp) and type(node.op) in _ALLOWED_OPS:
-        return _ALLOWED_OPS[type(node.op)](_eval(node.left), _eval(node.right))
+        left = _eval(node.left)
+        right = _eval(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > _MAX_EXPONENT:
+            raise ValueError("exponent too large")
+        return _check(_ALLOWED_OPS[type(node.op)](left, right))
     if isinstance(node, ast.UnaryOp) and type(node.op) in _ALLOWED_OPS:
-        return _ALLOWED_OPS[type(node.op)](_eval(node.operand))
-    raise ValueError(f"不支持的算式部分：{ast.dump(node)}")
+        return _check(_ALLOWED_OPS[type(node.op)](_eval(node.operand)))
+    raise ValueError(f"unsupported expression part: {ast.dump(node)}")
 
 
 TOOLS = {
     "get_time": {
         "func": get_time,
-        "description": "查询当前时间。用户问‘现在几点了’时调用，无参数。",
+        "description": "Get the current local time. Call when the user asks what time it is. No parameters.",
         "parameters": {"type": "object", "properties": {}},
     },
     "calculator": {
         "func": calculator,
-        "description": "计算四则运算表达式。参数 expression，如 '128*46'。",
+        "description": "Evaluate an arithmetic expression. Parameter: expression, e.g. '128*46'.",
         "parameters": {
             "type": "object",
             "properties": {"expression": {"type": "string"}},
