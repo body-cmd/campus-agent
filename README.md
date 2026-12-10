@@ -12,6 +12,7 @@ It streams answers over SSE, decides when to call local tools, and runs in a dem
 - **Demo mode, zero config** — with no API key set, the service still runs end-to-end and demonstrates the tool-calling flow
 - **Provider-agnostic** — any OpenAI-compatible endpoint works (DeepSeek, Qwen, …) via environment variables; no code changes needed
 - **Health check** — `GET /health` for deployment probes
+- **Web UI** — a small chat page served at `/`, no build step
 
 ## Quick start
 
@@ -25,7 +26,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000/docs and try `POST /chat` — no key required.
+Open http://127.0.0.1:8000/ for the chat UI, or http://127.0.0.1:8000/docs to try `POST /chat` directly — no key required.
 
 ## Connect a real model
 
@@ -65,10 +66,19 @@ app/
 ## Roadmap
 
 - [x] Streaming `/chat` with tool calling and demo mode
-- [ ] Fully model-driven tool selection (in progress)
+- [x] Model-driven tool selection (OpenAI function calling, multi-round)
+- [x] Web UI and automated tests (`pytest`, demo mode, no key needed)
+- [ ] True token streaming from the provider
 - [ ] RAG over campus documents (course schedules, campus FAQ)
 - [ ] More campus tools: timetable lookup, deadline reminders
-- [ ] Public deployment with a small web UI
+- [ ] Public deployment
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
 ## Status
 
