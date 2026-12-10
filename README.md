@@ -1,5 +1,7 @@
 # campus-agent
 
+[![CI](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A campus assistant chatbot with **tool calling**, built with FastAPI and an OpenAI-compatible LLM API.
 It streams answers over SSE, decides when to call local tools, and runs in a demo mode with no API key — clone it and see it working in minutes.
 
