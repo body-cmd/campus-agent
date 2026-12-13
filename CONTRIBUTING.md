@@ -4,7 +4,7 @@ Thanks for stopping by! This is a student project (Guangdong University of Techn
 
 ## Run it first
 
-No API key needed — demo mode exercises the full tool-calling path with canned model replies:
+Demo mode looks up official campus links, checks the current time and evaluates basic arithmetic without an API key:
 
 ```bash
 pip install -r requirements.txt
@@ -18,13 +18,15 @@ Open http://localhost:8000 for the chat UI, http://localhost:8000/docs for the A
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest -q
+node --test "tests/*.test.mjs"
 ```
 
-CI runs the same suite on every push.
+CI runs both suites with Python 3.13 and Node.js 24 on pushes to main and on pull requests.
 
 ## Good first contributions
 
-- **Add a campus tool** — tools live in `app/tools.py`. A tool is a plain Python function plus an OpenAI-style schema in `TOOL_SCHEMAS`, registered in `TOOL_FUNCTIONS`. Ideas: deadline countdown, GPA calculator, unit conversion. Keep tools deterministic and side-effect free, and add a test.
+- **Add a university or campus resource** in the corresponding `app/schools_*.json` file. Give each university a distinct ID, Chinese and English names, a region and common aliases. Include official HTTPS homepage and library links for each university. Add a test when introducing a new kind of lookup.
+- **Add a tool** by registering a plain Python function and its parameter schema in `app/tools.py` (`TOOLS`). Keep tools side-effect free and add a test.
 - **Improve the web UI** — `static/index.html` is a single file with no build step. Keep it that way.
 - **Docs** — clearer setup notes, translations, or a screenshot/GIF for the README.
 - **Bug reports** — include the exact message you sent, whether you were in demo or live mode, and what you expected.

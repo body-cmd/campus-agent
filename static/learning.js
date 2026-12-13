@@ -1,0 +1,66 @@
+export function extractNotes(text) {
+  const cards = [];
+  const excerpts = new Map();
+  const seen = new Set();
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim().replace(/^(?:[-*+] |\d+[.)、]\s*|#{1,6}\s+)/,'').replaceAll('**','').trim();
+    if (!line) continue;
+    const pair = /^([^:：。！？]{1,48}?)(?:[:：]|是指|指的是|\s+is\s+)(.+)$/i.exec(line);
+    const term = pair?.[1].trim();
+    const answer = pair?.[2].trim();
+    if (term && answer && answer.length <= 500 && !answer.startsWith('//') && !seen.has(term)) {
+      cards.push({term, answer});
+      seen.add(term);
+    }
+    const sentences = line.split(/(?<=[。！？])|(?<=[.!?])\s+/);
+    for (const sentence of sentences) {
+      const value = sentence.trim();
+      if (value.length < 2 || excerpts.has(value)) continue;
+      const score = (pair ? 4 : 0) + (/重点|关键|因此|定义|总结|important|therefore/i.test(value) ? 2 : 0)
+        + (value.length >= 10 && value.length <= 160 ? 1 : 0);
+      excerpts.set(value, {value, score, index: excerpts.size});
+    }
+  }
+  const points = [...excerpts.values()].sort((a,b) => b.score - a.score)
+    .slice(0,8).sort((a,b) => a.index - b.index).map(item => item.value);
+  return { cards, points };
+}
+
+export function practice(cards, saved) {
+  let round = cards.map((_, i) => i);
+  let index = 0;
+  let missed = [];
+  const valid = ids => Array.isArray(ids) && ids.length <= cards.length &&
+    ids.every(i => Number.isInteger(i) && i >= 0 && i < cards.length) && new Set(ids).size === ids.length;
+  if (saved && valid(saved.round) && saved.round.length && valid(saved.missed) &&
+      Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= saved.round.length) {
+    const graded = new Set(saved.round.slice(0, saved.index));
+    if (saved.missed.every(id => graded.has(id))) {
+      round = saved.round.slice();
+      index = saved.index;
+      missed = saved.missed.slice();
+    }
+  }
+  return {
+    get current() { return cards[round[index]]; },
+    snapshot() { return { round: round.slice(), index, missed: missed.slice() }; },
+    get total() { return round.length; },
+    get completed() { return index; },
+    get errors() { return missed.length; },
+    grade(correct) {
+      if (index >= round.length) return;
+      if (!correct) missed.push(round[index]);
+      index++;
+    },
+    repeat(errorsOnly) {
+      round = errorsOnly && missed.length ? missed : cards.map((_, i) => i);
+      index = 0;
+      missed = [];
+    },
+  };
+}
+
+export function timerText(ms) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2,'0')).join(':');
+}

@@ -6,8 +6,12 @@ be unit-tested directly. New tools should land with tests first.
 from __future__ import annotations
 
 import ast
+import json
 import operator
+from dataclasses import asdict
 from datetime import datetime
+
+from .campus import find_resources
 
 _ALLOWED_OPS = {
     ast.Add: operator.add,
@@ -16,8 +20,8 @@ _ALLOWED_OPS = {
     ast.Div: operator.truediv,
     ast.Mod: operator.mod,
     ast.Pow: operator.pow,
-    ast.USub: operator.neg,
 }
+_UNARY_OPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 
 # Safety limits so a hostile expression cannot hang the service
 # (e.g. 9**9**9 would otherwise try to build an astronomically
@@ -37,21 +41,23 @@ def calculator(expression: str) -> str:
     if len(expression) > _MAX_EXPRESSION_LEN:
         return "expression too long"
     try:
-        tree = ast.parse(expression, mode="eval")
+        tree = ast.parse(expression.strip().replace("×", "*").replace("÷", "/"), mode="eval")
         result = _eval(tree.body)
-    except Exception as exc:  # noqa: BLE001 - tools return readable errors
+    except (ArithmeticError, SyntaxError, ValueError) as exc:
         return f"could not parse expression: {exc}"
     return str(result)
 
 
-def _check(value: float) -> float:
+def _check(value: int | float | complex) -> int | float:
+    if isinstance(value, complex):
+        raise ValueError("complex results are not supported")
     if abs(value) > _MAX_ABS_VALUE:
         raise ValueError("result too large")
     return value
 
 
-def _eval(node: ast.AST) -> float:
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+def _eval(node: ast.AST) -> int | float:
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
         return _check(node.value)
     if isinstance(node, ast.BinOp) and type(node.op) in _ALLOWED_OPS:
         left = _eval(node.left)
@@ -59,12 +65,34 @@ def _eval(node: ast.AST) -> float:
         if isinstance(node.op, ast.Pow) and abs(right) > _MAX_EXPONENT:
             raise ValueError("exponent too large")
         return _check(_ALLOWED_OPS[type(node.op)](left, right))
-    if isinstance(node, ast.UnaryOp) and type(node.op) in _ALLOWED_OPS:
-        return _check(_ALLOWED_OPS[type(node.op)](_eval(node.operand)))
-    raise ValueError(f"unsupported expression part: {ast.dump(node)}")
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:
+        return _UNARY_OPS[type(node.op)](_eval(node.operand))
+    raise ValueError(f"unsupported expression part: {type(node).__name__}")
+
+
+def campus_lookup(query: str, school: str | None = None) -> str:
+    """Return matching official university links as a JSON array for the model."""
+    return json.dumps([asdict(resource) for resource in find_resources(query, school)], ensure_ascii=False)
 
 
 TOOLS = {
+    "campus_lookup": {
+        "func": campus_lookup,
+        "description": (
+            "Find official links for universities in China and abroad, including university homepages, "
+            "libraries and selected student services. Include the full university name and topic in query, "
+            "or use the active directory school ID when one is provided. Results are public links, "
+            "with no private records or real-time campus data."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "school": {"type": "string", "description": "Optional university directory ID."},
+            },
+            "required": ["query"],
+        },
+    },
     "get_time": {
         "func": get_time,
         "description": "Get the current local time. Call when the user asks what time it is. No parameters.",

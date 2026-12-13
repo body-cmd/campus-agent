@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生工作台 · 校园助手</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <script type="module" src="/static/planner.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span data-copy="brand">高校校园助手</span></a>
+      <div class="masthead-tools">
+        <nav aria-label="主导航" data-label="nav">
+          <a href="/" data-copy="chat">校园问答</a>
+          <a href="/campus" id="open-campus">校园广场</a>
+          <a href="/learn" id="open-learn">学习中心</a>
+          <a href="/planner" aria-current="page" data-copy="planner">学生工作台</a>
+        </nav>
+        <select id="planner-language" aria-label="语言" data-label="language"></select>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <header class="overview">
+      <div>
+        <h1 data-copy="planner">学生工作台</h1>
+        <p data-copy="summary">安排每周课程、跟进截止日期，并收藏常用的学校入口。</p>
+      </div>
+      <div class="scope">
+        <label class="field" for="planner-school" data-copy="workspace">工作区</label>
+        <select id="planner-school" aria-describedby="planner-privacy">
+          <option value="" data-copy="personal">个人工作区</option>
+        </select>
+      </div>
+    </header>
+    <p id="planner-privacy" class="privacy" data-copy="privacy">课表、待办和收藏保存在当前浏览器。清除网站数据会删除这些记录。</p>
+    <p id="planner-notice" class="status" role="status" hidden></p>
+    <section class="planner-panel account-panel" aria-labelledby="account-heading">
+      <header class="panel-heading">
+        <h2 id="account-heading" data-account-copy="title">账号与同步</h2>
+        <button type="button" class="secondary" id="account-logout" data-account-copy="signOut" hidden>退出登录</button>
+      </header>
+      <p id="account-status" class="status" role="status"></p>
+      <details id="account-access" hidden>
+        <summary data-account-copy="access">登录或注册</summary>
+        <form id="account-form" class="planner-form" method="post" action="/api/account/login">
+          <label class="field"><span data-account-copy="username">用户名</span>
+            <input name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </label>
+          <label class="field"><span data-account-copy="password">密码</span>
+            <input name="password" type="password" required autocomplete="current-password">
+          </label>
+          <p class="section-note account-form-note" data-account-copy="credentials">用户名使用 3–32 个英文字母、数字、点、下划线或连字符。注册密码至少 12 个字符。</p>
+          <div class="toolbar">
+            <button type="submit" id="account-login" data-account-copy="signIn">登录</button>
+            <button type="submit" id="account-register" class="secondary" data-account-copy="register">注册</button>
+          </div>
+        </form>
+      </details>
+      <div class="toolbar">
+        <button type="button" class="secondary" id="account-refresh" data-account-copy="refresh" hidden>检查更新</button>
+        <button type="button" class="secondary" id="account-apply" data-account-copy="apply" hidden>加载其他设备的更新</button>
+        <button type="button" class="secondary" id="account-import" data-account-copy="import" hidden>导入此浏览器的记录</button>
+        <button type="button" class="secondary" id="account-retry" data-account-copy="retry" hidden>重试</button>
+        <button type="button" class="danger" id="account-discard" data-account-copy="discard" hidden>放弃未同步的更改</button>
+      </div>
+      <ul class="item-list" id="account-conflicts" hidden></ul>
+      <p id="account-message" class="status" role="status"></p>
+    </section>
+    <div class="panels" id="planner-panels" hidden>
+      <section class="planner-panel" id="agenda"></section>
+      <section class="planner-panel" id="timetable"></section>
+      <section class="planner-panel" id="deadlines"></section>
+      <section class="planner-panel resource-panel" id="campus-links" aria-labelledby="resource-heading">
+        <header class="panel-heading">
+          <h2 id="resource-heading" data-copy="official">学校官方入口</h2>
+          <a href="/#directory" class="text-link" data-copy="directory">查看学校目录</a>
+        </header>
+        <p id="resource-status" class="section-note"></p>
+        <ul id="resource-list" class="item-list" role="list"></ul>
+      </section>
+    </div>
+    <noscript><p class="status">请启用 JavaScript 后使用学生工作台。</p></noscript>
+  </main>
+</body>
+</html>

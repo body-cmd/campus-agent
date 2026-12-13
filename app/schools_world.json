@@ -1,0 +1,379 @@
+[
+  {
+    "id": "harvard",
+    "name": "哈佛大学",
+    "english_name": "Harvard University",
+    "region": "北美洲",
+    "aliases": ["哈佛", "Harvard"],
+    "resources": [
+      {"topic": "homepage", "title": "哈佛大学官网", "url": "https://www.harvard.edu/", "description": "查看学校概况、院系、学术动态和校园新闻。"},
+      {"topic": "library", "title": "哈佛大学图书馆", "url": "https://library.harvard.edu/", "description": "检索馆藏，查看图书馆服务与研究指南。"},
+      {"topic": "library_hours", "title": "哈佛大学图书馆开放时间", "url": "https://library.harvard.edu/libraries", "description": "按分馆查看开放时间与地点。"},
+      {"topic": "calendar", "title": "哈佛大学文理学院校历", "url": "https://registrar.fas.harvard.edu/calendars", "description": "查看哈佛学院、文理研究生院和学费资助项目的学期日期与截止时间。"}
+    ]
+  },
+  {
+    "id": "mit",
+    "name": "麻省理工学院",
+    "english_name": "Massachusetts Institute of Technology",
+    "region": "北美洲",
+    "aliases": ["麻省理工", "MIT"],
+    "resources": [
+      {"topic": "homepage", "title": "麻省理工学院官网", "url": "https://www.mit.edu/", "description": "查看学校概况、教育项目、科研动态和校园新闻。"},
+      {"topic": "library", "title": "麻省理工学院图书馆", "url": "https://libraries.mit.edu/", "description": "检索馆藏，查看分馆信息与研究支持。"},
+      {"topic": "library_hours", "title": "麻省理工学院图书馆开放时间", "url": "https://libraries.mit.edu/hours/", "description": "按日期查看各分馆及服务台的开放时间。"},
+      {"topic": "calendar", "title": "麻省理工学院校历", "url": "https://registrar.mit.edu/calendar", "description": "查看注册、开课、考试和假期等重要日期。"}
+    ]
+  },
+  {
+    "id": "stanford",
+    "name": "斯坦福大学",
+    "english_name": "Stanford University",
+    "region": "北美洲",
+    "aliases": ["斯坦福", "Stanford"],
+    "resources": [
+      {"topic": "homepage", "title": "斯坦福大学官网", "url": "https://www.stanford.edu/", "description": "查看学校概况、学术项目、科研和校园生活信息。"},
+      {"topic": "library", "title": "斯坦福大学图书馆", "url": "https://library.stanford.edu/", "description": "检索馆藏，查询图书馆地点与服务。"},
+      {"topic": "student_affairs", "title": "斯坦福大学学生服务", "url": "https://studentservices.stanford.edu/", "description": "查看学籍、选课、账单及学生服务咨询信息。"}
+    ]
+  },
+  {
+    "id": "princeton",
+    "name": "普林斯顿大学",
+    "english_name": "Princeton University",
+    "region": "北美洲",
+    "aliases": ["普林斯顿", "Princeton"],
+    "resources": [
+      {"topic": "homepage", "title": "普林斯顿大学官网", "url": "https://www.princeton.edu/", "description": "查看学校概况、招生、学术与校园信息。"},
+      {"topic": "library", "title": "普林斯顿大学图书馆", "url": "https://library.princeton.edu/", "description": "检索馆藏与数字资源，查看分馆和研究服务。"}
+    ]
+  },
+  {
+    "id": "yale",
+    "name": "耶鲁大学",
+    "english_name": "Yale University",
+    "region": "北美洲",
+    "aliases": ["耶鲁", "Yale"],
+    "resources": [
+      {"topic": "homepage", "title": "耶鲁大学官网", "url": "https://www.yale.edu/", "description": "查看学校概况、教学科研以及校园活动。"},
+      {"topic": "library", "title": "耶鲁大学图书馆", "url": "https://library.yale.edu/", "description": "检索馆藏与特藏，查看分馆和研究支持。"},
+      {"topic": "calendar", "title": "耶鲁学院本科校历", "url": "https://college.yale.edu/academics/academic-calendar", "description": "查看耶鲁本科生的开课、假期与考试日期。"}
+    ]
+  },
+  {
+    "id": "berkeley",
+    "name": "加州大学伯克利分校",
+    "english_name": "University of California, Berkeley",
+    "region": "北美洲",
+    "aliases": ["加利福尼亚大学伯克利分校", "加州大学柏克莱分校", "伯克利", "UC Berkeley", "UCB", "Berkeley"],
+    "resources": [
+      {"topic": "homepage", "title": "加州大学伯克利分校官网", "url": "https://www.berkeley.edu/", "description": "查看学校概况、学术项目、科研和校园生活。"},
+      {"topic": "library", "title": "加州大学伯克利分校图书馆", "url": "https://www.lib.berkeley.edu/", "description": "检索馆藏，查询分馆信息与图书馆服务。"},
+      {"topic": "calendar", "title": "加州大学伯克利分校校历", "url": "https://registrar.berkeley.edu/calendars/", "description": "查看教务处发布的学期、注册和考试日程。"}
+    ]
+  },
+  {
+    "id": "toronto",
+    "name": "多伦多大学",
+    "english_name": "University of Toronto",
+    "region": "北美洲",
+    "aliases": ["多大", "多伦多大学圣乔治校区", "U of T", "UofT", "UToronto"],
+    "resources": [
+      {"topic": "homepage", "title": "多伦多大学官网", "url": "https://www.utoronto.ca/", "description": "查看学校概况、三个校区、学术项目和校园新闻。"},
+      {"topic": "library", "title": "多伦多大学图书馆", "url": "https://library.utoronto.ca/", "description": "检索馆藏与电子资源，查看图书馆地点和服务。"},
+      {"topic": "student_affairs", "title": "多伦多大学在校生服务", "url": "https://www.utoronto.ca/current-students", "description": "查找各校区的学业、健康和学生生活资源。"}
+    ]
+  },
+  {
+    "id": "oxford",
+    "name": "牛津大学",
+    "english_name": "University of Oxford",
+    "region": "欧洲",
+    "aliases": ["牛津", "Oxford", "Oxford University"],
+    "resources": [
+      {"topic": "homepage", "title": "牛津大学官网", "url": "https://www.ox.ac.uk/", "description": "查看学校概况、学院、招生和科研信息。"},
+      {"topic": "library", "title": "牛津大学博德利图书馆系统", "url": "https://www.bodleian.ox.ac.uk/home", "description": "检索博德利图书馆系统馆藏，查询分馆与读者服务。"},
+      {"topic": "calendar", "title": "牛津大学学期日期", "url": "https://www.ox.ac.uk/about/the-university/facts-and-figures/dates-of-term", "description": "查看各学年三个学期的官方日期。"}
+    ]
+  },
+  {
+    "id": "cambridge",
+    "name": "剑桥大学",
+    "english_name": "University of Cambridge",
+    "region": "欧洲",
+    "aliases": ["剑桥", "Cambridge", "Cambridge University"],
+    "resources": [
+      {"topic": "homepage", "title": "剑桥大学官网", "url": "https://www.cam.ac.uk/", "description": "查看学校概况、学院、课程和研究信息。"},
+      {"topic": "library", "title": "剑桥大学图书馆与档案馆", "url": "https://www.libraries.cam.ac.uk/", "description": "查找各图书馆及档案馆，了解馆藏与使用服务。"},
+      {"topic": "calendar", "title": "剑桥大学学期日期", "url": "https://www.cam.ac.uk/about-the-university/term-dates-and-calendars", "description": "查看正式学期日期及学年日程说明。"}
+    ]
+  },
+  {
+    "id": "imperial",
+    "name": "帝国理工学院",
+    "english_name": "Imperial College London",
+    "region": "欧洲",
+    "aliases": ["帝国理工", "伦敦帝国学院", "Imperial College", "Imperial", "ICL"],
+    "resources": [
+      {"topic": "homepage", "title": "帝国理工学院官网", "url": "https://www.imperial.ac.uk/", "description": "查看学校概况、学位课程、科研和校园信息。"},
+      {"topic": "library", "title": "帝国理工学院图书馆", "url": "https://www.imperial.ac.uk/admin-services/library/", "description": "检索馆藏，查看分馆、学习空间与图书馆服务。"},
+      {"topic": "calendar", "title": "帝国理工学院学期日期", "url": "https://www.imperial.ac.uk/admin-services/registry/term-dates/", "description": "查看学年各学期和假期日期。"}
+    ]
+  },
+  {
+    "id": "ucl",
+    "name": "伦敦大学学院",
+    "english_name": "University College London",
+    "region": "欧洲",
+    "aliases": ["UCL", "伦敦大学大学学院"],
+    "resources": [
+      {"topic": "homepage", "title": "伦敦大学学院官网", "url": "https://www.ucl.ac.uk/", "description": "查看学校概况、专业课程、科研和校园信息。"},
+      {"topic": "library", "title": "伦敦大学学院图书馆", "url": "https://www.ucl.ac.uk/library/", "description": "检索图书和电子资源，查找图书馆与学习空间。"},
+      {"topic": "calendar", "title": "伦敦大学学院学期与闭校日期", "url": "https://www.ucl.ac.uk/study/current-students/life-ucl/term-dates-and-closures", "description": "查看学期起止日期、学校闭校日和公共假日。"}
+    ]
+  },
+  {
+    "id": "eth-zurich",
+    "name": "苏黎世联邦理工学院",
+    "english_name": "ETH Zurich",
+    "region": "欧洲",
+    "aliases": ["苏黎世联邦理工", "苏黎世理工", "ETH Zürich", "ETH", "Swiss Federal Institute of Technology Zurich"],
+    "resources": [
+      {"topic": "homepage", "title": "苏黎世联邦理工学院官网", "url": "https://ethz.ch/en.html", "description": "查看学校概况、学习项目、研究领域和校园资讯。"},
+      {"topic": "library", "title": "苏黎世联邦理工学院图书馆", "url": "https://library.ethz.ch/en/", "description": "检索馆藏与数字资源，查看图书馆服务。"},
+      {"topic": "calendar", "title": "苏黎世联邦理工学院校历", "url": "https://ethz.ch/staffnet/en/news-and-events/academic-calendar.html", "description": "按学期或事项查询授课、考试和其他学术日期。"}
+    ]
+  },
+  {
+    "id": "tum",
+    "name": "慕尼黑工业大学",
+    "english_name": "Technical University of Munich",
+    "region": "欧洲",
+    "aliases": ["慕工大", "慕尼黑工大", "慕尼黑理工大学", "TUM", "TU Munich", "Technische Universität München"],
+    "resources": [
+      {"topic": "homepage", "title": "慕尼黑工业大学官网", "url": "https://www.tum.de/en/", "description": "查看大学概况、学位项目、校区与研究信息。"},
+      {"topic": "library", "title": "慕尼黑工业大学图书馆", "url": "https://www.ub.tum.de/en", "description": "检索馆藏，查看各分馆与图书馆服务。"},
+      {"topic": "calendar", "title": "慕尼黑工业大学学期日期与截止时间", "url": "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines", "description": "查看学期日期、授课时段、申请与注册截止时间。"}
+    ]
+  },
+  {
+    "id": "sorbonne",
+    "name": "索邦大学",
+    "english_name": "Sorbonne University",
+    "region": "欧洲",
+    "aliases": ["索邦", "Sorbonne Université"],
+    "resources": [
+      {"topic": "homepage", "title": "索邦大学官网", "url": "https://www.sorbonne-universite.fr/en", "description": "查看大学概况、院系、教育与科研信息。"},
+      {"topic": "library", "title": "索邦大学图书馆与档案馆", "url": "https://www.sorbonne-universite.fr/bu", "description": "通过法语页面查找图书馆、档案与馆藏服务。"}
+    ]
+  },
+  {
+    "id": "tokyo",
+    "name": "东京大学",
+    "english_name": "The University of Tokyo",
+    "region": "亚洲",
+    "aliases": ["东大", "東京大学", "University of Tokyo", "UTokyo", "Todai"],
+    "resources": [
+      {"topic": "homepage", "title": "东京大学官网", "url": "https://www.u-tokyo.ac.jp/en/", "description": "通过英文官网查看学校概况、教育、科研与校园新闻。"},
+      {"topic": "library", "title": "东京大学图书馆系统", "url": "https://www.lib.u-tokyo.ac.jp/en", "description": "检索馆藏，查看各校区图书馆和读者服务。"},
+      {"topic": "calendar", "title": "东京大学学期日期与校历", "url": "https://www.u-tokyo.ac.jp/en/current-students/university_calendar.html", "description": "查看官方学年安排与学期日期。"}
+    ]
+  },
+  {
+    "id": "nus",
+    "name": "新加坡国立大学",
+    "english_name": "National University of Singapore",
+    "region": "亚洲",
+    "aliases": ["新国大", "新加坡国大", "NUS"],
+    "resources": [
+      {"topic": "homepage", "title": "新加坡国立大学官网", "url": "https://nus.edu.sg/", "description": "查看学校概况、院系、学术项目和校园新闻。"},
+      {"topic": "library", "title": "新加坡国立大学图书馆", "url": "https://nus.edu.sg/nuslibraries", "description": "检索馆藏与电子资源，查看分馆和研究支持。"},
+      {"topic": "calendar", "title": "新加坡国立大学校历", "url": "https://www.nus.edu.sg/registrar/academic-activities/academic-calendar", "description": "查看教务处发布的教学周、考试周及假期安排。"},
+      {"topic": "student_affairs", "title": "新加坡国立大学学生事务处", "url": "https://osa.nus.edu.sg/", "description": "查找学生组织、校园活动、住宿及学生支持信息。"}
+    ]
+  },
+  {
+    "id": "ntu-sg",
+    "name": "南洋理工大学",
+    "english_name": "Nanyang Technological University, Singapore",
+    "region": "亚洲",
+    "aliases": ["南大", "南洋理工", "新加坡南洋理工大学", "NTU", "NTU Singapore", "Nanyang Technological University"],
+    "resources": [
+      {"topic": "homepage", "title": "南洋理工大学官网", "url": "https://www.ntu.edu.sg/", "description": "查看学校概况、招生、学术项目与校园信息。"},
+      {"topic": "library", "title": "南洋理工大学图书馆", "url": "https://www.ntu.edu.sg/education/libraries", "description": "检索图书和电子资源，查看分馆与服务。"},
+      {"topic": "calendar", "title": "南洋理工大学校历", "url": "https://www.ntu.edu.sg/admissions/matriculation/academic-calendars", "description": "查看各学年的教学、考试和假期日程。"}
+    ]
+  },
+  {
+    "id": "snu",
+    "name": "首尔大学",
+    "english_name": "Seoul National University",
+    "region": "亚洲",
+    "aliases": ["首尔国立大学", "韩国首尔大学", "서울대학교", "SNU"],
+    "resources": [
+      {"topic": "homepage", "title": "首尔大学官网", "url": "https://en.snu.ac.kr/", "description": "通过英文官网查看学校概况、院系、课程与研究。"},
+      {"topic": "library", "title": "首尔大学中央图书馆", "url": "https://lib.snu.ac.kr/", "description": "检索馆藏资源，查询馆舍与读者服务。"},
+      {"topic": "calendar", "title": "首尔大学校历", "url": "https://en.snu.ac.kr/academics/resources/calendar", "description": "查看学期、选课、考试和假期等日程。"}
+    ]
+  },
+  {
+    "id": "iit-bombay",
+    "name": "印度理工学院孟买分校",
+    "english_name": "Indian Institute of Technology Bombay",
+    "region": "亚洲",
+    "aliases": ["印度理工学院孟买", "孟买印度理工学院", "IIT Bombay", "IITB"],
+    "resources": [
+      {"topic": "homepage", "title": "印度理工学院孟买分校官网", "url": "https://www.iitb.ac.in/", "description": "查看学院概况、学位项目、科研与校区信息。"},
+      {"topic": "library", "title": "印度理工学院孟买分校中央图书馆", "url": "https://www.library.iitb.ac.in/", "description": "检索馆藏与电子资源，查看图书馆服务。"}
+    ]
+  },
+  {
+    "id": "anu",
+    "name": "澳大利亚国立大学",
+    "english_name": "The Australian National University",
+    "region": "大洋洲",
+    "aliases": ["澳国立", "澳洲国立大学", "Australian National University", "ANU"],
+    "resources": [
+      {"topic": "homepage", "title": "澳大利亚国立大学官网", "url": "https://www.anu.edu.au/", "description": "查看学校概况、学习项目、科研与校园资讯。"},
+      {"topic": "library", "title": "澳大利亚国立大学图书馆", "url": "https://anulib.anu.edu.au/", "description": "检索馆藏，查看各分馆及图书馆服务。"},
+      {"topic": "calendar", "title": "澳大利亚国立大学校历", "url": "https://www.anu.edu.au/directories/university-calendar", "description": "按年份查询学期、教学和考试等重要日期。"},
+      {"topic": "student_affairs", "title": "澳大利亚国立大学在校生服务", "url": "https://www.anu.edu.au/students", "description": "查找学籍管理、学业支持与校园生活服务。"}
+    ]
+  },
+  {
+    "id": "melbourne",
+    "name": "墨尔本大学",
+    "english_name": "The University of Melbourne",
+    "region": "大洋洲",
+    "aliases": ["墨大", "University of Melbourne", "UniMelb", "Melbourne Uni"],
+    "resources": [
+      {"topic": "homepage", "title": "墨尔本大学官网", "url": "https://www.unimelb.edu.au/", "description": "查看大学概况、课程、研究与校园新闻。"},
+      {"topic": "library", "title": "墨尔本大学图书馆", "url": "https://library.unimelb.edu.au/", "description": "检索馆藏和电子资源，查询分馆与研究支持。"},
+      {"topic": "calendar", "title": "墨尔本大学学年重要日期", "url": "https://www.unimelb.edu.au/dates", "description": "查看教学周、考试、假期和校园活动的重要日期。"},
+      {"topic": "student_affairs", "title": "墨尔本大学 Stop 1 学生服务", "url": "https://students.unimelb.edu.au/support-and-wellbeing/stop-1", "description": "了解如何咨询选课、注册及其他学生服务。"}
+    ]
+  },
+  {
+    "id": "uct",
+    "name": "开普敦大学",
+    "english_name": "University of Cape Town",
+    "region": "非洲",
+    "aliases": ["开普敦大学 UCT", "UCT", "Cape Town University"],
+    "resources": [
+      {"topic": "homepage", "title": "开普敦大学官网", "url": "https://www.uct.ac.za/", "description": "查看学校概况、院系、研究与校园新闻。"},
+      {"topic": "library", "title": "开普敦大学图书馆", "url": "https://lib.uct.ac.za/", "description": "检索馆藏与电子资源，查找分馆和相关服务。"},
+      {"topic": "calendar", "title": "开普敦大学校历", "url": "https://www.uct.ac.za/academic-calendar", "description": "查看校方公布的学期安排与重要日期。"},
+      {"topic": "student_affairs", "title": "开普敦大学学生服务", "url": "https://uct.ac.za/students", "description": "查找在校生支持、学费资助和申请信息。"}
+    ]
+  },
+  {
+    "id": "wits",
+    "name": "金山大学",
+    "english_name": "University of the Witwatersrand",
+    "region": "非洲",
+    "aliases": ["威特沃特斯兰德大学", "维特瓦特斯兰德大学", "Wits", "Wits University"],
+    "resources": [
+      {"topic": "homepage", "title": "金山大学官网", "url": "https://www.wits.ac.za/", "description": "查看学校概况、招生、研究与校园资讯。"},
+      {"topic": "library", "title": "金山大学图书馆", "url": "https://www.wits.ac.za/library/", "description": "检索图书和数字资源，查询图书馆服务。"}
+    ]
+  },
+  {
+    "id": "usp",
+    "name": "圣保罗大学",
+    "english_name": "University of São Paulo",
+    "region": "南美洲",
+    "aliases": ["巴西圣保罗大学", "Universidade de São Paulo", "University of Sao Paulo", "USP"],
+    "resources": [
+      {"topic": "homepage", "title": "圣保罗大学官网", "url": "https://www5.usp.br/", "description": "通过葡语官网查看学校概况、教育、科研与校园新闻。"},
+      {"topic": "library", "title": "圣保罗大学图书馆与数字馆藏", "url": "https://www.abcd.usp.br/", "description": "通过图书馆与数字馆藏机构查找各馆和检索资源。"}
+    ]
+  },
+  {
+    "id": "columbia",
+    "name": "哥伦比亚大学",
+    "english_name": "Columbia University",
+    "region": "北美洲",
+    "aliases": ["哥大", "Columbia"],
+    "resources": [
+      {"topic": "homepage", "title": "哥伦比亚大学官网", "url": "https://www.columbia.edu/", "description": "查看学校、院系及校园资讯。"},
+      {"topic": "library", "title": "哥伦比亚大学图书馆", "url": "https://library.columbia.edu/", "description": "检索馆藏，查找各馆和研究支持。"}
+    ]
+  },
+  {
+    "id": "upenn",
+    "name": "宾夕法尼亚大学",
+    "english_name": "University of Pennsylvania",
+    "region": "北美洲",
+    "aliases": ["宾大", "Penn", "UPenn"],
+    "resources": [
+      {"topic": "homepage", "title": "宾夕法尼亚大学官网", "url": "https://www.upenn.edu/", "description": "查看学校、院系及校园资讯。"},
+      {"topic": "library", "title": "宾夕法尼亚大学图书馆", "url": "https://www.library.upenn.edu/", "description": "查找馆藏、分馆及借阅服务。"}
+    ]
+  },
+  {
+    "id": "cornell",
+    "name": "康奈尔大学",
+    "english_name": "Cornell University",
+    "region": "北美洲",
+    "aliases": ["康乃尔大学", "Cornell"],
+    "resources": [
+      {"topic": "homepage", "title": "康奈尔大学官网", "url": "https://www.cornell.edu/", "description": "查看学校、院系及校园资讯。"},
+      {"topic": "library", "title": "康奈尔大学图书馆", "url": "https://www.library.cornell.edu/", "description": "检索馆藏、浏览各馆并查阅使用指南。"}
+    ]
+  },
+  {
+    "id": "brown",
+    "name": "布朗大学",
+    "english_name": "Brown University",
+    "region": "北美洲",
+    "aliases": ["布朗"],
+    "resources": [
+      {"topic": "homepage", "title": "布朗大学官网", "url": "https://www.brown.edu/", "description": "查看学校、院系及校园资讯。"},
+      {"topic": "library", "title": "布朗大学图书馆", "url": "https://lib.brown.edu/", "description": "查看馆藏、图书馆空间和研究支持。"}
+    ]
+  },
+  {
+    "id": "dartmouth",
+    "name": "达特茅斯学院",
+    "english_name": "Dartmouth College",
+    "region": "北美洲",
+    "aliases": ["达特茅斯", "Dartmouth"],
+    "resources": [
+      {"topic": "homepage", "title": "达特茅斯学院官网", "url": "https://home.dartmouth.edu/", "description": "查看学院概况、学术项目及校园资讯。"},
+      {"topic": "library", "title": "达特茅斯学院图书馆", "url": "https://www.library.dartmouth.edu/", "description": "检索馆藏、查看分馆和使用指南。"}
+    ]
+  },
+  {
+    "id": "caltech",
+    "name": "加州理工学院",
+    "english_name": "California Institute of Technology",
+    "region": "北美洲",
+    "aliases": ["加州理工", "Caltech"],
+    "resources": [
+      {"topic": "homepage", "title": "加州理工学院官网", "url": "https://www.caltech.edu/", "description": "查看学院概况、科研及校园资讯。"},
+      {"topic": "library", "title": "加州理工学院图书馆", "url": "https://library.caltech.edu/library/home", "description": "查找馆藏、电子资源和图书馆支持。"}
+    ]
+  },
+  {
+    "id": "ucla",
+    "name": "加州大学洛杉矶分校",
+    "english_name": "University of California, Los Angeles",
+    "region": "北美洲",
+    "aliases": ["UCLA", "加州洛杉矶"],
+    "resources": [
+      {"topic": "homepage", "title": "加州大学洛杉矶分校官网", "url": "https://www.ucla.edu/", "description": "查看学校、院系及校园资讯。"},
+      {"topic": "library", "title": "加州大学洛杉矶分校图书馆", "url": "https://www.library.ucla.edu/", "description": "检索馆藏并查找分馆、数字资源和服务。"}
+    ]
+  },
+  {
+    "id": "uba",
+    "name": "布宜诺斯艾利斯大学",
+    "english_name": "University of Buenos Aires",
+    "region": "南美洲",
+    "aliases": ["布大", "阿根廷布宜诺斯艾利斯大学", "Universidad de Buenos Aires", "UBA"],
+    "resources": [
+      {"topic": "homepage", "title": "布宜诺斯艾利斯大学官网", "url": "https://www.uba.ar/", "description": "通过西语官网查看院系、专业、科研与校园资讯。"},
+      {"topic": "library", "title": "布宜诺斯艾利斯大学图书馆系统", "url": "https://www.sisbi.uba.ar/", "description": "查找本校各图书馆、目录与学术信息服务。"}
+    ]
+  }
+]

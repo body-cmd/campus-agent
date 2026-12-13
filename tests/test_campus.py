@@ -1,0 +1,95 @@
+import json
+from urllib.parse import urlsplit
+
+import pytest
+
+from app.campus import resolve_school_mentions, resources_for, school_directory
+from app.tools import calculator, campus_lookup
+
+
+def test_library_opening_hours_points_to_the_specific_official_page():
+    for question in ("图书馆几点关门？", "  ＬＩＢＲＡＲＹ   HOURS  "):
+        [result] = json.loads(campus_lookup(question, "gdut"))
+        assert result["url"] == "https://library.gdut.edu.cn/bggk/kfsj.htm"
+
+
+def test_lookup_combines_topics_and_deduplicates_synonyms():
+    results = json.loads(campus_lookup("广工怎么选课、查我的成绩？校历和教学日历也想看"))
+    assert [result["url"] for result in results] == [
+        "https://jxfw.gdut.edu.cn/",
+        "https://jwc.gdut.edu.cn/jxrl.htm",
+    ]
+
+
+def test_explicit_school_overrides_selection_and_aliases_have_boundaries():
+    [result] = json.loads(campus_lookup("ＭＩＴ图书馆在哪？", "gdut"))
+    assert urlsplit(result["url"]).hostname == "libraries.mit.edu"
+    assert json.loads(campus_lookup("How do I admit a guest into the library?")) == []
+
+
+def test_lookup_compares_schools_and_keeps_their_sources_separate():
+    results = json.loads(campus_lookup("哈佛大学和清华大学的图书馆"))
+    assert {urlsplit(result["url"]).hostname for result in results} == {
+        "library.harvard.edu", "lib.tsinghua.edu.cn",
+    }
+
+
+def test_ambiguous_name_needs_a_school_name():
+    mentions = resolve_school_mentions("南大图书馆在哪？")
+    assert {school.name for school in mentions.ambiguous} >= {"南京大学", "南洋理工大学"}
+    assert json.loads(campus_lookup("南大图书馆在哪？")) == []
+    [resource] = json.loads(campus_lookup("南大（南京大学）的图书馆在哪？"))
+    assert urlsplit(resource["url"]).hostname == "lib.nju.edu.cn"
+
+
+@pytest.mark.parametrize("name", ["东北大学", "西北大学", "东南大学", "西南大学", "中南大学", "東北大學"])
+@pytest.mark.parametrize("selected", [None, "gdut"])
+def test_unlisted_school_does_not_match_an_embedded_alias_or_use_selection(name, selected):
+    assert json.loads(campus_lookup(f"{name}图书馆在哪？", selected)) == []
+
+
+@pytest.mark.parametrize("question", [
+    "北大和东北大学的图书馆", "东北大学与北大的图书馆", "北大学生怎么查课表？", "北大怎么进大学图书馆？",
+])
+def test_standalone_alias_still_matches(question):
+    [resource] = json.loads(campus_lookup(question))
+    assert urlsplit(resource["url"]).hostname.endswith(".pku.edu.cn")
+
+
+def test_harbin_institute_library_points_to_the_requested_campus():
+    [main_library] = json.loads(campus_lookup("哈工大图书馆在哪？"))
+    [weihai_library] = json.loads(campus_lookup("哈工大威海校区图书馆在哪？"))
+    assert urlsplit(main_library["url"]).hostname == "www.hit.edu.cn"
+    assert urlsplit(weihai_library["url"]).hostname == "lib.hitwh.edu.cn"
+
+
+def test_lookup_does_not_invent_an_entry_for_unknown_topics():
+    assert json.loads(campus_lookup("体育馆今天有没有羽毛球场地？")) == []
+    assert json.loads(campus_lookup("我想找图书馆")) == []
+
+
+def test_every_listed_school_has_distinct_secure_home_and_library_links():
+    directory = school_directory()
+    assert {school["id"] for school in directory} >= {"tsinghua", "gdut", "mit", "oxford", "nus"}
+    assert {school["region"] for school in directory} >= {"中国内地", "北美洲", "欧洲", "亚洲", "大洋洲"}
+    for school in directory:
+        [homepage] = json.loads(campus_lookup("官网", school["id"]))
+        [library] = json.loads(campus_lookup("图书馆", school["id"]))
+        assert homepage["url"] != library["url"]
+        official_urls = {resource.url for resource in resources_for(school["id"])}
+        assert {homepage["url"], library["url"]} <= official_urls
+        urls = [resource["url"] for resource in school["resources"]]
+        assert len(urls) == len(set(urls))
+        for url in urls:
+            parts = urlsplit(url)
+            assert parts.scheme == "https" and parts.hostname and parts.username is None
+
+
+@pytest.mark.parametrize(("expression", "answer"), [("  -5 + 3  ", "-2"), ("+(2×9)÷3", "6.0")])
+def test_calculator_accepts_common_arithmetic_notation(expression, answer):
+    assert calculator(expression) == answer
+
+
+@pytest.mark.parametrize("expression", ["True + 2", "(-4)**0.5", "1/0"])
+def test_calculator_reports_unsupported_or_undefined_arithmetic(expression):
+    assert calculator(expression).startswith("could not parse expression:")

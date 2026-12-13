@@ -2,19 +2,37 @@
 
 [![CI](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A campus assistant chatbot with **tool calling**, built with FastAPI and an OpenAI-compatible LLM API.
-It streams answers over SSE, decides when to call local tools, and runs in a demo mode with no API key — clone it and see it working in minutes.
+A campus assistant and directory for universities in China and abroad, built with FastAPI and an OpenAI-compatible LLM API. The demo answers directory questions with official university links and works without an API key.
 
-> 校园助手聊天机器人：FastAPI + 工具调用 + 流式返回。无 Key 也能以演示模式跑通全流程。
+> 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。配置模型后可进行流式对话和多轮追问。
+
+### 校园广场预览
+
+从 [手机截图](docs/campus-mobile.png) 或下方桌面截图里，试着找一下图书馆开放时间、下个月的校历，或者校友讨论入口。你最先看到了哪个按钮？哪一步最容易找不到？欢迎在 [学生和校友意见征集](https://github.com/body-cmd/campus-agent/issues/1) 留言，无需安装。评论公开可见，请勿填写个人信息。
+
+![校园广场桌面预览，包含图书馆、地图、月历、活动、个人日志和讨论入口](docs/campus-desktop.png)
 
 ## Features
 
-- **Streaming chat** — `POST /chat` returns Server-Sent Events (SSE) tokens as they are generated
-- **Tool calling** — the model can invoke local tools (currently `get_time` and `calculator`), with tool definitions passed in OpenAI function-calling format
-- **Demo mode, zero config** — with no API key set, the service still runs end-to-end and demonstrates the tool-calling flow
-- **Provider-agnostic** — any OpenAI-compatible endpoint works (DeepSeek, Qwen, …) via environment variables; no code changes needed
-- **Health check** — `GET /health` for deployment probes
-- **Web UI** — a small chat page served at `/`, no build step
+- **Campus hub** at `/campus` combines official library and academic calendar links, campus map search, public events, private journal entries and student/alumni conversations. [Desktop preview](docs/campus-desktop.png) · [Mobile preview](docs/campus-mobile.png) · [Student feedback](https://github.com/body-cmd/campus-agent/issues/1)
+
+### Campus hub
+
+Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database. This preview does not include a moderation dashboard. Plan moderation and abuse handling before opening registration to a public community.
+
+The monthly calendar shows community events and personal entries. Official calendars open separately. Missing direct links fall back to a site-restricted Bing search. Map embedding sends the submitted place and university to Google Maps on demand. Amap and Baidu search links are also available. Curated news links are static.
+
+Regional display order draws on [THE World Reputation Rankings 2025](https://www.timeshighereducation.com/press-releases/out-now-world-reputation-rankings-2025) and [the published table](https://ghc.xust.edu.cn/__local/5/BB/DD/4053ACE3D385F89E691D65EBEA7_FED69FD3_1725F4.pdf#page=38), with editorial ordering where a placement has not been verified. The legacy `/campus/resources` endpoint still defaults to GDUT when no school parameter is supplied.
+
+### Other features
+
+- **University directory** at `GET /campus/schools` with official university and library links, plus selected teaching calendars, student portals and campus services. Each school listing includes its Chinese and English names, region and search aliases.
+- **Demo mode** for campus directory lookups, current time and arithmetic, with no API key required.
+- **Live chat** with incremental output via Server-Sent Events (SSE) and model-driven calls to campus lookup, time and calculator tools.
+- **Web UI** at `/` with prompt shortcuts, clickable sources, follow-up history and a stop button. No frontend build step.
+- **Student planner** at `/planner` with weekly classes, CSV and timed iCalendar import, calendar export, deadline reminders and university bookmarks. Guest records stay in the current browser. Signed-in records sync across devices through your account.
+- **Language setting** shared by chat and planner. Choose Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish or French. Directory descriptions keep their published wording.
+- **Health check** at `GET /health` with the active mode and model name.
 
 ## Quick start
 
@@ -28,7 +46,22 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000/ for the chat UI, or http://127.0.0.1:8000/docs to try `POST /chat` directly — no key required.
+Open http://127.0.0.1:8000/ for the chat UI or http://127.0.0.1:8000/docs to try `POST /chat` directly. No key is required. Try `清华大学和 MIT 的图书馆入口` or select a school and ask `校历在哪里？`.
+
+The home page links to the selected school's timetable and deadlines. Two browser tools also work without a model. Try these commands in the web chat.
+
+- `复习计划 高数 7天 每天60分钟` allocates study days and daily recall time. The default is 60 minutes per day.
+- `加权均分 90 3，85 2` calculates the credit-weighted mean of percentage scores. This example returns 88.00 across five credits.
+- `帮我添加下周五截止的高数作业` previews a deadline for Friday of the next Monday–Sunday week in local time.
+- `添加每周一 08:00-09:40 高数 @教一楼` previews a recurring course. Review either draft in the planner and click Add to save. The chat scope selects the school, with the personal workspace used for all-school chat.
+
+Recognized commands run locally and stay out of model history. These shortcuts are specific to the web interface. Other chat messages follow the configured server mode.
+
+### Study room
+
+Open `/learn` to paste notes or import a UTF-8 TXT or Markdown file up to 200 KB. The browser ranks up to eight original excerpts and builds flashcards from lines such as `栈：后进先出`. Reveal each answer, mark it for review or move on, then repeat just the missed cards. A 25-minute focus timer and 5-minute break timer run on the same page.
+
+Save a note locally to find it by title or body, resume a quiz and track completed focus sessions. Edits to the title or body require a manual update before progress can autosave again. The library uses browser storage grouped by school and is shared across logins in that browser profile. It does not sync to the planner account. Unsaved notes disappear on refresh. Clearing browser data removes local notes.
 
 ## Connect a real model
 
@@ -38,10 +71,10 @@ Open http://127.0.0.1:8000/ for the chat UI, or http://127.0.0.1:8000/docs to tr
 ```bash
 DEEPSEEK_API_KEY=<your-key>
 LLM_BASE_URL=https://api.deepseek.com
-LLM_MODEL=deepseek-chat
+LLM_MODEL=deepseek-flash
 ```
 
-Any OpenAI-compatible provider works — for Qwen, just change `LLM_BASE_URL` and `LLM_MODEL`.
+The configured model must support streaming chat completions and function calling in the OpenAI format. For Qwen, set the key to your provider’s key and update `LLM_BASE_URL` and `LLM_MODEL`. Live mode sends the current message and recent conversation to that provider. Enter campus credentials only on the university's own sign-in pages.
 
 3. Restart the server and call the API:
 
@@ -49,37 +82,85 @@ Any OpenAI-compatible provider works — for Qwen, just change `LLM_BASE_URL` an
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
   -d '{"message": "What time is it now? And what is 128*46?"}'
-# Streaming starts within seconds, and the reply includes the tool results
-# (current time and the calculated answer).
+# SSE frames carry answer text, official sources, or a user-facing error.
 
 curl http://127.0.0.1:8000/health
 # {"status": "ok", ...}
 ```
 
+## Student planner
+
+- To import courses, choose a UTF-8 CSV file with columns `name,weekday,start,end,location` or a timed `.ics` file. The CSV template is available in the planner. Preview the proposed courses and choose which valid, non-overlapping rows to merge into your timetable.
+- To receive a deadline reminder, choose the same day or 1, 3 or 7 days ahead. Check upcoming and overdue reminders in the planner. Export reminders to `.ics` and import them into a calendar app to have that app deliver alerts while the planner is closed.
+
+## Accounts and device sync
+
+Open the planner to register a Campus Assistant account or sign in. Each account syncs its classes, deadlines and reminder settings, and university bookmarks. Unsigned-in workspaces remain on the current browser. Use **Import records from this browser** after signing in to copy local records into empty account sections. The original browser records stay available after sign-out.
+
+An account workspace checks for changes while the page is visible and on return to the tab. If two devices edit the same section before either sees the other's changes, the planner asks which version to keep. Unsent changes remain available in the open tab so you can retry after reconnecting.
+
+### HTTPS deployment
+
+Open the same HTTPS URL on your phone and computer. Use a hostname and certificate that both devices trust. For local development on the server itself, use `http://127.0.0.1:8000`.
+
+To terminate TLS in Uvicorn, supply the certificate chain and private key for your hostname. Open `https://your-hostname:8443/planner` on both devices and allow inbound connections to port `8443`.
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8443 \
+  --ssl-certfile /path/to/fullchain.pem --ssl-keyfile /path/to/privkey.pem
+```
+
+If a reverse proxy terminates TLS, preserve the original `Host` header (including any nondefault port) and have the proxy set `X-Forwarded-Proto: https` on HTTPS requests. Restrict access to the Uvicorn port to the proxy and configure Uvicorn to trust the proxy's connection IP. For a proxy on the same host, use the loopback configuration below. For a separate proxy or container, bind Uvicorn to a private interface the proxy can reach and set `--forwarded-allow-ips` to the proxy IP as seen by Uvicorn. Keep that trust list limited to your proxies.
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000 \
+  --proxy-headers --forwarded-allow-ips=127.0.0.1
+```
+
+If account requests return `403` behind your HTTPS proxy, check that Uvicorn trusts the proxy and sees the original scheme and host. Account writes check that this origin matches the browser's `Origin` header.
+
+Set `CAMPUS_DB_PATH` to a writable file on durable storage and back it up. The default is `.data/campus.sqlite3` in the project directory. Run SQLite on a single host with persistent storage. The temporary Modal demo is intended for throwaway data.
+
+## Chat API
+
+`POST /chat` accepts `{"message":"教学日历在哪里？","school":"gdut"}`. The `school` field is optional and uses an ID from `GET /campus/schools`. A school named in the question takes precedence. A shared abbreviation such as `南大` prompts for a full name. Use `GET /campus/resources?school=gdut` to retrieve only a school's links.
+
+The optional `history` field accepts up to six complete turns, alternating `user` and `assistant` objects with a `content` string. Put the current question in `message`. Each message can contain up to 4,000 characters. The web UI keeps history in memory for the current chat.
+
+The optional `language` field controls local replies and errors and provides the model's default reply language. Accepted codes are `zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, and `fr`.
+
+SSE frames carry JSON in `data:`. A content frame has `content` (a text fragment). A sources frame has `sources` (a list of objects with `title`, `url` and `description`). An error frame has `error` (a user-facing message). `data: [DONE]` marks the end of the stream.
+
 ## Project structure
 
 ```
 app/
-  main.py    FastAPI entry point: /health, POST /chat (SSE streaming)
-  tools.py   Local tools: get_time, calculator
-  llm.py     LLM client (OpenAI-compatible) + demo mode when no key is set
+  main.py     FastAPI entry point, request validation and SSE responses
+  campus.py   University name resolution and resource matching
+  schools_*.json  Official university and student service links
+  tools.py    Model-facing campus lookup, time and calculator tools
+  llm.py      Provider streaming, tool calls and no-key demo replies
+static/
+  index.html  Chinese chat interface
+  planner.html  Student planner and campus bookmarks
 ```
 
 ## Roadmap
 
 - [x] Streaming `/chat` with tool calling and demo mode
 - [x] Model-driven tool selection (OpenAI function calling, multi-round)
-- [x] Web UI and automated tests (`pytest`, demo mode, no key needed)
-- [ ] True token streaming from the provider
+- [x] Web UI and automated tests for demo mode and streamed provider responses (no API key needed)
+- [x] Incremental provider streaming and public campus resource lookup
 - [ ] RAG over campus documents (course schedules, campus FAQ)
-- [ ] More campus tools: timetable lookup, deadline reminders
+- [x] Weekly timetable, deadline tracker and saved campus links
 - [ ] Public deployment
 
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
-pytest
+python -m pytest -q
+node --test "tests/*.test.mjs"  # Node.js 24
 ```
 
 ## Status

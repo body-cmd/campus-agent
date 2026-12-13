@@ -6,26 +6,45 @@ Docs: http://127.0.0.1:8000/docs
 """
 from __future__ import annotations
 
-import asyncio
 import json
-from contextlib import asynccontextmanager
+from collections.abc import AsyncGenerator
+from contextlib import aclosing, asynccontextmanager
+from dataclasses import asdict
 from pathlib import Path
+from typing import Literal
 
 import httpx
+from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
+from starlette.types import Receive, Scope, Send
 
 load_dotenv()
 
-from .llm import API_KEY, MODEL, LLMError, chat_with_model, demo_reply  # noqa: E402
+from .accounts import router as accounts_router  # noqa: E402
+from .community import router as community_router  # noqa: E402
+from .campus import (  # noqa: E402
+    DEFAULT_SCHOOL, SCHOOLS, find_resources, resolve_school_mentions, resources_for, school_directory,
+)
+from .chat_language import ChatLanguage  # noqa: E402
+from .llm import API_KEY, MODEL, LLMError, chat_with_model, local_reply  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
+class HistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    history: list[HistoryMessage] = Field(default_factory=list, max_length=12)
+    school: str | None = None
+    language: ChatLanguage | None = None
 
     @field_validator("message")
     @classmethod
@@ -35,20 +54,77 @@ class ChatRequest(BaseModel):
             raise ValueError("message must not be blank")
         return value
 
+    @field_validator("history")
+    @classmethod
+    def history_has_complete_pairs(cls, turns: list[HistoryMessage]) -> list[HistoryMessage]:
+        if len(turns) % 2 or any(
+            turn.role != ("assistant" if index % 2 else "user") for index, turn in enumerate(turns)
+        ):
+            raise ValueError("history must contain complete user/assistant pairs")
+        return turns
+
+    @field_validator("school")
+    @classmethod
+    def school_is_known(cls, value: str | None) -> str | None:
+        if value is not None and value not in SCHOOLS:
+            raise ValueError("unknown university ID")
+        return value
+
+
+class _ChatResponse(StreamingResponse):
+    body_iterator: AsyncGenerator[str, None]
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        # Listen while the provider is idle too, when no downstream writes can signal a disconnect.
+        async with create_task_group() as tasks:
+            async def cancel_on_disconnect() -> None:
+                await self.listen_for_disconnect(receive)
+                tasks.cancel_scope.cancel()
+
+            tasks.start_soon(cancel_on_disconnect)
+            try:
+                await self.stream_response(send)
+            except OSError:  # ASGI servers can also signal a disconnect on a write.
+                pass
+            finally:
+                tasks.cancel_scope.cancel()
+                with CancelScope(shield=True):
+                    await self.body_iterator.aclose()
+        if self.background is not None:
+            await self.background()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.http = httpx.AsyncClient(trust_env=False)
-    yield
-    await app.state.http.aclose()
+    async with httpx.AsyncClient(trust_env=False) as client:
+        app.state.http = client
+        yield
 
 
 app = FastAPI(title="campus-agent", version="0.2.0", lifespan=lifespan)
+app.include_router(accounts_router)
+app.include_router(community_router)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/campus", include_in_schema=False)
+def campus_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "campus.html")
+
+
+@app.get("/planner", include_in_schema=False)
+def planner() -> FileResponse:
+    return FileResponse(STATIC_DIR / "planner.html")
+
+
+@app.get("/learn", include_in_schema=False)
+def learn() -> FileResponse:
+    return FileResponse(STATIC_DIR / "learn.html")
 
 
 @app.get("/health")
@@ -61,25 +137,50 @@ def health() -> dict:
     }
 
 
+@app.get("/campus/schools")
+def campus_schools() -> list[dict]:
+    return school_directory()
+
+
+@app.get("/campus/resources")
+def campus_resources(school: str = DEFAULT_SCHOOL) -> list[dict[str, str]]:
+    if school not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return [asdict(resource) for resource in resources_for(school)]
+
+
+def _sse(event: dict) -> str:
+    return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+
 @app.post("/chat")
 async def chat(req: ChatRequest) -> StreamingResponse:
-    if API_KEY:
-        try:
-            text = await chat_with_model(req.message, app.state.http)
-        except LLMError as exc:
-            text = f"[error] {exc}"
-    else:
-        text = demo_reply(req.message)
-
-    async def stream():
-        # Line-by-line SSE; simple and honest about what it is.
-        # True token streaming from the provider is on the roadmap.
-        for line in text.splitlines():
-            yield f"data: {json.dumps({'content': line + chr(10)}, ensure_ascii=False)}\n\n"
-            await asyncio.sleep(0.02)
+    async def stream() -> AsyncGenerator[str, None]:
+        mentions = resolve_school_mentions(req.message)
+        if API_KEY and not (mentions.ambiguous or mentions.unlisted):
+            history = [turn.model_dump() for turn in req.history]
+            try:
+                async with aclosing(chat_with_model(
+                    req.message, app.state.http, history, school=req.school, language=req.language,
+                )) as events:
+                    async for event in events:
+                        yield _sse(event)
+            except LLMError as exc:
+                yield _sse({"error": exc.public_message(req.language)})
+        else:
+            resources = find_resources(req.message, req.school, mentions=mentions)
+            reply = local_reply(
+                req.message, resources, mentions, demo=not API_KEY, school=req.school, language=req.language,
+            )
+            yield _sse({"content": reply})
+            if resources:
+                yield _sse({"sources": [asdict(resource) for resource in resources]})
         yield "data: [DONE]\n\n"
 
-    return StreamingResponse(stream(), media_type="text/event-stream")
+    return _ChatResponse(
+        stream(), media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache, no-store", "X-Accel-Buffering": "no"},
+    )
 
 
 if __name__ == "__main__":  # python -m app.main also works

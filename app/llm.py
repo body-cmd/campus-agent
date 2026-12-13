@@ -1,39 +1,95 @@
-"""OpenAI-compatible LLM client + no-key demo mode.
-
-Demo mode is deliberate: the service and the tool chain can be verified
-without a key or any spend. With a key set, the real model decides when
-to call tools; without one, /chat says so explicitly instead of faking
-model output.
-"""
+"""OpenAI-compatible streaming client and deterministic no-key demo replies."""
 from __future__ import annotations
 
 import json
 import os
 import re
+from collections import defaultdict
+from collections.abc import AsyncGenerator, Sequence
+from contextlib import aclosing
+from dataclasses import asdict, dataclass, field
 
+import httpx
+from anyio import CancelScope
+
+from .campus import SCHOOLS, CampusResource, SchoolMentions, find_resources, resolve_school_mentions
+from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
 from .tools import TOOLS, calculator, get_time
 
-BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1")
-MODEL = os.environ.get("LLM_MODEL", "deepseek-chat")
+BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com")
+MODEL = os.environ.get("LLM_MODEL", "deepseek-flash")
 API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 
 MAX_TOOL_ROUNDS = 3
+_SYSTEM_PROMPT = (
+    "You are a university campus assistant for schools in China and abroad. "
+    "For campus questions, use campus_lookup to find official resources. "
+    "Include any university explicitly named by the user in the lookup query even if another university "
+    "is selected. If no school is known, ask the user to select one or name it in the question. "
+    "Do not invent opening hours, dates, policies, or links. Refer to the official site for current details "
+    "and say when no relevant campus resource is available. Use the matching tools for time and calculations. "
+    "Answer in the user's language."
+)
+_UNAVAILABLE = "unavailable"
+_INCOMPLETE = "incomplete"
+_TOOL_LIMIT = "tool_limit"
+_CURRENT_TIME = re.compile(
+    r"现在(?:是)?几点(?:钟)?(?:了|(?=[\s？?。！!，,、]|$))|几点(?:钟)?了|(?:现在|当前)(?:的|是)?时间"
+    r"|現在時間|現在時間是|現在幾點|今(?:は)?何時|現在の時刻|지금 몇 시|현재 시각"
+    r"|^(?:时间|几点(?:钟)?|what time)\s*[？?]?$"
+    r"|\b(?:what time is it|current time|what(?:'s| is) the time|qué hora es|hora actual|quelle heure est-il|heure actuelle)\b",
+    re.I,
+)
+_EXPRESSION = re.compile(r"(?:[(-]\s*)*\d[\d\s+\-*/%×÷().]*")
+_SSE_NEWLINE = re.compile(r"\r\n|[\r\n]")
+_UNPAIRED_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 class LLMError(Exception):
-    """Raised when the model provider cannot be reached or errors out."""
+    """Model failure identified by a public message key."""
+
+    def public_message(self, language: ChatLanguage | None) -> str:
+        return chat_text(language, str(self))
 
 
 def demo_reply(message: str) -> str:
-    """Deterministic reply with no key: demonstrates tool calls only."""
-    parts = ["[demo mode: no DEEPSEEK_API_KEY set, model not called]"]
-    if re.search(r"几点了|现在.*时间|时间|what time|current time", message, re.I):
-        parts.append("tool get_time -> " + get_time())
-    m = re.search(r"(\d[\d\s+\-*/().]*)", message)
-    if m and re.search(r"[+\-*/]", m.group(1)):
-        parts.append("tool calculator(" + m.group(1).strip() + ") -> " + calculator(m.group(1)))
-    if len(parts) == 1:
-        parts.append("Received. Set a key and I will answer with the model; for now try asking for the time and a calculation.")
+    """Deterministic reply for the standalone demo and Modal."""
+    mentions = resolve_school_mentions(message)
+    return local_reply(message, find_resources(message, mentions=mentions), mentions, demo=True)
+
+
+def local_reply(
+    message: str,
+    resources: tuple[CampusResource, ...],
+    mentions: SchoolMentions,
+    *,
+    demo: bool,
+    school: str | None = None,
+    language: ChatLanguage | None = None,
+) -> str:
+    """Reply using local tools and the official resource directory."""
+    parts = []
+    chinese = language is None or language.startswith("zh")
+    separator = "、" if chinese or language == "ja" else ", "
+    if mentions.ambiguous:
+        names = separator.join(candidate.name if chinese else candidate.english_name for candidate in mentions.ambiguous)
+        parts.append(chat_text(language, "ambiguous", names=names))
+    elif resources:
+        titles = separator.join(resource.title for resource in resources)
+        parts.append(chat_text(language, "sources", titles=titles))
+    if mentions.unlisted:
+        parts.append(chat_text(language, "unlisted"))
+    if _CURRENT_TIME.search(message):
+        parts.append(chat_text(language, "time", result=get_time()))
+    for match in _EXPRESSION.finditer(message):
+        expression = match.group().strip()
+        if re.search(r"[\d.)]\s*[+\-*/%×÷]", expression):
+            parts.append(chat_text(language, "calculation", expression=expression, result=calculator(expression)))
+            break
+    if not parts:
+        parts.append(chat_text(language, "no_school" if school is None else "no_match"))
+    if demo:
+        parts.insert(0, chat_text(language, "demo"))
     return "\n".join(parts)
 
 
@@ -52,67 +108,267 @@ def openai_tools_schema() -> list[dict]:
     ]
 
 
-def run_tool_call(name: str, arguments: str) -> str:
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"Invalid JSON constant {value}")
+
+
+def run_tool_call(name: str, arguments: str, *, school: str | None = None) -> str:
     """Run one model-initiated tool call, return a string result."""
     spec = TOOLS.get(name)
     if spec is None:
         return "unknown tool: " + name
     try:
-        args = json.loads(arguments) if arguments else {}
-    except json.JSONDecodeError:
+        args = json.loads(arguments, parse_constant=_reject_json_constant)
+    except (ValueError, RecursionError, TypeError):
         return "tool arguments are not valid JSON"
-    try:
-        return str(spec["func"](**args))
-    except TypeError as exc:
-        return "tool argument error: " + str(exc)
+    if not isinstance(args, dict):
+        return "tool arguments must be a JSON object"
+
+    schema = spec["parameters"]
+    properties = schema["properties"]
+    if any(key not in args for key in schema.get("required", ())) or any(
+        key not in properties or (properties[key]["type"] == "string" and not isinstance(value, str))
+        for key, value in args.items()
+    ):
+        return "tool argument error: parameters do not match the tool schema"
+    if name == "campus_lookup" and school is not None:
+        args.setdefault("school", school)
+    return str(spec["func"](**args))
 
 
-async def chat_with_model(message: str, http_client) -> str:
-    """Chat with the model, letting it call tools for up to MAX_TOOL_ROUNDS.
+def _optional_text(data: dict, key: str) -> str | None:
+    value = data.get(key)
+    if value is not None and (not isinstance(value, str) or _UNPAIRED_SURROGATE.search(value)):
+        raise LLMError(_INCOMPLETE)
+    return value
 
-    The model decides if and which tools to call (tool_choice=auto);
-    each round executes every requested call and feeds the results back.
-    Raises LLMError with a readable message on provider failures.
-    """
-    messages = [
-        {
-            "role": "system",
-            "content": "You are a campus assistant that can call tools. When the current time or a calculation is needed, call the matching tool instead of inventing numbers.",
-        },
-        {"role": "user", "content": message},
-    ]
-    for _ in range(MAX_TOOL_ROUNDS + 1):
-        payload = {
-            "model": MODEL,
-            "messages": messages,
-            "tools": openai_tools_schema(),
-            "tool_choice": "auto",
+
+def _append_text(data: dict, key: str, parts: list[str]) -> None:
+    value = _optional_text(data, key)
+    if value is not None:
+        parts.append(value)
+
+
+@dataclass
+class _ToolCall:
+    ids: list[str] = field(default_factory=list)
+    names: list[str] = field(default_factory=list)
+    arguments: list[str] = field(default_factory=list)
+
+    def append(self, delta: dict) -> None:
+        if delta.get("type") not in (None, "function"):
+            raise LLMError(_INCOMPLETE)
+        _append_text(delta, "id", self.ids)
+        function = delta.get("function")
+        if function is not None:
+            if not isinstance(function, dict):
+                raise LLMError(_INCOMPLETE)
+            _append_text(function, "name", self.names)
+            _append_text(function, "arguments", self.arguments)
+
+    def complete(self) -> dict:
+        call_id, name = "".join(self.ids), "".join(self.names)
+        if not call_id.strip() or not name.strip():
+            raise LLMError(_INCOMPLETE)
+        return {
+            "id": call_id,
+            "type": "function",
+            "function": {"name": name, "arguments": "".join(self.arguments)},
         }
+
+
+@dataclass
+class _AssistantTurn:
+    tools_enabled: bool
+    calls: defaultdict[int, _ToolCall] = field(default_factory=lambda: defaultdict(_ToolCall))
+    content: list[str] = field(default_factory=list)
+    reasoning: list[str] = field(default_factory=list)
+    has_answer: bool = False
+    finish_reason: str | None = None
+
+    def consume(self, data: str) -> str | None:
         try:
-            resp = await http_client.post(
-                BASE_URL + "/chat/completions",
-                headers={"Authorization": "Bearer " + API_KEY},
-                json=payload,
-                timeout=30.0,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-        except Exception as exc:  # noqa: BLE001 - surfaced as a chat message
-            raise LLMError(f"model provider request failed: {exc}") from exc
-        msg = data["choices"][0]["message"]
-        tool_calls = msg.get("tool_calls") or []
-        if not tool_calls:
-            return msg.get("content") or "(model returned no content)"
-        messages.append(msg)
-        for call in tool_calls:
-            result = run_tool_call(
-                call["function"]["name"], call["function"].get("arguments") or "{}"
-            )
-            messages.append(
-                {
-                    "role": "tool",
-                    "tool_call_id": call["id"],
-                    "content": result,
-                }
-            )
-    return "(stopped after too many tool rounds without a final answer)"
+            chunk = json.loads(data, parse_constant=_reject_json_constant)
+        except (ValueError, RecursionError) as exc:
+            raise LLMError(_INCOMPLETE) from exc
+        if not isinstance(chunk, dict):
+            raise LLMError(_INCOMPLETE)
+        if chunk.get("error") is not None or chunk.get("type") == "error":
+            raise LLMError(_UNAVAILABLE)
+        choices = chunk.get("choices", [])
+        if not isinstance(choices, list):
+            raise LLMError(_INCOMPLETE)
+        if not choices:
+            return None  # Usage and other provider metadata carry no answer.
+
+        choice = choices[0]  # We request one completion per round.
+        if not isinstance(choice, dict):
+            raise LLMError(_INCOMPLETE)
+        reason = _optional_text(choice, "finish_reason")
+        if reason is not None:
+            if self.finish_reason is not None and self.finish_reason != reason:
+                raise LLMError(_INCOMPLETE)
+            self.finish_reason = reason
+        delta = choice.get("delta")
+        if delta is None:
+            return None
+        if not isinstance(delta, dict):
+            raise LLMError(_INCOMPLETE)
+        calls = delta.get("tool_calls")
+        if calls is not None:
+            if not isinstance(calls, list):
+                raise LLMError(_INCOMPLETE)
+            for call in calls:
+                index = call.get("index") if isinstance(call, dict) else None
+                if type(index) is not int or index < 0:
+                    raise LLMError(_INCOMPLETE)
+                self.calls[index].append(call)
+
+        content = _optional_text(delta, "content")
+        self.has_answer = self.has_answer or bool(content and content.strip())
+        if self.tools_enabled:
+            if content:
+                self.content.append(content)
+            # Some providers need the original reasoning to continue after tool calls.
+            _append_text(delta, "reasoning_content", self.reasoning)
+        return content
+
+    def tool_message(self) -> dict:
+        calls = [self.calls[index].complete() for index in sorted(self.calls)]
+        if len({call["id"] for call in calls}) != len(calls):
+            raise LLMError(_INCOMPLETE)
+        message = {"role": "assistant", "content": "".join(self.content) or None, "tool_calls": calls}
+        if self.reasoning:
+            message["reasoning_content"] = "".join(self.reasoning)
+        return message
+
+
+async def _sse_lines(response: httpx.Response) -> AsyncGenerator[str, None]:
+    # SSE is UTF-8 and uses only CR/LF separators. Other Unicode line separators can occur inside JSON text.
+    response.encoding = "utf-8"
+    pending: list[str] = []
+    first_chunk, trailing_cr = True, False
+    async for text in response.aiter_text():
+        if first_chunk:
+            text = text.removeprefix("\ufeff")
+            first_chunk = False
+        if trailing_cr:
+            text = text.removeprefix("\n")  # The preceding CR already ended its line.
+        trailing_cr = text.endswith("\r")
+        if not text:
+            continue
+        lines = _SSE_NEWLINE.split(text)
+        if len(lines) > 1:
+            if pending:
+                pending.append(lines[0])
+                yield "".join(pending)
+                pending.clear()
+            else:
+                yield lines[0]
+            for index in range(1, len(lines) - 1):
+                yield lines[index]
+        if lines[-1]:
+            pending.append(lines[-1])
+
+
+async def _provider_chunks(http_client: httpx.AsyncClient, payload: dict) -> AsyncGenerator[str, None]:
+    """Read one provider SSE round. A closed connection alone is not a completed round."""
+    try:
+        request = http_client.build_request(
+            "POST",
+            BASE_URL.rstrip("/") + "/chat/completions",
+            headers={"Authorization": "Bearer " + API_KEY, "Accept": "text/event-stream"},
+            json=payload,
+            timeout=30.0,
+        )
+        response = await http_client.send(request, stream=True)
+        try:
+            response.raise_for_status()
+            data_lines: list[str] = []
+            event = ""
+            async with aclosing(_sse_lines(response)) as lines:
+                async for line in lines:
+                    if line:
+                        field_name, _, value = line.partition(":")
+                        if field_name == "data":
+                            data_lines.append(value.removeprefix(" "))
+                        elif field_name == "event":
+                            event = value.removeprefix(" ")
+                        continue
+                    if event == "error":
+                        raise LLMError(_UNAVAILABLE)
+                    event = ""
+                    if data_lines:
+                        data = "\n".join(data_lines).strip()
+                        data_lines.clear()
+                        if data == "[DONE]":
+                            return
+                        if data:
+                            yield data
+            raise LLMError(_INCOMPLETE)
+        finally:
+            with CancelScope(shield=True):
+                await response.aclose()
+    except (httpx.HTTPError, httpx.InvalidURL, UnicodeError) as exc:
+        raise LLMError(_UNAVAILABLE) from exc
+
+
+async def chat_with_model(
+    message: str,
+    http_client: httpx.AsyncClient,
+    history: Sequence[dict] = (),
+    *,
+    school: str | None = None,
+    language: ChatLanguage | None = None,
+) -> AsyncGenerator[dict, None]:
+    """Forward model content and trusted campus sources as chat events."""
+    named = resolve_school_mentions(message).named
+    context = _SYSTEM_PROMPT
+    if language:
+        context += f" The interface language is {LANGUAGE_NAMES[language]}. Use it unless the user requests another language."
+    selected = SCHOOLS.get(school) if school is not None else None
+    if selected is not None:
+        context += f" The selected university is {selected.name} ({selected.english_name}, ID {selected.id})."
+    if named:
+        context += " The current question names: " + ", ".join(item.name for item in named) + "."
+    # A topic-only lookup should use the school named in the current turn before the selection.
+    lookup_school = school
+    if named:
+        lookup_school = named[0].id if len(named) == 1 else None
+    messages = [{"role": "system", "content": context}, *history, {"role": "user", "content": message}]
+    tools = openai_tools_schema()
+    sources = {}
+    for round_number in range(MAX_TOOL_ROUNDS + 1):
+        tools_enabled = round_number < MAX_TOOL_ROUNDS
+        payload = {"model": MODEL, "messages": messages, "stream": True}
+        if tools_enabled:
+            payload.update(tools=tools, tool_choice="auto")
+        turn = _AssistantTurn(tools_enabled)
+        async with aclosing(_provider_chunks(http_client, payload)) as chunks:
+            async for chunk in chunks:
+                if content := turn.consume(chunk):
+                    yield {"content": content}
+
+        if turn.finish_reason not in (None, "stop", "tool_calls"):
+            raise LLMError(_INCOMPLETE)
+        if not turn.calls:
+            if not turn.has_answer or turn.finish_reason == "tool_calls":
+                raise LLMError(_INCOMPLETE)
+            break
+        if not tools_enabled:
+            raise LLMError(_TOOL_LIMIT)
+
+        assistant = turn.tool_message()
+        messages.append(assistant)
+        for call in assistant["tool_calls"]:
+            function = call["function"]
+            result = run_tool_call(function["name"], function["arguments"], school=lookup_school)
+            messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+            if function["name"] == "campus_lookup" and result.startswith("["):
+                # The local tool returns a JSON array of entries from the official directory.
+                for source in json.loads(result):
+                    sources.setdefault(source["url"], source)
+
+    resources = list(sources.values()) if sources else [asdict(entry) for entry in find_resources(message, school)]
+    if resources:
+        yield {"sources": resources}

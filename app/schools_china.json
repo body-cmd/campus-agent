@@ -1,0 +1,269 @@
+[
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "english_name": "Tsinghua University",
+    "region": "中国内地",
+    "aliases": ["清华", "清華大學", "Tsinghua", "THU"],
+    "resources": [
+      {"topic": "homepage", "title": "清华大学官网", "url": "https://www.tsinghua.edu.cn/", "description": "查看学校概况、新闻及校内机构链接。"},
+      {"topic": "library", "title": "清华大学图书馆", "url": "https://lib.tsinghua.edu.cn/", "description": "查找馆藏、电子资源及读者服务。"},
+      {"topic": "library_hours", "title": "清华大学图书馆开馆时间", "url": "https://lib.tsinghua.edu.cn/kgsj.htm", "description": "查询各分馆及服务区的开放时间。"},
+      {"topic": "calendar", "title": "清华大学校历", "url": "https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm", "description": "查看学校发布的学年校历。"},
+      {"topic": "portal", "title": "清华大学信息门户", "url": "https://info.tsinghua.edu.cn/", "description": "学校信息门户入口，访问时跳转至清华电子身份认证。"}
+    ]
+  },
+  {
+    "id": "pku",
+    "name": "北京大学",
+    "english_name": "Peking University",
+    "region": "中国内地",
+    "aliases": ["北大", "北京大學", "PKU", "Peking"],
+    "resources": [
+      {"topic": "homepage", "title": "北京大学官网", "url": "https://www.pku.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "北京大学图书馆", "url": "https://www.lib.pku.edu.cn/", "description": "查找馆藏、数据库和图书馆服务。"},
+      {"topic": "teaching", "title": "北京大学课程查询", "url": "https://dean.pku.edu.cn/service/web/courseSearch.php", "description": "使用北京大学学生网上服务中心的公开课程查询入口。"},
+      {"topic": "calendar", "title": "北京大学校历", "url": "https://www.pku.edu.cn/campus.html#p3a", "description": "在校园生活页面查找学校发布的各学年校历。"},
+      {"topic": "portal", "title": "北京大学校内门户", "url": "https://portal.pku.edu.cn/", "description": "学校官网列出的校内门户入口。"}
+    ]
+  },
+  {
+    "id": "fudan",
+    "name": "复旦大学",
+    "english_name": "Fudan University",
+    "region": "中国内地",
+    "aliases": ["复旦", "復旦大學", "Fudan", "FDU"],
+    "resources": [
+      {"topic": "homepage", "title": "复旦大学官网", "url": "https://www.fudan.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "复旦大学图书馆", "url": "https://library.fudan.edu.cn/", "description": "查找馆藏、电子资源及各分馆服务。"},
+      {"topic": "teaching", "title": "复旦大学教务处", "url": "https://jwc.fudan.edu.cn/", "description": "查看本科教学、课程及学籍相关通知。"},
+      {"topic": "calendar", "title": "复旦大学校历发布页", "url": "https://jwc.fudan.edu.cn/9385/list.htm", "description": "在教务处教学运行栏目查找各学年校历，详情页可能需要身份认证。"},
+      {"topic": "portal", "title": "复旦大学网上办事服务大厅", "url": "https://ehall.fudan.edu.cn/", "description": "复旦大学官网列出的网上办事入口。"}
+    ]
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "english_name": "Shanghai Jiao Tong University",
+    "region": "中国内地",
+    "aliases": ["上海交大", "上交大", "上海交通大學", "SJTU"],
+    "resources": [
+      {"topic": "homepage", "title": "上海交通大学官网", "url": "https://www.sjtu.edu.cn/", "description": "查看学校概况、院系组织和校园资讯。"},
+      {"topic": "library", "title": "上海交通大学图书馆", "url": "https://www.lib.sjtu.edu.cn/", "description": "查找馆藏、电子资源及读者服务。"},
+      {"topic": "teaching", "title": "上海交通大学教务处", "url": "https://jwc.sjtu.edu.cn/", "description": "查看本科教学公告及教学信息服务入口。"},
+      {"topic": "calendar", "title": "上海交通大学教学校历", "url": "https://jwc.sjtu.edu.cn/jxxl/bnxlst.htm", "description": "查看教务处发布的本学年校历。"},
+      {"topic": "portal", "title": "上海交通大学 mySJTU 门户", "url": "https://my.sjtu.edu.cn/", "description": "校园门户入口，访问时跳转至交大统一身份认证。"}
+    ]
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "english_name": "Zhejiang University",
+    "region": "中国内地",
+    "aliases": ["浙大", "浙江大學", "ZJU"],
+    "resources": [
+      {"topic": "homepage", "title": "浙江大学官网", "url": "https://www.zju.edu.cn/", "description": "查看学校概况、校园资讯及学校导航。"},
+      {"topic": "library", "title": "浙江大学图书馆", "url": "https://libweb.zju.edu.cn/", "description": "查找馆藏、学术资源及校区图书馆服务。"}
+    ]
+  },
+  {
+    "id": "nju",
+    "name": "南京大学",
+    "english_name": "Nanjing University",
+    "region": "中国内地",
+    "aliases": ["南大", "南京大學", "NJU"],
+    "resources": [
+      {"topic": "homepage", "title": "南京大学官网", "url": "https://www.nju.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "南京大学图书馆", "url": "https://lib.nju.edu.cn/", "description": "查找馆藏、电子资源及读者服务。"},
+      {"topic": "library_hours", "title": "南京大学图书馆开放时间", "url": "https://lib.nju.edu.cn/gytsg/kfsj.htm", "description": "查看各校区馆舍和服务区域的开放安排。"},
+      {"topic": "teaching", "title": "南京大学本科生院", "url": "https://jw.nju.edu.cn/", "description": "查看本科教学通知和教务服务。"},
+      {"topic": "calendar", "title": "南京大学校历", "url": "https://jw.nju.edu.cn/24809/list.htm", "description": "在本科生院校历目录中查询相应学年的安排。"},
+      {"topic": "portal", "title": "南京大学网上办事服务大厅", "url": "https://ehall.nju.edu.cn/ywtb-portal/official/index.html#/hall", "description": "南京大学官网链接的网上办事服务大厅。"}
+    ]
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "english_name": "University of Science and Technology of China",
+    "region": "中国内地",
+    "aliases": ["中国科大", "中科大", "中國科學技術大學", "USTC"],
+    "resources": [
+      {"topic": "homepage", "title": "中国科学技术大学官网", "url": "https://www.ustc.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "中国科学技术大学图书馆", "url": "https://lib.ustc.edu.cn/", "description": "查找馆藏、电子资源及图书馆服务。"},
+      {"topic": "teaching", "title": "中国科学技术大学教务处", "url": "https://www.teach.ustc.edu.cn/", "description": "查看本科教学公告、课程与教务服务。"},
+      {"topic": "calendar", "title": "中国科学技术大学教学日历", "url": "https://www.teach.ustc.edu.cn/calendar/?latest", "description": "打开教务处链接的最新学期教学日历。"},
+      {"topic": "portal", "title": "中国科学技术大学智慧门户", "url": "https://i.ustc.edu.cn/", "description": "中国科大官网列出的智慧门户入口。"}
+    ]
+  },
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "english_name": "Wuhan University",
+    "region": "中国内地",
+    "aliases": ["武大", "武漢大學", "WHU"],
+    "resources": [
+      {"topic": "homepage", "title": "武汉大学官网", "url": "https://www.whu.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "武汉大学图书馆", "url": "https://www.lib.whu.edu.cn/", "description": "查找馆藏、数字资源和读者服务。"},
+      {"topic": "teaching", "title": "武汉大学本科生院", "url": "https://uc.whu.edu.cn/", "description": "查看武汉大学本科教学和教务通知。"},
+      {"topic": "calendar", "title": "武汉大学校历", "url": "https://uc.whu.edu.cn/xl.htm", "description": "查看本科生院发布的各学年校历。"}
+    ]
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "english_name": "Huazhong University of Science and Technology",
+    "region": "中国内地",
+    "aliases": ["华中大", "华科", "华科大", "華中科技大學", "HUST"],
+    "resources": [
+      {"topic": "homepage", "title": "华中科技大学官网", "url": "https://www.hust.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "华中科技大学图书馆", "url": "https://lib.hust.edu.cn/", "description": "查找馆藏、学术资源和图书馆服务。"},
+      {"topic": "teaching", "title": "华中科技大学本科生院", "url": "https://ugs.hust.edu.cn/", "description": "查看本科教学通知及本科生教学服务。"},
+      {"topic": "calendar", "title": "华中科技大学校历", "url": "https://ugs.hust.edu.cn/fwzq/xl.htm", "description": "查看本科生院发布的校历。"},
+      {"topic": "portal", "title": "华中科技大学信息门户", "url": "https://one.hust.edu.cn/", "description": "华中科技大学官网列出的信息门户入口。"}
+    ]
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "english_name": "Sun Yat-sen University",
+    "region": "中国内地",
+    "aliases": ["中大", "中山大學", "SYSU"],
+    "resources": [
+      {"topic": "homepage", "title": "中山大学官网", "url": "https://www.sysu.edu.cn/", "description": "查看学校概况、院系和各校区资讯。"},
+      {"topic": "library", "title": "中山大学图书馆", "url": "https://library.sysu.edu.cn/", "description": "查找馆藏、电子资源和各校区图书馆服务。"},
+      {"topic": "teaching", "title": "中山大学教务部", "url": "https://jwb.sysu.edu.cn/", "description": "查看本科教学、教务和学籍管理通知。"},
+      {"topic": "calendar", "title": "中山大学校历", "url": "https://www.sysu.edu.cn/index/xl.htm", "description": "查看学校官网发布的校历。"},
+      {"topic": "portal", "title": "中山大学门户", "url": "https://portal.sysu.edu.cn/", "description": "校园门户入口，访问时跳转至学校统一身份认证。"}
+    ]
+  },
+  {
+    "id": "scu",
+    "name": "四川大学",
+    "english_name": "Sichuan University",
+    "region": "中国内地",
+    "aliases": ["川大", "四川大學", "SCU"],
+    "resources": [
+      {"topic": "homepage", "title": "四川大学官网", "url": "https://www.scu.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "四川大学图书馆", "url": "https://lib.scu.edu.cn/", "description": "查找馆藏、电子资源和各分馆服务。"},
+      {"topic": "teaching", "title": "四川大学教务处", "url": "https://jwc.scu.edu.cn/", "description": "查看本科教学和教务服务通知。"},
+      {"topic": "calendar", "title": "四川大学校历", "url": "https://jwc.scu.edu.cn/cdxl.htm", "description": "查看教务处发布的学期和学年安排。"},
+      {"topic": "portal", "title": "四川大学网上办事大厅", "url": "https://ehall.scu.edu.cn/", "description": "网上办事入口，访问时跳转至学校统一身份认证。"}
+    ]
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "english_name": "Xi'an Jiaotong University",
+    "region": "中国内地",
+    "aliases": ["西安交大", "西交大", "西安交通大學", "XJTU"],
+    "resources": [
+      {"topic": "homepage", "title": "西安交通大学官网", "url": "https://www.xjtu.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "西安交通大学图书馆", "url": "https://www.lib.xjtu.edu.cn/", "description": "查找馆藏、电子资源及读者服务。"},
+      {"topic": "teaching", "title": "西安交通大学教务处", "url": "https://jwc.xjtu.edu.cn/", "description": "查看本科教学公告和教务服务。"},
+      {"topic": "calendar", "title": "西安交通大学校历", "url": "https://jwc.xjtu.edu.cn/xxfw/xl.htm", "description": "查看教务处发布的学校校历。"},
+      {"topic": "portal", "title": "西安交通大学综合信息服务", "url": "https://info.xjtu.edu.cn/", "description": "学校官网列出的综合信息服务入口。"}
+    ]
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "english_name": "Harbin Institute of Technology",
+    "region": "中国内地",
+    "aliases": ["哈工大", "哈爾濱工業大學", "HIT"],
+    "resources": [
+      {"topic": "homepage", "title": "哈尔滨工业大学官网", "url": "https://www.hit.edu.cn/", "description": "查看学校概况、校园资讯及各校区的官方入口。"},
+      {"topic": "library", "title": "哈尔滨工业大学校本部图书馆入口", "url": "https://www.hit.edu.cn/11588/list.htm", "description": "在学校管理与服务机构目录中选择“图书馆”，校本部站点可能无法从部分网络直达。"},
+      {"topic": "library_weihai", "title": "哈尔滨工业大学威海校区图书馆", "url": "https://lib.hitwh.edu.cn/", "description": "查看威海校区图书馆的馆藏、公告和借阅服务。"}
+    ]
+  },
+  {
+    "id": "ruc",
+    "name": "中国人民大学",
+    "english_name": "Renmin University of China",
+    "region": "中国内地",
+    "aliases": ["人大", "人民大学", "中國人民大學", "RUC", "Renmin University"],
+    "resources": [
+      {"topic": "homepage", "title": "中国人民大学官网", "url": "https://www.ruc.edu.cn/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "中国人民大学图书馆", "url": "https://lib.ruc.edu.cn/", "description": "查找馆藏、电子资源及读者服务。"},
+      {"topic": "calendar", "title": "中国人民大学校历", "url": "https://www.ruc.edu.cn/xiaoli.html", "description": "查看学校官网发布的校历。"}
+    ]
+  },
+  {
+    "id": "hku",
+    "name": "香港大学",
+    "english_name": "The University of Hong Kong",
+    "region": "中国香港",
+    "aliases": ["港大", "香港大學", "HKU", "University of Hong Kong"],
+    "resources": [
+      {"topic": "homepage", "title": "香港大学官网", "url": "https://www.hku.hk/en", "description": "查看学校概况、学院和校园资讯。"},
+      {"topic": "library", "title": "香港大学图书馆", "url": "https://lib.hku.hk/", "description": "查找馆藏、数据库和图书馆服务。"},
+      {"topic": "calendar", "title": "香港大学校历及学期日期", "url": "https://www.cpao.hku.hk/publications/calendar-semesters.pdf", "description": "查看香港大学在校生页面链接的学期日期及校历 PDF。"},
+      {"topic": "portal", "title": "香港大学 HKU Portal", "url": "https://hkuportal.hku.hk/", "description": "香港大学官网列出的校内门户入口。"}
+    ]
+  },
+  {
+    "id": "hkust",
+    "name": "香港科技大学",
+    "english_name": "The Hong Kong University of Science and Technology",
+    "region": "中国香港",
+    "aliases": ["港科大", "香港科大", "香港科技大學", "HKUST"],
+    "resources": [
+      {"topic": "homepage", "title": "香港科技大学官网", "url": "https://hkust.edu.hk/zh-hans", "description": "查看学校概况、学院和校园资讯。"},
+      {"topic": "library", "title": "香港科技大学图书馆", "url": "https://library.hkust.edu.hk/", "description": "查找馆藏、学术资源和图书馆服务。"},
+      {"topic": "teaching", "title": "香港科技大学教务处", "url": "https://registry.hkust.edu.hk/", "description": "查看学籍注册、课程及考试相关指引。"},
+      {"topic": "calendar", "title": "香港科技大学校历", "url": "https://registry.hkust.edu.hk/resource-library/academic-calendar", "description": "查看教务处发布的校历及各学年安排。"}
+    ]
+  },
+  {
+    "id": "cuhk",
+    "name": "香港中文大学",
+    "english_name": "The Chinese University of Hong Kong",
+    "region": "中国香港",
+    "aliases": ["港中文", "香港中大", "香港中文大學", "CUHK", "Chinese University of Hong Kong"],
+    "resources": [
+      {"topic": "homepage", "title": "香港中文大学官网", "url": "https://www.cuhk.edu.hk/chinese/", "description": "查看学校概况、学院和校园资讯。"},
+      {"topic": "library", "title": "香港中文大学图书馆", "url": "https://www.lib.cuhk.edu.hk/sc/", "description": "查找馆藏、电子资源及图书馆服务。"},
+      {"topic": "calendar", "title": "香港中文大学校历", "url": "https://www.res.cuhk.edu.hk/tc/general-information/almanac/", "description": "查看教务处注册及考试组发布的学年校历。"},
+      {"topic": "portal", "title": "香港中文大学 MyCUHK 门户", "url": "https://portal.cuhk.edu.hk/", "description": "香港中文大学官网列出的 MyCUHK 入口。"}
+    ]
+  },
+  {
+    "id": "polyu",
+    "name": "香港理工大学",
+    "english_name": "The Hong Kong Polytechnic University",
+    "region": "中国香港",
+    "aliases": ["港理工", "香港理工大學", "PolyU", "Hong Kong Polytechnic University"],
+    "resources": [
+      {"topic": "homepage", "title": "香港理工大学官网", "url": "https://www.polyu.edu.hk/sc/", "description": "查看学校概况、学院和校园资讯。"},
+      {"topic": "library", "title": "香港理工大学包玉刚图书馆", "url": "https://www.lib.polyu.edu.hk/", "description": "查找馆藏、电子资源及图书馆服务。"},
+      {"topic": "teaching", "title": "香港理工大学教务处", "url": "https://www.polyu.edu.hk/ar/", "description": "查看学籍注册、课程及考试相关指引。"},
+      {"topic": "calendar", "title": "香港理工大学校历", "url": "https://www.polyu.edu.hk/ar/students-in-taught-programmes/academic-calendar/", "description": "查看教务处发布的授课型课程校历。"},
+      {"topic": "portal", "title": "香港理工大学 myPolyU 门户", "url": "https://my.polyu.edu.hk/", "description": "香港理工大学官网列出的 myPolyU 入口。"}
+    ]
+  },
+  {
+    "id": "umacau",
+    "name": "澳门大学",
+    "english_name": "University of Macau",
+    "region": "中国澳门",
+    "aliases": ["澳大", "澳門大學", "University of Macao", "UMacau"],
+    "resources": [
+      {"topic": "homepage", "title": "澳门大学官网", "url": "https://www.um.edu.mo/", "description": "查看学校概况、院系和资讯。"},
+      {"topic": "library", "title": "澳门大学图书馆", "url": "https://library.um.edu.mo/lib_homepage_en", "description": "查阅馆藏、电子资源和图书馆服务。"}
+    ]
+  },
+  {
+    "id": "ntu-taiwan",
+    "name": "台湾大学",
+    "english_name": "National Taiwan University",
+    "region": "中国台湾",
+    "aliases": ["台大", "臺大", "臺灣大學", "國立臺灣大學", "国立台湾大学", "NTU Taiwan", "NTU"],
+    "resources": [
+      {"topic": "homepage", "title": "台湾大学官网", "url": "https://www.ntu.edu.tw/", "description": "查看学校概况、院系和校园资讯。"},
+      {"topic": "library", "title": "台湾大学图书馆", "url": "https://www.lib.ntu.edu.tw/", "description": "查找馆藏、数据库和图书馆服务。"},
+      {"topic": "teaching", "title": "台湾大学教务处", "url": "https://www.aca.ntu.edu.tw/w/aca/index", "description": "查看注册、课程、学籍及教务服务信息。"},
+      {"topic": "calendar", "title": "台湾大学校历", "url": "https://www.ntu.edu.tw/NTUcalendar.html", "description": "查看学校发布的各学年行事历。"},
+      {"topic": "portal", "title": "台湾大学 myNTU 门户", "url": "https://my.ntu.edu.tw/", "description": "学校官网链接的 myNTU 校园服务入口。"}
+    ]
+  }
+]

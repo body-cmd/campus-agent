@@ -5,15 +5,14 @@ No API key needed — everything here runs in demo mode.
 """
 from __future__ import annotations
 
-import os
+import json
 
-os.environ.pop("DEEPSEEK_API_KEY", None)  # force demo mode
+import pytest
+from fastapi.testclient import TestClient
 
-from fastapi.testclient import TestClient  # noqa: E402
-
-from app.llm import demo_reply, run_tool_call  # noqa: E402
-from app.main import app  # noqa: E402
-from app.tools import calculator, get_time  # noqa: E402
+from app import main
+from app.llm import demo_reply, run_tool_call
+from app.tools import calculator, get_time
 
 
 # --- calculator ---
@@ -48,14 +47,19 @@ def test_get_time_has_offset():
     assert "T" in value and ("+" in value or value.endswith("Z"))
 
 
-def test_demo_reply_runs_tools():
-    reply = demo_reply("现在几点了？再算 128*46")
+@pytest.mark.parametrize(("expression", "result"), [
+    ("128*46", "5888"), ("-5+3", "-2"), ("(1+2)*3", "9"), ("3×5÷2", "7.5"),
+])
+def test_demo_reply_runs_tools(expression, result):
+    reply = demo_reply(f"现在几点了？再算 {expression}")
     assert "get_time" in reply
-    assert "5888" in reply
+    assert f"tool calculator({expression}) -> {result}" in reply
 
 
 def test_demo_reply_no_tool_match():
-    assert "try asking" in demo_reply("hello there")
+    reply = demo_reply("hello there")
+    assert "未连接模型" in reply
+    assert "暂无匹配的校园资料" in reply
 
 
 def test_run_tool_call():
@@ -64,33 +68,160 @@ def test_run_tool_call():
     assert "not valid JSON" in run_tool_call("calculator", "not json")
 
 
+@pytest.mark.parametrize("arguments", ["", "[]", "null", '{"expression": NaN}', '{"expression": 42}'])
+def test_run_tool_call_rejects_invalid_arguments(arguments):
+    assert run_tool_call("calculator", arguments).startswith("tool argument")
+
+
 # --- HTTP API ---
 
-def test_health_demo_mode():
-    with TestClient(app) as client:
-        data = client.get("/health").json()
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(main, "API_KEY", "")
+    with TestClient(main.app) as client:
+        yield client
+
+
+def _chat_events(response):
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    frames = response.text.removesuffix("\n\n").split("\n\n")
+    assert frames.pop() == "data: [DONE]"
+    return [json.loads(frame.removeprefix("data: ")) for frame in frames]
+
+
+def test_health_demo_mode(client):
+    data = client.get("/health").json()
     assert data["status"] == "ok"
     assert data["mode"] == "demo"
     assert data["llm_configured"] is False
 
 
-def test_chat_streams_sse():
-    with TestClient(app) as client:
-        resp = client.post("/chat", json={"message": "算一下 128*46"})
-    assert resp.status_code == 200
-    assert "5888" in resp.text
-    assert "[DONE]" in resp.text
+def test_chat_streams_sse(client):
+    response = client.post("/chat", json={"message": "算一下 128*46"})
+    assert any("5888" in event.get("content", "") for event in _chat_events(response))
+    assert "no-cache" in response.headers["cache-control"]
+    assert response.headers["x-accel-buffering"] == "no"
 
 
-def test_chat_rejects_blank_message():
-    with TestClient(app) as client:
-        assert client.post("/chat", json={"message": ""}).status_code == 422
-        assert client.post("/chat", json={"message": "   "}).status_code == 422
-        assert client.post("/chat", json={"message": "x" * 4001}).status_code == 422
+def test_demo_campus_sources_use_official_opening_hours(client):
+    response = client.post("/chat", json={"message": "图书馆几点开门？再算 -5+3", "school": "gdut"})
+    events = _chat_events(response)
+    content = "".join(event.get("content", "") for event in events)
+    sources = [source for event in events for source in event.get("sources", [])]
+    directory = client.get("/campus/resources").json()
+    assert "get_time" not in content
+    assert "calculator(-5+3) -> -2" in content
+    assert "官网" in content
+    assert any("图书馆" in source["title"] and "开放" in source["title"] for source in sources)
+    assert all(source in directory for source in sources)
 
 
-def test_index_serves_web_ui():
-    with TestClient(app) as client:
-        resp = client.get("/")
+def test_school_selection_and_explicit_name(client):
+    schools = {school["id"]: school for school in client.get("/campus/schools").json()}
+    assert {"gdut", "tsinghua", "mit"} <= schools.keys()
+    assert client.get("/campus/resources").json() == schools["gdut"]["resources"]
+    mit_directory = client.get("/campus/resources", params={"school": "mit"}).json()
+    assert mit_directory == schools["mit"]["resources"]
+
+    selected = _chat_events(client.post("/chat", json={"message": "图书馆", "school": "mit"}))
+    explicit = _chat_events(client.post("/chat", json={"message": "MIT 图书馆", "school": "gdut"}))
+    for events in (selected, explicit):
+        sources = [source for event in events for source in event.get("sources", [])]
+        assert any("图书馆" in source["title"] for source in sources)
+        assert all(source in mit_directory for source in sources)
+
+
+def test_embedded_alias_prompts_for_school_instead_of_returning_selected_scope(client):
+    events = _chat_events(client.post("/chat", json={"message": "东北大学图书馆在哪？", "school": "gdut"}))
+    assert any("从目录选择学校" in event.get("content", "") for event in events)
+    assert all("sources" not in event for event in events)
+
+
+def test_mixed_lookup_keeps_only_the_recognized_school(client):
+    events = _chat_events(client.post("/chat", json={"message": "东南大学和清华大学的图书馆"}))
+    assert any("未全部匹配" in event.get("content", "") for event in events)
+    assert [source["url"] for event in events for source in event.get("sources", [])] == [
+        "https://lib.tsinghua.edu.cn/",
+    ]
+
+
+def test_school_required_for_an_unspecified_campus_question(client):
+    events = _chat_events(client.post("/chat", json={"message": "图书馆在哪里"}))
+    assert any("选择学校" in event.get("content", "") for event in events)
+    assert not any("sources" in event for event in events)
+
+
+def test_unlisted_topic_points_to_selected_school(client):
+    events = _chat_events(client.post("/chat", json={"message": "这里可以借雨伞吗？", "school": "mit"}))
+    assert any("查看所选学校" in event.get("content", "") for event in events)
+    assert not any("sources" in event for event in events)
+
+
+def test_unknown_school_is_rejected(client):
+    assert client.get("/campus/resources", params={"school": "unknown-school"}).status_code == 404
+    assert client.post("/chat", json={"school": "unknown-school", "message": "图书馆"}).status_code == 422
+
+
+def test_chat_rejects_blank_message(client):
+    assert client.post("/chat", json={"message": ""}).status_code == 422
+    assert client.post("/chat", json={"message": "   "}).status_code == 422
+    assert client.post("/chat", json={"message": "x" * 4001}).status_code == 422
+
+
+_USER = {"role": "user", "content": "上一问"}
+_ASSISTANT = {"role": "assistant", "content": "上一答"}
+
+
+@pytest.mark.parametrize("history", [
+    None,
+    _USER,
+    [_USER],
+    [_ASSISTANT, _USER],
+    [_USER, _USER],
+    [_USER, {"role": "tool", "content": "result"}],
+    [_USER, {"role": "assistant", "content": 1}],
+    [_USER, {"role": "assistant", "content": "x" * 4001}],
+    [_USER, _ASSISTANT] * 7,
+])
+def test_chat_rejects_invalid_history(client, history):
+    assert client.post("/chat", json={"message": "下一问", "history": history}).status_code == 422
+
+
+def test_index_serves_web_ui(client):
+    resp = client.get("/")
     assert resp.status_code == 200
     assert "campus-agent" in resp.text
+
+
+def test_learning_page(client):
+    page = client.get("/learn")
+    assert page.status_code == 200 and 'src="/static/learn.js"' in page.text
+    assert client.get("/static/learning.js").status_code == 200
+
+
+def test_planner_serves_page_and_browser_module(client):
+    page = client.get("/planner")
+    script = client.get("/static/planner.js")
+    assert page.status_code == 200 and 'src="/static/planner.js"' in page.text
+    assert script.status_code == 200 and "javascript" in script.headers["content-type"]
+
+
+@pytest.mark.parametrize(("language", "question", "demo_text"), [
+    ("zh-CN", "MIT 图书馆", "演示模式"),
+    ("zh-TW", "MIT 圖書館", "示範模式"),
+    ("en", "MIT library", "Demo mode"),
+    ("ja", "MITの図書館", "デモモード"),
+    ("ko", "MIT 도서관", "데모 모드"),
+    ("es", "biblioteca del MIT", "Modo de demostración"),
+    ("fr", "bibliothèque du MIT", "Mode démo"),
+])
+def test_chat_returns_localized_reply_and_official_sources(client, language, question, demo_text):
+    events = _chat_events(client.post("/chat", json={"message": question, "language": language}))
+    assert demo_text in events[0]["content"]
+    assert [source["url"] for source in events[1]["sources"]] == ["https://libraries.mit.edu/"]
+
+
+def test_chat_rejects_unsupported_language(client):
+    response = client.post("/chat", json={"message": "MIT library", "language": "unsupported"})
+    assert response.status_code == 422

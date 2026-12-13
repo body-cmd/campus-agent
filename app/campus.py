@@ -1,0 +1,202 @@
+"""Curated official university links and local school/topic matching."""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class CampusResource:
+    title: str
+    url: str
+    description: str
+
+
+@dataclass(frozen=True)
+class School:
+    id: str
+    name: str
+    english_name: str
+    region: str
+    aliases: tuple[str, ...]
+    resources: dict[str, CampusResource]
+
+
+@dataclass(frozen=True)
+class SchoolMentions:
+    named: tuple[School, ...]
+    ambiguous: tuple[School, ...]
+    unlisted: bool
+
+
+def _load_schools() -> dict[str, School]:
+    schools = {}
+    for file in ("schools_gdut.json", "schools_china.json", "schools_world.json"):
+        raw = json.loads(Path(__file__).with_name(file).read_text(encoding="utf-8"))
+        for entry in raw:
+            aliases = tuple(entry["aliases"])
+            resources = {
+                item["topic"]: CampusResource(item["title"], item["url"], item["description"])
+                for item in entry["resources"]
+            }
+            school = School(**(entry | {"aliases": aliases, "resources": resources}))
+            if school.id in schools or len(resources) != len(entry["resources"]):
+                raise ValueError(f"Duplicate school ID or resource topic in {file}: {school.id}")
+            schools[school.id] = school
+    return schools
+
+
+DEFAULT_SCHOOL = "gdut"
+SCHOOLS = _load_schools()
+
+# Regional display order anchored to THE World Reputation Rankings 2025.
+# Editorial ordering for institutions outside the verified entries, not official ranks.
+_DISPLAY = """
+tsinghua pku fudan sjtu zju ustc nju whu hit sysu xjtu hust ruc scu gdut
+hku cuhk hkust polyu umacau ntu-taiwan
+harvard mit stanford berkeley princeton yale caltech ucla columbia cornell toronto upenn brown dartmouth
+oxford cambridge eth-zurich imperial ucl tum sorbonne
+tokyo nus ntu-sg snu iit-bombay melbourne anu uct wits usp uba
+""".split()
+_ORDER = {key: i for i, key in enumerate(_DISPLAY)}
+
+
+def resources_for(school: str) -> tuple[CampusResource, ...]:
+    return tuple(SCHOOLS[school].resources.values())
+
+
+def school_directory() -> list[dict]:
+    return [
+        {
+            "id": school.id,
+            "name": school.name,
+            "english_name": school.english_name,
+            "region": school.region,
+            "aliases": school.aliases,
+            "services": {key: res.url for key, res in school.resources.items()},
+            "resources": [asdict(resource) for resource in school.resources.values()],
+        }
+        for school in sorted(SCHOOLS.values(), key=lambda item: _ORDER.get(item.id, len(_ORDER)))
+    ]
+
+
+def _normalize(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def _alias_pattern(alias: str) -> str:
+    # ASCII boundaries keep MIT distinct from "admit" and allow "MIT图书馆".
+    before = r"(?<![a-z0-9])" if alias[0].isascii() and alias[0].isalnum() else ""
+    after = r"(?![a-z0-9])" if alias[-1].isascii() and alias[-1].isalnum() else ""
+    return before + re.escape(alias) + after
+
+
+_ALIASES: dict[str, set[str]] = {}
+for _school in SCHOOLS.values():
+    for _alias in (_school.id, _school.name, _school.english_name, *_school.aliases):
+        _ALIASES.setdefault(_normalize(_alias), set()).add(_school.id)
+_SCHOOL_PATTERN = re.compile("|".join(map(_alias_pattern, sorted(_ALIASES, key=len, reverse=True))))
+# Stop at common separators so an adjacent, standalone alias remains independent.
+_CJK_SCHOOL_TOKEN = re.compile(
+    r"(?:(?!以及|还是|還是|怎么|怎麼|如何|和|与|與|及|跟|的|是|在|有|查|问|問|看|找|了解)[\u4e00-\u9fff]){2,12}?"
+    r"(?:大学|大學|学院|學院)(?!生)"
+)
+
+_LIBRARY_HOURS = re.compile(
+    r"开放|開放|开门|開門|关门|關門|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
+    r"|\b(?:hours|open|close|horarios?|heures? d[’']ouverture|horaires?)\b"
+)
+_TOPICS = {
+    "homepage": re.compile(
+        r"官网|官網|主页|主頁|官方[网網]站|公式サイト|공식 웹사이트"
+        r"|\b(?:home\s?page|official site|website|sitio web(?: oficial)?|site officiel)\b"
+    ),
+    "teaching": re.compile(
+        r"教务|教務|选课|選課|退[课課]|[课課]表|成[绩績]|考试安排|時間割|成績|성적|시간표"
+        r"|\b(?:grades?|course (?:selection|registration)|timetable|notas|horario|emploi du temps)\b"
+    ),
+    "calendar": re.compile(
+        r"校历|校曆|教[學学]日[历曆]|[學学]年行事曆|学年暦|학사 일정|教学周|第几周|放[寒暑]假|什么时候开学"
+        r"|\b(?:academic calendar|calendario académico|calendrier universitaire)\b"
+    ),
+    "library": re.compile(
+        r"图书馆|圖書館|図書館|도서관|馆藏|館藏|借书|还书|借阅|电子资源"
+        r"|\b(?:librar(?:y|ies)|bibliotecas?|bibliothèques?)\b"
+    ),
+    "card": re.compile(r"校园卡|一卡通|饭卡|\bcampus card\b"),
+    "student_affairs": re.compile(
+        r"办事指南|学生事务|在读证明|学籍|请假|重修|休学|复学|\b(?:enrollment certificate|student affairs|student services)\b"
+    ),
+    "portal": re.compile(r"门户|网上办事大厅|统一身份认证|\b(?:campus portal|sso)\b"),
+    "careers": re.compile(r"就业|招聘|宣讲会|双选会|校招|\b(?:career center|job fair|campus recruitment)\b"),
+}
+
+
+def _mentions(query: str) -> SchoolMentions:
+    explicit: dict[str, School] = {}
+    ambiguous = []
+    unlisted = False
+    tokens = _CJK_SCHOOL_TOKEN.finditer(query)
+    token = next(tokens, None)
+    for match in _SCHOOL_PATTERN.finditer(query):
+        while token is not None and token.end() <= match.start():
+            token = next(tokens, None)
+        # An alias ending before the school suffix belongs to a larger name.
+        # Full names may end at or extend past this suffix (e.g. 伦敦大学学院).
+        if token is not None and token.start() <= match.start() and match.end() < token.end():
+            unlisted = True
+            continue
+        ids = _ALIASES[match.group()]
+        if len(ids) == 1:
+            school_id = next(iter(ids))
+            explicit[school_id] = SCHOOLS[school_id]
+        else:
+            ambiguous.append(ids)
+
+    unresolved = set()
+    for ids in ambiguous:
+        if len(ids & explicit.keys()) != 1:
+            unresolved.update(ids)
+    candidates = tuple(school for school in SCHOOLS.values() if school.id in unresolved) if unresolved else ()
+    return SchoolMentions(tuple(explicit.values()), candidates, unlisted)
+
+
+def resolve_school_mentions(text: str) -> SchoolMentions:
+    return _mentions(_normalize(text))
+
+
+def find_resources(
+    text: str, school: str | None = None, *, mentions: SchoolMentions | None = None,
+) -> tuple[CampusResource, ...]:
+    """A school named in the question takes precedence over the active school."""
+    query = _normalize(text)
+    mentions = mentions if mentions is not None else _mentions(query)
+    if mentions.ambiguous:
+        return ()
+    selected = mentions.named
+    if not selected and not mentions.unlisted and school in SCHOOLS:
+        selected = (SCHOOLS[school],)
+    if not selected:
+        return ()
+    topics = [topic for topic, pattern in _TOPICS.items() if pattern.search(query)]
+    if not topics and not mentions.named:
+        return ()
+
+    library_hours = "library" in topics and _LIBRARY_HOURS.search(query)
+    results = []
+    for entry in selected:
+        resources = entry.resources
+        matches = []
+        for topic in topics:
+            if topic == "library":
+                if "威海" in query and "library_weihai" in resources:
+                    topic = "library_weihai"
+                elif library_hours and "library_hours" in resources:
+                    topic = "library_hours"
+            if topic in resources:
+                matches.append(resources[topic])
+        results.extend(matches or (resources["homepage"],))
+    return tuple(results)

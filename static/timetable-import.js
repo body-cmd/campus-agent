@@ -1,0 +1,360 @@
+import { parseCalendarDate } from "./calendar.js";
+
+export const MAX_IMPORT_BYTES = 512 * 1024;
+export const MAX_IMPORT_ROWS = 500;
+export const CALENDAR_DAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+
+const WEEKDAY_ALIASES = [
+  "mo mon monday m 周一 週一 星期一 一 月 月曜 月曜日 월 월요일 lun lunes lundi",
+  "tu tue tues tuesday 周二 週二 星期二 二 火 火曜 火曜日 화 화요일 mar martes mardi",
+  "we wed weds wednesday w 周三 週三 星期三 三 水 水曜 水曜日 수 수요일 mie mié miércoles miercoles mer mercredi",
+  "th thu thur thurs thursday 周四 週四 星期四 四 木 木曜 木曜日 목 목요일 jue jueves jeu jeudi",
+  "fr fri friday f 周五 週五 星期五 五 金 金曜 金曜日 금 금요일 vie viernes ven vendredi",
+  "sa sat saturday 周六 週六 星期六 六 土 土曜 土曜日 토 토요일 sab sáb sábado sabado sam samedi",
+  "su sun sunday 周日 週日 星期日 周天 週天 星期天 日 天 日曜 日曜日 일 일요일 dom domingo dim dimanche",
+].map(aliases => aliases.split(" "));
+const CSV_HEADERS = ["name", "weekday", "start", "end"];
+const EXCEPTION_PROPERTIES = ["RDATE", "EXDATE", "EXRULE", "RECURRENCE-ID"];
+const EVENT_PROPERTIES = new Set([
+  "SUMMARY", "LOCATION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", ...EXCEPTION_PROPERTIES,
+]);
+const RULE_PARTS = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "WKST"]);
+
+export function isWeekday(value) {
+  return Number.isInteger(value) && value >= 1 && value <= CALENDAR_DAYS.length;
+}
+
+export function isTime(value) {
+  return typeof value === "string" && value.length === 5 && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+export function scheduleOverlaps(left, right) {
+  return left.weekday === right.weekday && left.start < right.end && right.start < left.end;
+}
+
+function csvWeekday(value) {
+  const key = value.normalize("NFKC").trim().toLowerCase().replace(/\.$/, "");
+  if (/^[1-7]$/.test(key)) return Number(key);
+  return WEEKDAY_ALIASES.findIndex(aliases => aliases.includes(key)) + 1;
+}
+
+function csvTime(value) {
+  const time = value.trim();
+  return /^\d:\d{2}$/.test(time) ? `0${time}` : time;
+}
+
+function cleanText(value) {
+  return value.replace(/\r\n?/g, "\n").trim();
+}
+
+function isNewline(char) {
+  return char === "\r" || char === "\n";
+}
+
+function* csvRecords(text) {
+  let index = 0;
+  let line = 1;
+  function skipNewline() {
+    index += text[index] === "\r" && text[index + 1] === "\n" ? 2 : 1;
+    line++;
+  }
+  while (index < text.length) {
+    const number = line;
+    const fields = [];
+    let malformed = false;
+    for (;;) {
+      if (text[index] === '"') {
+        let start = ++index;
+        let value = "";
+        while (index < text.length) {
+          if (text[index] === '"') {
+            if (text[index + 1] !== '"') break;
+            value += text.slice(start, index + 1);
+            start = index += 2;
+          } else if (isNewline(text[index])) {
+            skipNewline();
+          } else {
+            index++;
+          }
+        }
+        fields.push(value + text.slice(start, index));
+        if (index < text.length) index++;
+        else malformed = true;
+      } else {
+        const start = index;
+        while (index < text.length && text[index] !== "," && !isNewline(text[index])) {
+          malformed ||= text[index] === '"';
+          index++;
+        }
+        fields.push(text.slice(start, index));
+      }
+      if (!malformed && text[index] === ",") {
+        index++;
+        continue;
+      }
+      if (index < text.length && !isNewline(text[index])) {
+        malformed = true;
+        while (index < text.length && !isNewline(text[index])) index++;
+      }
+      if (index < text.length) skipNewline();
+      break;
+    }
+    if (malformed || fields.length > 1 || fields[0].trim()) yield { number, fields, malformed };
+  }
+}
+
+function parseCsv(text) {
+  const records = csvRecords(text);
+  const { value: header } = records.next();
+  if (!header) return { error: "emptyImport" };
+  const columns = header.fields.map(value => value.trim().toLowerCase());
+  const [nameCol, weekdayCol, startCol, endCol] = CSV_HEADERS.map(key => columns.indexOf(key));
+  const locationCol = columns.indexOf("location");
+  if (header.malformed || columns.includes("") || new Set(columns).size !== columns.length
+      || [nameCol, weekdayCol, startCol, endCol].includes(-1)) return { error: "csvHeader" };
+
+  const rows = [];
+  for (const { number, fields, malformed } of records) {
+    if (rows.length === MAX_IMPORT_ROWS) return { error: "tooManyRows" };
+    const source = { number };
+    const name = cleanText(fields[nameCol] ?? "");
+    const missingOptionalLocation = locationCol === columns.length - 1 && fields.length === locationCol;
+    if (malformed) rows.push({ ...source, name, error: "csvQuotes" });
+    else if (fields.length !== columns.length && !missingOptionalLocation) {
+      rows.push({ ...source, name, error: "csvColumns" });
+    } else {
+      const weekday = csvWeekday(fields[weekdayCol]);
+      const start = csvTime(fields[startCol]);
+      const end = csvTime(fields[endCol]);
+      const location = cleanText(fields[locationCol] ?? "");
+      const error = !name ? "nameRequired" : !weekday ? "csvWeekday"
+        : !isTime(start) || !isTime(end) || start >= end ? "csvTime" : null;
+      rows.push(error ? { ...source, name, error } : { ...source, course: { name, weekday, start, end, location } });
+    }
+  }
+  return { rows };
+}
+
+function unfoldCalendar(bytes) {
+  // Unfold before UTF-8 decoding so folds inside a multibyte character are also restored.
+  let unfolded;
+  let start = 0;
+  let length = 0;
+  for (let index = 0; index < bytes.length; index++) {
+    if (bytes[index] !== 13 && bytes[index] !== 10) continue;
+    const next = index + (bytes[index] === 13 && bytes[index + 1] === 10 ? 2 : 1);
+    if (bytes[next] === 32 || bytes[next] === 9) {
+      unfolded ??= new Uint8Array(bytes.length);
+      unfolded.set(bytes.subarray(start, index), length);
+      length += index - start;
+      start = next + 1;
+    }
+    index = next - 1;
+  }
+  if (!unfolded) return bytes;
+  unfolded.set(bytes.subarray(start), length);
+  return unfolded.subarray(0, length + bytes.length - start);
+}
+
+function calendarProperty(line) {
+  let name;
+  let valueType;
+  let start = 0;
+  let quoted = false;
+  for (let index = 0; index < line.length; index++) {
+    const char = line[index];
+    if (char === '"') quoted = !quoted;
+    if (quoted || (char !== ";" && char !== ":")) continue;
+    if (name === undefined) {
+      name = line.slice(0, index).toUpperCase();
+      if (!/^[A-Z0-9-]+$/.test(name)) return null;
+    } else if (line.slice(start, start + 6).toUpperCase() === "VALUE=") {
+      if (valueType !== undefined) return null;
+      valueType = line.slice(start + 6, index).replace(/^"|"$/g, "").toUpperCase();
+    }
+    if (char === ":") return { name, valueType, value: line.slice(index + 1) };
+    start = index + 1;
+  }
+  return null;
+}
+
+function calendarTextValue(property) {
+  return property ? cleanText(property.value.replace(/\\([nN\\,;])/g, (_, char) => /[nN]/.test(char) ? "\n" : char)) : "";
+}
+
+function calendarDateTime(value) {
+  const parts = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z?$/i.exec(value);
+  if (!parts) return null;
+  const date = `${parts[1]}-${parts[2]}-${parts[3]}`;
+  const day = parseCalendarDate(date);
+  const time = `${parts[4]}:${parts[5]}`;
+  const seconds = Number(parts[6]);
+  return day && isTime(time) && seconds <= 60 ? { date, weekday: day.getUTCDay() || 7, time, seconds } : null;
+}
+
+function positiveInteger(value) {
+  return /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
+}
+
+function recurrenceWeekdays(rule, weekday) {
+  if (!rule) return [weekday];
+  if (rule.valueType !== undefined && rule.valueType !== "RECUR") return null;
+  const settings = new Map();
+  for (const part of rule.value.toUpperCase().split(";")) {
+    const equals = part.indexOf("=");
+    const key = part.slice(0, equals);
+    if (equals < 1 || !RULE_PARTS.has(key) || settings.has(key)) return null;
+    settings.set(key, part.slice(equals + 1));
+  }
+  const interval = settings.get("INTERVAL");
+  const count = settings.get("COUNT");
+  const until = settings.get("UNTIL");
+  const weekStart = settings.get("WKST");
+  if (settings.get("FREQ") !== "WEEKLY" || (interval !== undefined && (!positiveInteger(interval) || Number(interval) !== 1))
+      || (count !== undefined && (!positiveInteger(count) || until !== undefined))
+      || (until !== undefined && !calendarDateTime(until)) || (weekStart !== undefined && !CALENDAR_DAYS.includes(weekStart))) return null;
+  const byDay = settings.get("BYDAY");
+  if (byDay === undefined) return [weekday];
+  const days = byDay.split(",").map(day => CALENDAR_DAYS.indexOf(day) + 1);
+  return days.includes(0) || !days.includes(weekday) || new Set(days).size !== days.length ? null : days;
+}
+
+function parseEvent({ number, properties, error, calendar }, overriddenIds) {
+  const summary = properties.get("SUMMARY");
+  const name = calendarTextValue(summary);
+  const invalid = reason => [{ number, name, error: reason }];
+  const rule = properties.get("RRULE");
+  if (EXCEPTION_PROPERTIES.some(key => properties.has(key))
+      || (rule && overriddenIds.has(properties.get("UID")?.value))) return invalid("recurrence");
+  if (error) return invalid(error);
+  if (calendar.method === "CANCEL" || properties.get("STATUS")?.value.toUpperCase() === "CANCELLED") {
+    return invalid("cancelledEvent");
+  }
+  if (!name) return invalid("nameRequired");
+  const location = properties.get("LOCATION");
+  if ([summary, location].some(property => property?.valueType !== undefined && property.valueType !== "TEXT")) return invalid("calendarEvent");
+  const dateStart = properties.get("DTSTART");
+  const dateEnd = properties.get("DTEND");
+  if ([dateStart, dateEnd].some(property => property?.valueType === "DATE" || /^\d{8}$/.test(property?.value ?? ""))) {
+    return invalid("allDay");
+  }
+  if (!dateStart || !dateEnd || properties.has("DURATION")
+      || [dateStart, dateEnd].some(({ valueType }) => valueType !== undefined && valueType !== "DATE-TIME")) return invalid("calendarTime");
+  const start = calendarDateTime(dateStart.value);
+  const end = calendarDateTime(dateEnd.value);
+  if (!start || !end) return invalid("calendarTime");
+  if (start.date !== end.date) return invalid("crossMidnight");
+  if (start.seconds || end.seconds) return invalid("calendarSeconds");
+  if (start.time >= end.time) return invalid("calendarTime");
+  const days = recurrenceWeekdays(rule, start.weekday);
+  if (!days) return invalid("recurrence");
+  const course = { name, start: start.time, end: end.time, location: calendarTextValue(location) };
+  return days.map(weekday => ({ number, course: { ...course, weekday } }));
+}
+
+function parseCalendar(text) {
+  const components = [];
+  const events = [];
+  let calendar;
+  let event;
+  let seenCalendar = false;
+  for (const line of text.split(/\r\n|[\r\n]/)) {
+    if (!line) continue;
+    const boundary = /^(BEGIN|END):([A-Z0-9-]+)$/i.exec(line);
+    if (boundary) {
+      const name = boundary[2].toUpperCase();
+      if (boundary[1].toUpperCase() === "BEGIN") {
+        if ((components.length === 0) !== (name === "VCALENDAR")) return { error: "calendarStructure" };
+        if (name === "VCALENDAR") {
+          calendar = {};
+          seenCalendar = true;
+        } else if (name === "VEVENT") {
+          if (components.length !== 1) return { error: "calendarStructure" };
+          if (events.length === MAX_IMPORT_ROWS) return { error: "tooManyRows" };
+          event = { calendar, number: events.length + 1, properties: new Map() };
+        }
+        components.push(name);
+      } else {
+        if (components.pop() !== name) return { error: "calendarStructure" };
+        if (name === "VEVENT") {
+          events.push(event);
+          event = undefined;
+        }
+      }
+    } else if (components.length === 0) {
+      return { error: "calendarStructure" };
+    } else if (components.length === 1) {
+      const property = calendarProperty(line);
+      if (property?.name === "METHOD") {
+        if (calendar.method !== undefined) return { error: "calendarStructure" };
+        calendar.method = property.value.toUpperCase();
+      }
+    } else if (event && components.length === 2) {
+      const property = calendarProperty(line);
+      if (!property) event.error ??= "calendarEvent";
+      else if (EVENT_PROPERTIES.has(property.name)) {
+        if (event.properties.has(property.name)) event.error ??= property.name === "RRULE" ? "recurrence" : "calendarEvent";
+        else event.properties.set(property.name, property);
+      }
+    }
+  }
+  if (components.length || !seenCalendar) return { error: "calendarStructure" };
+  const overriddenIds = new Set();
+  for (const { properties } of events) {
+    if (properties.has("RECURRENCE-ID") && properties.has("UID")) overriddenIds.add(properties.get("UID").value);
+  }
+  const rows = [];
+  for (const event of events) {
+    rows.push(...parseEvent(event, overriddenIds));
+    if (rows.length > MAX_IMPORT_ROWS) return { error: "tooManyRows" };
+  }
+  return { rows };
+}
+
+export function parseTimetableImport(filename, bytes) {
+  const format = /\.(csv|ics)$/i.exec(filename)?.[1].toLowerCase();
+  if (!format) return { error: "fileType" };
+  if (bytes.length > MAX_IMPORT_BYTES) return { error: "fileTooLarge" };
+  let text;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(format === "ics" ? unfoldCalendar(bytes) : bytes);
+  } catch {
+    return { error: "fileEncoding" };
+  }
+  if (!text.trim()) return { error: "emptyImport" };
+  const result = format === "csv" ? parseCsv(text) : parseCalendar(text);
+  if (result.error) return result;
+  return result.rows.length ? { format, rows: result.rows } : { error: "emptyImport" };
+}
+
+function courseKey(course) {
+  return JSON.stringify([course.weekday, course.start, course.end, course.name.normalize("NFC"), (course.location ?? "").normalize("NFC")]);
+}
+
+export function previewImportRows(rows, existing) {
+  const keys = new Set(existing.map(courseKey));
+  const candidates = [];
+  const preview = rows.map(row => {
+    if (row.error) return { ...row, state: "invalid" };
+    const key = courseKey(row.course);
+    if (keys.has(key)) return { ...row, state: "duplicate" };
+    keys.add(key);
+    const clash = existing.find(course => scheduleOverlaps(course, row.course));
+    if (clash) return { ...row, state: "conflict", clash };
+    const candidate = { ...row, state: "addable" };
+    candidates.push(candidate);
+    return candidate;
+  });
+  // Neither side of an unresolved clash between eligible incoming courses takes precedence.
+  for (let left = 0; left < candidates.length; left++) {
+    for (let right = left + 1; right < candidates.length; right++) {
+      const a = candidates[left];
+      const b = candidates[right];
+      if (!scheduleOverlaps(a.course, b.course)) continue;
+      a.state = b.state = "conflict";
+      a.incomingClash ??= { number: b.number, name: b.course.name };
+      b.incomingClash ??= { number: a.number, name: a.course.name };
+    }
+  }
+  return preview;
+}

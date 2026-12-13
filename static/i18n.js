@@ -1,0 +1,69 @@
+import { parseCalendarDate } from './calendar.js';
+
+export const languages = Object.freeze({
+  'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語',
+  ko: '한국어', es: 'Español', fr: 'Français',
+});
+const preferenceKey = 'campus-agent:language';
+
+function currentLanguage() {
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (Object.hasOwn(languages, saved)) return saved;
+  } catch {
+    // Storage can be disabled. A query parameter allows switching for this page.
+  }
+  const requested = globalThis.location && new URLSearchParams(location.search).get('lang');
+  return Object.hasOwn(languages, requested) ? requested : 'zh-CN';
+}
+
+export const language = currentLanguage();
+if (globalThis.document) document.documentElement.lang = language;
+
+export function translate(catalog, key, vars = {}) {
+  const template = catalog[language]?.[key] ?? catalog['zh-CN']?.[key] ?? key;
+  return template.replace(/\{([\w]+)\}/g, (match, name) => Object.hasOwn(vars, name) ? String(vars[name]) : match);
+}
+
+export function formatDate(value) {
+  const date = parseCalendarDate(value);
+  return date ? new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' }).format(date) : value;
+}
+
+export function installLanguagePicker(select) {
+  for (const [code, name] of Object.entries(languages)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    select.add(option);
+  }
+  select.value = language;
+  select.addEventListener('change', () => {
+    const url = new URL(location.href);
+    try {
+      localStorage.setItem(preferenceKey, select.value);
+      url.searchParams.delete('lang');
+    } catch {
+      url.searchParams.set('lang', select.value);
+    }
+    if (url.href === location.href) location.reload();
+    else location.assign(url);
+  });
+}
+
+export function schoolName(school) {
+  return language.startsWith('zh') ? school.name : school.english_name;
+}
+
+const regions = {
+  'zh-TW': ['中國內地', '中國香港', '中國澳門', '中國臺灣', '亞洲', '北美洲', '歐洲', '大洋洲', '非洲', '南美洲'],
+  en: ['Mainland China', 'Hong Kong, China', 'Macao, China', 'Taiwan, China', 'Asia', 'North America', 'Europe', 'Oceania', 'Africa', 'South America'],
+  ja: ['中国本土', '中国香港', '中国マカオ', '中国台湾', 'アジア', '北米', 'ヨーロッパ', 'オセアニア', 'アフリカ', '南米'],
+  ko: ['중국 본토', '중국 홍콩', '중국 마카오', '중국 대만', '아시아', '북아메리카', '유럽', '오세아니아', '아프리카', '남아메리카'],
+  es: ['China continental', 'Hong Kong, China', 'Macao, China', 'Taiwán, China', 'Asia', 'América del Norte', 'Europa', 'Oceanía', 'África', 'América del Sur'],
+  fr: ['Chine continentale', 'Hong Kong, Chine', 'Macao, Chine', 'Taïwan, Chine', 'Asie', 'Amérique du Nord', 'Europe', 'Océanie', 'Afrique', 'Amérique du Sud'],
+};
+const regionKeys = ['中国内地', '中国香港', '中国澳门', '中国台湾', '亚洲', '北美洲', '欧洲', '大洋洲', '非洲', '南美洲'];
+
+export function regionName(region) {
+  return regions[language]?.[regionKeys.indexOf(region)] ?? region;
+}

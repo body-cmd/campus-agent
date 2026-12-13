@@ -1,94 +1,873 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>campus-agent</title>
+<title>高校校园助手 · campus-agent</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; display: flex; flex-direction: column; height: 100dvh; }
-  header { padding: 12px 16px; border-bottom: 1px solid #8884; display: flex; gap: 10px; align-items: baseline; }
-  header h1 { font-size: 18px; margin: 0; }
-  #mode { font-size: 12px; opacity: .7; }
-  #log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; width: 100%; margin: 0 auto; box-sizing: border-box; }
-  .msg { padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; max-width: 85%; line-height: 1.5; }
-  .user { align-self: flex-end; background: #2563eb; color: #fff; }
-  .bot { align-self: flex-start; background: #8882; }
-  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #8884; max-width: 760px; width: 100%; margin: 0 auto; box-sizing: border-box; }
-  input { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid #8886; font-size: 15px; background: transparent; color: inherit; }
-  button { padding: 10px 18px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
+  :root {
+    color-scheme: light;
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #162643;
+    background: #f2f5fa;
+    --muted: #53647e;
+    --line: #dce4ef;
+    --blue: #214da8;
+    --pale: #f3f6fc;
+    --danger: #9a342a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; overflow-wrap: anywhere; }
+  h1, h2, h3, h4, p { margin: 0; }
+  button, input, select, textarea { font: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #176aca; outline-offset: 3px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .masthead { background: #fff; border-bottom: 1px solid var(--line); }
+  .masthead-inner, .workspace { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
+  .masthead-inner, .brand { display: flex; align-items: center; gap: .8rem; }
+  .masthead-inner { min-height: 4.5rem; flex-wrap: wrap; justify-content: space-between; padding-block: .6rem; }
+  .brand-mark {
+    display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
+    border-radius: .75rem; background: #173e80; color: #fff; font-size: 1.25rem; font-weight: 750;
+  }
+  .brand p { color: var(--muted); font-size: .75rem; margin-top: .1rem; }
+  .masthead-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .35rem .7rem; margin-inline-start: auto; }
+  .language-control { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .82rem; }
+  .language-control select {
+    min-height: 2.4rem; padding: .3rem .4rem; border: 1px solid #bdcbe0;
+    border-radius: .55rem; background: #fff; color: #284778;
+  }
+  .planner-link { color: #173e80; font-size: .87rem; font-weight: 650; text-underline-offset: .14em; }
+  h1 { font-size: 1.15rem; line-height: 1.35; }
+  .mode {
+    display: inline-flex; align-items: center; gap: .45rem; flex-shrink: 0;
+    padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 2rem;
+    background: var(--pale); color: var(--muted); font-size: .78rem; font-weight: 650;
+  }
+  .mode::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+  .mode[data-mode="demo"] { background: #fff5df; color: #745015; border-color: #f1dfb9; }
+  .mode[data-mode="live"] { background: #e9f7ee; color: #1f6742; border-color: #cce9d7; }
+
+  .workspace {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 28%); align-items: start;
+    gap: 1.5rem; padding-block: 1.75rem;
+  }
+  .card {
+    border: 1px solid var(--line); border-radius: 1.15rem; background: #fff;
+    box-shadow: 0 .3rem 1.25rem #1c3a6410;
+  }
+  .chat {
+    display: flex; flex-direction: column;
+    height: clamp(37rem, calc(100dvh - 8rem), 53rem);
+  }
+  .panel-head, .composer { padding: .9rem 1.25rem; flex: none; }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 { font-size: 1.05rem; line-height: 1.4; }
+  .panel-scope { color: var(--muted); font-size: .76rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-inline-start: auto; }
+  .button, .quiet-button, .directory-jump {
+    display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: .35rem;
+    border: 1px solid transparent; border-radius: .6rem; padding: .4rem .75rem;
+    text-align: center; font-size: .875rem; font-weight: 650; cursor: pointer;
+  }
+  .button { background: var(--blue); color: #fff; }
+  .button:hover { background: #173b86; }
+  .quiet-button { background: #fff; color: #284778; border-color: var(--line); }
+  .quiet-button:hover { background: var(--pale); border-color: #aebed8; }
+  .directory-jump { display: none; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+
+  .timeline {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-anchor: none;
+    scrollbar-gutter: stable; padding: 1.25rem;
+  }
+  .timeline:focus-visible { outline-offset: -3px; }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: .95rem;
+    padding: clamp(1.25rem, 3.8vw, 2.25rem);
+    background: linear-gradient(125deg, #142e65, #1e4796 68%, #275da8); color: #fff;
+  }
+  .hero::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    width: 17rem; aspect-ratio: 1; right: -6rem; bottom: -12rem; border-radius: 50%;
+    box-shadow: 0 0 0 1px #d9e8ff53, 0 0 0 1.8rem #c2dcff24, 0 0 0 3.6rem #c2dcff14,
+      0 0 0 5.4rem #c2dcff0e;
+  }
+  .hero h3 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.35; letter-spacing: .02em; }
+  .hero p { margin-top: .6rem; color: #e2edff; font-size: .93rem; line-height: 1.65; }
+  .suggestions { margin-top: 1.4rem; }
+  .suggestions h3 { font-size: .9rem; margin-bottom: .65rem; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; }
+  .prompt {
+    display: flex; min-height: 3.3rem; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .65rem .75rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--pale);
+    color: #23467d; text-align: left; font-size: .875rem; line-height: 1.45; cursor: pointer;
+  }
+  .prompt:hover { border-color: #a4b7d9; background: #e8effc; }
+  .prompt span + span { flex: none; color: var(--blue); }
+
+  .transcript { display: flex; flex-direction: column; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+  .message {
+    max-width: 93%; padding: .7rem .9rem; border-radius: .85rem;
+    background: var(--pale); overflow-wrap: anywhere;
+  }
+  .message.user { align-self: flex-end; background: #214da8; color: #fff; border-bottom-right-radius: .25rem; }
+  .message.assistant { align-self: flex-start; border: 1px solid var(--line); border-bottom-left-radius: .25rem; }
+  .speaker { margin-bottom: .25rem; font-size: .76rem; color: var(--muted); }
+  .user .speaker { color: #e8efff; }
+  .message-body { white-space: pre-wrap; font-size: .95rem; line-height: 1.7; }
+  .message-body:empty { display: none; }
+  .pending .message-body:empty { display: block; }
+  .pending .message-body:empty::before {
+    content: ""; display: inline-block; width: .3rem; height: .3rem; margin-right: 1.2rem;
+    border-radius: 50%; background: #667eaa; box-shadow: .55rem 0 #667eaa, 1.1rem 0 #667eaa;
+  }
+  .message-issue { color: var(--danger); font-size: .88rem; line-height: 1.55; }
+  .message-body:not(:empty) ~ .message-issue { margin-top: .55rem; }
+  .context-sources { margin-top: .8rem; }
+  .context-sources h4 { font-size: .8rem; margin-bottom: .35rem; }
+
+  .composer { border-top: 1px solid var(--line); }
+  .compose-label, .compose-status, .compose-row { display: flex; align-items: center; gap: .55rem; }
+  .compose-label, .compose-status { justify-content: space-between; }
+  .compose-label { flex-wrap: wrap; margin-bottom: .4rem; }
+  .compose-label label { font-size: .875rem; font-weight: 700; }
+  .keys, .mode-note, #status { color: var(--muted); font-size: .77rem; line-height: 1.5; }
+  .compose-status { flex-wrap: wrap; }
+  #status:not(:empty) { margin-bottom: .4rem; }
+  #retry { min-height: 2rem; margin-bottom: .4rem; }
+  .compose-row { align-items: stretch; }
+  textarea {
+    flex: 1; min-width: 0; width: 100%; min-height: 3.25rem; max-height: 11rem; resize: vertical;
+    padding: .6rem .75rem; border: 1px solid #bdcbe0; border-radius: .65rem;
+    background: #fff; color: inherit; font-size: 1rem; line-height: 1.45;
+  }
+  textarea::placeholder { color: #5f6e84; }
+  .compose-row .button, .compose-row .quiet-button { min-width: 4.45rem; max-width: 50%; }
+  .mode-note { margin-top: .5rem; }
+
+  .rail { display: grid; gap: .9rem; }
+  .rail-panel { padding: 1rem 1.1rem; scroll-margin-top: 1rem; }
+  .rail-head { padding: .1rem .15rem .6rem; }
+  .rail-head p { margin-top: .23rem; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+  .directory-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .directory-label {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .4rem; margin-bottom: .28rem;
+    color: #284778; font-size: .8rem; font-weight: 700;
+  }
+  .directory-label span { color: var(--muted); font-weight: 500; }
+  .directory-controls input, .directory-controls select {
+    width: 100%; min-height: 2.45rem; border: 1px solid #bdcbe0; border-radius: .55rem;
+    padding: .4rem .55rem; background: #fff; color: inherit; font-size: 1rem;
+  }
+  .directory-controls select[size] { padding: .25rem; font-size: .9rem; }
+  .directory-controls option, .directory-controls optgroup { padding-inline: .2rem; }
+  .directory-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+  .directory-footer p { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+  .source-list { margin: 0; padding: 0; list-style: none; }
+  .resources .source-list li + li { border-top: 1px solid var(--line); }
+  .source-link {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .17rem .65rem;
+    align-items: start; padding: .66rem .35rem; border-radius: .4rem;
+    color: #23467d; text-decoration: none; overflow-wrap: anywhere;
+  }
+  .source-link:hover { background: #eaf0fd; }
+  .source-link:hover .source-title { text-decoration: underline; text-underline-offset: .2em; }
+  .source-title { grid-column: 1; font-size: .87rem; font-weight: 700; }
+  .source-description { grid-column: 1; color: var(--muted); font-size: .77rem; line-height: 1.45; }
+  .source-arrow { grid-column: 2; grid-row: 1; font-size: .95rem; }
+  .context-sources .source-link { padding: .45rem .55rem; background: #fff; }
+  .context-sources .source-link:hover { background: #eaf0fd; }
+  .context-sources li + li { margin-top: .35rem; }
+  #directory-status:not(:empty) { padding-top: .2rem; line-height: 1.5; }
+  #reload-directory { margin-inline: .15rem; }
+  details { padding: 0 1.05rem; }
+  summary { padding: .85rem .15rem; cursor: pointer; font-size: .88rem; font-weight: 700; }
+  details p { margin: 0 .15rem .75rem; color: var(--muted); font-size: .85rem; line-height: 1.65; overflow-wrap: anywhere; }
+
+  @media (max-width: 51rem) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .directory-jump { display: inline-flex; }
+  }
+  @media (max-width: 37rem) {
+    .masthead-inner, .workspace { width: calc(100% - 1.5rem); }
+    .masthead-inner { min-height: 3.9rem; }
+    .workspace { gap: 1rem; padding-block: .85rem 1.25rem; }
+    .chat { height: clamp(34rem, calc(100svh - 5.75rem), 47rem); }
+    .panel-head, .composer, .timeline { padding: .75rem; }
+    .directory-jump { padding-inline: .3rem; }
+    .hero { padding: 1rem; }
+    .hero p { font-size: .875rem; }
+    .suggestions { margin-top: 1rem; }
+    .prompt-grid { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+    .prompt { min-height: 2.65rem; }
+    .message { max-width: 96%; }
+  }
 </style>
+<link rel="stylesheet" href="/static/glass.css">
 </head>
 <body>
-<header><h1>campus-agent</h1><span id="mode">checking…</span></header>
-<div id="log">
-  <div class="msg bot">Hi! Ask me for the current time, or give me a calculation like 128*46.</div>
-</div>
-<form id="form">
-  <input id="input" placeholder="Type a message…" autocomplete="off" maxlength="4000">
-  <button id="send" type="submit">Send</button>
-</form>
-<script>
-const log = document.getElementById('log');
-const input = document.getElementById('input');
-const send = document.getElementById('send');
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">校</div>
+      <div><h1 data-copy="brand">高校校园助手</h1><p data-copy="subtitle">国内外高校</p></div>
+    </div>
+    <div class="masthead-actions">
+      <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
+      <a class="planner-link" id="open-learn" href="/learn">学习中心</a>
+      <a class="planner-link" id="open-planner" href="/planner" data-copy="planner">学生工作台</a>
+      <div class="language-control" hidden>
+        <label for="language-picker" data-copy="language">语言</label>
+        <select id="language-picker"></select>
+      </div>
+      <span class="mode" id="mode" role="status" data-copy="modeChecking">正在确认模式</span>
+    </div>
+  </div>
+</header>
+<main class="workspace">
+  <section class="card chat" id="chat" aria-labelledby="chat-title">
+    <header class="panel-head">
+      <div><h2 id="chat-title" data-copy="chat">校园问答</h2><p class="panel-scope" id="chat-scope">问答范围：所有学校</p></div>
+      <div class="panel-actions">
+        <a class="directory-jump" href="#directory" data-copy="directory">学校目录</a>
+        <button class="quiet-button" id="new-chat" type="button"><span aria-hidden="true">＋</span><span data-copy="newChat">新对话</span></button>
+      </div>
+    </header>
+    <div class="timeline" id="timeline" role="region" aria-label="对话记录" tabindex="0">
+      <div id="welcome">
+        <div class="hero">
+          <h3 data-copy="heroTitle">想查什么校园信息？</h3>
+          <p data-copy="heroDescription">查找国内外高校的官网、图书馆和公开校园服务入口。</p>
+        </div>
+        <div class="shortcuts" id="shortcuts"></div>
+        <section class="suggestions" aria-labelledby="suggestions-title">
+          <h3 id="suggestions-title" data-copy="suggestions">常见问题</h3>
+          <div class="prompt-grid" id="prompts"></div>
+        </section>
+      </div>
+      <ol class="transcript" id="log" role="list"></ol>
+    </div>
+    <form class="composer" id="form" autocomplete="off">
+      <div class="compose-status">
+        <p id="status" role="status" aria-atomic="true"></p>
+        <button class="quiet-button" id="retry" type="button" data-copy="retry" hidden>重试上一条</button>
+      </div>
+      <div class="compose-label">
+        <label for="input" data-copy="questionLabel">你的问题</label>
+        <span class="keys" id="keys">Enter 发送 · Shift + Enter 换行</span>
+      </div>
+      <div class="compose-row">
+        <textarea id="input" rows="2" placeholder="例如：校园卡在哪里办理？" aria-describedby="keys mode-note"></textarea>
+        <button class="button" id="send" type="submit" data-copy="send">发送</button>
+        <button class="quiet-button" id="stop" type="button" data-copy="stop" hidden>停止生成</button>
+      </div>
+      <p class="mode-note" id="mode-note" data-copy="modeCheckingNotice">正在确认服务模式。提问和近期对话可能会发送给已配置的模型服务。</p>
+      <noscript><p class="mode-note">启用 JavaScript 后可使用校园问答。</p></noscript>
+    </form>
+  </section>
+  <aside class="rail" id="rail" aria-label="高校目录和校园服务">
+    <section class="card rail-panel" id="directory" aria-labelledby="directory-title" tabindex="-1">
+      <header class="rail-head">
+        <h2 id="directory-title" data-copy="directory">学校目录</h2>
+        <p id="directory-status" role="status">正在加载学校目录…</p>
+      </header>
+      <div class="directory-controls" id="directory-controls" hidden>
+        <div>
+          <label class="directory-label" for="school-search" data-copy="schoolSearch">搜索学校</label>
+          <input id="school-search" type="search" placeholder="中文、英文或别名" autocomplete="off">
+        </div>
+        <div>
+          <label class="directory-label" for="region-picker" data-copy="region">地区</label>
+          <select id="region-picker"><option value="" data-copy="allRegions">全部地区</option></select>
+        </div>
+        <div>
+          <div class="directory-label"><label for="school-picker" data-copy="schoolPicker">查看学校</label><span id="school-count" role="status"></span></div>
+          <select id="school-picker" size="5"></select>
+        </div>
+        <div class="directory-footer">
+          <button class="quiet-button" id="apply-school" type="button" aria-describedby="scope-help" data-copy="applyScope" hidden>设为问答范围</button>
+          <p id="scope-help" data-copy="scopeHelp">切换问答范围会开启新对话，保留草稿。</p>
+        </div>
+      </div>
+      <button class="quiet-button" id="reload-directory" type="button" data-copy="reloadDirectory" hidden>重新加载目录</button>
+    </section>
+    <section class="card rail-panel resources" id="resources" aria-labelledby="resources-title" hidden>
+      <header class="rail-head">
+        <h2 id="resources-title" data-copy="officialLinks">官方入口</h2>
+        <p id="resources-context"></p>
+      </header>
+      <ul class="source-list" id="resources-list" role="list"></ul>
+    </section>
+    <details class="card">
+      <summary data-copy="instructions">使用说明与隐私</summary>
+      <p data-copy="directoryNotice">目录收录部分国内外高校的公开入口。查询个人成绩、课表或办理业务时，请前往学校系统登录。</p>
+      <p data-copy="privacyNotice">请勿输入学号、密码或验证码。刷新页面会清空这里的对话，每条提问最多 4000 个字符。</p>
+      <p id="model-note" hidden></p>
+    </details>
+  </aside>
+</main>
+<script type="module">
+import { chatCopy } from '/static/chat-copy.js';
+import { installStudyTools, studyReply } from '/static/study-tools.js';
+import { parseDraft, previewDraft } from '/static/planner-draft.js';
+import { installLanguagePicker, language, regionName, schoolName, translate } from '/static/i18n.js';
 
-fetch('/health').then(r => r.json()).then(h => {
-  document.getElementById('mode').textContent =
-    h.mode === 'live' ? `live · ${h.model}` : 'demo mode (no API key set)';
-}).catch(() => { document.getElementById('mode').textContent = 'offline'; });
+const t = (key, vars) => translate(chatCopy, key, vars);
+const byId = (id) => document.getElementById(id);
+const chat = byId('chat');
+const timeline = byId('timeline');
+const welcome = byId('welcome');
+const log = byId('log');
+const form = byId('form');
+const input = byId('input');
+const send = byId('send');
+const stop = byId('stop');
+const retry = byId('retry');
+const status = byId('status');
+const keys = byId('keys');
+const prompts = byId('prompts');
+const schoolSearch = byId('school-search');
+const regionPicker = byId('region-picker');
+const schoolPicker = byId('school-picker');
+const applySchool = byId('apply-school');
+const directoryStatus = byId('directory-status');
+const reloadDirectory = byId('reload-directory');
+const resources = byId('resources-list');
+installStudyTools(byId('shortcuts'), language);
 
-function add(text, cls) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + cls;
-  div.textContent = text;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
-  return div;
+const MAX_CHARS = 4000;
+const MAX_HISTORY = 12;
+const numberFormat = new Intl.NumberFormat(language);
+const questionLimit = { max: numberFormat.format(MAX_CHARS) };
+const EXAMPLES = [
+  { id: 'tsinghua', key: 'exampleTsinghua' },
+  { id: 'oxford', key: 'exampleOxford' },
+  { id: 'mit', key: 'exampleMit' },
+  { id: 'harvard', key: 'exampleHarvard' },
+];
+const history = [];
+const requestedSchool = new URLSearchParams(location.search).get('school');
+let directoryLoad;
+let schools = new Map();
+let directoryUrls = null;
+let chatSchool = null;
+let activeTurn = null;
+let retryMessage = '';
+let scrollFrame = 0;
+
+class ChatProblem extends Error {}
+
+function localizePage() {
+  byId('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
+  byId('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
+  document.title = `${t('brand')} · campus-agent`;
+  for (const node of document.querySelectorAll('[data-copy]')) {
+    node.textContent = t(node.dataset.copy, questionLimit);
+  }
+  timeline.setAttribute('aria-label', t('transcript'));
+  byId('rail').setAttribute('aria-label', t('rail'));
+  input.placeholder = t('questionPlaceholder');
+  schoolSearch.placeholder = t('schoolSearchPlaceholder');
+  const picker = byId('language-picker');
+  installLanguagePicker(picker);
+  picker.parentElement.hidden = false;
 }
 
-document.getElementById('form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const message = input.value.trim();
-  if (!message) return;
-  input.value = '';
-  send.disabled = true;
-  add(message, 'user');
-  const bot = add('', 'bot');
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function officialUrl(value) {
+  let url;
+  try { url = new URL(value); }
+  catch { return null; }
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  return url.href;
+}
+
+function appendLinks(list, entries, seen) {
+  for (const entry of entries) {
+    if (typeof entry?.title !== 'string' || typeof entry.url !== 'string' ||
+        typeof entry.description !== 'string') continue;
+    const title = entry.title.trim();
+    const href = title && officialUrl(entry.url);
+    if (!href || seen.has(href) || (directoryUrls && !directoryUrls.has(href))) continue;
+    seen.add(href);
+    const link = element('a', 'source-link');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const arrow = element('span', 'source-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    const sourceTitle = element('span', 'source-title', title);
+    sourceTitle.lang = 'zh-CN';
+    link.append(sourceTitle, arrow);
+    if (entry.description) {
+      const description = element('span', 'source-description', entry.description);
+      description.lang = 'zh-CN';
+      link.append(description);
+    }
+    link.append(element('span', 'sr-only', t('opensInTab')));
+    const item = document.createElement('li');
+    item.append(link);
+    list.append(item);
+  }
+}
+
+function renderPrompts() {
+  const questions = chatSchool ? ['promptLibrary', 'promptHomepage'] : EXAMPLES.map(({ key }) => key);
+  if (chatSchool?.resources.some(({ title }) => title.includes('教务系统'))) questions.push('promptTeaching');
+  if (chatSchool?.resources.some(({ title }) => /教学日历|校历/.test(title))) questions.push('promptCalendar');
+
+  const buttons = document.createDocumentFragment();
+  for (const key of questions) {
+    const question = t(key);
+    const button = element('button', 'prompt');
+    button.type = 'button';
+    button.value = question;
+    const arrow = element('span', '', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(element('span', '', question), arrow);
+    buttons.append(button);
+  }
+  prompts.replaceChildren(buttons);
+  if (language === 'zh-CN') {
+    for (const [label, example] of [
+      ['＋ 添加待办', '帮我添加下周五截止的高数作业'],
+      ['＋ 添加课程', '添加每周一 08:00-09:40 高数 @教一楼'],
+    ]) {
+      const button = element('button', 'prompt draft-example', label);
+      button.type = 'button';
+      button.dataset.example = example;
+      prompts.prepend(button);
+    }
+  }
+}
+
+function normalizeSearch(text) {
+  return text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function schoolContext(school) {
+  return `${schoolName(school)} · ${regionName(school.region)}`;
+}
+
+function renderScope() {
+  byId('chat-scope').textContent = t('scope', { scope: chatSchool ? schoolContext(chatSchool) : t('allSchools') });
+  renderPrompts();
+}
+
+function showSchoolPreview() {
+  const preview = schools.get(schoolPicker.value) ?? null;
+  const seen = new Set();
+  resources.replaceChildren();
+  if (preview) {
+    byId('resources-context').textContent = schoolContext(preview);
+    appendLinks(resources, preview.resources, seen);
+  } else {
+    byId('resources-context').textContent = t('resourceHint');
+    for (const { id } of EXAMPLES) {
+      const firstLink = schools.get(id)?.resources[0];
+      if (firstLink) appendLinks(resources, [firstLink], seen);
+    }
+  }
+  byId('resources').hidden = !resources.firstElementChild;
+  applySchool.hidden = preview === chatSchool;
+  const workspaceSchool = preview ?? chatSchool;
+  byId('open-planner').href = workspaceSchool ? `/planner?school=${encodeURIComponent(workspaceSchool.id)}` : '/planner';
+  byId('open-learn').href = '/learn' + byId('open-planner').search;
+  byId('open-campus').href = '/campus' + byId('open-planner').search;
+  for (const link of document.querySelectorAll('.shortcuts a')) {
+    link.href = byId('open-planner').href + link.hash;
+  }
+}
+
+function filterSchools(selected = schoolPicker.value) {
+  const query = normalizeSearch(schoolSearch.value);
+  const region = regionPicker.value;
+  const groups = new Map();
+  const options = document.createDocumentFragment();
+  options.append(new Option(t('allSchools'), ''));
+  let matches = 0;
+  let keepSelection = false;
+  for (const school of schools.values()) {
+    if ((region && school.region !== region) || !school.searchText.includes(query)) continue;
+    let group = groups.get(school.region);
+    if (!group) {
+      group = document.createElement('optgroup');
+      group.label = regionName(school.region);
+      groups.set(school.region, group);
+      options.append(group);
+    }
+    group.append(new Option(schoolName(school), school.id));
+    if (school.id === selected) keepSelection = true;
+    matches++;
+  }
+  schoolPicker.replaceChildren(options);
+  schoolPicker.value = keepSelection ? selected : '';
+  const countLabel = matches === 0 ? 'noSchools' : matches === 1 ? 'oneSchool' : 'schoolCount';
+  byId('school-count').textContent = t(countLabel, { count: numberFormat.format(matches) });
+  showSchoolPreview();
+}
+
+async function loadDirectory() {
+  if (document.activeElement === reloadDirectory) byId('directory').focus();
+  reloadDirectory.hidden = true;
+  directoryStatus.textContent = t('directoryLoading');
   try {
-    const resp = await fetch('/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message }),
-    });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const reader = resp.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop();
-      for (const line of lines) {
-        if (!line.startsWith('data: ')) continue;
-        const data = line.slice(6);
-        if (data === '[DONE]') continue;
-        try { bot.textContent += JSON.parse(data).content; } catch {}
-        log.scrollTop = log.scrollHeight;
+    const response = await fetch('/campus/schools');
+    if (!response.ok) throw new Error();
+    const entries = await response.json();
+    if (!Array.isArray(entries) || !entries.length) throw new Error();
+
+    const directory = new Map();
+    const regions = new Set();
+    const officialUrls = new Set();
+    for (const school of entries) {
+      school.searchText = normalizeSearch([school.name, school.english_name, ...school.aliases].join(' '));
+      directory.set(school.id, school);
+      regions.add(school.region);
+      for (const resource of school.resources) {
+        const href = officialUrl(resource.url);
+        if (href) officialUrls.add(href);
       }
     }
-    if (!bot.textContent) bot.textContent = '(empty reply)';
-  } catch (err) {
-    bot.textContent = '[error] ' + err.message;
+    schools = directory;
+    directoryUrls = officialUrls;
+    for (const region of regions) regionPicker.append(new Option(regionName(region), region));
+    chatSchool = schools.get(requestedSchool) ?? null;
+    if (chatSchool) {
+      renderScope();
+      if (log.firstElementChild) startConversation(false, t('scopeChanged'));
+    }
+    filterSchools(chatSchool?.id ?? '');
+    byId('directory-controls').hidden = false;
+    directoryStatus.textContent = '';
+  } catch {
+    directoryStatus.textContent = t('directoryUnavailable');
+    reloadDirectory.hidden = false;
+  }
+}
+
+async function loadMode() {
+  const badge = byId('mode');
+  const notice = byId('mode-note');
+  try {
+    const response = await fetch('/health', { cache: 'no-store' });
+    if (!response.ok) throw new Error();
+    const { mode, model } = await response.json();
+    if (mode === 'live') {
+      badge.textContent = t('modeLive');
+      notice.textContent = t('modeLiveNotice');
+      if (typeof model === 'string' && model) {
+        const modelNote = byId('model-note');
+        modelNote.textContent = t('model', { model });
+        modelNote.hidden = false;
+      }
+    } else if (mode === 'demo') {
+      badge.textContent = t('modeDemo');
+      notice.textContent = t('modeDemoNotice');
+    } else {
+      throw new Error();
+    }
+    badge.dataset.mode = mode;
+  } catch {
+    badge.textContent = t('modeUnknown');
+    notice.textContent = t('modeUnknownNotice');
+  }
+}
+
+function addMessage(role, speaker, text) {
+  const item = element('li', `message ${role}`);
+  const body = element('p', 'message-body');
+  const content = document.createTextNode(text);
+  body.append(content);
+  item.append(element('h3', 'speaker', speaker), body);
+  log.append(item);
+  return { item, content };
+}
+
+function showSources(turn, entries) {
+  if (!turn.sources) {
+    const group = element('div', 'context-sources');
+    const list = element('ul', 'source-list');
+    list.setAttribute('role', 'list');
+    group.append(element('h4', '', t('relatedLinks')), list);
+    group.hidden = true;
+    turn.reply.item.append(group);
+    turn.sources = { group, list, seen: new Set() };
+  }
+  const { group, list, seen } = turn.sources;
+  appendLinks(list, entries, seen);
+  group.hidden = !list.firstElementChild;
+}
+
+function followTranscript(force = false) {
+  if (scrollFrame) return;
+  const top = timeline.scrollTop;
+  if (!force && timeline.scrollHeight - top - timeline.clientHeight > 64) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    if (force || timeline.scrollTop >= top) timeline.scrollTop = timeline.scrollHeight;
+  });
+}
+
+function messageEnd(text) {
+  if (text.length <= MAX_CHARS) return text.length;
+  let end = 0;
+  let count = 0;
+  for (const character of text) {
+    end += character.length;
+    if (++count === MAX_CHARS) break;
+  }
+  return end;
+}
+
+// SSE dispatches an event at a blank line, including when its CRLF is split across reads.
+async function readEvents(body, onData) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  const dataLines = [];
+  let partialLine = '';
+  let skipLF = false;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) throw new ChatProblem(t('connectionEnded'));
+      const chunk = decoder.decode(value, { stream: true });
+      if (!chunk) continue;
+      let start = skipLF && chunk[0] === '\n' ? 1 : 0;
+      skipLF = false;
+      for (let i = start; i < chunk.length; i++) {
+        const separator = chunk[i];
+        if (separator !== '\r' && separator !== '\n') continue;
+        const line = partialLine + chunk.slice(start, i);
+        partialLine = '';
+        if (separator === '\r') {
+          if (chunk[i + 1] === '\n') i++;
+          else if (i + 1 === chunk.length) skipLF = true;
+        }
+        start = i + 1;
+        if (line === '' && dataLines.length) {
+          const data = dataLines.join('\n');
+          dataLines.length = 0;
+          if (onData(data)) return;
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(line[5] === ' ' ? 6 : 5));
+        } else if (line === 'data') {
+          dataLines.push('');
+        }
+      }
+      if (start < chunk.length) partialLine += chunk.slice(start);
+    }
   } finally {
-    send.disabled = false;
+    // A terminal event can arrive while the response is still open.
+    reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+function applyEvent(turn, data) {
+  if (activeTurn !== turn || data === '[DONE]') return true;
+  if (!data) return false;
+  let payload;
+  try { payload = JSON.parse(data); }
+  catch { throw new ChatProblem(t('invalidResponse')); }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new ChatProblem(t('invalidResponse'));
+  }
+  if (typeof payload.error === 'string') {
+    throw new ChatProblem(payload.error.trim() || t('unanswered'));
+  }
+  if (typeof payload.content === 'string' && payload.content) {
+    followTranscript();
+    if (!turn.reply.content.length) status.textContent = t('receiving');
+    turn.reply.content.appendData(payload.content);
+  }
+  if (Array.isArray(payload.sources) && payload.sources.length) {
+    followTranscript();
+    showSources(turn, payload.sources);
+  }
+  return false;
+}
+
+function updateControls() {
+  send.hidden = Boolean(activeTurn);
+  stop.hidden = !activeTurn;
+  retry.hidden = !retryMessage;
+  keys.textContent = t(activeTurn ? 'keysActive' : 'keysIdle');
+}
+
+function finishTurn(turn, issue = '', stopped = false) {
+  const focusInput = document.activeElement === stop;
+  followTranscript();
+  activeTurn = null;
+  turn.reply.item.classList.remove('pending');
+  if (issue) {
+    turn.reply.item.append(element('p', 'message-issue', issue));
+    retryMessage = turn.message;
+    const restored = !input.value;
+    if (restored) input.value = turn.message;
+    status.textContent = t(stopped ? 'generationStopped' : 'questionIncomplete', {
+      draft: t(restored ? 'questionRestored' : 'draftKept'),
+    });
+  } else {
+    status.textContent = t('answerComplete');
+  }
+  updateControls();
+  if (focusInput) input.focus({ preventScroll: true });
+}
+
+async function ask(message) {
+  if (requestedSchool && !schools.size) await directoryLoad;
+  if (activeTurn) return;
+  if (!message || messageEnd(message) < message.length) {
+    status.textContent = message ? t('questionTooLong', questionLimit) : t('questionEmpty');
     input.focus();
+    return;
+  }
+  const focus = document.activeElement;
+  const fromPrompt = welcome.contains(focus);
+  if (input.value.trim() === message) input.value = '';
+  retryMessage = '';
+  welcome.hidden = true;
+  addMessage('user', t('you'), message);
+  const reply = addMessage('assistant', t('assistant'), '');
+  const draft = parseDraft(message);
+  const local = studyReply(message);
+  if (draft || local) {
+    if (draft) previewDraft(draft, reply, chatSchool?.id ?? '', chatSchool ? schoolName(chatSchool) : '个人工作区');
+    else reply.content.data = local;
+    status.textContent = '';
+    updateControls();
+    followTranscript(true);
+    input.focus({ preventScroll: true });
+    return;
+  }
+  reply.item.classList.add('pending');
+  const turn = { message, reply, controller: new AbortController(), sources: null };
+  activeTurn = turn;
+  status.textContent = t('waiting');
+  updateControls();
+  if (fromPrompt) stop.focus();
+  else if (focus === send || focus === retry) input.focus({ preventScroll: true });
+  followTranscript(true);
+
+  let streaming = false;
+  try {
+    const request = { message, history, language };
+    if (chatSchool) request.school = chatSchool.id;
+    const response = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      body: JSON.stringify(request),
+      signal: turn.controller.signal,
+    });
+    if (activeTurn !== turn) return;
+    if (!response.ok) {
+      throw new ChatProblem(t(response.status >= 500 ? 'unavailable' : 'rejected'));
+    }
+    if (!response.body || !/^text\/event-stream(?:\s*;|$)/i.test(response.headers.get('content-type') || '')) {
+      throw new ChatProblem(t('unexpectedResponse'));
+    }
+    streaming = true;
+    await readEvents(response.body, (data) => applyEvent(turn, data));
+    if (activeTurn !== turn) return;
+    const answer = reply.content.data.trim();
+    if (!answer) throw new ChatProblem(t('emptyResponse'));
+    if (history.length === MAX_HISTORY) history.splice(0, 2);
+    history.push({ role: 'user', content: message }, { role: 'assistant', content: answer.slice(0, messageEnd(answer)) });
+    finishTurn(turn);
+  } catch (error) {
+    if (activeTurn !== turn) return;
+    const message = error instanceof ChatProblem ? error.message : t(streaming ? 'connectionLost' : 'networkError');
+    finishTurn(turn, message);
+  }
+}
+
+function stopAnswer() {
+  if (!activeTurn) return;
+  const turn = activeTurn;
+  turn.controller.abort();
+  finishTurn(turn, t('answerStopped'), true);
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  ask(input.value.trim());
+});
+chat.addEventListener('keydown', (event) => {
+  if (event.isComposing || event.keyCode === 229) return;
+  if (event.key === 'Escape' && activeTurn) {
+    event.preventDefault();
+    stopAnswer();
+  } else if (event.target === input && event.key === 'Enter' &&
+             !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+    event.preventDefault();
+    if (!activeTurn && !event.repeat) form.requestSubmit();
   }
 });
-input.focus();
+prompts.addEventListener('click', (event) => {
+  const prompt = event.target.closest('button');
+  if (prompt?.dataset.example) {
+    if (!input.value.trim()) input.value = prompt.dataset.example;
+    input.focus();
+    return;
+  }
+  if (prompt) ask(prompt.value);
+});
+stop.addEventListener('click', stopAnswer);
+retry.addEventListener('click', () => ask(retryMessage));
+
+function startConversation(clearDraft, announcement) {
+  const previous = activeTurn;
+  activeTurn = null;
+  if (previous) previous.controller.abort();
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+  history.length = 0;
+  retryMessage = '';
+  log.replaceChildren();
+  welcome.hidden = false;
+  timeline.scrollTop = 0;
+  if (clearDraft) input.value = '';
+  status.textContent = announcement;
+  updateControls();
+  input.focus();
+}
+
+byId('new-chat').addEventListener('click', () => startConversation(true, t('conversationStarted')));
+schoolSearch.addEventListener('input', () => filterSchools());
+regionPicker.addEventListener('change', () => filterSchools());
+schoolPicker.addEventListener('change', showSchoolPreview);
+applySchool.addEventListener('click', () => {
+  chatSchool = schools.get(schoolPicker.value) ?? null;
+  const url = new URL(location.href);
+  if (chatSchool) url.searchParams.set('school', chatSchool.id);
+  else url.searchParams.delete('school');
+  window.history.replaceState(null, '', url);
+  renderScope();
+  startConversation(false, t('scopeChanged'));
+  applySchool.hidden = true;
+});
+reloadDirectory.addEventListener('click', () => { directoryLoad = loadDirectory(); });
+localizePage();
+renderScope();
+updateControls();
+directoryLoad = loadDirectory();
+loadMode();
 </script>
 </body>
 </html>

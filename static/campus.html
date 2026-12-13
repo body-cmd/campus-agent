@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>校园广场</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/campus.css">
+  <script type="module" src="/static/campus.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+  <a class="brand" href="/"><span class="brand-mark">校</span><span data-en="Campus Assistant">高校校园助手</span></a>
+  <nav>
+    <a href="/" data-en="Chat">校园问答</a>
+    <a href="/campus" aria-current="page" data-en="Campus">校园广场</a>
+    <a href="/learn" data-en="Study room">学习中心</a>
+    <a href="/planner" data-en="Planner">学生工作台</a>
+  </nav>
+</div></header>
+<main class="workspace">
+  <div class="overview">
+    <div><h1 id="name" data-en="Campus">校园广场</h1><p id="region"></p></div>
+    <div class="switch">
+      <input type="search" id="search" placeholder="搜索学校或简称" aria-label="搜索学校">
+      <select id="school" aria-label="切换学校"></select>
+    </div>
+  </div>
+  <div class="sections">
+    <a href="#library" data-en="Library">图书馆</a><a href="#map" data-en="Map">微缩地图</a>
+    <a href="#calendar" data-en="Calendar">校日历</a><a href="#events" data-en="Events">校大事</a>
+    <a href="#journal" data-en="My journal">校日志</a><a href="#forum" data-en="Community">校友讨论</a>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="board" id="board" hidden>
+    <div class="stack">
+      <section class="planner-panel" id="library">
+        <h2 data-en="Library">图书馆</h2>
+        <div class="toolbar" id="resources"></div>
+        <form id="lookup"><input required maxlength="80" placeholder="检索图书馆网站，如借阅规则" aria-label="图书馆站内搜索"><button data-en="Search">站内检索</button></form>
+      </section>
+      <section class="planner-panel" id="map">
+        <h2 data-en="Campus map">微缩地图</h2>
+        <form id="locate"><input maxlength="60" aria-label="校区或地点" placeholder="校区、食堂或教学楼"><button data-en="Show map">加载地图</button></form>
+        <div class="toolbar" id="places"></div>
+        <iframe title="Google Maps" referrerpolicy="no-referrer" hidden></iframe>
+        <div id="maps" class="toolbar"></div>
+        <p class="section-note" data-en="Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.">加载时将学校和地点发送至 Google 地图，请核对校区。无法加载时可用上方地图链接。</p>
+      </section>
+      <section class="planner-panel" id="calendar">
+        <div class="panel-heading"><h2 data-en="Calendar">校日历</h2><a id="official"></a></div>
+        <div class="month"><button id="prev" class="secondary" aria-label="上月">‹</button>
+        <strong id="month"></strong><button class="secondary" id="today" data-en="Today">今天</button>
+        <button class="secondary" id="next" aria-label="下月">›</button></div>
+        <div id="days"></div>
+        <p id="selection" class="section-note"></p>
+        <div id="daily"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <div class="toolbar account"><span id="user"></span><a href="/planner#account-heading" id="login" data-en="Account">登录或注册</a><button id="refresh" class="secondary" data-en="Refresh">刷新</button></div>
+      <section class="planner-panel" id="events">
+        <div class="panel-heading"><h2 data-en="Campus events">校大事</h2><div id="news" class="toolbar"></div></div>
+        <div id="highlight" hidden></div>
+        <p class="section-note" data-en="Community events for the selected month. Verify dates with the university.">所选月份的同学投稿，正式安排请以学校公告为准。</p>
+        <div id="event-list"></div>
+        <button data-kind="event" data-en="Share an event">发布活动</button>
+      </section>
+      <section class="planner-panel" id="journal">
+        <h2 data-en="My journal">校日志</h2>
+        <p class="section-note" data-en="Only visible to your account. Pick a calendar date to write an entry.">仅本人账号可见。在校日历选一天，记下校园生活。</p>
+        <div id="journal-list"></div>
+        <button data-kind="journal" data-en="New entry">写日志</button>
+      </section>
+      <section class="planner-panel" id="forum">
+        <div class="panel-heading"><h2 data-en="Student & alumni forum">校友交流讨论</h2><button data-kind="topic" data-en="Post">发起讨论</button></div>
+        <p class="section-note" data-en="Latest 50 topics. Public posts show usernames. School and alumni affiliations are unverified.">最近 50 个话题。帖子公开显示用户名，发言者的在校或校友身份未经认证。</p>
+        <div id="topics"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span data-en="Regional order uses THE reputation data and editorial judgment.">地区内排序参考 THE 学术声誉，未覆盖部分采用编辑顺序。</span>
+  <a href="https://github.com/body-cmd/campus-agent/issues/1" target="_blank" rel="noopener" data-en="Suggest a school or feature ↗">补充学校或提建议 ↗</a></footer>
+</main>
+<dialog class="study">
+  <form id="editor">
+    <h2 id="heading"></h2><p id="privacy" class="section-note"></p>
+    <input id="entry-date" type="date" min="1000-01-01" max="9999-12-31" aria-label="日期">
+    <textarea required maxlength="800" rows="5" aria-label="内容"></textarea>
+    <p id="warning" role="status"></p>
+    <div class="toolbar"><button type="button" class="secondary" id="cancel" data-en="Cancel">取消</button><button id="submit" data-en="Confirm">确认</button></div>
+  </form>
+</dialog>
+</body></html>

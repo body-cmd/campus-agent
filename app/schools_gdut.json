@@ -1,0 +1,20 @@
+[
+  {
+    "id": "gdut",
+    "name": "广东工业大学",
+    "english_name": "Guangdong University of Technology",
+    "region": "中国内地",
+    "aliases": ["广工", "广东工大", "GDUT"],
+    "resources": [
+      {"topic": "homepage", "title": "广东工业大学官网", "url": "https://www.gdut.edu.cn/", "description": "查看学校概况、新闻和公开信息。"},
+      {"topic": "teaching", "title": "广工本科教务系统", "url": "https://jxfw.gdut.edu.cn/", "description": "选课、个人课表和成绩查询。请在学校统一身份认证页面登录。"},
+      {"topic": "calendar", "title": "广工教学日历", "url": "https://jwc.gdut.edu.cn/jxrl.htm", "description": "教务处按学年发布的教学日历。教学周以当期公告为准。"},
+      {"topic": "library", "title": "广工图书馆", "url": "https://library.gdut.edu.cn/", "description": "查找馆藏、电子资源和借阅服务。"},
+      {"topic": "library_hours", "title": "广工图书馆开放时间", "url": "https://library.gdut.edu.cn/bggk/kfsj.htm", "description": "查看各校区图书馆的开放时间。节假日开放安排以馆方公告为准。"},
+      {"topic": "card", "title": "广工校园卡服务", "url": "https://nic.gdut.edu.cn/xykgl.htm", "description": "查看校园卡申请、充值、挂失和解挂的官方指引。"},
+      {"topic": "student_affairs", "title": "广工教务处办事指南", "url": "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm", "description": "查看教务处发布的本科生事务办理指南。"},
+      {"topic": "portal", "title": "广工融合门户", "url": "https://ehall.gdut.edu.cn/", "description": "登录后查看可用的校内服务。"},
+      {"topic": "careers", "title": "广工学生就业指导中心", "url": "https://career.gdut.edu.cn/", "description": "查看宣讲会、招聘会、职位信息和就业手续指引。"}
+    ]
+  }
+]

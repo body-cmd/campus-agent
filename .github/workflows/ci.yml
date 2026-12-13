@@ -13,7 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
-      - name: Run tests (demo mode, no API key needed)
+      - name: Run tests (no API key needed)
         run: python -m pytest -q
+      - name: Run planner tests
+        run: node --test "tests/*.test.mjs"

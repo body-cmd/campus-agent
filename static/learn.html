@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习中心</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/learn.css">
+  <script type="module" src="/static/learn.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span data-en="Campus Assistant">高校校园助手</span></a>
+      <nav>
+        <a href="/" data-en="Chat">校园问答</a>
+        <a href="/campus" data-en="Campus">校园广场</a>
+        <a href="/learn" aria-current="page" data-en="Study room">学习中心</a>
+        <a href="/planner" data-en="Planner">学生工作台</a>
+      </nav>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="overview">
+      <div><h1 data-en="Study room">学习中心</h1>
+        <p data-en="Build flashcards and review mistakes. Unsaved notes disappear on refresh.">从笔记生成自测卡，重练错题。未保存的笔记刷新后清空。</p>
+      </div>
+      <a class="planner-link" href="#library" id="library-link" data-en="My notes ↓">我的笔记 ↓</a>
+    </div>
+    <div class="desk">
+      <section class="planner-panel notes">
+        <div class="panel-heading">
+          <h2><label for="notes" data-en="Your notes">课堂笔记</label></h2>
+          <button class="secondary" id="example" data-en="Try a sample">试用示例</button>
+        </div>
+        <p class="section-note" data-en="Paste text or import a UTF-8 TXT or Markdown file (200 KB max). Use one term: definition per line for flashcards.">粘贴文字或导入 UTF-8 编码的 TXT、Markdown 文件（上限 200 KB）。每行写一组“概念：定义”即可生成自测卡。</p>
+        <input id="note-name" maxlength="80" placeholder="笔记标题（可选）" aria-label="笔记标题">
+        <textarea id="notes" rows="6" placeholder="机会成本：作出选择时放弃的最佳替代方案的价值"></textarea>
+        <div class="toolbar">
+          <input type="file" id="file" accept=".md,.txt,.markdown" hidden>
+          <button id="import" class="secondary" data-en="Import file">导入文件</button>
+          <button id="clear" class="secondary" data-en="Clear">清空</button>
+          <button id="save-note" class="secondary" data-en="Save locally">保存到本机</button>
+          <button id="build" data-en="Extract key points">提取要点</button>
+        </div>
+        <p role="status" id="notice"></p>
+        <p role="status" id="save-status" class="section-note"></p>
+      </section>
+      <section class="planner-panel focus">
+        <h2 data-en="Focus timer">番茄专注</h2>
+        <div class="toolbar">
+          <button class="secondary" data-duration="25" aria-pressed="true" data-en="Focus 25 min">专注 25 分钟</button>
+          <button class="secondary" data-duration="5" aria-pressed="false" data-en="Break 5 min">休息 5 分钟</button>
+        </div>
+        <div id="clock" role="timer">25:00</div>
+        <div class="toolbar">
+          <button id="toggle" data-en="Start">开始</button>
+          <button class="secondary" id="reset" data-en="Reset">重置</button>
+        </div>
+        <p role="status" id="elapsed" class="section-note"></p>
+      </section>
+      <section class="planner-panel" id="points" hidden>
+        <div class="panel-heading">
+          <h2 data-en="Key excerpts">原文要点</h2>
+          <button id="download" class="secondary" data-en="Export notes">导出要点</button>
+        </div>
+        <ol id="outline"></ol>
+      </section>
+      <section class="planner-panel" id="quiz" hidden>
+        <div class="panel-heading">
+          <h2 data-en="Flashcards">自测卡</h2>
+          <span id="progress"></span>
+        </div>
+        <div class="flash" aria-live="polite">
+          <h3 id="question"></h3>
+          <p id="answer" hidden></p>
+        </div>
+        <div class="toolbar">
+          <button id="reveal" data-en="Show answer">查看答案</button>
+          <button id="miss" class="secondary" data-en="Review later" hidden>加入错题</button>
+          <button id="pass" data-en="Got it" hidden>已掌握</button>
+          <button id="review" data-en="Review mistakes" hidden>重练错题</button>
+          <button id="restart" class="secondary" data-en="Restart all" hidden>全部重练</button>
+        </div>
+      </section>
+      <section class="planner-panel" id="library">
+        <div class="panel-heading">
+          <h2 data-en="My notes">我的笔记</h2>
+          <span id="scope" class="section-note"></span>
+        </div>
+        <p class="section-note" data-en="Saved in this browser by school, shared across logins. Saved notes track quiz progress and finished focus sessions automatically. Save text changes manually.">笔记按学校保存在此浏览器，同一浏览器的不同账号可见。已保存的笔记会自动记录自测进度和完成的专注次数，修改正文后请手动保存。</p>
+        <input type="search" id="search-notes" placeholder="搜索标题或正文" aria-label="搜索笔记">
+        <ul id="shelf"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
