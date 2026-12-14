@@ -8,6 +8,12 @@ A campus assistant and directory for universities in China and abroad, built wit
 
 ### 校园广场预览
 
+**[直接体验校园广场](https://body-cmd.github.io/campus-agent/)** · [学习中心](https://body-cmd.github.io/campus-agent/learn.html)
+
+在校园广场选择学校后，点击「设为我的学校」，下次打开就能直接进入。试试查找图书馆开放时间、查看校历，再去学习中心用示例笔记生成自测卡。体验版的活动与讨论均为虚构示例，不连接真实账户或私人日志。
+
+The public preview runs without a backend. Use `python build_demo.py` and `python -m http.server 8080 --bind 127.0.0.1 --directory _site` to test it locally. Only the generated directory is published after tests pass on main.
+
 从 [手机截图](docs/campus-mobile.png) 或下方桌面截图里，试着找一下图书馆开放时间、下个月的校历，或者校友讨论入口。你最先看到了哪个按钮？哪一步最容易找不到？欢迎在 [学生和校友意见征集](https://github.com/body-cmd/campus-agent/issues/1) 留言，无需安装。评论公开可见，请勿填写个人信息。
 
 ![校园广场桌面预览，包含图书馆、地图、月历、活动、个人日志和讨论入口](docs/campus-desktop.png)

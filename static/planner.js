@@ -6,6 +6,7 @@ import { plannerStore } from './planner-store.js';
 import { mountAccount } from './planner-account.js';
 import { renderAgenda } from './agenda.js';
 import { restoreDraft } from './planner-draft.js';
+import { requestedSchool } from './school-choice.js';
 
 const t = (key, vars) => translate(plannerCopy, key, vars);
 document.getElementById('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
@@ -162,7 +163,7 @@ function renderWorkspace() {
     if (!['/', '/learn', '/campus'].includes(link.pathname)) return;
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
-    else url.searchParams.delete('school');
+    else url.searchParams.set('school', '');
     link.href = url.pathname + url.search + url.hash;
   });
   renderPanel('timetable', mountTimetable);
@@ -182,14 +183,14 @@ const account = mountAccount({
 schoolPicker.addEventListener('change', () => {
   const url = new URL(location.href);
   if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
-  else url.searchParams.delete('school');
+  else url.searchParams.set('school', '');
   history.replaceState(null, '', url);
   report('');
   if (!panels.hidden) renderWorkspace();
 });
 
 async function loadSchools() {
-  const requested = new URLSearchParams(location.search).get('school');
+  const requested = requestedSchool();
   try {
     const response = await fetch('/campus/schools');
     if (!response.ok) throw new Error('School directory unavailable');

@@ -84,6 +84,10 @@ body {
 .message.user { background:var(--blue) }
 .message.assistant { background:#ffffffc7 }
 .draft-open { margin-top:.8rem; padding-inline:1.1rem }
+.school-star { grid-column:1/-1; font-size:.84rem; border-radius:2rem }
+.demo-info { font-size:.88rem; color:#284571; background:#ffffffa3; padding:.85rem 1rem; margin-bottom:1.2rem; border-radius:16px }
+body[data-demo] .board .account,body[data-demo] [data-kind],body[data-demo] article button { display:none }
+button.school-star[aria-pressed=true] { background:#fff3d6; color:#764600; border-color:#f5dba1 }
 .draft-banner {
   grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:.5rem; color:#1453ae; font-size:.9rem; font-weight:600;

@@ -2,15 +2,17 @@ import { language } from './i18n.js';
 import { downloadFile } from './calendar.js';
 import { extractNotes, practice, timerText } from './learning.js';
 import { notebook } from './notebook.js';
+import { requestedSchool } from './school-choice.js';
 
 const el = id => document.getElementById(id);
 const zh = language.startsWith('zh');
 const text = (cn, en) => zh ? cn : en;
 const notes = el('notes');
-const school = new URLSearchParams(location.search).get('school');
-if (school) {
+const school = requestedSchool();
+if (school || new URLSearchParams(location.search).has('school')) {
   for (const a of document.querySelectorAll('.masthead a')) {
     const url = new URL(a.href);
+    if (url.origin !== location.origin) continue;
     url.searchParams.set('school', school);
     a.href = url.href;
   }
@@ -34,7 +36,7 @@ const search = el('search-notes');
 const book = () => notebook(localStorage, school);
 el('scope').textContent = school || text('个人工作区','Personal workspace');
 if (school) {
-  fetch('/campus/schools').then(response => response.json()).then(entries => {
+  fetch(document.body.hasAttribute('data-demo') ? './schools.json' : '/campus/schools').then(response => response.json()).then(entries => {
     const entry = entries.find(item => item.id === school);
     if (entry) el('scope').textContent = zh ? entry.name : entry.english_name;
   }).catch(() => {});

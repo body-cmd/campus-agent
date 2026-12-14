@@ -1,5 +1,6 @@
 import {language, schoolName, regionName} from './i18n.js';
 import {localDateISO} from './calendar.js';
+import {requestedSchool, schoolPreference} from './school-choice.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
@@ -9,8 +10,10 @@ const dialog = document.querySelector('dialog');
 const frame = document.querySelector('iframe');
 const area = document.querySelector('textarea');
 const url = new URL(location.href);
+const demo = document.body.hasAttribute('data-demo');
 let schools = [], school, entries = [], user, pending, version = 0;
 let selected = new Date();
+const refreshPreference = schoolPreference($('remember-school'), () => school?.id, language);
 const types = { event:t('校园活动','Event'), journal:t('个人日志','Journal'), topic:t('发起讨论','New topic'), reply:t('回复','Reply') };
 const encode = encodeURIComponent;
 if (!zh) {
@@ -169,6 +172,20 @@ async function refresh() {
   const request = ++version;
   user = null;
   entries = [];
+  if (demo) {
+    const day = localDateISO(selected).slice(0,7) + '-15';
+    const author = t('示例 · 非真实投稿', 'Example · fictional');
+    entries = [
+      {kind:'event', day, author, body:t('校园读书会 · 点击日历的 15 日查看活动', 'Reading group · select the 15th to see this event')},
+      {kind:'topic', id:1, day:'', author, created:Date.now()/1000,
+        body:t('第一次去图书馆，怎么查周末的开放时间？', 'How can I check weekend library hours?')},
+      {kind:'reply', parent:1, day:'', author, created:Date.now()/1000,
+        body:t('在图书馆卡片点开放时间，留意分馆和假期公告。', 'Use the Hours link on the library card. Check branch and holiday notices.')},
+    ];
+    render();
+    $('journal-list').textContent = t('体验版不接入个人日志。','Private journals are unavailable in this preview.');
+    return;
+  }
   render();
   $('status').textContent = t('加载中…','Loading…');
   try {
@@ -243,11 +260,13 @@ document.addEventListener('visibilitychange', () => {
 });
 function pick(item) {
   school = item;
+  refreshPreference();
   $('name').textContent = schoolName(item);
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
   $('region').textContent = regionName(item.region) + ' · ' + (zh ? item.english_name : item.name);
   for (const anchor of document.querySelectorAll('.masthead a,#login')) {
     const destination = new URL(anchor.href);
+    if (destination.origin !== location.origin) continue;
     destination.searchParams.set('school',item.id);
     anchor.href = destination;
   }
@@ -280,9 +299,9 @@ $('school').onchange = () => {
   if (item) pick(item);
 };
 try {
-  const res = await fetch('/campus/schools');
+  const res = await fetch(demo ? './schools.json' : '/campus/schools');
   schools = await res.json();
-  const requested = url.searchParams.get('school');
+  const requested = requestedSchool();
   school = schools.find(s => s.id === requested) || schools[0];
   filter();
   $('board').hidden = false;

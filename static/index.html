@@ -294,6 +294,7 @@
           <select id="school-picker" size="5"></select>
         </div>
         <div class="directory-footer">
+          <button class="quiet-button school-star" id="remember-school" type="button" hidden></button>
           <button class="quiet-button" id="apply-school" type="button" aria-describedby="scope-help" data-copy="applyScope" hidden>设为问答范围</button>
           <p id="scope-help" data-copy="scopeHelp">切换问答范围会开启新对话，保留草稿。</p>
         </div>
@@ -317,6 +318,7 @@
 </main>
 <script type="module">
 import { chatCopy } from '/static/chat-copy.js';
+import { requestedSchool as getSchool, schoolPreference } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
 import { parseDraft, previewDraft } from '/static/planner-draft.js';
 import { installLanguagePicker, language, regionName, schoolName, translate } from '/static/i18n.js';
@@ -355,7 +357,8 @@ const EXAMPLES = [
   { id: 'harvard', key: 'exampleHarvard' },
 ];
 const history = [];
-const requestedSchool = new URLSearchParams(location.search).get('school');
+const requestedSchool = getSchool();
+const refreshPreference = schoolPreference(byId('remember-school'), () => schoolPicker.value, language);
 let directoryLoad;
 let schools = new Map();
 let directoryUrls = null;
@@ -470,6 +473,7 @@ function renderScope() {
 }
 
 function showSchoolPreview() {
+  refreshPreference();
   const preview = schools.get(schoolPicker.value) ?? null;
   const seen = new Set();
   resources.replaceChildren();
@@ -486,7 +490,7 @@ function showSchoolPreview() {
   byId('resources').hidden = !resources.firstElementChild;
   applySchool.hidden = preview === chatSchool;
   const workspaceSchool = preview ?? chatSchool;
-  byId('open-planner').href = workspaceSchool ? `/planner?school=${encodeURIComponent(workspaceSchool.id)}` : '/planner';
+  byId('open-planner').href = '/planner?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
   byId('open-learn').href = '/learn' + byId('open-planner').search;
   byId('open-campus').href = '/campus' + byId('open-planner').search;
   for (const link of document.querySelectorAll('.shortcuts a')) {
@@ -856,7 +860,7 @@ applySchool.addEventListener('click', () => {
   chatSchool = schools.get(schoolPicker.value) ?? null;
   const url = new URL(location.href);
   if (chatSchool) url.searchParams.set('school', chatSchool.id);
-  else url.searchParams.delete('school');
+  else url.searchParams.set('school', '');
   window.history.replaceState(null, '', url);
   renderScope();
   startConversation(false, t('scopeChanged'));
