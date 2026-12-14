@@ -18,14 +18,18 @@
     <a href="/life" data-en="Life">生活工具</a>
     <a href="/learn" data-en="Study room">学习中心</a>
     <a href="/planner" data-en="Planner">学生工作台</a>
+    <button id="language" type="button" class="secondary">English</button>
   </nav>
 </div></header>
 <main class="workspace">
   <div class="overview">
-    <div><h1 id="name" data-en="Campus">校园广场</h1><p id="region"></p></div>
+    <div><h1 id="name" data-en="Campus">校园广场</h1><p id="region"></p><p id="campus-clock"></p></div>
     <div class="switch">
-      <input type="search" id="search" placeholder="搜索学校或简称" aria-label="搜索学校">
+      <select id="continent" aria-label="地区"><option value="" data-en="All regions">全部地区</option></select>
+      <select id="area" aria-label="省市或国家"></select>
+      <input type="search" id="search" placeholder="校名、简称或所在地" aria-label="搜索学校">
       <select id="school" aria-label="切换学校"></select>
+      <small id="matches" role="status"></small>
     </div>
   </div>
   <div class="sections">

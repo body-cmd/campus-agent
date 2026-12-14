@@ -1,0 +1,533 @@
+[
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "english_name": "South China University of Technology",
+    "region": "中国内地",
+    "aliases": ["华工","华南理工","SCUT"],
+    "resources": [
+      {"topic":"homepage","title":"华南理工大学官网","url":"https://www.scut.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"华南理工大学图书馆","url":"https://www.lib.scut.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "szu",
+    "name": "深圳大学",
+    "english_name": "Shenzhen University",
+    "region": "中国内地",
+    "aliases": ["深大","SZU"],
+    "resources": [
+      {"topic":"homepage","title":"深圳大学官网","url":"https://www.szu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"深圳大学图书馆","url":"https://www.lib.szu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"深圳大学图书馆开放时间","url":"https://www.lib.szu.edu.cn/services/hours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "sustech",
+    "name": "南方科技大学",
+    "english_name": "Southern University of Science and Technology",
+    "region": "中国内地",
+    "aliases": ["南科大","SUSTech"],
+    "resources": [
+      {"topic":"homepage","title":"南方科技大学官网","url":"https://www.sustech.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"南方科技大学图书馆","url":"https://lib.sustech.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"南方科技大学图书馆开放时间","url":"https://lib.sustech.edu.cn/_s3/kgsj_77/list.psp","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "jnu",
+    "name": "暨南大学",
+    "english_name": "Jinan University",
+    "region": "中国内地",
+    "aliases": ["暨大","JNU"],
+    "resources": [
+      {"topic":"homepage","title":"暨南大学官网","url":"https://www.jnu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"暨南大学图书馆","url":"https://lib.jnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "scnu",
+    "name": "华南师范大学",
+    "english_name": "South China Normal University",
+    "region": "中国内地",
+    "aliases": ["华南师大","SCNU"],
+    "resources": [
+      {"topic":"homepage","title":"华南师范大学官网","url":"https://www.scnu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"华南师范大学图书馆","url":"https://lib.scnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "scau",
+    "name": "华南农业大学",
+    "english_name": "South China Agricultural University",
+    "region": "中国内地",
+    "aliases": ["SCAU"],
+    "resources": [
+      {"topic":"homepage","title":"华南农业大学官网","url":"https://www.scau.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"华南农业大学图书馆","url":"https://lib.scau.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "gdufs",
+    "name": "广东外语外贸大学",
+    "english_name": "Guangdong University of Foreign Studies",
+    "region": "中国内地",
+    "aliases": ["广外","GDUFS"],
+    "resources": [
+      {"topic":"homepage","title":"广东外语外贸大学官网","url":"https://www.gdufs.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"广东外语外贸大学图书馆","url":"https://lib.gdufs.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "gzhu",
+    "name": "广州大学",
+    "english_name": "Guangzhou University",
+    "region": "中国内地",
+    "aliases": ["GZHU"],
+    "resources": [
+      {"topic":"homepage","title":"广州大学官网","url":"https://www.gzhu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"广州大学图书馆","url":"https://lib.gzhu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "bnu",
+    "name": "北京师范大学",
+    "english_name": "Beijing Normal University",
+    "region": "中国内地",
+    "aliases": ["北师大","BNU"],
+    "resources": [
+      {"topic":"homepage","title":"北京师范大学官网","url":"https://www.bnu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"北京师范大学图书馆","url":"https://www.lib.bnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "buaa",
+    "name": "北京航空航天大学",
+    "english_name": "Beihang University",
+    "region": "中国内地",
+    "aliases": ["北航","BUAA","Beihang"],
+    "resources": [
+      {"topic":"homepage","title":"北京航空航天大学官网","url":"https://www.buaa.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"北京航空航天大学图书馆","url":"https://lib.buaa.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "bit-cn",
+    "name": "北京理工大学",
+    "english_name": "Beijing Institute of Technology",
+    "region": "中国内地",
+    "aliases": ["北理工","BIT Beijing"],
+    "resources": [
+      {"topic":"homepage","title":"北京理工大学官网","url":"https://www.bit.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"北京理工大学图书馆","url":"https://lib.bit.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "cau",
+    "name": "中国农业大学",
+    "english_name": "China Agricultural University",
+    "region": "中国内地",
+    "aliases": ["中农大","CAU"],
+    "resources": [
+      {"topic":"homepage","title":"中国农业大学官网","url":"https://www.cau.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"中国农业大学图书馆","url":"https://lib.cau.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "english_name": "Tongji University",
+    "region": "中国内地",
+    "aliases": ["同济","Tongji"],
+    "resources": [
+      {"topic":"homepage","title":"同济大学官网","url":"https://www.tongji.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"同济大学图书馆","url":"https://www.lib.tongji.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "ecnu",
+    "name": "华东师范大学",
+    "english_name": "East China Normal University",
+    "region": "中国内地",
+    "aliases": ["华东师大","华师大","ECNU"],
+    "resources": [
+      {"topic":"homepage","title":"华东师范大学官网","url":"https://www.ecnu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"华东师范大学图书馆","url":"https://lib.ecnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "nankai",
+    "name": "南开大学",
+    "english_name": "Nankai University",
+    "region": "中国内地",
+    "aliases": ["南开","Nankai","NKU"],
+    "resources": [
+      {"topic":"homepage","title":"南开大学官网","url":"https://www.nankai.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"南开大学图书馆","url":"https://lib.nankai.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "tju",
+    "name": "天津大学",
+    "english_name": "Tianjin University",
+    "region": "中国内地",
+    "aliases": ["TJU"],
+    "resources": [
+      {"topic":"homepage","title":"天津大学官网","url":"https://www.tju.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"天津大学图书馆","url":"https://home.lib.tju.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "xmu",
+    "name": "厦门大学",
+    "english_name": "Xiamen University",
+    "region": "中国内地",
+    "aliases": ["厦大","XMU"],
+    "resources": [
+      {"topic":"homepage","title":"厦门大学官网","url":"https://www.xmu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"厦门大学图书馆","url":"https://library.xmu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"厦门大学图书馆开放时间","url":"https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "english_name": "Shandong University",
+    "region": "中国内地",
+    "aliases": ["SDU"],
+    "resources": [
+      {"topic":"homepage","title":"山东大学官网","url":"https://www.sdu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"山东大学图书馆","url":"https://library.sdu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"山东大学图书馆开放时间","url":"https://library.sdu.edu.cn/page/open_time.html","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "jlu",
+    "name": "吉林大学",
+    "english_name": "Jilin University",
+    "region": "中国内地",
+    "aliases": ["吉大","JLU"],
+    "resources": [
+      {"topic":"homepage","title":"吉林大学官网","url":"https://www.jlu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"吉林大学图书馆","url":"https://lib.jlu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "english_name": "Dalian University of Technology",
+    "region": "中国内地",
+    "aliases": ["大工","大连理工","DLUT"],
+    "resources": [
+      {"topic":"homepage","title":"大连理工大学官网","url":"https://www.dlut.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"大连理工大学图书馆","url":"https://lib.dlut.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "english_name": "Chongqing University",
+    "region": "中国内地",
+    "aliases": ["CQU"],
+    "resources": [
+      {"topic":"homepage","title":"重庆大学官网","url":"https://www.cqu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"重庆大学图书馆","url":"https://www.cqu.edu.cn/info/2961/1321.htm","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "english_name": "University of Electronic Science and Technology of China",
+    "region": "中国内地",
+    "aliases": ["成电","UESTC"],
+    "resources": [
+      {"topic":"homepage","title":"电子科技大学官网","url":"https://www.uestc.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"电子科技大学图书馆","url":"https://www.lib.uestc.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "english_name": "Northwestern Polytechnical University",
+    "region": "中国内地",
+    "aliases": ["西工大","NWPU"],
+    "resources": [
+      {"topic":"homepage","title":"西北工业大学官网","url":"https://www.nwpu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"西北工业大学图书馆","url":"https://tushuguan.nwpu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "lzu",
+    "name": "兰州大学",
+    "english_name": "Lanzhou University",
+    "region": "中国内地",
+    "aliases": ["兰大","LZU"],
+    "resources": [
+      {"topic":"homepage","title":"兰州大学官网","url":"https://www.lzu.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"兰州大学图书馆","url":"https://lib.lzu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "ubc",
+    "name": "英属哥伦比亚大学",
+    "english_name": "University of British Columbia",
+    "region": "北美洲",
+    "aliases": ["不列颠哥伦比亚大学","UBC"],
+    "resources": [
+      {"topic":"homepage","title":"英属哥伦比亚大学官网","url":"https://www.ubc.ca/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"英属哥伦比亚大学图书馆","url":"https://www.library.ubc.ca/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"英属哥伦比亚大学图书馆开放时间","url":"https://libcal.library.ubc.ca/hours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "mcgill",
+    "name": "麦吉尔大学",
+    "english_name": "McGill University",
+    "region": "北美洲",
+    "aliases": ["McGill","麦吉尔"],
+    "resources": [
+      {"topic":"homepage","title":"麦吉尔大学官网","url":"https://www.mcgill.ca/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"麦吉尔大学图书馆","url":"https://www.mcgill.ca/libraries/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"麦吉尔大学图书馆开放时间","url":"https://www.mcgill.ca/libraries/using-libraries/hours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "uwaterloo",
+    "name": "滑铁卢大学",
+    "english_name": "University of Waterloo",
+    "region": "北美洲",
+    "aliases": ["Waterloo","滑铁卢"],
+    "resources": [
+      {"topic":"homepage","title":"滑铁卢大学官网","url":"https://uwaterloo.ca/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"滑铁卢大学图书馆","url":"https://lib.uwaterloo.ca/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"滑铁卢大学图书馆开放时间","url":"https://libcal.uwaterloo.ca/hours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "uchicago",
+    "name": "芝加哥大学",
+    "english_name": "University of Chicago",
+    "region": "北美洲",
+    "aliases": ["芝大","UChicago"],
+    "resources": [
+      {"topic":"homepage","title":"芝加哥大学官网","url":"https://www.uchicago.edu/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"芝加哥大学图书馆","url":"https://www.lib.uchicago.edu/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"芝加哥大学图书馆开放时间","url":"https://www.lib.uchicago.edu/libraries/libraries-hours/","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "umich",
+    "name": "密歇根大学安娜堡分校",
+    "english_name": "University of Michigan",
+    "region": "北美洲",
+    "aliases": ["密歇根大学","UMich"],
+    "resources": [
+      {"topic":"homepage","title":"密歇根大学安娜堡分校官网","url":"https://umich.edu/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"密歇根大学安娜堡分校图书馆","url":"https://www.lib.umich.edu/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"密歇根大学安娜堡分校图书馆开放时间","url":"https://www.lib.umich.edu/locations-and-hours/hours-view/","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "nyu",
+    "name": "纽约大学",
+    "english_name": "New York University",
+    "region": "北美洲",
+    "aliases": ["纽大","NYU"],
+    "resources": [
+      {"topic":"homepage","title":"纽约大学官网","url":"https://www.nyu.edu/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"纽约大学图书馆","url":"https://library.nyu.edu/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"纽约大学图书馆开放时间","url":"https://library.nyu.edu/locations/","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "unam",
+    "name": "墨西哥国立自治大学",
+    "english_name": "National Autonomous University of Mexico",
+    "region": "北美洲",
+    "aliases": ["Universidad Nacional Autónoma de México","UNAM"],
+    "resources": [
+      {"topic":"homepage","title":"墨西哥国立自治大学官网","url":"https://www.unam.mx/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"墨西哥国立自治大学图书馆","url":"https://www.unam.mx/comunidad/estudiantes/servicios-bibliotecarios/bibliotecas","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "edinburgh",
+    "name": "爱丁堡大学",
+    "english_name": "University of Edinburgh",
+    "region": "欧洲",
+    "aliases": ["爱大","Edinburgh"],
+    "resources": [
+      {"topic":"homepage","title":"爱丁堡大学官网","url":"https://www.ed.ac.uk/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"爱丁堡大学图书馆","url":"https://library.ed.ac.uk/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"爱丁堡大学图书馆开放时间","url":"https://library.ed.ac.uk/using-library/lib-locate","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "kcl",
+    "name": "伦敦国王学院",
+    "english_name": "King's College London",
+    "region": "欧洲",
+    "aliases": ["KCL","King’s College London"],
+    "resources": [
+      {"topic":"homepage","title":"伦敦国王学院官网","url":"https://www.kcl.ac.uk/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"伦敦国王学院图书馆","url":"https://www.kcl.ac.uk/library/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"伦敦国王学院图书馆开放时间","url":"https://libanswers.kcl.ac.uk/faq/247134","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "lse",
+    "name": "伦敦政治经济学院",
+    "english_name": "London School of Economics and Political Science",
+    "region": "欧洲",
+    "aliases": ["LSE","伦敦政经"],
+    "resources": [
+      {"topic":"homepage","title":"伦敦政治经济学院官网","url":"https://www.lse.ac.uk/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"伦敦政治经济学院图书馆","url":"https://www.lse.ac.uk/library/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "epfl",
+    "name": "洛桑联邦理工学院",
+    "english_name": "Swiss Federal Institute of Technology Lausanne",
+    "region": "欧洲",
+    "aliases": ["EPFL","École polytechnique fédérale de Lausanne"],
+    "resources": [
+      {"topic":"homepage","title":"洛桑联邦理工学院官网","url":"https://www.epfl.ch/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"洛桑联邦理工学院图书馆","url":"https://www.epfl.ch/campus/library/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "tudelft",
+    "name": "代尔夫特理工大学",
+    "english_name": "Delft University of Technology",
+    "region": "欧洲",
+    "aliases": ["TU Delft","Technische Universiteit Delft"],
+    "resources": [
+      {"topic":"homepage","title":"代尔夫特理工大学官网","url":"https://www.tudelft.nl/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"代尔夫特理工大学图书馆","url":"https://www.tudelft.nl/en/library/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "kyoto-u",
+    "name": "京都大学",
+    "english_name": "Kyoto University",
+    "region": "亚洲",
+    "aliases": ["Kyodai","京都大學"],
+    "resources": [
+      {"topic":"homepage","title":"京都大学官网","url":"https://www.kyoto-u.ac.jp/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"京都大学图书馆","url":"https://www.kulib.kyoto-u.ac.jp/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "waseda",
+    "name": "早稻田大学",
+    "english_name": "Waseda University",
+    "region": "亚洲",
+    "aliases": ["早稲田大学","Waseda"],
+    "resources": [
+      {"topic":"homepage","title":"早稻田大学官网","url":"https://www.waseda.jp/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"早稻田大学图书馆","url":"https://www.waseda.jp/library/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "keio",
+    "name": "庆应义塾大学",
+    "english_name": "Keio University",
+    "region": "亚洲",
+    "aliases": ["慶應義塾大学","庆应大学","Keio"],
+    "resources": [
+      {"topic":"homepage","title":"庆应义塾大学官网","url":"https://www.keio.ac.jp/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"庆应义塾大学图书馆","url":"https://www.lib.keio.ac.jp/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "kaist",
+    "name": "韩国科学技术院",
+    "english_name": "Korea Advanced Institute of Science and Technology",
+    "region": "亚洲",
+    "aliases": ["KAIST","한국과학기술원"],
+    "resources": [
+      {"topic":"homepage","title":"韩国科学技术院官网","url":"https://www.kaist.ac.kr/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"韩国科学技术院图书馆","url":"https://library.kaist.ac.kr/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "yonsei",
+    "name": "延世大学",
+    "english_name": "Yonsei University",
+    "region": "亚洲",
+    "aliases": ["연세대학교","Yonsei"],
+    "resources": [
+      {"topic":"homepage","title":"延世大学官网","url":"https://www.yonsei.ac.kr/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"延世大学图书馆","url":"https://library.yonsei.ac.kr/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"延世大学图书馆开放时间","url":"https://library.yonsei.ac.kr/local/html/openHours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "um-my",
+    "name": "马来亚大学",
+    "english_name": "Universiti Malaya",
+    "region": "亚洲",
+    "aliases": ["University of Malaya","马大"],
+    "resources": [
+      {"topic":"homepage","title":"马来亚大学官网","url":"https://www.um.edu.my/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"马来亚大学图书馆","url":"https://umlib.um.edu.my/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "usyd",
+    "name": "悉尼大学",
+    "english_name": "University of Sydney",
+    "region": "大洋洲",
+    "aliases": ["悉大","USYD"],
+    "resources": [
+      {"topic":"homepage","title":"悉尼大学官网","url":"https://www.sydney.edu.au/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"悉尼大学图书馆","url":"https://www.library.sydney.edu.au/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "unsw",
+    "name": "新南威尔士大学",
+    "english_name": "University of New South Wales",
+    "region": "大洋洲",
+    "aliases": ["新南","UNSW Sydney","UNSW"],
+    "resources": [
+      {"topic":"homepage","title":"新南威尔士大学官网","url":"https://www.unsw.edu.au/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"新南威尔士大学图书馆","url":"https://www.library.unsw.edu.au/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"新南威尔士大学图书馆开放时间","url":"https://www.library.unsw.edu.au/about-unsw-library/opening-hours","description":"查看分馆开放安排，注意节假日调整。"}
+    ]
+  },
+  {
+    "id": "uoa-nz",
+    "name": "奥克兰大学",
+    "english_name": "University of Auckland",
+    "region": "大洋洲",
+    "aliases": ["Waipapa Taumata Rau","UoA NZ"],
+    "resources": [
+      {"topic":"homepage","title":"奥克兰大学官网","url":"https://www.auckland.ac.nz/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"奥克兰大学图书馆","url":"https://www.library.auckland.ac.nz/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "uonbi",
+    "name": "内罗毕大学",
+    "english_name": "University of Nairobi",
+    "region": "非洲",
+    "aliases": ["UoN Kenya","UoNbi"],
+    "resources": [
+      {"topic":"homepage","title":"内罗毕大学官网","url":"https://www.uonbi.ac.ke/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"内罗毕大学图书馆","url":"https://uonlibrary.uonbi.ac.ke/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  },
+  {
+    "id": "uchile",
+    "name": "智利大学",
+    "english_name": "University of Chile",
+    "region": "南美洲",
+    "aliases": ["Universidad de Chile","UChile"],
+    "resources": [
+      {"topic":"homepage","title":"智利大学官网","url":"https://uchile.cl/","description":"学校主页、公告及校园服务。"},
+      {"topic":"library","title":"智利大学图书馆","url":"https://uchile.cl/bibliotecas/","description":"查询图书馆信息及馆藏服务。"}
+    ]
+  }
+]

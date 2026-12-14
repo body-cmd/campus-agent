@@ -85,6 +85,37 @@ def test_every_listed_school_has_distinct_secure_home_and_library_links():
             assert parts.scheme == "https" and parts.hostname and parts.username is None
 
 
+def test_domestic_and_overseas_coverage():
+    directory = school_directory()
+    assert len(directory) >= 100
+    mainland = [school for school in directory if school["region"] == "中国内地"]
+    assert len({s["area"]["name"] for s in mainland}) >= 17
+    for school in directory:
+        assert school["area"]["zone"]
+        for name in (school["name"], school["english_name"]):
+            found = resolve_school_mentions(name + "图书馆")
+            assert [s.id for s in found.named] == [school["id"]]
+            assert not found.ambiguous
+
+
+@pytest.mark.parametrize(("message","domain"), [
+    ("深大图书馆开放时间", "www.lib.szu.edu.cn"),
+    ("厦大图书馆几点开门", "library.xmu.edu.cn"),
+    ("华南理工大学图书馆", "www.lib.scut.edu.cn"),
+    ("早稲田大学の図書館", "www.waseda.jp"),
+    ("연세대학교 도서관", "library.yonsei.ac.kr"),
+    ("Biblioteca Universidad de Chile", "uchile.cl"),
+    ("TU Delft bibliotheek", "www.tudelft.nl"),
+    ("McGill library hours", "www.mcgill.ca"),
+    ("UNSW library hours", "www.library.unsw.edu.au"),
+    ("Perpustakaan Universiti Malaya", "umlib.um.edu.my"),
+])
+def test_new_school_lookups(message, domain):
+    [result] = json.loads(campus_lookup(message, "gdut"))
+    assert urlsplit(result["url"]).hostname == domain
+    assert "图书馆" in result["title"]
+
+
 @pytest.mark.parametrize(("expression", "answer"), [("  -5 + 3  ", "-2"), ("+(2×9)÷3", "6.0")])
 def test_calculator_accepts_common_arithmetic_notation(expression, answer):
     assert calculator(expression) == answer

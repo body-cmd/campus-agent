@@ -4,7 +4,11 @@ body { color:#19314d; background:radial-gradient(ellipse at 90% 0%,#fbe8eb,trans
 .overview p,.section-note,footer { font-size:.84rem; color:#4b6079 }
 .overview p { margin-top:.2rem }
 .switch, #lookup, #locate { display:flex; gap:.5rem; max-width:100% }
-.switch { width:min(27rem,100%) }
+.switch { width:min(31rem,100%); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.switch small { grid-column:1/-1; color:var(--muted) }
+.overview > div:first-child { flex:1 1 18rem; min-width:0; overflow-wrap:anywhere }
+#campus-clock { color:#255986; font-variant-numeric:tabular-nums }
+@media(max-width:50rem) { #language { font-size:.8rem; padding:.45rem } }
 .switch select { flex:1.35 }
 .switch input { flex:1 }
 input:not([type=checkbox]),select,textarea { border-radius:14px; background:#ffffffb8; border:1px solid #748cad4a; padding:.62rem .8rem }

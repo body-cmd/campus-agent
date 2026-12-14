@@ -323,7 +323,7 @@ import { lifeReply } from '/static/life-tools.js';
 import { requestedSchool as getSchool, schoolPreference } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
 import { parseDraft, previewDraft } from '/static/planner-draft.js';
-import { installLanguagePicker, language, regionName, schoolName, translate } from '/static/i18n.js';
+import { installLanguagePicker, language, regionName, schoolName, translate, normalizeSchoolQuery, schoolKeywords } from '/static/i18n.js';
 
 const t = (key, vars) => translate(chatCopy, key, vars);
 const byId = (id) => document.getElementById(id);
@@ -462,10 +462,6 @@ function renderPrompts() {
   }
 }
 
-function normalizeSearch(text) {
-  return text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
-}
-
 function schoolContext(school) {
   return `${schoolName(school)} · ${regionName(school.region)}`;
 }
@@ -503,7 +499,7 @@ function showSchoolPreview() {
 }
 
 function filterSchools(selected = schoolPicker.value) {
-  const query = normalizeSearch(schoolSearch.value);
+  const query = normalizeSchoolQuery(schoolSearch.value);
   const region = regionPicker.value;
   const groups = new Map();
   const options = document.createDocumentFragment();
@@ -544,7 +540,7 @@ async function loadDirectory() {
     const regions = new Set();
     const officialUrls = new Set();
     for (const school of entries) {
-      school.searchText = normalizeSearch([school.name, school.english_name, ...school.aliases].join(' '));
+      school.searchText = schoolKeywords(school);
       directory.set(school.id, school);
       regions.add(school.region);
       for (const resource of school.resources) {

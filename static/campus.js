@@ -1,4 +1,4 @@
-import {language, schoolName, regionName} from './i18n.js';
+import {language, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
 
@@ -11,6 +11,17 @@ const frame = document.querySelector('iframe');
 const area = document.querySelector('textarea');
 const url = new URL(location.href);
 const demo = document.body.hasAttribute('data-demo');
+$('language').textContent = t('English','简体中文');
+$('language').onclick = () => {
+  const next = new URL(location.href);
+  const code = t('en','zh-CN');
+  try {
+    localStorage.setItem('campus-agent:language',code);
+    next.searchParams.delete('lang');
+  } catch { next.searchParams.set('lang',code); }
+  if (next.href === location.href) location.reload();
+  else location.assign(next.href);
+};
 let schools = [], school, entries = [], user, pending, version = 0;
 let selected = new Date();
 const refreshPreference = schoolPreference($('remember-school'), () => school?.id, language);
@@ -99,6 +110,8 @@ if (!zh) {
     field.placeholder = field.ariaLabel = label;
   }
   $('school').ariaLabel = 'School';
+  $('continent').ariaLabel = 'Region';
+  $('area').ariaLabel = 'Province or country';
   $('next').ariaLabel = 'Next month';
   $('prev').ariaLabel = 'Previous month';
   area.ariaLabel = 'Content';
@@ -150,10 +163,20 @@ $('lookup').onsubmit = e => {
 };
 function services() {
   const {library,library_hours,homepage,calendar} = school.services;
+  const localTerms = {
+    Japan:['開館時間','学年暦','ニュース'], 'South Korea':['도서관 이용시간','학사 일정','뉴스'],
+    Germany:['Öffnungszeiten','Semestertermine','Nachrichten'], France:['horaires','calendrier universitaire','actualités'],
+    Brazil:['horário de funcionamento','calendário acadêmico','notícias'],
+    Taiwan:['開館時間','行事曆','校園新聞'],
+  };
+  const country = school.area?.en;
+  const [hours,terms,newsQuery] = school.region === '中国内地' ? ['开放时间','校历','校园新闻'] :
+    ['Chile','Mexico','Argentina'].includes(country) ? ['horarios','calendario académico','noticias'] :
+    localTerms[country] ?? ['opening hours','academic calendar','campus news'];
   $('resources').replaceChildren(link(t('图书馆官网','Library'),library),
-    link(t('开放时间','Hours') + (library_hours ? '' : t('检索',' search')),library_hours || siteSearch(library,t('开放时间','opening hours'))));
+    link(t('开放时间','Hours') + (library_hours ? '' : t('检索',' search')),library_hours || siteSearch(library,hours)));
   link(calendar ? t('官方校历','Official calendar') : t('官网查校历','Find calendar'),
-    calendar || siteSearch(homepage,t('校历','academic calendar')), $('official'));
+    calendar || siteSearch(homepage,terms), $('official'));
   const news = {tsinghua:'https://www.tsinghua.edu.cn/news.htm',pku:'https://news.pku.edu.cn/',
     fudan:'https://news.fudan.edu.cn/'}[school.id];
   const highlight = {
@@ -166,7 +189,7 @@ function services() {
   if (highlight) $('highlight').append(node('small', t('校方报道精选','From university news')),
     link(t(highlight[0],highlight[1]),highlight[2]));
   $('news').replaceChildren(link(t('学校官网','University'), homepage),
-    link(news ? t('新闻中心','News') : t('检索新闻','Find news'), news || siteSearch(homepage,t('校园新闻','campus news'))));
+    link(news ? t('新闻中心','News') : t('检索新闻','Find news'), news || siteSearch(homepage,newsQuery)));
   updateMaps();
 }
 
@@ -343,13 +366,22 @@ document.addEventListener('visibilitychange', () => {
     render();
   } else refresh();
 });
+function campusTime() {
+  const zone = school?.area?.zone;
+  if (!zone) return;
+  const clock = new Intl.DateTimeFormat(language, {timeZone:zone,weekday:'short',month:'short',day:'numeric',
+    hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+  $('campus-clock').textContent = t('学校当地时间 · ','Campus time · ') + clock.format(new Date());
+}
+setInterval(campusTime,30000);
 function pick(item) {
   hiddenQueue = false;
   school = item;
   refreshPreference();
   $('name').textContent = schoolName(item);
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
-  $('region').textContent = regionName(item.region) + ' · ' + (zh ? item.english_name : item.name);
+  $('region').textContent = [...new Set([regionName(item.region),areaName(item),zh ? item.english_name : item.name])].join(' · ');
+  campusTime();
   for (const anchor of document.querySelectorAll('.masthead a,#login')) {
     const destination = new URL(anchor.href);
     if (destination.origin !== location.origin) continue;
@@ -363,9 +395,19 @@ function pick(item) {
   services();
   refresh();
 }
+function updateAreas() {
+  const region = $('continent').value;
+  const visible = schools.filter(s => !region || s.region === region);
+  const areas = [...new Set(visible.map(areaName))].sort((a,b)=>a.localeCompare(b,language));
+  $('area').replaceChildren(new Option(region==='中国内地' ? t('全部省市','All provinces') :
+    t('全部所在地','All locations'),''), ...areas.map(area=>new Option(area,area)));
+}
 function filter() {
-  const query = $('search').value.trim().toLowerCase();
-  const matches = schools.filter(s => [s.name,s.english_name,...s.aliases].some(name => name.toLowerCase().includes(query)));
+  const query = normalizeSchoolQuery($('search').value);
+  const region = $('continent').value, area = $('area').value;
+  const matches = schools.filter(s => (!region || region === s.region) && (!area || area === areaName(s)) &&
+    s.searchText.includes(query));
+  $('matches').textContent = matches.length + ' / ' + schools.length + t(' 所高校 · 选校后切换',' schools · Select to switch');
   $('school').replaceChildren(...matches.map(s => new Option(schoolName(s),s.id)));
   if (!matches.length) $('school').add(new Option(t('未找到学校','No matches'),''));
   else if (matches.includes(school)) $('school').value = school.id;
@@ -374,6 +416,8 @@ function filter() {
   return matches;
 }
 $('search').oninput = filter;
+$('continent').onchange = () => { updateAreas(); filter(); };
+$('area').onchange = filter;
 $('search').onkeydown = e => {
   if (e.key === 'Enter' && !e.isComposing) {
     const [item] = filter();
@@ -387,6 +431,9 @@ $('school').onchange = () => {
 try {
   const res = await fetch(demo ? './schools.json' : '/campus/schools');
   schools = await res.json();
+  for (const item of schools) item.searchText = schoolKeywords(item);
+  for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
+  updateAreas();
   const requested = requestedSchool();
   school = schools.find(s => s.id === requested) || schools[0];
   filter();

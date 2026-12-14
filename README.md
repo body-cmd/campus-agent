@@ -24,6 +24,10 @@ The public preview runs without a backend. Use `python build_demo.py` and `pytho
 
 ### Campus hub
 
+The directory covers 100 universities. There are 39 in 17 mainland provinces and municipalities, six across Hong Kong, Macao and Taiwan, and 55 across 20 other countries. Switch between English and Chinese in the hub. Filter by region and location, or search by a name or alias such as `深大`, `早稲田大学`, `연세대학교` or `EPFL`. The clock shows the main campus time zone. Personal planner dates still use the device's local time.
+
+All entries include a university homepage and a library resource. There are 19 direct library-hours links and 35 direct academic calendar links. The hub labels search fallbacks separately. For example, see [Shenzhen University hours](https://www.lib.szu.edu.cn/services/hours), [Xiamen University hours](https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm), [McGill hours](https://www.mcgill.ca/libraries/using-libraries/hours) and [UNSW hours](https://www.library.unsw.edu.au/about-unsw-library/opening-hours). Availability can vary by network and campus.
+
 Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database.
 
 #### Community moderation on the FastAPI server

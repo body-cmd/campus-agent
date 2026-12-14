@@ -67,3 +67,23 @@ const regionKeys = ['中国内地', '中国香港', '中国澳门', '中国台�
 export function regionName(region) {
   return regions[language]?.[regionKeys.indexOf(region)] ?? region;
 }
+
+export function areaName(school) {
+  if (!school.area) return regionName(school.region);
+  if (school.region !== '中国内地' && school.region.startsWith('中国')) return regionName(school.region);
+  return language.startsWith('zh') ? school.area.name : school.area.en;
+}
+
+export function normalizeSchoolQuery(value) {
+  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');
+}
+
+export function schoolKeywords(school) {
+  const variants = {'美国':'USA US United States of America','英国':'UK Britain Great Britain',
+    '日本':'日本 Japan','韩国':'한국 대한민국 Korea','德国':'Deutschland','法国':'France',
+    '荷兰':'Nederland','墨西哥':'México','巴西':'Brasil','新西兰':'NZ Aotearoa'};
+  return normalizeSchoolQuery([school.id, school.name, school.english_name, ...school.aliases,
+    school.region, regionName(school.region), school.area?.name, school.area?.en, variants[school.area?.name],
+    school.region === '中国内地' ? 'Mainland China' : ''].join(' '));
+}

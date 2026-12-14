@@ -34,7 +34,7 @@ class SchoolMentions:
 
 def _load_schools() -> dict[str, School]:
     schools = {}
-    for file in ("schools_gdut.json", "schools_china.json", "schools_world.json"):
+    for file in ("schools_gdut.json", "schools_china.json", "schools_world.json", "schools_extended.json"):
         raw = json.loads(Path(__file__).with_name(file).read_text(encoding="utf-8"))
         for entry in raw:
             aliases = tuple(entry["aliases"])
@@ -51,15 +51,24 @@ def _load_schools() -> dict[str, School]:
 
 DEFAULT_SCHOOL = "gdut"
 SCHOOLS = _load_schools()
+_AREAS = {
+    school_id: {key: area[key] for key in ("name", "en", "zone")}
+    for area in json.loads(Path(__file__).with_name("school_areas.json").read_text(encoding="utf-8"))
+    for school_id in area["ids"]
+}
 
 # Regional display order anchored to THE World Reputation Rankings 2025.
 # Editorial ordering for institutions outside the verified entries, not official ranks.
 _DISPLAY = """
-tsinghua pku fudan sjtu zju ustc nju whu hit sysu xjtu hust ruc scu gdut
+tsinghua pku fudan sjtu zju ustc nju whu hit sysu xjtu hust ruc bnu tongji nankai
+scu buaa bit-cn xmu sdu tju scut jlu ecnu dlut nwpu cau uestc cqu lzu sustech
+jnu szu scnu scau gdufs gdut gzhu
 hku cuhk hkust polyu umacau ntu-taiwan
-harvard mit stanford berkeley princeton yale caltech ucla columbia cornell toronto upenn brown dartmouth
-oxford cambridge eth-zurich imperial ucl tum sorbonne
-tokyo nus ntu-sg snu iit-bombay melbourne anu uct wits usp uba
+harvard mit stanford berkeley princeton yale caltech ucla uchicago columbia umich cornell toronto upenn
+nyu ubc mcgill brown dartmouth uwaterloo unam
+oxford cambridge eth-zurich imperial ucl tum edinburgh epfl lse tudelft kcl sorbonne
+tokyo nus kyoto-u ntu-sg snu kaist iit-bombay yonsei waseda keio um-my
+melbourne usyd anu unsw uoa-nz uct wits uonbi usp uba uchile
 """.split()
 _ORDER = {key: i for i, key in enumerate(_DISPLAY)}
 
@@ -75,6 +84,7 @@ def school_directory() -> list[dict]:
             "name": school.name,
             "english_name": school.english_name,
             "region": school.region,
+            "area": _AREAS.get(school.id),
             "aliases": school.aliases,
             "services": {key: res.url for key, res in school.resources.items()},
             "resources": [asdict(resource) for resource in school.resources.values()],
@@ -107,7 +117,7 @@ _CJK_SCHOOL_TOKEN = re.compile(
 
 _LIBRARY_HOURS = re.compile(
     r"开放|開放|开门|開門|关门|關門|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
-    r"|\b(?:hours|open|close|horarios?|heures? d[’']ouverture|horaires?)\b"
+    r"|이용시간|이용 시간|\b(?:hours|open|close|horarios?|horários?|öffnungszeiten|heures? d[’']ouverture|horaires?)\b"
 )
 _TOPICS = {
     "homepage": re.compile(
@@ -124,7 +134,7 @@ _TOPICS = {
     ),
     "library": re.compile(
         r"图书馆|圖書館|図書館|도서관|馆藏|館藏|借书|还书|借阅|电子资源"
-        r"|\b(?:librar(?:y|ies)|bibliotecas?|bibliothèques?)\b"
+        r"|\b(?:librar(?:y|ies)|bibliotecas?|bibliothèques?|bibliothek(?:en)?|bibliotheek|perpustakaan)\b"
     ),
     "card": re.compile(r"校园卡|一卡通|饭卡|\bcampus card\b"),
     "student_affairs": re.compile(
