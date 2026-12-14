@@ -6,9 +6,9 @@ from build_demo import ASSETS, build
 
 def test_public_preview_contains_only_static_files(tmp_path):
     build(tmp_path)
-    assert {item.name for item in tmp_path.iterdir()} == {"static", "schools.json", "index.html", "learn.html"}
+    assert {item.name for item in tmp_path.iterdir()} == {"static", "schools.json", "index.html", "learn.html", "life.html"}
     assert {item.name for item in (tmp_path / "static").iterdir()} == set(ASSETS)
-    for name in ("index.html", "learn.html"):
+    for name in ("index.html", "learn.html", "life.html"):
         page = (tmp_path / name).read_text(encoding="utf-8")
         assert "<body data-demo>" in page
         assert 'href="/planner"' not in page

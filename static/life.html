@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活工具</title>
+<link rel="stylesheet" href="/static/planner.css">
+<link rel="stylesheet" href="/static/glass.css">
+<link rel="stylesheet" href="/static/life.css">
+<script type="module" src="/static/life.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+  <a class="brand" href="/"><span class="brand-mark">校</span><span data-en="Campus Assistant">高校校园助手</span></a>
+  <nav>
+    <a href="/" data-en="Chat">校园问答</a>
+    <a href="/campus" data-en="Campus">校园广场</a>
+    <a href="/life" aria-current="page" data-en="Life">生活工具</a>
+    <a href="/learn" data-en="Study room">学习中心</a>
+    <a href="/planner" data-en="Planner">学生工作台</a>
+  </nav>
+</div></header>
+<main class="workspace">
+  <div class="overview">
+    <div><h1 data-en="Student life">生活工具</h1><p id="today"></p></div>
+    <select id="school" aria-label="学校"></select>
+  </div>
+  <div class="tools">
+    <a href="#money" data-en="Budget">生活费</a>
+    <a href="#split" data-en="Split bills">宿舍分账</a>
+    <a href="#exams" data-en="Exams">考试倒计时</a>
+    <a href="#scores" data-en="Grades">目标分数</a>
+    <a href="#jobs" data-en="Applications">实习求职</a>
+  </div>
+  <p id="notice" role="alert"></p>
+  <div class="desk">
+    <div>
+      <section class="planner-panel" id="money" hidden>
+        <div class="panel-heading"><h2 data-en="Monthly expenses">生活费账本</h2><input id="month" type="month" aria-label="月份" required></div>
+        <div class="balance"><small data-en="Total spent">本月已花</small><strong id="spent"></strong><span id="left"></span><progress id="meter" max="100"></progress></div>
+        <form id="budget"><label><span data-en="Budget for this month">所选月份预算</span><input name="amount" type="number" step=".01" min="0" max="999999999" placeholder="1500" required></label>
+        <button data-en="Set budget">设置预算</button></form>
+        <div id="totals"></div>
+        <h3 data-en="Add expense">记一笔</h3>
+        <form id="expense">
+          <label><span data-en="Date">日期</span><input type="date" name="day" required></label>
+          <label><span data-en="Category">分类</span><select name="category"></select></label>
+          <label><span data-en="Amount">金额</span><input name="amount" type="number" step=".01" min=".01" max="999999999" required></label>
+          <label><span data-en="Note (optional)">备注（选填）</span><input name="title" maxlength="60"></label>
+          <button data-en="Add expense">记录支出</button>
+        </form>
+        <ul id="expenses"></ul>
+      </section>
+      <section class="planner-panel" id="split" hidden>
+        <h2 data-en="Shared expenses">宿舍分账</h2>
+        <p class="section-note" data-en="One name and total paid per line. Include zero payments. Extra cents go to the first entries. This calculation is not saved.">每人一行，填写昵称和垫付总额，未垫付填 0。余下的分按输入顺序分摊。分账内容不保存。</p>
+        <form id="bill">
+          <textarea rows="6" name="people" required maxlength="4000" aria-label="昵称和垫付金额" placeholder="小林 80&#10;小杨 20&#10;小周 0"></textarea>
+          <button type="button" class="secondary" id="sample" data-en="Try example">试用示例</button>
+          <button data-en="Calculate">生成转账清单</button>
+        </form>
+        <output id="transfers"></output>
+      </section>
+      <section class="planner-panel" id="exams" hidden>
+        <h2 data-en="Exam countdown">考试倒计时</h2>
+        <form id="exam">
+          <label><span data-en="Course or test">考试名称</span><input required name="title" maxlength="80"></label>
+          <label><span data-en="Date">考试日期</span><input type="date" required name="day"></label>
+          <label><span data-en="Room (optional)">考场（选填）</span><input name="place" maxlength="60"></label>
+          <button data-en="Add exam">添加考试</button>
+        </form>
+        <ul id="exam-list"></ul>
+      </section>
+      <section class="planner-panel" id="scores" hidden>
+        <h2 data-en="Final exam target">期末目标分数</h2>
+        <p class="section-note" data-en="Use a two-part weighted grade out of 100. Separate exam pass requirements are excluded.">按平时成绩和期末考试两项加权计算，均为百分制，不包含单项及格线等额外要求。</p>
+        <form id="grade">
+          <label><span data-en="Coursework score">平时成绩</span><input type="number" name="current" required min="0" max="100" value="85"></label>
+          <label><span data-en="Final exam weight (%)">期末占比（%）</span><input type="number" name="weight" required min="1" max="100" value="60"></label>
+          <label><span data-en="Target overall score">目标总评</span><input type="number" name="target" required min="0" max="100" value="80"></label>
+          <button data-en="Calculate">计算目标分</button>
+        </form>
+        <output id="required"></output>
+      </section>
+      <section class="planner-panel" id="jobs" hidden>
+        <div class="panel-heading"><h2 data-en="Applications">实习与校招</h2><select id="filter" aria-label="筛选进度"></select></div>
+        <form id="job">
+          <label><span data-en="Company">公司</span><input name="company" required maxlength="60"></label>
+          <label><span data-en="Role">岗位</span><input name="title" required maxlength="80"></label>
+          <label><span data-en="Stage">投递阶段</span><select name="stage"></select></label>
+          <label><span data-en="Next action date (optional)">跟进日期（选填）</span><input type="date" name="day"></label>
+          <button data-en="Add application">新增投递</button>
+        </form>
+        <ul id="job-list"></ul>
+      </section>
+    </div>
+    <aside class="planner-panel">
+      <h2 data-en="Upcoming">近期安排</h2>
+      <ul id="upcoming"></ul>
+      <button id="export" class="secondary" data-en="Export calendar">导出日历 .ics</button>
+      <p class="section-note" data-en="Includes upcoming exams and follow-ups for active applications.">日历包含今天起的考试和未结束的求职跟进。</p>
+      <p class="section-note" data-en="Entries stay in this browser by school. Other users of this browser can see them. Use the same currency throughout.">数据按学校保存在本机，同一浏览器的其他用户可见。金额请使用同一种货币。</p>
+    </aside>
+  </div>
+</main>
+</body></html>

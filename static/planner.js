@@ -11,6 +11,7 @@ import { requestedSchool } from './school-choice.js';
 const t = (key, vars) => translate(plannerCopy, key, vars);
 document.getElementById('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
 document.getElementById('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
+document.getElementById('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
 document.title = t('title');
 for (const node of document.querySelectorAll('[data-copy]')) node.textContent = t(node.dataset.copy);
 for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', t(node.dataset.label));
@@ -160,7 +161,7 @@ function renderResources(focusHref) {
 function renderWorkspace() {
   refreshAgenda();
   document.querySelectorAll('a[href^="/"]').forEach(link => {
-    if (!['/', '/learn', '/campus'].includes(link.pathname)) return;
+    if (!['/', '/learn', '/campus', '/life'].includes(link.pathname)) return;
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
     else url.searchParams.set('school', '');

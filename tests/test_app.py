@@ -194,6 +194,12 @@ def test_index_serves_web_ui(client):
     assert "campus-agent" in resp.text
 
 
+def test_life_page(client):
+    page = client.get("/life")
+    assert page.status_code == 200 and 'src="/static/life.js"' in page.text
+    assert client.get("/static/life-tools.js").status_code == 200
+
+
 def test_learning_page(client):
     page = client.get("/learn")
     assert page.status_code == 200 and 'src="/static/learn.js"' in page.text

@@ -1,0 +1,269 @@
+import {language, schoolName} from './i18n.js';
+import {requestedSchool} from './school-choice.js';
+import {localDateISO, downloadFile, parseCalendarDate} from './calendar.js';
+import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey} from './life-tools.js';
+
+const $ = id => document.getElementById(id);
+const zh = language.startsWith('zh');
+const t = (cn,en) => zh ? cn : en;
+const school = requestedSchool();
+const key = lifeKey(school);
+let today = localDateISO();
+const categories = zh ? ['餐饮','交通','学习','住宿','购物','娱乐','其他'] :
+  ['Meals','Travel','Study','Housing','Shopping','Fun','Other'];
+const stages = zh ? ['待投递','已投递','笔试','面试','已录用','已结束'] :
+  ['Planned','Applied','Test','Interview','Offer','Closed'];
+function node(tag,value) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  return item;
+}
+function fill(select,labels) {
+  labels.forEach((label,index)=>select.add(new Option(label,String(index))));
+}
+if (!zh) {
+  document.documentElement.lang = 'en';
+  document.title = 'Student life';
+  for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
+  $('school').ariaLabel = 'School';
+  $('month').ariaLabel = 'Month';
+  $('filter').ariaLabel = 'Filter applications';
+  $('bill').elements.people.placeholder = 'Alex 80\nJo 20\nSam 0';
+  $('bill').elements.people.ariaLabel = 'Names and payments';
+}
+for (const link of document.querySelectorAll('.masthead a')) {
+  const url = new URL(link.href);
+  if (url.origin !== location.origin) continue;
+  url.searchParams.set('school',school);
+  link.href = url.href;
+}
+$('school').add(new Option(t('个人工作区','Personal'), ''));
+if (school) $('school').add(new Option(school,school,true,true));
+fetch(document.body.hasAttribute('data-demo') ? './schools.json' : '/campus/schools')
+  .then(response=>response.json()).then(items=>{
+    for (const item of items) {
+      if (item.id === school) $('school').options[1].textContent = schoolName(item);
+      else $('school').add(new Option(schoolName(item),item.id));
+    }
+  }).catch(()=>{ $('notice').textContent = t('学校目录加载失败，可继续使用当前工作区。','Directory offline. Your current workspace still works.'); });
+$('school').onchange = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('school',$('school').value);
+  location.assign(url);
+};
+function switchTab() {
+  const tabs = [...document.querySelectorAll('.tools a')];
+  const current = tabs.find(a=>a.hash === location.hash) ?? tabs[0];
+  for (const link of tabs) {
+    $(link.hash.slice(1)).hidden = link !== current;
+    if (link === current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange',switchTab);
+switchTab();
+const data = {limits:{},expenses:[],exams:[],jobs:[]};
+let saved = null;
+let storageReady = false;
+const storageError = t('无法保存，浏览器存储不可用或数据异常。','Cannot save. Check browser storage.');
+function load() {
+  try {
+    const raw = localStorage.getItem(key);
+    const snapshot = raw ? JSON.parse(raw) : {limits:{},expenses:[],exams:[],jobs:[]};
+    if (!snapshot.limits || !['expenses','exams','jobs'].every(type=>Array.isArray(snapshot[type]) &&
+        snapshot[type].every(row=>row && typeof row.id === 'string' && typeof row.title === 'string' &&
+          ((type === 'jobs' && row.day === '') || parseCalendarDate(row.day))))) throw new Error();
+    Object.assign(data,snapshot);
+    saved = raw;
+    storageReady = true;
+  } catch {
+    storageReady = false;
+    $('notice').textContent = storageError;
+  }
+}
+function commit(change) {
+  try {
+    if (!storageReady) throw new Error();
+    if (localStorage.getItem(key) !== saved) {
+      load();
+      render();
+      $('notice').textContent = t('另一页面更新了记录，已重新加载，请重试。','Entries changed in another tab. Review and try again.');
+      return false;
+    }
+    const next = {...data,...change};
+    const json = JSON.stringify(next);
+    localStorage.setItem(key,json);
+    Object.assign(data,next);
+    saved = json;
+    $('notice').textContent = '';
+  } catch {
+    $('notice').textContent = storageError;
+    return false;
+  }
+  render();
+  return true;
+}
+function remaining(day) {
+  const n = daysUntil(day,today);
+  if (!n) return t('今天','Today');
+  return n>0 ? t('还有 '+n+' 天',n+' days left') : t('已过 '+(-n)+' 天',(-n)+' days ago');
+}
+function dates() {
+  return [...data.exams.map(row=>({...row,title:[row.title,row.place].filter(Boolean).join(' · ')})),
+    ...data.jobs.filter(row=>row.stage<4).map(row=>({...row,title:t('求职跟进 · ','Follow up · ')+row.company+' · '+row.title}))]
+    .filter(row=>row.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
+}
+function list(id,records,paint,empty) {
+  const root = $(id);
+  root.replaceChildren();
+  if (!records.length) root.append(node('li',empty));
+  for (const row of records) {
+    const item = node('li','');
+    paint(item,row);
+    root.append(item);
+  }
+}
+function detail(item,title,sub) {
+  const text = node('div',title);
+  text.append(node('small',sub));
+  item.append(text);
+}
+function remove(item,type,row) {
+  const button = node('button',t('删除','Delete'));
+  button.className = 'secondary';
+  button.onclick = () => {
+    if (confirm(t('删除这条记录？','Delete this record?'))) commit({[type]:data[type].filter(r=>r.id!==row.id)});
+  };
+  item.append(button);
+}
+function renderMoney() {
+  const month = $('month').value;
+  const limit = data.limits[month];
+  const {spent,left,totals} = budgetFor(data.expenses,month,limit);
+  $('spent').textContent = decimal(spent);
+  $('budget').elements.amount.value = limit==null ? '' : decimal(limit);
+  $('left').textContent = left==null ? t('未设置预算','No budget set') :
+    (left<0 ? t('已超支 ','Over by ') : t('剩余预算 ','Remaining ')) + decimal(Math.abs(left));
+  $('meter').hidden = !limit;
+  $('meter').value = limit ? Math.min(100,100*spent/limit) : 0;
+  $('totals').replaceChildren(...totals.map(([id,sum])=>node('span',categories[id]+' '+decimal(sum))));
+  list('expenses',data.expenses.filter(row=>row.day.startsWith(month)).sort((a,b)=>b.day.localeCompare(a.day)),(item,row)=>{
+    detail(item,[categories[row.category],row.title].filter(Boolean).join(' · '),row.day);
+    item.append(node('strong',decimal(row.amount)));
+    remove(item,'expenses',row);
+  },t('本月还没有支出。','No expenses this month.'));
+}
+function render() {
+  $('today').textContent = new Date().toLocaleDateString(language,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderMoney();
+  const exams = [...data.exams].sort((a,b)=>Number(a.day<today)-Number(b.day<today)||a.day.localeCompare(b.day));
+  list('exam-list',exams,(item,row)=>{
+    detail(item,row.title,[row.day,row.place].filter(Boolean).join(' · '));
+    item.append(node('strong',remaining(row.day)));
+    remove(item,'exams',row);
+  },t('添加考试，查看剩余复习天数。','Add a test to see the days remaining.'));
+  const jobs = data.jobs.filter(row=>$('filter').value==='' || row.stage===Number($('filter').value));
+  list('job-list',jobs,(item,row)=>{
+    detail(item,row.company+' · '+row.title,row.day && row.stage<4 ? row.day+' · '+remaining(row.day) : '');
+    const stage = node('select','');
+    fill(stage,stages);
+    stage.value = row.stage;
+    stage.ariaLabel = row.company + t(' 投递阶段',' stage');
+    const date = node('input','');
+    date.type = 'date';
+    date.value = row.day;
+    date.ariaLabel = row.company + t(' 跟进日期',' follow-up');
+    date.hidden = row.stage>=4;
+    const update = () => {
+      if (!date.validity.valid || (date.value && !parseCalendarDate(date.value))) return;
+      if (!commit({jobs:data.jobs.map(j=>j.id===row.id ? {...j,stage:Number(stage.value),day:date.value} : j)})) render();
+    };
+    stage.onchange = date.onchange = update;
+    item.append(stage,date);
+    remove(item,'jobs',row);
+  },t('当前阶段暂无投递记录。','No matching applications.'));
+  const events = dates();
+  list('upcoming',events.slice(0,5),(item,row)=>detail(item,row.title,row.day+' · '+remaining(row.day)),
+    t('添加考试或求职跟进日期后，会在这里显示。','Upcoming tests and follow-ups will appear here.'));
+  $('export').disabled = !events.length;
+}
+$('export').onclick = ()=>downloadFile('campus-life.ics',datesCalendar(dates()),'text/calendar;charset=utf-8');
+fill($('expense').elements.category,categories);
+fill($('job').elements.stage,stages);
+$('filter').add(new Option(t('全部阶段','All stages'),''));
+fill($('filter'),stages);
+$('filter').onchange = render;
+$('month').value = today.slice(0,7);
+$('expense').elements.day.value = today;
+$('month').onchange = () => {
+  if (!parseCalendarDate($('month').value+'-01')) $('month').value = today.slice(0,7);
+  $('expense').elements.day.value = $('month').value === today.slice(0,7) ? today : $('month').value+'-01';
+  renderMoney();
+};
+for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','jobs'],['budget','limits']]) {
+  const form = $(formId);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const row = Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+    if ((type!=='expenses' && type!=='limits' && !row.title) || (type==='jobs' && !row.company) ||
+        (row.day && !parseCalendarDate(row.day))) {
+      $('notice').textContent = t('请检查名称和日期。','Check the name and date.');
+      return;
+    }
+    if ('amount' in row) {
+      try { row.amount = cents(row.amount); }
+      catch { $('notice').textContent = t('请填写最多两位小数的金额。','Enter an amount with up to two decimals.'); return; }
+    }
+    if (type==='limits') {
+      if (!$('month').reportValidity() || !parseCalendarDate($('month').value+'-01')) return;
+      commit({limits:{...data.limits,[$('month').value]:row.amount}});
+      return;
+    }
+    if (type==='expenses') {
+      row.category = Number(row.category);
+      $('month').value = row.day.slice(0,7);
+    }
+    if (type==='jobs') {
+      row.stage = Number(row.stage);
+      $('filter').value = '';
+    }
+    row.id = crypto.getRandomValues(new Uint32Array(4)).join('-');
+    if (commit({[type]:[row,...data[type]]})) {
+      form.reset();
+      if (type==='expenses') form.elements.day.value = row.day;
+    }
+  };
+}
+$('bill').oninput = () => $('transfers').textContent = '';
+$('sample').onclick = () => {
+  const field = $('bill').elements.people;
+  field.value = field.placeholder;
+  $('bill').requestSubmit();
+};
+$('bill').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const {total,shares,transfers} = splitBill($('bill').elements.people.value);
+    const lines = [t('合计 ','Total ')+decimal(total),...shares.map(p=>p.name+t(' 应摊 ',' share ')+decimal(p.share)), ''];
+    for (const payment of transfers) lines.push(payment.from+' → '+payment.to+'   '+decimal(payment.amount));
+    if (!transfers.length) lines.push(t('已结清，无需转账。','Already settled.'));
+    $('transfers').textContent = lines.join('\n');
+  } catch {
+    $('transfers').textContent = t('请填写 2–100 位不同昵称，每行以金额结尾，最多两位小数。','Enter 2–100 distinct names followed by an amount with up to two decimals.');
+  }
+};
+$('grade').oninput = () => $('required').textContent = '';
+$('grade').onsubmit = event => {
+  event.preventDefault();
+  const fields = $('grade').elements;
+  const score = finalScore(+fields.current.value,+fields.weight.value,+fields.target.value);
+  $('required').textContent = score>100 ? t('即使期末满分，也达不到该目标。','Even 100 would fall short.') :
+    t('期末至少需要 '+score+' 分（向上取整）。','Minimum final exam score: '+score+' (rounded up).');
+};
+load();
+render();
+function checkDate() {
+  if (today !== localDateISO()) { today = localDateISO(); render(); }
+}
+window.setInterval(checkDate,60000);
+document.addEventListener('visibilitychange',checkDate);

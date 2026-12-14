@@ -45,6 +45,9 @@ Regional display order draws on [THE World Reputation Rankings 2025](https://www
 
 ### Other features
 
+- **Student life** at `/life` includes a monthly expense tracker, shared bill settlement, exam countdowns, a final grade calculator and an application tracker. Export upcoming exams and application follow-ups as an iCalendar file. Records are local to the browser and school, shared by people using the same browser profile. Use one currency per workspace. Split calculations and grade estimates are temporary.
+- **Local chat shortcuts** include `这个月花了多少`, `最近有什么考试`, `最近有哪些实习要跟进`, `平摊 100 元 3 人` and `倒计时 2027-06-01`. Recognized queries use the active chat school or the personal workspace. The web client keeps these results out of model history.
+
 - **University directory** at `GET /campus/schools` with official university and library links, plus selected teaching calendars, student portals and campus services. Each school listing includes its Chinese and English names, region and search aliases.
 - **Demo mode** for campus directory lookups, current time and arithmetic, with no API key required.
 - **Live chat** with incremental output via Server-Sent Events (SSE) and model-driven calls to campus lookup, time and calculator tools.

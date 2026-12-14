@@ -122,6 +122,11 @@ def planner() -> FileResponse:
     return FileResponse(STATIC_DIR / "planner.html")
 
 
+@app.get("/life", include_in_schema=False)
+def life() -> FileResponse:
+    return FileResponse(STATIC_DIR / "life.html")
+
+
 @app.get("/learn", include_in_schema=False)
 def learn() -> FileResponse:
     return FileResponse(STATIC_DIR / "learn.html")
