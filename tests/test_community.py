@@ -59,3 +59,67 @@ def test_replies_and_ownership(clients):
     assert post(alice,"event",day="2026-02-29").status_code == 400
     assert post(alice,"topic",body=" ").status_code == 400
     assert post(alice,"topic",path="/api/campus/unknown").status_code == 404
+
+
+def grant(username="bob"):
+    from app.accounts import _database
+    with _database() as db:
+        db.execute("INSERT INTO campus_moderators SELECT 'pku',id FROM accounts WHERE username=?", (username,))
+
+
+def flag(client, entry, name="bob", reason="spam", path=PATH):
+    return client.post(f"{path}/{entry}/report", headers=HEADERS, json={"username":name,"reason":reason})
+
+
+def review(client, entry, action, name="bob"):
+    return client.post(f"{PATH}/{entry}/review", headers=HEADERS, json={"username":name,"action":action})
+
+
+def test_school_queue_permissions_and_private_entries(clients):
+    alice, bob, guest = clients
+    journal = post(alice, "journal").json()["id"]
+    topic = post(alice, "topic").json()["id"]
+    assert flag(bob, journal).status_code == 404
+    assert flag(alice, topic, "alice").status_code == 404
+    assert flag(guest, topic).status_code == 401
+    assert flag(bob, topic, path="/api/campus/mit").status_code == 404
+    assert flag(bob, topic, reason="invalid").status_code == 400
+    assert flag(bob, topic, name="alice").status_code == 409
+    assert flag(bob, topic).status_code == 201
+    assert flag(bob, topic).status_code == 200
+    assert rows(bob)[0]["reported"] and not rows(guest)[0]["reported"]
+    assert bob.get(PATH + "/reviews").status_code == 403
+    assert guest.get(PATH + "/reviews").status_code == 401
+    assert review(bob,topic,"hidden").status_code == 403
+    grant("alice")
+    assert alice.get(PATH + "/reviews").json()["items"] == []
+    assert review(alice,topic,"dismissed","alice").status_code == 409
+    grant()
+    assert bob.get("/api/campus/mit/reviews").status_code == 403
+    queue = bob.get(PATH + "/reviews").json()["items"]
+    assert len(queue) == 1 and queue[0]["reasons"] == "spam" and "reporter" not in queue[0]
+    assert review(bob,journal,"hidden").status_code == 409
+    assert review(bob,topic,"dismissed").is_success
+    assert review(bob,topic,"hidden").status_code == 409
+    assert bob.get(PATH + "/reviews").json()["items"] == []
+    assert len(rows(guest)) == 1
+
+
+@pytest.mark.parametrize("kind", ["topic", "reply", "event"])
+def test_moderator_can_hide_and_restore_public_content(clients, kind):
+    alice, bob, guest = clients
+    grant()
+    topic = post(alice,"topic").json()["id"]
+    reply = post(alice,"reply",parent=topic).json()["id"]
+    event = post(alice,"event").json()["id"]
+    target = {"topic":topic,"reply":reply,"event":event}[kind]
+    assert flag(bob,target).is_success
+    assert review(bob,target,"hidden").is_success
+    visible = {item["id"] for item in rows(guest)}
+    assert target not in visible
+    if kind == "topic":
+        assert reply not in visible
+        assert post(alice,"reply",parent=topic).status_code == 404
+    assert bob.get(PATH + "/reviews?hidden=true").json()["items"][0]["id"] == target
+    assert review(bob,target,"restored").is_success
+    assert len(rows(guest)) == 3

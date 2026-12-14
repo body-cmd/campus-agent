@@ -61,6 +61,12 @@
     </div>
     <div class="stack">
       <div class="toolbar account"><span id="user"></span><a href="/planner#account-heading" id="login" data-en="Account">登录或注册</a><button id="refresh" class="secondary" data-en="Refresh">刷新</button></div>
+      <section class="planner-panel" id="reviews" hidden>
+        <div class="panel-heading"><h2 data-en="School moderation">本校内容审核</h2>
+          <button id="review-filter" class="secondary" data-en="View hidden">查看已隐藏</button>
+        </div>
+        <div id="review-items" role="status"></div>
+      </section>
       <section class="planner-panel" id="events">
         <div class="panel-heading"><h2 data-en="Campus events">校大事</h2><div id="news" class="toolbar"></div></div>
         <div id="highlight" hidden></div>
@@ -91,6 +97,16 @@
     <textarea required maxlength="800" rows="5" aria-label="内容"></textarea>
     <p id="warning" role="status"></p>
     <div class="toolbar"><button type="button" class="secondary" id="cancel" data-en="Cancel">取消</button><button id="submit" data-en="Confirm">确认</button></div>
+  </form>
+</dialog>
+<dialog class="study" id="report-dialog" aria-labelledby="report-heading">
+  <form id="report-form">
+    <h2 id="report-heading" data-en="Report public content">举报公开内容</h2>
+    <p id="report-preview"></p>
+    <label class="field"><span data-en="Reason">举报原因</span><select id="report-reason" required></select></label>
+    <p class="section-note" data-en="The author will not see your report. Each account may report a post once.">作者看不到你的举报记录。同一账号仅可举报这条内容一次。</p>
+    <p id="report-status" role="status"></p>
+    <div class="toolbar"><button type="button" id="report-cancel" class="secondary" data-en="Cancel">取消</button><button id="report-submit" data-en="Submit report">提交举报</button></div>
   </form>
 </dialog>
 </body></html>

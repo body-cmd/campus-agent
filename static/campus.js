@@ -15,6 +15,82 @@ let schools = [], school, entries = [], user, pending, version = 0;
 let selected = new Date();
 const refreshPreference = schoolPreference($('remember-school'), () => school?.id, language);
 const types = { event:t('校园活动','Event'), journal:t('个人日志','Journal'), topic:t('发起讨论','New topic'), reply:t('回复','Reply') };
+const reasons = {spam:t('广告或刷屏','Spam'), abuse:t('侮辱或骚扰','Harassment'), privacy:t('泄露隐私','Exposed personal data'),
+  misleading:t('虚假信息','Misleading information'), other:t('其他','Other')};
+let hiddenQueue = false;
+let queueRequest = 0;
+const reportDialog = $('report-dialog');
+for (const [value,label] of Object.entries(reasons)) $('report-reason').add(new Option(label,value));
+$('report-cancel').onclick = () => reportDialog.close();
+reportDialog.oncancel = e => { if ($('report-submit').disabled) e.preventDefault(); };
+function reportEntry(entry) {
+  const author = user;
+  const scope = school.id;
+  $('report-preview').textContent = entry.body;
+  $('report-status').textContent = '';
+  $('report-reason').selectedIndex = -1;
+  $('report-form').onsubmit = async event => {
+    event.preventDefault();
+    if ($('report-submit').disabled) return;
+    $('report-submit').disabled = $('report-cancel').disabled = true;
+    try {
+      const response = await fetch('/api/campus/' + scope + '/' + entry.id + '/report', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({username:author,reason:$('report-reason').value}),
+      });
+      if (response.status === 429) {
+        $('report-status').textContent = t('请稍后再试。','Please try again later.');
+        return;
+      }
+      if (!response.ok) throw new Error();
+      reportDialog.close();
+      await refresh();
+    } catch {
+      $('report-status').textContent = t('提交失败，请刷新并确认登录状态。','Refresh and check your sign-in.');
+    } finally { $('report-submit').disabled = $('report-cancel').disabled = false; }
+  };
+  reportDialog.showModal();
+}
+
+async function reviewEntry(entry,action) {
+  if (action === 'hidden' && !confirm(t('隐藏这条内容及其回复？可在已隐藏列表恢复。','Hide this content and replies? You can restore it later.'))) return;
+  try {
+    const response = await fetch('/api/campus/' + school.id + '/' + entry.id + '/review', {
+      method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,action}),
+    });
+    if (!response.ok) throw new Error();
+  } catch {
+    alert(t('审核状态已变化或操作失败，请重新核对。','Review changed or failed. Check the queue again.'));
+  }
+  await refresh();
+}
+async function loadReviews() {
+  const request = ++queueRequest;
+  const list = $('review-items');
+  $('reviews').hidden = false;
+  $('review-filter').textContent = hiddenQueue ? t('返回待审核','Pending reports') : t('查看已隐藏','View hidden');
+  list.textContent = t('加载中…','Loading…');
+  try {
+    const response = await fetch('/api/campus/' + school.id + '/reviews?hidden=' + hiddenQueue,{cache:'no-store'});
+    if (!response.ok) throw new Error();
+    const {items} = await response.json();
+    if (request !== queueRequest) return;
+    list.replaceChildren();
+    if (!items.length) list.textContent = hiddenQueue ? t('没有已隐藏的内容。','No hidden posts.') : t('暂无待处理举报。','No pending reports.');
+    for (const entry of items) {
+      const card = article(entry,false);
+      const codes = entry.reasons.split(',');
+      card.append(node('small', [codes.length + t(' 次举报',' reports'), ...new Set(codes.map(code=>reasons[code]))].join(' · ')));
+      if (hiddenQueue) card.append(button(t('恢复公开','Restore'),()=>reviewEntry(entry,'restored')));
+      else card.append(button(t('保留内容','Dismiss'),()=>reviewEntry(entry,'dismissed')),
+        button(t('隐藏内容','Hide'),()=>reviewEntry(entry,'hidden')));
+      list.append(card);
+    }
+  } catch {
+    if (request === queueRequest) list.textContent = t('无法加载审核队列，请刷新。','Unable to load reports. Refresh to retry.');
+  }
+}
+$('review-filter').onclick = () => { hiddenQueue = !hiddenQueue; loadReviews(); };
 const encode = encodeURIComponent;
 if (!zh) {
   document.documentElement.lang = 'en';
@@ -102,6 +178,11 @@ function article(entry, actions = true) {
     card.append(button(types.reply, () => compose('reply',entry.id)));
   }
   if (actions && entry.mine) card.append(removeButton(entry));
+  if (actions && user && !entry.mine && entry.kind !== 'journal') {
+    const report = button(entry.reported ? t('已举报','Reported') : t('举报','Report'), () => reportEntry(entry));
+    report.disabled = !!entry.reported;
+    card.append(report);
+  }
   if (actions && entry.kind === 'topic') {
     for (const reply of entries.filter(e => e.parent === entry.id).reverse()) card.append(article(reply));
   }
@@ -161,6 +242,9 @@ function drawCalendar() {
   $('daily').replaceChildren(...daily.map(e => article(e,false)));
 }
 function render() {
+  ++queueRequest;
+  $('reviews').hidden = true;
+  $('review-items').replaceChildren();
   $('user').textContent = user || t('访客浏览','Guest');
   $('login').textContent = user ? t('账号管理','Account') : t('登录或注册','Sign in');
   drawCalendar();
@@ -197,6 +281,7 @@ async function refresh() {
     entries = data.entries;
     $('status').textContent = '';
     render();
+    if (data.moderator) loadReviews();
   } catch {
     if (request === version) $('status').textContent = t('社区数据加载失败，请刷新重试。','Community unavailable. Try refreshing.');
   }
@@ -259,6 +344,7 @@ document.addEventListener('visibilitychange', () => {
   } else refresh();
 });
 function pick(item) {
+  hiddenQueue = false;
   school = item;
   refreshPreference();
   $('name').textContent = schoolName(item);

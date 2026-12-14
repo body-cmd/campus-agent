@@ -51,6 +51,9 @@ article button:hover { background:#dceaff }
 article button.remove { color:#9f3b3b }
 footer { justify-content:space-between; margin-top:1.5rem }
 #daily:empty,#warning:empty { display:none }
+#report-preview { overflow-wrap:anywhere; max-height:8rem; overflow:auto; font-size:.92rem; color:var(--muted) }
+#review-items article small { margin:.5rem 0 }
+#report-reason { border-radius:12px }
 @media(max-width:50rem) {
   .board { grid-template-columns:minmax(0,1fr) }
   .sections { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center }

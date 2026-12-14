@@ -24,7 +24,20 @@ The public preview runs without a backend. Use `python build_demo.py` and `pytho
 
 ### Campus hub
 
-Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database. This preview does not include a moderation dashboard. Plan moderation and abuse handling before opening registration to a public community.
+Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database.
+
+#### Community moderation on the FastAPI server
+
+Signed-in readers can report other people's public posts, replies and events once per entry. Reports do not automatically hide content. Only assigned school moderators see the queue in the campus hub. They see reason categories and counts, without reporter usernames. The database retains reporter and reviewer account IDs. Personal journals and the moderator’s own posts are excluded from review.
+
+On the server, verify the registered account owner and set the same `CAMPUS_DB_PATH` used by the app. Replace the example school ID and username below. The first command grants access and the second revokes it.
+
+```bash
+python -m app.moderators grant pku example_user
+python -m app.moderators revoke pku example_user
+```
+
+Refresh the campus hub after a role change. Reviewers can dismiss a report, hide content, or restore hidden entries. Hiding a topic also hides its replies. Reports wait until an eligible moderator acts, so assign more than one trusted reviewer per school before opening a public forum. The GitHub Pages preview has no moderation or account service.
 
 The monthly calendar shows community events and personal entries. Official calendars open separately. Missing direct links fall back to a site-restricted Bing search. Map embedding sends the submitted place and university to Google Maps on demand. Amap and Baidu search links are also available. Curated news links are static.
 
