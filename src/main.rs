@@ -122,6 +122,18 @@ async fn asset(State(app): State<Arc<Campus>>, uri: Uri) -> Response {
     }
 }
 
+fn public_router(schools: Vec<School>, files: preview::Files) -> Router {
+    Router::new()
+        .route("/campus/schools", get(find_schools))
+        .route("/campus/resources", get(resources))
+        .route(
+            "/health",
+            get(|| async { Json(json!({"status":"ok", "mode":"preview"})) }),
+        )
+        .fallback(get(asset))
+        .with_state(Arc::new(Campus { schools, files }))
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = env::args().skip(1).collect();
@@ -137,15 +149,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         None | Some("serve") => {
             let port: u16 = args.get(1).map(|p| p.parse()).transpose()?.unwrap_or(8777);
-            let router = Router::new()
-                .route("/campus/schools", get(find_schools))
-                .route("/campus/resources", get(resources))
-                .route(
-                    "/health",
-                    get(|| async { Json(json!({"status":"ok", "mode":"preview"})) }),
-                )
-                .fallback(get(asset))
-                .with_state(Arc::new(Campus { schools, files }));
+            let router = public_router(schools, files);
             let listener = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
             println!("http://{}", listener.local_addr()?);
             axum::serve(listener, router).await?;

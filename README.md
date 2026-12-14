@@ -21,7 +21,7 @@ cargo test --locked
 cargo run --locked -- serve 8777
 ```
 
-打开 [校园广场](http://127.0.0.1:8777/) 或 [奖学金申请](http://127.0.0.1:8777/life#awards)。Rust 服务只监听本机，启动时载入公开文件。修改文件后重新运行。可用 `/campus/schools?q=Beijing&service=library` 按名称、别名或城市筛选服务，用 `/campus/resources?school=mit` 获取学校资源。完整问答、同步和社区仍由 FastAPI 提供。
+打开 [校园广场](http://127.0.0.1:8777/) 或 [奖学金申请](http://127.0.0.1:8777/life#awards)。Rust 服务只监听本机，启动时载入公开文件。修改文件后重新运行。可用 `/campus/schools?q=Beijing&service=library` 按名称、别名或城市筛选服务，用 `/campus/resources?school=mit` 获取学校资源。完整问答和真实社区仍由 FastAPI 提供。
 
 `cargo run --locked -- build` 生成可独立托管的 `_site/`。CI 使用 `python build_demo.py --check` 对照 Python 参考实现核验文件清单、页面和学校数据。仅发布通过校验的静态文件。
 
@@ -31,9 +31,9 @@ cargo run --locked -- serve 8777
 
 ![校园广场桌面预览，包含图书馆、地图、月历、活动、个人日志和讨论入口](docs/campus-desktop.png)
 
-### 本机账号与会话管理
+### Rust 学生工作台与账号管理
 
-在项目根目录执行 `cargo run --locked -- account 8778`，打开 [登录管理](http://127.0.0.1:8778/account)。完整 FastAPI 服务也提供 `/account` 页面，学生工作台的“账号与同步”面板有入口。可查看其他有效会话数量、退出当前登录或退出其他会话。同一台设备的多个浏览器可能分别计数。
+在项目根目录执行 `cargo run --locked -- account 8778`，打开 [登录管理](http://127.0.0.1:8778/account) 或 [学生工作台](http://127.0.0.1:8778/planner)。登录后可同步课表、待办和收藏。各学校与个人工作区独立保存。若多台设备修改同一板块，后提交的版本会触发冲突提示。此模式的校园广场仍展示体验版内容。完整 FastAPI 服务也提供 `/account` 页面，学生工作台的“账号与同步”面板有入口。可查看其他有效会话数量、退出当前登录或退出其他会话。同一台设备的多个浏览器可能分别计数。
 
 两个服务默认共用 `.data/campus.sqlite3` 和 `app/schema.sql`，可用 `CAMPUS_DB_PATH` 指定其他数据库。在同一浏览器中，127.0.0.1 上的不同端口共享登录 Cookie。Rust 账号服务仅监听本机，使用启动时显示的地址访问。公开预览和 GitHub Pages 均不包含账号服务。
 

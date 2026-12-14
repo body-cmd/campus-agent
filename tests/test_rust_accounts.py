@@ -72,3 +72,44 @@ def test_shared_sessions(tmp_path, monkeypatch):
         assert response.status_code == 429
         assert int(response.headers["retry-after"]) > 0
         assert response.headers["cache-control"] == "no-store"
+
+
+def test_shared_planner(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.setenv("CAMPUS_DB_PATH", str(tmp_path / "planner.sqlite3"))
+    with rust_server() as origin, TestClient(app, base_url=origin, client=("127.0.0.1", 4040)) as py, \
+            httpx.Client(base_url=origin, trust_env=False, timeout=30) as rust:
+        url = "/api/planner/mit/timetable"
+        assert rust.get("/api/planner").status_code == 401
+        assert rust.put(url, json={}).status_code == 403
+        py.headers.update({"Origin": origin})
+        rust.headers.update({"Origin": origin})
+        assert rust.put(url, json={}).status_code == 401
+        assert py.post("/api/account/register", json={"username":"alice","password":"school-test-password"}).is_success
+        rust.cookies.update(py.cookies)
+        course = dict(id="abc", name="物理", start="09:30", end="10:00", weekday=3)
+        body = dict(username="alice", revision=0, items=[course])
+        assert rust.put(url, json=body, headers={"Origin":"https://example.org"}).status_code == 403
+        assert rust.put(url, json={**body,"username":"bob"}).status_code == 409
+        assert rust.put(url, json={**body,"items":[course,course]}).status_code == 400
+        assert rust.put(url, json={**body,"items":[{**course,"weekday":True}]}).status_code == 400
+        with ThreadPoolExecutor(2) as pool:
+            responses = list(pool.map(lambda c:c.put(url, json=body), [rust,py]))
+        winner, conflict = sorted(responses, key=lambda r:r.status_code)
+        assert winner.status_code == 200 and conflict.status_code == 409
+        assert conflict.json()["current"] == winner.json()
+        assert rust.put(url, json=body).json()["current"] == winner.json()
+        assert rust.put(url, json={**body,"revision":1,"items":[]}).json()["revision"] == 2
+        for scope,section,items in [
+            ("personal","bookmarks",["https://www.mit.edu/"]),
+            ("pku","deadlines",[dict(id="t", title="测试", category="考试", dueDate="2028-02-29", completed=False)]),
+        ]:
+            assert rust.put(f"/api/planner/{scope}/{section}",json={**body,"items":items}).is_success
+        def snapshots(client):
+            response = client.get("/api/planner")
+            assert response.headers["cache-control"] == "no-store"
+            return {(r["scope"],r["section"]):r for r in response.json()["sections"]}
+        assert snapshots(rust) == snapshots(py)
+        assert py.post("/api/account/logout", json={"username":"alice"}).is_success
+        assert rust.put(url,json=body).status_code == 401

@@ -1,3 +1,4 @@
+mod planner;
 use axum::{
     body::to_bytes,
     extract::{Request, State},
@@ -242,7 +243,10 @@ fn session(
 
 async fn dispatch(config: Config, request: Request) -> Result<Response> {
     let headers = request.headers();
-    let write = request.method() == axum::http::Method::POST;
+    let write = matches!(
+        *request.method(),
+        axum::http::Method::POST | axum::http::Method::PUT
+    );
     let exact = |key: header::HeaderName, value: &str| {
         let mut values = headers.get_all(key).iter();
         values.next().is_some_and(|v| v == value) && values.next().is_none()
@@ -254,7 +258,19 @@ async fn dispatch(config: Config, request: Request) -> Result<Response> {
     }
     let action = request.uri().path().rsplit('/').next().unwrap().to_owned();
     let key = digest(headers);
-    let auth = matches!(action.as_str(), "login" | "register");
+    let plan = request
+        .uri()
+        .path()
+        .strip_prefix("/api/planner")
+        .map(|s| s.trim_start_matches('/').to_owned());
+    if plan.is_some() && write {
+        let path = config.path.clone();
+        let token = key.clone().ok_or(GUEST)?;
+        tokio::task::spawn_blocking(move || planner::active(&open(&path)?, &token))
+            .await
+            .map_err(|_| INTERNAL)??;
+    }
+    let auth = plan.is_none() && matches!(action.as_str(), "login" | "register");
     if auth {
         let path = config.path.clone();
         tokio::task::spawn_blocking(move || limit(&mut open(&path)?))
@@ -275,15 +291,33 @@ async fn dispatch(config: Config, request: Request) -> Result<Response> {
         {
             return Err(INVALID);
         }
-        let bytes = to_bytes(request.into_body(), 8192)
-            .await
-            .map_err(|_| Error(413, "payload_too_large", None))?;
-        Some(serde_json::from_slice(&bytes).map_err(|_| INVALID)?)
+        let bytes = to_bytes(
+            request.into_body(),
+            if plan.is_some() {
+                8 * 1024 * 1024
+            } else {
+                8192
+            },
+        )
+        .await
+        .map_err(|_| Error(413, "payload_too_large", None))?;
+        Some(bytes)
     } else {
         None
     };
     tokio::task::spawn_blocking(move || {
         let mut db = open(&config.path)?;
+        let body = body
+            .map(|bytes| serde_json::from_slice(&bytes).map_err(|_| INVALID))
+            .transpose()?;
+        if let Some(path) = plan {
+            let token = key.ok_or(GUEST)?;
+            return if write {
+                planner::save(&mut db, &token, &path, body.ok_or(INVALID)?)
+            } else {
+                planner::read(&db, &token)
+            };
+        }
         if auth {
             authenticate(&mut db, &body.ok_or(INVALID)?, key, action == "register")
         } else {
@@ -333,11 +367,35 @@ pub async fn serve(port: u16) -> std::result::Result<(), Box<dyn std::error::Err
     Connection::open(&path)?.execute_batch(include_str!("../app/schema.sql"))?;
     let page = fs::read_to_string("static/account.html")?;
     let script = fs::read_to_string("static/account.js")?;
-    let mut router = Router::new()
-        .route(
-            "/",
-            get(|| async { axum::response::Redirect::temporary("/account") }),
-        )
+    let schools = crate::directory::load()?;
+    let mut files = crate::preview::collect(&schools)?;
+    for name in [
+        "planner",
+        "planner-copy",
+        "planner-store",
+        "planner-account",
+        "planner-sync",
+        "planner-draft",
+        "account-copy",
+        "agenda",
+        "timetable",
+        "timetable-copy",
+        "timetable-import",
+        "deadlines",
+        "deadline-copy",
+        "deadline-reminders",
+    ] {
+        let file = format!("static/{name}.js");
+        let content = fs::read(&file)?;
+        files.insert(file, ("text/javascript; charset=utf-8", content.into()));
+    }
+    let planner = fs::read_to_string("static/planner.html")?
+        .replace(r#"<a href="/" data-copy="chat">校园问答</a>"#, "")
+        .replace("/#directory", "/campus");
+    let router = Router::new()
+        .route("/planner", get(move || async move { Html(planner) }))
+        .route("/api/planner", get(api))
+        .route("/api/planner/{scope}/{section}", axum::routing::put(api))
         .route("/account", get(move || async move { Html(page) }))
         .route(
             "/static/account.js",
@@ -349,14 +407,13 @@ pub async fn serve(port: u16) -> std::result::Result<(), Box<dyn std::error::Err
         .route("/api/account/login", post(api))
         .route("/api/account/logout", post(api))
         .route("/api/account/logout-others", post(api));
-    for name in ["planner", "glass"] {
-        let css = fs::read_to_string(format!("static/{name}.css"))?;
-        router = router.route(
-            &format!("/static/{name}.css"),
-            get(move || async move { ([(header::CONTENT_TYPE, "text/css")], css) }),
-        );
-    }
     println!("http://{host}/account");
-    axum::serve(listener, router.with_state(Config { path, host })).await?;
+    axum::serve(
+        listener,
+        router
+            .with_state(Config { path, host })
+            .merge(crate::public_router(schools, files)),
+    )
+    .await?;
     Ok(())
 }
