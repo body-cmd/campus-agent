@@ -117,6 +117,11 @@ def campus_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "campus.html")
 
 
+@app.get("/account", include_in_schema=False)
+def account_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "account.html")
+
+
 @app.get("/planner", include_in_schema=False)
 def planner() -> FileResponse:
     return FileResponse(STATIC_DIR / "planner.html")

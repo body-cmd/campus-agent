@@ -1,3 +1,4 @@
+mod accounts;
 mod directory;
 mod preview;
 
@@ -123,9 +124,12 @@ async fn asset(State(app): State<Arc<Campus>>, uri: Uri) -> Response {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<_> = env::args().skip(1).collect();
+    if args.first().is_some_and(|s| s == "account") {
+        return accounts::serve(args.get(1).map(|p| p.parse()).transpose()?.unwrap_or(8778)).await;
+    }
     let schools = directory::load()?;
     let files = preview::collect(&schools)?;
-    let args: Vec<_> = env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("build") => {
             preview::write(&files, Path::new("_site"))?;
@@ -146,7 +150,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("http://{}", listener.local_addr()?);
             axum::serve(listener, router).await?;
         }
-        _ => return Err("Use campus-agent build or campus-agent serve [port]".into()),
+        _ => return Err("Use campus-agent build, serve [port] or account [port]".into()),
     }
     Ok(())
 }

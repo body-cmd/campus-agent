@@ -21,7 +21,7 @@ cargo test --locked
 cargo run --locked -- serve 8777
 ```
 
-打开 [校园广场](http://127.0.0.1:8777/) 或 [奖学金申请](http://127.0.0.1:8777/life#awards)。Rust 服务只监听本机，启动时载入公开文件。修改文件后重新运行。可用 `/campus/schools?q=Beijing&service=library` 按名称、别名或城市筛选服务，用 `/campus/resources?school=mit` 获取学校资源。完整问答、账户、同步和社区仍由 FastAPI 提供。
+打开 [校园广场](http://127.0.0.1:8777/) 或 [奖学金申请](http://127.0.0.1:8777/life#awards)。Rust 服务只监听本机，启动时载入公开文件。修改文件后重新运行。可用 `/campus/schools?q=Beijing&service=library` 按名称、别名或城市筛选服务，用 `/campus/resources?school=mit` 获取学校资源。完整问答、同步和社区仍由 FastAPI 提供。
 
 `cargo run --locked -- build` 生成可独立托管的 `_site/`。CI 使用 `python build_demo.py --check` 对照 Python 参考实现核验文件清单、页面和学校数据。仅发布通过校验的静态文件。
 
@@ -30,6 +30,14 @@ cargo run --locked -- serve 8777
 从 [手机截图](docs/campus-mobile.png) 或下方桌面截图里，试着找一下图书馆开放时间、下个月的校历，或者校友讨论入口。你最先看到了哪个按钮？哪一步最容易找不到？欢迎在 [学生和校友意见征集](https://github.com/body-cmd/campus-agent/issues/1) 留言，无需安装。评论公开可见，请勿填写个人信息。
 
 ![校园广场桌面预览，包含图书馆、地图、月历、活动、个人日志和讨论入口](docs/campus-desktop.png)
+
+### 本机账号与会话管理
+
+在项目根目录执行 `cargo run --locked -- account 8778`，打开 [登录管理](http://127.0.0.1:8778/account)。完整 FastAPI 服务也提供 `/account` 页面，学生工作台的“账号与同步”面板有入口。可查看其他有效会话数量、退出当前登录或退出其他会话。同一台设备的多个浏览器可能分别计数。
+
+两个服务默认共用 `.data/campus.sqlite3` 和 `app/schema.sql`，可用 `CAMPUS_DB_PATH` 指定其他数据库。在同一浏览器中，127.0.0.1 上的不同端口共享登录 Cookie。Rust 账号服务仅监听本机，使用启动时显示的地址访问。公开预览和 GitHub Pages 均不包含账号服务。
+
+运行 `cargo build --locked` 后，将环境变量 `CAMPUS_RUST_BIN` 指向编译出的 campus-agent 可执行文件，再运行 `python -m pytest -q` 可执行跨服务测试。测试使用独立的临时数据库。
 
 ## Features
 

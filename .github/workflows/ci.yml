@@ -19,7 +19,11 @@ jobs:
           node-version: "24"
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
-      - name: Run tests (no API key needed)
+      - name: Build Rust services
+        run: cargo build --locked
+      - name: Test Python and Rust account interoperability
+        env:
+          CAMPUS_RUST_BIN: target/debug/campus-agent
         run: python -m pytest -q
       - name: Run planner tests
         run: node --test "tests/*.test.mjs"

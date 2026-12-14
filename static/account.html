@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录管理 · 校园助手</title>
+<link rel="stylesheet" href="/static/planner.css">
+<link rel="stylesheet" href="/static/glass.css">
+<script type="module" src="/static/account.js"></script>
+<style>
+.workspace { max-width:31rem; padding-block:clamp(1rem,8vh,5rem) }
+.planner-panel, form { display:grid; gap:1rem; min-width:0 }
+.planner-panel { padding:clamp(1rem,5vw,2rem); overflow-wrap:anywhere }
+.actions { display:flex; flex-wrap:wrap; gap:.6rem }
+#count { display:block; font-size:2.5rem; font-weight:650; color:#11635b }
+.sessions { padding:1rem 1.2rem; background:linear-gradient(115deg,#ffffff99,#d4f5f4c4); border-radius:18px }
+#status:empty { display:none }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+  <span class="brand"><span class="brand-mark">校</span><span data-en="Campus Assistant">高校校园助手</span></span>
+  <a id="language" href="?lang=en">English</a>
+</div></header>
+<main class="workspace">
+<section class="planner-panel">
+  <h1 data-en="Sign-in management">登录管理</h1>
+  <form id="access" method="post" action="/api/account/login" hidden>
+    <label class="field"><span data-en="Username">用户名</span><input name="username" required autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}"></label>
+    <label class="field"><span data-en="Password">密码</span><input name="password" type="password" required autocomplete="current-password"></label>
+    <p class="section-note" data-en="Use 3–32 letters (A–Z), digits, dots, underscores or hyphens. Passwords must contain 12–128 characters.">用户名可用 3–32 个英文字母、数字、点、下划线或连字符，密码需 12–128 个字符。</p>
+    <div class="actions"><button value="login" data-en="Sign in">登录</button><button value="register" class="secondary" data-en="Register">注册</button></div>
+  </form>
+  <div id="active" hidden>
+    <h2 id="name"></h2>
+    <p class="sessions"><strong id="count"></strong><span data-en="Other active sessions">其他有效登录会话</span></p>
+    <p class="section-note" data-en="Signing out other sessions keeps this browser signed in. Unsynced changes there may be lost.">退出其他会话后，此浏览器仍保持登录。其他会话中未同步的更改可能丢失。</p>
+    <div class="actions"><button id="others" data-en="Sign out other sessions">退出其他会话</button><button id="logout" class="secondary" data-en="Sign out here">退出当前登录</button></div>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <button id="refresh" class="secondary" data-en="Refresh">刷新状态</button>
+</section>
+</main>
+</body></html>
