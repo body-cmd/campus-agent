@@ -13,6 +13,13 @@
 .balance span { font-size:.88rem }
 progress { width:100%; height:10px; accent-color:#188a81 }
 form { align-items:end }
+#award .wide { flex-basis:100% }
+#award textarea { resize:vertical; width:100%; box-sizing:border-box }
+#awards label { font-size:.87rem }
+#award-list fieldset { min-width:0; flex-basis:100%; display:grid; gap:.45rem; border:0; margin:0; padding:0 }
+#award-list label { display:flex; gap:.5rem; align-items:center; padding:.3rem 0 }
+#awards input[type=checkbox] { width:1rem; height:1rem; flex:none; accent-color:#157767 }
+#award-list input:checked + span { text-decoration:line-through; color:var(--muted) }
 form label { flex:1 1 9rem; min-width:0; display:grid; gap:.35rem; font-size:.86rem; font-weight:600 }
 input:not([type=checkbox]),select,textarea { background:#ffffffc2; padding:.6rem .7rem; border:1px solid #a4b7cb70; border-radius:12px; min-height:2.7rem }
 button { border-radius:14px; padding:.55rem 1rem; min-height:2.7rem; font-size:.9rem }

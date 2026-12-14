@@ -1,5 +1,7 @@
 """Build a standalone read-only campus demo and local study room."""
 import json
+import sys
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from shutil import copyfile
 
@@ -7,11 +9,7 @@ from app.campus import school_directory
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
-ASSETS = (
-    "campus.js", "campus.css", "campus.svg", "planner.css", "glass.css",
-    "i18n.js", "school-choice.js", "calendar.js", "learn.js", "learn.css",
-    "learning.js", "notebook.js", "life.js", "life.css", "life-tools.js",
-)
+ASSETS = tuple((ROOT / "demo-assets.txt").read_text(encoding="utf-8").split())
 FEEDBACK = "https://github.com/body-cmd/campus-agent/issues/1"
 
 
@@ -37,5 +35,24 @@ def build(output: Path):
     (output / "schools.json").write_text(directory, encoding="utf-8")
 
 
-if __name__ == "__main__":
+def check(output: Path):
+    """Check every Rust artifact against the Python preview before publishing."""
+    with TemporaryDirectory() as tmp:
+        reference = Path(tmp)
+        build(reference)
+        def files(root):
+            return {path.relative_to(root) for path in root.rglob("*") if path.is_file()}
+        if files(output) != files(reference):
+            raise ValueError("Unexpected or missing preview files")
+        for path in files(reference):
+            def load(root):
+                text = (root / path).read_text(encoding="utf-8")
+                return json.loads(text) if path.suffix == ".json" else text
+            if load(output) != load(reference):
+                raise ValueError(f"Preview mismatch: {path}")
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--check"]:
+    check(ROOT / "_site")
+elif __name__ == "__main__":
     build(ROOT / "_site")

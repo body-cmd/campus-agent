@@ -30,6 +30,7 @@
     <a href="#exams" data-en="Exams">考试倒计时</a>
     <a href="#scores" data-en="Grades">目标分数</a>
     <a href="#jobs" data-en="Applications">实习求职</a>
+    <a href="#awards" data-en="Scholarships">奖学金</a>
   </div>
   <p id="notice" role="alert"></p>
   <div class="desk">
@@ -92,12 +93,26 @@
         </form>
         <ul id="job-list"></ul>
       </section>
+      <section class="planner-panel" id="awards" hidden>
+        <div class="panel-heading"><h2 data-en="Scholarships">奖学金申请</h2>
+          <label><input type="checkbox" id="pending"> <span data-en="Preparing only">只看待提交</span></label>
+        </div>
+        <p class="section-note" data-en="Use the date in the award notice. Check the exact time and time zone before submitting.">请按公告填写截止日期，提交前核对具体时间和时区。</p>
+        <form id="award">
+          <label><span data-en="Scholarship name">项目名称</span><input name="title" required maxlength="100"></label>
+          <label><span data-en="Deadline">申请截止日</span><input type="date" name="day" required></label>
+          <label><span data-en="Funding (optional)">资助金额（选填）</span><input name="funding" maxlength="40" placeholder="CNY 5000 / USD 800"></label>
+          <label class="wide"><span data-en="Documents, one per line (optional)">材料清单，每行一项（选填）</span><textarea name="documents" rows="3" maxlength="800" placeholder="成绩单&#10;推荐信&#10;个人陈述"></textarea></label>
+          <button data-en="Track scholarship">添加申请</button>
+        </form>
+        <ul id="award-list"></ul>
+      </section>
     </div>
     <aside class="planner-panel">
       <h2 data-en="Upcoming">近期安排</h2>
       <ul id="upcoming"></ul>
       <button id="export" class="secondary" data-en="Export calendar">导出日历 .ics</button>
-      <p class="section-note" data-en="Includes upcoming exams and follow-ups for active applications.">日历包含今天起的考试和未结束的求职跟进。</p>
+      <p class="section-note" data-en="Includes upcoming exams, job follow-ups and deadlines for unsubmitted scholarships.">日历包含今天起的考试、求职跟进和待提交的奖学金截止日。</p>
       <p class="section-note" data-en="Entries stay in this browser by school. Other users of this browser can see them. Use the same currency throughout.">数据按学校保存在本机，同一浏览器的其他用户可见。金额请使用同一种货币。</p>
     </aside>
   </div>

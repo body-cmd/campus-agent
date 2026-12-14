@@ -12,7 +12,20 @@ A campus assistant and directory for universities in China and abroad, built wit
 
 在校园广场选择学校后，点击「设为我的学校」，下次打开就能直接进入。试试查找图书馆开放时间、查看校历，再去学习中心用示例笔记生成自测卡。体验版的活动与讨论均为虚构示例，不连接真实账户或私人日志。
 
-The public preview runs without a backend. Use `python build_demo.py` and `python -m http.server 8080 --bind 127.0.0.1 --directory _site` to test it locally. Only the generated directory is published after tests pass on main.
+### Rust 公开体验版
+
+在仓库根目录使用稳定版 Rust 和 Cargo。Windows GNU 工具链如遇中文路径链接错误，可将工具链和 `CARGO_TARGET_DIR` 放在英文路径。
+
+```sh
+cargo test --locked
+cargo run --locked -- serve 8777
+```
+
+打开 [校园广场](http://127.0.0.1:8777/) 或 [奖学金申请](http://127.0.0.1:8777/life#awards)。Rust 服务只监听本机，启动时载入公开文件。修改文件后重新运行。可用 `/campus/schools?q=Beijing&service=library` 按名称、别名或城市筛选服务，用 `/campus/resources?school=mit` 获取学校资源。完整问答、账户、同步和社区仍由 FastAPI 提供。
+
+`cargo run --locked -- build` 生成可独立托管的 `_site/`。CI 使用 `python build_demo.py --check` 对照 Python 参考实现核验文件清单、页面和学校数据。仅发布通过校验的静态文件。
+
+奖学金记录按学校保存在当前浏览器中。可逐项勾选材料，更新截止日期和申请阶段，导出尚未提交的近期截止日。完整版本的问答框支持“最近有哪些奖学金快截止了？”和“Scholarship deadlines?”，在浏览器本地查询。请勿填写证件号码等敏感信息。
 
 从 [手机截图](docs/campus-mobile.png) 或下方桌面截图里，试着找一下图书馆开放时间、下个月的校历，或者校友讨论入口。你最先看到了哪个按钮？哪一步最容易找不到？欢迎在 [学生和校友意见征集](https://github.com/body-cmd/campus-agent/issues/1) 留言，无需安装。评论公开可见，请勿填写个人信息。
 

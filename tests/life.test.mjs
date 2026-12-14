@@ -54,6 +54,17 @@ test('chat uses the active school and skips past dates and closed applications',
     assert.match(ask('这个月花了多少钱？'),/剩余预算 99\.00/);
     assert.equal(ask('最近有什么考试'),'2027-01-03 · 数学');
     assert.equal(ask('最近有哪些实习要跟进'),'2027-01-05 · 设计');
+    assert.match(ask('奖学金截止日期'),/暂无/);
+    data.awards = [
+      {day:'2027-01-01',title:'过期',stage:0,documents:[]},
+      {day:'2027-01-04',title:'已提交',stage:1,documents:[]},
+      {day:'2027-01-08',title:'Exchange',stage:0,documents:[{name:'CV',done:true},{name:'Transcript',done:false}]},
+      {day:'2027-01-02',title:'Merit',stage:0,documents:[]},
+    ];
+    const deadlines = '2027-01-02 · Merit\n2027-01-08 · Exchange · Transcript';
+    assert.equal(ask('最近有哪些奖学金快截止了？'),deadlines);
+    assert.equal(ask('Scholarship deadlines?'),deadlines);
+    assert.match(lifeReply('Scholarship deadlines','mit'),/No upcoming/);
     assert.match(lifeReply('最近有什么考试','mit'),/还没有本机记录/);
   } finally {
     if (original) Object.defineProperty(globalThis,'localStorage',original);

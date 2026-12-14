@@ -59,17 +59,7 @@ _AREAS = {
 
 # Regional display order anchored to THE World Reputation Rankings 2025.
 # Editorial ordering for institutions outside the verified entries, not official ranks.
-_DISPLAY = """
-tsinghua pku fudan sjtu zju ustc nju whu hit sysu xjtu hust ruc bnu tongji nankai
-scu buaa bit-cn xmu sdu tju scut jlu ecnu dlut nwpu cau uestc cqu lzu sustech
-jnu szu scnu scau gdufs gdut gzhu
-hku cuhk hkust polyu umacau ntu-taiwan
-harvard mit stanford berkeley princeton yale caltech ucla uchicago columbia umich cornell toronto upenn
-nyu ubc mcgill brown dartmouth uwaterloo unam
-oxford cambridge eth-zurich imperial ucl tum edinburgh epfl lse tudelft kcl sorbonne
-tokyo nus kyoto-u ntu-sg snu kaist iit-bombay yonsei waseda keio um-my
-melbourne usyd anu unsw uoa-nz uct wits uonbi usp uba uchile
-""".split()
+_DISPLAY = Path(__file__).with_name("school_order.txt").read_text(encoding="utf-8").split()
 _ORDER = {key: i for i, key in enumerate(_DISPLAY)}
 
 

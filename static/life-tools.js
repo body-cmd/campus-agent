@@ -69,14 +69,25 @@ export function datesCalendar(records) {
 
 export const lifeKey = school => 'campus-agent:life:v1:' + (school || 'personal');
 
+export function pendingAwards(rows = [], today = localDateISO()) {
+  return rows.filter(row=>row.stage===0 && row.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
+}
+
 export function lifeReply(message, school = '', today = localDateISO()) {
   const input = message.normalize('NFKC').replace(/[?。!]+$/, '').trim();
   const money = /^(?:我)?(?:本月|这个月)(?:生活费|预算)?(?:花了多少|还剩多少|用了多少)(?:钱|元)?$/.test(input);
   const exams = /^(?:我)?(?:最近|接下来|近期)(?:有)?(?:哪些|什么)考试$/.test(input);
   const jobs = /^(?:我)?(?:最近|接下来|近期)(?:有)?(?:哪些|什么)(?:实习|求职|投递)(?:要跟进|需要跟进|跟进)?$/.test(input);
-  if (money || exams || jobs) {
+  const awards = /^(?:我)?(?:最近|接下来|近期)?(?:有)?(?:哪些|什么)?奖学金(?:申请)?(?:快截止了?|要截止|截止日期|待提交|没提交)$/.test(input);
+  const english = /^(?:upcoming |my )?scholarship deadlines?$/i.test(input);
+  if (money || exams || jobs || awards || english) {
     try {
       const data = JSON.parse(localStorage.getItem(lifeKey(school)) || 'null');
+      if (awards || english) {
+        const entries = pendingAwards(data?.awards,today).slice(0,5);
+        if (!entries.length) return english ? 'No upcoming scholarship deadlines.' : '暂无待提交的奖学金截止日。';
+        return entries.map(row=>[row.day,row.title,...row.documents.filter(d=>!d.done).map(d=>d.name)].join(' · ')).join('\n');
+      }
       if (!data) return '当前工作区还没有本机记录，请先到「生活工具」添加。';
       if (money) {
         const month = today.slice(0,7);

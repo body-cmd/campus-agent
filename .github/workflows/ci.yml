@@ -23,8 +23,11 @@ jobs:
         run: python -m pytest -q
       - name: Run planner tests
         run: node --test "tests/*.test.mjs"
-      - name: Build standalone campus preview
-        run: python build_demo.py
+      - name: Test Rust directory and build the public preview
+        run: |
+          cargo test --locked
+          cargo run --locked -- build
+          python build_demo.py --check
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

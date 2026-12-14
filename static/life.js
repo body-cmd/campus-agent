@@ -1,7 +1,7 @@
 import {language, schoolName} from './i18n.js';
 import {requestedSchool} from './school-choice.js';
 import {localDateISO, downloadFile, parseCalendarDate} from './calendar.js';
-import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey} from './life-tools.js';
+import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey, pendingAwards} from './life-tools.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
@@ -13,6 +13,7 @@ const categories = zh ? ['餐饮','交通','学习','住宿','购物','娱乐','
   ['Meals','Travel','Study','Housing','Shopping','Fun','Other'];
 const stages = zh ? ['待投递','已投递','笔试','面试','已录用','已结束'] :
   ['Planned','Applied','Test','Interview','Offer','Closed'];
+const awardStages = zh ? ['准备中','已提交','已获奖','已结束'] : ['Preparing','Submitted','Awarded','Closed'];
 function node(tag,value) {
   const item = document.createElement(tag);
   item.textContent = value;
@@ -27,6 +28,7 @@ if (!zh) {
   for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
   $('school').ariaLabel = 'School';
   $('month').ariaLabel = 'Month';
+  $('award').elements.documents.placeholder = 'Transcript\nReference letter\nPersonal statement';
   $('filter').ariaLabel = 'Filter applications';
   $('bill').elements.people.placeholder = 'Alex 80\nJo 20\nSam 0';
   $('bill').elements.people.ariaLabel = 'Names and payments';
@@ -62,7 +64,7 @@ function switchTab() {
 }
 window.addEventListener('hashchange',switchTab);
 switchTab();
-const data = {limits:{},expenses:[],exams:[],jobs:[]};
+const data = {limits:{},expenses:[],exams:[],jobs:[],awards:[]};
 let saved = null;
 let storageReady = false;
 const storageError = t('无法保存，浏览器存储不可用或数据异常。','Cannot save. Check browser storage.');
@@ -70,7 +72,12 @@ function load() {
   try {
     const raw = localStorage.getItem(key);
     const snapshot = raw ? JSON.parse(raw) : {limits:{},expenses:[],exams:[],jobs:[]};
-    if (!snapshot.limits || !['expenses','exams','jobs'].every(type=>Array.isArray(snapshot[type]) &&
+    if (!('awards' in snapshot)) snapshot.awards = [];
+    if (!Array.isArray(snapshot.awards) || !snapshot.awards.every(row =>
+        row && typeof row.funding==='string' && Number.isInteger(row.stage) && awardStages[row.stage] &&
+        Array.isArray(row.documents) && row.documents.every(doc =>
+          doc && typeof doc.name==='string' && typeof doc.done==='boolean'))) throw new Error();
+    if (!snapshot.limits || !['expenses','exams','jobs','awards'].every(type=>Array.isArray(snapshot[type]) &&
         snapshot[type].every(row=>row && typeof row.id === 'string' && typeof row.title === 'string' &&
           ((type === 'jobs' && row.day === '') || parseCalendarDate(row.day))))) throw new Error();
     Object.assign(data,snapshot);
@@ -109,7 +116,8 @@ function remaining(day) {
   return n>0 ? t('还有 '+n+' 天',n+' days left') : t('已过 '+(-n)+' 天',(-n)+' days ago');
 }
 function dates() {
-  return [...data.exams.map(row=>({...row,title:[row.title,row.place].filter(Boolean).join(' · ')})),
+  return [...pendingAwards(data.awards,today).map(row=>({...row,title:t('奖学金截止 · ','Scholarship deadline · ')+row.title})),
+    ...data.exams.map(row=>({...row,title:[row.title,row.place].filter(Boolean).join(' · ')})),
     ...data.jobs.filter(row=>row.stage<4).map(row=>({...row,title:t('求职跟进 · ','Follow up · ')+row.company+' · '+row.title}))]
     .filter(row=>row.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
 }
@@ -153,7 +161,48 @@ function renderMoney() {
     remove(item,'expenses',row);
   },t('本月还没有支出。','No expenses this month.'));
 }
+function renderAwards() {
+  const entries = data.awards.filter(row=>!$('pending').checked || row.stage===0)
+    .sort((a,b)=>a.stage-b.stage || a.day.localeCompare(b.day));
+  list('award-list',entries,(item,row)=>{
+    const update = change => {
+      if (!commit({awards:data.awards.map(a=>a.id===row.id ? {...a,...change} : a)})) render();
+    };
+    detail(item,row.title,[row.funding,row.stage===0 && remaining(row.day)].filter(Boolean).join(' · '));
+    const stage = node('select','');
+    fill(stage,awardStages);
+    stage.value = row.stage;
+    stage.ariaLabel = row.title+t(' 申请阶段',' stage');
+    stage.onchange = ()=>update({stage:Number(stage.value)});
+    const date = node('input','');
+    date.type = 'date';
+    date.value = row.day;
+    date.ariaLabel = row.title+t(' 截止日',' deadline');
+    date.onchange = ()=>{
+      if (parseCalendarDate(date.value)) update({day:date.value});
+      else date.value = row.day;
+    };
+    item.append(date,stage);
+    remove(item,'awards',row);
+    if (!row.documents.length) return;
+    const checklist = node('fieldset','');
+    const ready = row.documents.filter(doc=>doc.done).length;
+    checklist.append(node('legend',t('材料准备 ','Documents ')+ready+'/'+row.documents.length));
+    row.documents.forEach((doc,index)=>{
+      const label = node('label','');
+      const box = node('input','');
+      box.type = 'checkbox';
+      box.checked = doc.done;
+      box.onchange = ()=>update({documents:row.documents.map((d,i)=>i===index ? {...d,done:box.checked} : d)});
+      label.append(box,node('span',doc.name));
+      checklist.append(label);
+    });
+    item.append(checklist);
+  },t('暂无匹配的奖学金申请。','No matching scholarships.'));
+}
+$('pending').onchange = renderAwards;
 function render() {
+  renderAwards();
   $('today').textContent = new Date().toLocaleDateString(language,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   renderMoney();
   const exams = [...data.exams].sort((a,b)=>Number(a.day<today)-Number(b.day<today)||a.day.localeCompare(b.day));
@@ -184,7 +233,7 @@ function render() {
   },t('当前阶段暂无投递记录。','No matching applications.'));
   const events = dates();
   list('upcoming',events.slice(0,5),(item,row)=>detail(item,row.title,row.day+' · '+remaining(row.day)),
-    t('添加考试或求职跟进日期后，会在这里显示。','Upcoming tests and follow-ups will appear here.'));
+    t('暂无近期安排。','No upcoming dates.'));
   $('export').disabled = !events.length;
 }
 $('export').onclick = ()=>downloadFile('campus-life.ics',datesCalendar(dates()),'text/calendar;charset=utf-8');
@@ -200,7 +249,7 @@ $('month').onchange = () => {
   $('expense').elements.day.value = $('month').value === today.slice(0,7) ? today : $('month').value+'-01';
   renderMoney();
 };
-for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','jobs'],['budget','limits']]) {
+for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','jobs'],['award','awards'],['budget','limits']]) {
   const form = $(formId);
   form.onsubmit = event => {
     event.preventDefault();
@@ -222,6 +271,10 @@ for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','job
     if (type==='expenses') {
       row.category = Number(row.category);
       $('month').value = row.day.slice(0,7);
+    }
+    if (type==='awards') {
+      row.stage = 0;
+      row.documents = row.documents.split('\n').map(s=>s.trim()).filter(Boolean).map(name=>({name,done:false}));
     }
     if (type==='jobs') {
       row.stage = Number(row.stage);
