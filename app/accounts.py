@@ -69,6 +69,13 @@ CREATE TABLE IF NOT EXISTS campus_entries (
 CREATE INDEX IF NOT EXISTS campus_feed ON campus_entries(school,kind,id);
 CREATE INDEX IF NOT EXISTS campus_author ON campus_entries(account_id,created);
 CREATE INDEX IF NOT EXISTS campus_parent ON campus_entries(parent);
+CREATE TABLE IF NOT EXISTS campus_listings (
+    entry_id INTEGER PRIMARY KEY REFERENCES campus_entries(id),
+    category TEXT NOT NULL,
+    title TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    closed INTEGER NOT NULL DEFAULT 0 CHECK(closed IN (0,1))
+);
 CREATE TABLE IF NOT EXISTS campus_moderators (
     school TEXT NOT NULL,
     account_id INTEGER NOT NULL REFERENCES accounts(id),

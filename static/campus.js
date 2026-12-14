@@ -11,6 +11,28 @@ const frame = document.querySelector('iframe');
 const area = document.querySelector('textarea');
 const url = new URL(location.href);
 const demo = document.body.hasAttribute('data-demo');
+const sections = {
+  general:[t('校友交流','Discussion')],
+  lost:[t('寻物','Lost'),t('丢失物品','Lost item'),t('大致地点与日期','Approximate location and date'),t('描述外观，保留一项特征用于核对。','Describe the item. Keep one detail private for verification.')],
+  found:[t('招领','Found'),t('捡到的物品','Found item'),t('拾取区域与日期','Area and date found'),t('写明交给了哪个服务台，请勿公开证件号码。','Name the service desk. Leave out ID numbers.')],
+  sale:[t('二手','Secondhand'),t('物品名称','Item name'),t('价格与币种，或免费','Price and currency, or free'),t('描述成色和交接区域。平台不处理支付。','Describe condition and pickup area. No payments are processed here.')],
+  exchange:[t('语言互换','Language exchange'),t('我可以教的语言','Language offered'),t('我想练习的语言','Language wanted'),t('写下交流方式、时区和方便的时间。','Share a practice format, time zone and availability.')],
+  study:[t('学习搭子','Study groups'),t('课程或学习目标','Course or goal'),t('时间和时区','Schedule and time zone'),t('写下学习计划、人数和线上或线下偏好。','Describe your plan, group size and preferred meeting format.')],
+};
+let category = 'all';
+const labels = {all:t('全部','All'),...Object.fromEntries(Object.entries(sections).map(([key,values])=>[key,values[0]]))};
+for (const [key,label] of Object.entries(labels)) {
+  const chip = button(label, () => { category = key; renderTopics(); });
+  chip.dataset.category = key;
+  chip.className = 'secondary';
+  $('categories').append(chip);
+  if (key !== 'all') $('category').add(new Option(label,key));
+}
+$('topic-search').ariaLabel = $('topic-search').placeholder = t('搜物品、地点、语言或课程','Item, place, language or class');
+$('topic-filter').ariaLabel = t('筛选帖子','Filter posts');
+$('topic-search').oninput = renderTopics;
+$('topic-filter').onchange = renderTopics;
+$('topic-filter').querySelector('[value=mine]').hidden = demo;
 $('language').textContent = t('English','简体中文');
 $('language').onclick = () => {
   const next = new URL(location.href);
@@ -37,7 +59,7 @@ reportDialog.oncancel = e => { if ($('report-submit').disabled) e.preventDefault
 function reportEntry(entry) {
   const author = user;
   const scope = school.id;
-  $('report-preview').textContent = entry.body;
+  $('report-preview').textContent = [entry.title,entry.detail,entry.body].filter(Boolean).join(' · ');
   $('report-status').textContent = '';
   $('report-reason').selectedIndex = -1;
   $('report-form').onsubmit = async event => {
@@ -193,12 +215,55 @@ function services() {
   updateMaps();
 }
 
+function renderTopics() {
+  const filter = $('topic-filter').value;
+  const query = normalizeSchoolQuery($('topic-search').value);
+  for (const chip of $('categories').children) chip.setAttribute('aria-pressed',String(chip.dataset.category === category));
+  const result = entries.filter(entry => {
+    if (entry.kind !== 'topic' || (category !== 'all' && (entry.category || 'general') !== category)) return false;
+    if (filter === 'mine' && !entry.mine) return false;
+    if (filter === 'closed' && !entry.closed) return false;
+    if (filter === 'open' && entry.closed) return false;
+    return normalizeSchoolQuery([entry.title,entry.detail,entry.body,entry.author].join(' ')).includes(query);
+  });
+  $('topic-count').textContent = result.length + t(' 条结果',' results');
+  $('topics').replaceChildren(...result.map(entry=>article(entry)));
+  if (!result.length) {
+    const empty = node('p',filter === 'mine' && !user ? t('登录后查看自己的帖子。','Sign in to see your posts.') :
+      t('没有匹配的帖子，可以更换分类或搜索词。','No matching posts. Try another category or search term.'));
+    empty.className = 'section-note';
+    $('topics').append(empty);
+  }
+}
+async function changeStatus(entry) {
+  const scope = school.id;
+  try {
+    const response = await fetch('/api/campus/' + scope + '/' + entry.id + '/listing', {
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,closed:!entry.closed}),
+    });
+    if (!response.ok) throw new Error();
+    if (school.id === scope) await refresh();
+  } catch { alert(t('更新失败，请刷新并检查登录状态。','Update failed. Refresh and check your sign-in.')); }
+}
 function article(entry, actions = true) {
   const card = node('article','');
   const stamp = new Date(entry.created*1000).toLocaleString(language, {dateStyle:'short',timeStyle:'short'});
-  card.append(node('small', [entry.day,entry.author,entry.day ? '' : stamp].filter(Boolean).join(' · ')),node('p',entry.body));
-  if (actions && entry.kind === 'topic') {
+  card.append(node('small', [labels[entry.category],entry.day,entry.author,entry.day ? '' : stamp,
+    entry.closed ? t('已结束','Closed') : ''].filter(Boolean).join(' · ')));
+  if (entry.category) {
+    const title = node('strong',entry.category === 'exchange' ? sections.exchange[1]+' · '+entry.title : entry.title);
+    const detail = node('span',entry.category === 'exchange' ? sections.exchange[2]+' · '+entry.detail : entry.detail);
+    title.className = 'listing-title';
+    detail.className = 'listing-detail';
+    card.classList.toggle('closed',!!entry.closed);
+    card.append(title,detail);
+  }
+  card.append(node('p',entry.body));
+  if (actions && entry.kind === 'topic' && !entry.closed) {
     card.append(button(types.reply, () => compose('reply',entry.id)));
+  }
+  if (actions && entry.category && entry.mine) {
+    card.append(button(entry.closed ? t('重新开放','Reopen') : t('标记结束','Close listing'), () => changeStatus(entry)));
   }
   if (actions && entry.mine) card.append(removeButton(entry));
   if (actions && user && !entry.mine && entry.kind !== 'journal') {
@@ -273,7 +338,7 @@ function render() {
   drawCalendar();
   list('event','event-list',t('本月暂无活动，欢迎分享讲座、比赛或社团招新。','No events this month. Share a talk or club activity.'));
   list('journal','journal-list',user ? t('本月还没有日志。','No entries this month.') : t('登录后查看个人日志。','Sign in to see private entries.'));
-  list('topic','topics',t('还没有话题。可以从选课经验、实习或校园生活聊起。','Start a conversation about courses, internships or campus life.'));
+  renderTopics();
 }
 async function refresh() {
   const request = ++version;
@@ -283,6 +348,13 @@ async function refresh() {
     const day = localDateISO(selected).slice(0,7) + '-15';
     const author = t('示例 · 非真实投稿', 'Example · fictional');
     entries = [
+      ...[
+        ['lost',t('蓝色保温杯','Blue thermos'),t('图书馆 · 周一','Library · Monday'),t('杯盖上有一张贴纸。','There is a sticker on the lid.')],
+        ['found',t('折叠伞','Folding umbrella'),t('食堂 · 周三','Dining hall · Wednesday'),t('已交至服务台，请核对颜色。','At the service desk. Please identify the colour.')],
+        ['sale',t('微积分教材','Calculus textbook'),t('免费','Free'),t('有少量笔记，适合大一同学。','Light annotations, suitable for first-year students.')],
+        ['exchange',t('普通话','Mandarin'),t('英语','English'),t('周末线上练习，每种语言各 20 分钟。','Online on weekends, 20 minutes per language.')],
+        ['study',t('线性代数复习','Linear algebra review'),t('周六 14:00 · 学校当地时间','Sat 14:00 · campus time'),t('一起练习矩阵运算。','Practice matrix operations together.')],
+      ].map(([category,title,detail,body],i)=>({kind:'topic',id:i+2,category,title,detail,body,author,created:Date.now()/1000})),
       {kind:'event', day, author, body:t('校园读书会 · 点击日历的 15 日查看活动', 'Reading group · select the 15th to see this event')},
       {kind:'topic', id:1, day:'', author, created:Date.now()/1000,
         body:t('第一次去图书馆，怎么查周末的开放时间？', 'How can I check weekend library hours?')},
@@ -309,13 +381,30 @@ async function refresh() {
     if (request === version) $('status').textContent = t('社区数据加载失败，请刷新重试。','Community unavailable. Try refreshing.');
   }
 }
+function listingFields() {
+  const fields = sections[$('category').value];
+  const active = pending.kind === 'topic' && fields.length>1;
+  for (const [index,id] of ['listing-title','listing-detail'].entries()) {
+    $(id).hidden = !active;
+    input(id).required = active;
+    input(id).disabled = !active;
+    input(id).value = '';
+    $(id).querySelector('span').textContent = active ? fields[index+1] : '';
+  }
+  area.placeholder = active ? fields[3] : t('填写内容','Write here');
+}
+$('category').onchange = listingFields;
 function compose(kind,parent = null) {
+  if (demo) return;
   if (!user) {
     if (confirm(t('登录后才能发布或写日志。前往工作台登录？','Sign in via the planner to post or write a journal?'))) location.assign($('login').href);
     return;
   }
   const day = ['event','journal'].includes(kind) ? localDateISO(selected) : '';
   pending = {kind,day,parent,username:user};
+  $('topic-type').hidden = kind !== 'topic';
+  $('category').value = category === 'all' ? 'general' : category;
+  listingFields();
   $('heading').textContent = [schoolName(school),types[kind]].join(' · ');
   $('entry-date').value = day;
   $('entry-date').required = !!day;
@@ -326,26 +415,40 @@ function compose(kind,parent = null) {
   area.value = '';
   $('warning').textContent = '';
   dialog.showModal();
-  area.focus();
+  if (!$('listing-title').hidden) input('listing-title').focus();
+  else area.focus();
 }
 for (const control of document.querySelectorAll('[data-kind]')) control.onclick = () => compose(control.dataset.kind);
 $('cancel').onclick = () => dialog.close();
 dialog.oncancel = e => { if ($('submit').disabled) e.preventDefault(); };
 $('editor').onsubmit = async e => {
   e.preventDefault();
-  if (!area.value.trim() || $('submit').disabled) return;
+  if ($('submit').disabled) return;
+  const listing = $('listing-title').hidden ? null : {
+    category:$('category').value,title:input('listing-title').value.trim(),detail:input('listing-detail').value.trim(),
+  };
+  if (!area.value.trim() || (listing && (!listing.title || !listing.detail))) {
+    $('warning').textContent = t('请填写完整内容。','Please complete all fields.');
+    return;
+  }
   $('submit').disabled = $('cancel').disabled = true;
   if (pending.day) pending.day = $('entry-date').value;
   try {
     const response = await fetch('/api/campus/' + school.id, {
-      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...pending,body:area.value}),
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...pending,listing,body:area.value}),
     });
     if (!response.ok) {
-      $('warning').textContent = response.status === 429 ? t('操作过于频繁，请稍后重试。','Try again in a minute.') :
+      $('warning').textContent = response.status === 404 ? t('原帖已结束或不可见。','The topic is closed or unavailable.') :
+        response.status === 429 ? t('操作过于频繁，请稍后重试。','Try again in a minute.') :
         t('保存失败，请核对账号和内容。','Check your account and content.');
       return;
     }
     dialog.close();
+    if (pending.kind === 'topic') {
+      category = listing?.category ?? 'general';
+      $('topic-filter').value = 'all';
+      $('topic-search').value = '';
+    }
     if (pending.day) selected = new Date(pending.day + 'T12:00:00');
     area.value = '';
     await refresh();

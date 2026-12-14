@@ -61,6 +61,52 @@ def test_replies_and_ownership(clients):
     assert post(alice,"topic",path="/api/campus/unknown").status_code == 404
 
 
+def test_listing_lifecycle_and_permissions(clients):
+    alice, bob, guest = clients
+    listing = {"category": "exchange", "title": "普通话", "detail": "English"}
+    entry = post(alice, "topic", listing=listing).json()["id"]
+    [item] = rows(guest)
+    assert all(item[key] == value for key, value in listing.items())
+    assert not item["closed"]
+    assert not rows(bob, "/api/campus/mit")
+    path = f"{PATH}/{entry}/listing"
+    data = {"username": "alice", "closed": True}
+    assert guest.post(path, headers=HEADERS, json=data).status_code == 401
+    assert bob.post(path, headers=HEADERS, json=data).status_code == 409
+    assert bob.post(path, headers=HEADERS, json=dict(data, username="bob")).status_code == 404
+    assert alice.post(path.replace("pku", "mit"), headers=HEADERS, json=data).status_code == 404
+    assert alice.post(path, headers=HEADERS, json=dict(data, closed="false")).status_code == 400
+    assert alice.post(path, headers=HEADERS, json=data).is_success
+    assert rows(guest)[0]["closed"]
+    assert post(bob,"reply","bob",parent=entry).status_code == 404
+    assert alice.post(path, headers=HEADERS, json=dict(data, closed=False)).is_success
+    assert post(bob,"reply","bob",parent=entry).status_code == 201
+    assert flag(bob,entry).is_success
+    grant()
+    [reported] = bob.get(PATH + "/reviews").json()["items"]
+    assert reported["title"] == "普通话" and reported["detail"] == "English"
+    assert review(bob,entry,"hidden").is_success
+    assert not rows(guest)
+    assert alice.post(path, headers=HEADERS, json=data).status_code == 404
+    assert review(bob,entry,"restored").is_success
+    assert len(rows(guest)) == 2
+    assert alice.post(f"{PATH}/{entry}/remove", headers=HEADERS).is_success
+    assert not rows(guest)
+
+
+def test_listing_categories_and_validation(clients):
+    alice, _, guest = clients
+    listing = {"category": "lost", "title": "Umbrella", "detail": "Library"}
+    for invalid in [[], {}, dict(listing, category="journal"), dict(listing, title="   "),
+                    dict(listing, detail="x"*81), dict(listing, closed=True)]:
+        assert post(alice, "topic", listing=invalid).status_code == 400
+    for kind in ["journal", "event", "reply"]:
+        assert post(alice, kind, listing=listing).status_code == 400
+    for category in ("lost", "found", "sale", "study", "exchange"):
+        assert post(alice, "topic", listing=dict(listing, category=category)).status_code == 201
+    assert len(rows(guest)) == 5
+
+
 def grant(username="bob"):
     from app.accounts import _database
     with _database() as db:

@@ -14,6 +14,23 @@ from .campus import SCHOOLS
 
 router = APIRouter(prefix="/api/campus", dependencies=[Depends(_guard)])
 Writer = Annotated[tuple[bytes, str], Depends(_write_session)]
+LISTING_TYPES = ("lost", "found", "sale", "exchange", "study")
+
+
+def _listing(kind, body):
+    listing = body.get("listing")
+    if listing is None:
+        return None
+    if kind != "topic" or not isinstance(listing, dict) or listing.keys() != {"category", "title", "detail"}:
+        raise _error(400, "invalid_listing")
+    if listing["category"] not in LISTING_TYPES:
+        raise _error(400, "invalid_listing")
+    for key in ("title", "detail"):
+        field = listing[key]
+        if (not isinstance(field, str) or not 1 <= len(field.strip()) <= 80
+                or re.search(r"[\x00-\x1f\ud800-\udfff]", field)):
+            raise _error(400, "invalid_listing")
+    return listing["category"], listing["title"].strip(), listing["detail"].strip()
 
 
 def _school(school: str):
@@ -41,13 +58,18 @@ def feed(school: str, request: Request, month: str):
         uid = user["id"] if user else -1
         rows = db.execute(
             """WITH topics AS (
-                SELECT id FROM visible_entries WHERE school=? AND kind='topic'
-                ORDER BY id DESC LIMIT 50
+                SELECT id FROM (
+                    SELECT e.id, row_number() OVER (PARTITION BY l.category ORDER BY e.id DESC) AS position
+                    FROM visible_entries e LEFT JOIN campus_listings l ON l.entry_id=e.id
+                    WHERE e.school=? AND e.kind='topic'
+                ) WHERE position<=50
             )
             SELECT e.id, e.kind, e.day, e.body, e.parent, e.created, e.account_id=? AS mine,
+                l.category, l.title, l.detail, l.closed,
                 CASE WHEN kind='journal' THEN NULL ELSE a.username END AS author,
                 EXISTS(SELECT 1 FROM campus_reports WHERE entry_id=e.id AND reporter=?) AS reported
             FROM visible_entries e JOIN accounts a ON e.account_id=a.id
+            LEFT JOIN campus_listings l ON l.entry_id=e.id
             WHERE e.school=? AND (
                 e.id IN topics OR e.parent IN topics OR
                 (e.day BETWEEN ? AND ? AND (kind='event' OR (kind='journal' AND e.account_id=?)))
@@ -67,8 +89,9 @@ def publish(school: str, writer: Writer, body: AccountBody):
     kind, day, content, parent = (body.get(k) for k in ("kind", "day", "body", "parent"))
     if kind not in ("topic", "reply", "journal", "event") or not isinstance(content, str):
         raise _error(400, "invalid_input")
-    if not 1 <= len(content.strip()) <= 800 or "\0" in content:
+    if not 1 <= len(content.strip()) <= 800 or re.search(r"[\x00\ud800-\udfff]", content):
         raise _error(400, "invalid_input")
+    listing = _listing(kind, body)
     if kind in ("event", "journal"):
         try:
             if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
@@ -87,7 +110,8 @@ def publish(school: str, writer: Writer, body: AccountBody):
                       (uid, now - 60)).fetchone()[0] >= 15:
             raise _error(429, "too_many_posts", retry_after=60)
         if kind == "reply" and not db.execute(
-            "SELECT 1 FROM visible_entries WHERE id=? AND school=? AND kind='topic'",
+            """SELECT 1 FROM visible_entries WHERE id=? AND school=? AND kind='topic'
+               AND NOT EXISTS (SELECT 1 FROM campus_listings WHERE entry_id=visible_entries.id AND closed=1)""",
             (parent, school),
         ).fetchone():
             raise _error(404, "unknown_topic")
@@ -95,7 +119,30 @@ def publish(school: str, writer: Writer, body: AccountBody):
             "INSERT INTO campus_entries(school,account_id,kind,day,body,parent,created) VALUES(?,?,?,?,?,?,?)",
             (school, uid, kind, day, content.strip(), parent if kind == "reply" else None, now),
         )
+        if listing:
+            db.execute("INSERT INTO campus_listings(entry_id,category,title,detail) VALUES(?,?,?,?)",
+                       (cursor.lastrowid, *listing))
         return _reply({"id": cursor.lastrowid}, 201)
+
+
+@router.post("/{school}/{entry_id}/listing")
+def change_listing(school: str, entry_id: int, writer: Writer, body: AccountBody):
+    _school(school)
+    if body.get("username") != writer[1]:
+        raise _error(409, "account_changed")
+    if type(body.get("closed")) is not bool or not 0 < entry_id < 2**63:
+        raise _error(400, "invalid_input")
+    with _database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        uid = _require_session(db, writer[0])["id"]
+        result = db.execute(
+            """UPDATE campus_listings SET closed=? WHERE entry_id=? AND entry_id IN (
+                 SELECT id FROM visible_entries WHERE school=? AND account_id=? AND kind='topic'
+            )""", (body["closed"], entry_id, school, uid),
+        )
+        if not result.rowcount:
+            raise _error(404, "not_found")
+    return _reply({"closed": body["closed"]})
 
 
 @router.post("/{school}/{entry_id}/remove")
@@ -111,6 +158,7 @@ def remove(school: str, entry_id: int, writer: Writer):
         )
         if not result.rowcount:
             raise _error(404, "not_found")
+        db.execute("DELETE FROM campus_listings WHERE entry_id=?", (entry_id,))
     return _reply({"removed": True})
 
 
@@ -155,9 +203,11 @@ def reviews(school: str, writer: Writer, hidden: bool = False):
             raise _error(403, "forbidden")
         rows = db.execute(
             """SELECT e.id,e.kind,e.body,e.day,e.created,a.username AS author,
+                      l.category,l.title,l.detail,l.closed,
                       group_concat(r.reason) AS reasons
                FROM campus_reports r JOIN campus_entries e ON e.id=r.entry_id
                JOIN accounts a ON a.id=e.account_id
+               LEFT JOIN campus_listings l ON l.entry_id=e.id
                WHERE e.school=? AND r.state=? AND e.account_id!=? AND e.kind IN ('event','topic','reply') AND e.body!=''
                  AND (e.parent IS NULL OR e.parent IN (SELECT id FROM visible_entries WHERE kind='topic'))
                GROUP BY e.id ORDER BY min(r.created),e.id""",

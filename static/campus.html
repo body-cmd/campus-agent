@@ -36,7 +36,7 @@
     <button type="button" class="secondary school-star" id="remember-school" hidden></button>
     <a href="#library" data-en="Library">图书馆</a><a href="#map" data-en="Map">微缩地图</a>
     <a href="#calendar" data-en="Calendar">校日历</a><a href="#events" data-en="Events">校大事</a>
-    <a href="#journal" data-en="My journal">校日志</a><a href="#forum" data-en="Community">校友讨论</a>
+    <a href="#journal" data-en="My journal">校日志</a><a href="#forum" data-en="Community">互助与讨论</a>
   </div>
   <p id="status" role="status"></p>
   <div class="board" id="board" hidden>
@@ -86,8 +86,19 @@
         <button data-kind="journal" data-en="New entry">写日志</button>
       </section>
       <section class="planner-panel" id="forum">
-        <div class="panel-heading"><h2 data-en="Student & alumni forum">校友交流讨论</h2><button data-kind="topic" data-en="Post">发起讨论</button></div>
-        <p class="section-note" data-en="Latest 50 topics. Public posts show usernames. School and alumni affiliations are unverified.">最近 50 个话题。帖子公开显示用户名，发言者的在校或校友身份未经认证。</p>
+        <div class="panel-heading"><h2 data-en="Community board">校园互助与校友交流</h2><button data-kind="topic" data-en="Post">发布</button></div>
+        <div id="categories" class="toolbar"></div>
+        <div class="board-query">
+          <input id="topic-search" type="search" placeholder="搜物品、地点、语言或课程" aria-label="搜索帖子">
+          <select id="topic-filter" aria-label="筛选帖子">
+            <option value="all" data-en="All posts">全部帖子</option>
+            <option value="open" data-en="Open">进行中</option>
+            <option value="closed" data-en="Closed">已结束</option>
+            <option value="mine" data-en="My posts">我发布的</option>
+          </select>
+        </div>
+        <p class="section-note" data-en="Up to 50 recent topics per category. Usernames are public. Affiliations are unverified.">每类最多显示最近 50 条。用户名公开，校友及在校身份未经认证。</p>
+        <small id="topic-count" role="status"></small>
         <div id="topics"></div>
       </section>
     </div>
@@ -98,6 +109,9 @@
 <dialog class="study">
   <form id="editor">
     <h2 id="heading"></h2><p id="privacy" class="section-note"></p>
+    <label class="field" id="topic-type" hidden><span data-en="Category">发布类型</span><select id="category"></select></label>
+    <label class="field" id="listing-title" hidden><span></span><input maxlength="80"></label>
+    <label class="field" id="listing-detail" hidden><span></span><input maxlength="80"></label>
     <input id="entry-date" type="date" min="1000-01-01" max="9999-12-31" aria-label="日期">
     <textarea required maxlength="800" rows="5" aria-label="内容"></textarea>
     <p id="warning" role="status"></p>

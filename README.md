@@ -30,6 +30,14 @@ All entries include a university homepage and a library resource. There are 19 d
 
 Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database.
 
+#### Student community board
+
+Open `/campus#forum` and select a school. Browse general discussions, lost items, found items, secondhand listings, language exchanges and study groups. Search the displayed posts by title, description, author or details such as a course, location or language. Each category shows up to 50 recent topics.
+
+Sign in through the planner to post or reply. Choose a category when posting. For language exchanges, specify the language you offer and the one you want to practise. For secondhand items, include a price and currency or mark the item free. The board does not process payments. Posts and replies are public, so leave out contact details, identity documents and private addresses.
+
+Use **My posts** to close or reopen your own listing. Closed listings retain existing replies and reject new ones. The standalone build uses fictional examples and disables posting.
+
 #### Community moderation on the FastAPI server
 
 Signed-in readers can report other people's public posts, replies and events once per entry. Reports do not automatically hide content. Only assigned school moderators see the queue in the campus hub. They see reason categories and counts, without reporter usernames. The database retains reporter and reviewer account IDs. Personal journals and the moderator’s own posts are excluded from review.
