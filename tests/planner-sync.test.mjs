@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createPlannerSync } from '../static/planner-sync.js';
+import { deletionUndo } from '../static/planner-store.js';
 
 const planner = '/api/planner';
 const personalCourses = `${planner}/personal/timetable`;
@@ -124,6 +125,31 @@ test('local edits matching a staged update need no additional save', async () =>
   sync.store('personal', 'timetable').write([]);
   assert.equal(sync.hasPending(), false);
   assert.deepEqual(sync.getState().remote, []);
+});
+
+test('undo during an in-flight clear restores courses against the acknowledged revision', async () => {
+  const { sync, next, open, until } = fixture();
+  const original = [course('Math'), course('English')];
+  await open([courses(5, original)]);
+  const store = sync.store('personal', 'timetable');
+  const button = new EventTarget();
+  const saved = deletionUndo(store, button, items => {
+    store.write(items);
+    saved([], items);
+  }, assert.fail);
+  store.write([]);
+  saved(original, []);
+  const clear = await next('PUT', personalCourses);
+  assert.deepEqual(clear.body.items, []);
+  button.dispatchEvent(new Event('click'));
+  assert.deepEqual(store.read(), original);
+  clear.reply(courses(6, []));
+  const restore = await next('PUT', personalCourses);
+  assert.deepEqual(restore.body, { username: 'alice', revision: 6, items: original });
+  restore.reply(courses(7, original));
+  await until(state => !state.pending);
+  assert.deepEqual(sync.getState().conflicts, []);
+  assert.equal(button.hidden, true);
 });
 
 test('rapid edits are visible immediately and use each acknowledged section revision', async () => {

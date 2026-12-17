@@ -1,6 +1,8 @@
 import { calendarText, calendarTimestamp, downloadFile, localDateISO, parseCalendarDate, serializeCalendar } from "./calendar.js";
 import { language, translate } from "./i18n.js";
 import { timetableCopy } from "./timetable-copy.js";
+import { undoCopy } from "./planner-copy.js";
+import { deletionUndo, checkSnapshot } from "./planner-store.js";
 import {
   CALENDAR_DAYS, MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, isTime, isWeekday,
   parseTimetableImport, previewImportRows, scheduleOverlaps,
@@ -276,6 +278,7 @@ export function mountTimetable(root, store) {
       </div>
     </form>
     <p class="status" data-timetable-status role="status"></p>
+    <button type="button" class="secondary" data-undo hidden>${translate(undoCopy, "undo")}</button>
     <p class="empty" data-timetable-empty>${copy("empty")}</p>
     <ul class="item-list" data-timetable-list role="list"></ul>
     <div class="toolbar">
@@ -309,6 +312,12 @@ export function mountTimetable(root, store) {
   const save = form.querySelector('[data-action="save"]');
   const cancel = form.querySelector('[data-action="cancel"]');
   const status = root.querySelector("[data-timetable-status]");
+  const undo = root.querySelector("[data-undo]");
+  const recordSave = deletionUndo(store, undo, previous => {
+    if (!persist(previous)) return;
+    showStatus(status, translate(undoCopy, "done"));
+    nameField.focus();
+  }, key => showStatus(status, translate(undoCopy, key), true));
   const empty = root.querySelector("[data-timetable-empty]");
   const list = root.querySelector("[data-timetable-list]");
   const clear = root.querySelector('[data-action="clear"]');
@@ -368,6 +377,15 @@ export function mountTimetable(root, store) {
     cancel.hidden = true;
   }
 
+  function persistDeletion(next) {
+    const problem = checkSnapshot(store, entries, bySchedule);
+    if (problem) {
+      showStatus(status, translate(undoCopy, problem), true);
+      return false;
+    }
+    return persist(next);
+  }
+
   function persist(next, feedback = status) {
     next.sort(bySchedule);
     try {
@@ -376,6 +394,7 @@ export function mountTimetable(root, store) {
       showStatus(feedback, copy("saveError"), true);
       return false;
     }
+    recordSave(entries, next);
     entries = next;
     clearPrompt.hidden = true;
     showStatus(exportStatus, "");
@@ -439,11 +458,10 @@ export function mountTimetable(root, store) {
       cancel.hidden = false;
       showStatus(status, copy("editing", course));
       nameField.focus();
-    } else if (button.dataset.action === "remove" && persist(entries.filter(entry => entry.id !== courseId))) {
+    } else if (button.dataset.action === "remove" && persistDeletion(entries.filter(entry => entry.id !== courseId))) {
       showStatus(status, copy("removed"));
       if (editingId === courseId) resetDraft();
-      const nextAction = list.children[Math.min(index, entries.length - 1)]?.querySelector('[data-action="remove"]');
-      (nextAction ?? nameField).focus();
+      undo.focus();
     }
   });
 
@@ -456,10 +474,10 @@ export function mountTimetable(root, store) {
     clear.focus();
   });
   confirmClear.addEventListener("click", () => {
-    if (!persist([])) return;
+    if (!persistDeletion([])) return;
     resetDraft();
     showStatus(status, copy("cleared"));
-    nameField.focus();
+    undo.focus();
   });
 
   exportForm.addEventListener("submit", event => {

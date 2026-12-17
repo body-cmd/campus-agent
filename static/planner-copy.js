@@ -1,3 +1,13 @@
+export const undoCopy = {
+  'zh-CN': { undo: '撤销删除', done: '已恢复删除的内容。', changed: '数据已更新，请刷新页面查看最新内容。', readFailed: '暂时无法读取数据，请重试。' },
+  'zh-TW': { undo: '復原刪除', done: '已復原刪除的內容。', changed: '資料已更新，請重新整理頁面。', readFailed: '暫時無法讀取資料，請再試一次。' },
+  en: { undo: 'Undo deletion', done: 'Deleted items restored.', changed: 'Data changed. Refresh to see the latest version.', readFailed: 'Unable to read data. Try again.' },
+  ja: { undo: '削除を取り消す', done: '削除した項目を復元しました。', changed: 'データが更新されました。再読み込みしてください。', readFailed: '読み込めません。もう一度お試しください。' },
+  ko: { undo: '삭제 취소', done: '삭제한 항목을 복원했습니다.', changed: '데이터가 변경되었습니다. 새로고침하세요.', readFailed: '데이터를 읽을 수 없습니다. 다시 시도하세요.' },
+  es: { undo: 'Deshacer eliminación', done: 'Se restauraron los datos eliminados.', changed: 'Los datos cambiaron. Actualiza la página.', readFailed: 'No se pudieron leer los datos. Inténtalo de nuevo.' },
+  fr: { undo: 'Annuler la suppression', done: 'Éléments restaurés.', changed: 'Les données ont changé. Actualisez la page.', readFailed: 'Lecture impossible. Réessayez.' },
+};
+
 export const plannerCopy = {
   'zh-CN': {
     title: '学生工作台 · 校园助手', brand: '高校校园助手', nav: '主导航', chat: '校园问答', planner: '学生工作台',

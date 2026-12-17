@@ -1,5 +1,7 @@
 import { downloadFile, localDateISO, parseCalendarDate } from "./calendar.js";
 import { deadlineCopy } from "./deadline-copy.js";
+import { undoCopy } from "./planner-copy.js";
+import { deletionUndo, checkSnapshot } from "./planner-store.js";
 import { deadlineCalendar, DEFAULT_REMINDER_LEAD, reminderLead, reminderOverview, REMINDER_LEADS } from "./deadline-reminders.js";
 import { formatDate, translate } from "./i18n.js";
 
@@ -68,6 +70,18 @@ function renderItem(doc, item) {
   return row;
 }
 
+export function clearCompleted(items, store, confirm, persist, reportError) {
+  const remaining = items.filter(item => item.completed !== true);
+  const count = items.length - remaining.length;
+  if (!count || !confirm(count)) return 0;
+  const problem = checkSnapshot(store, items);
+  if (problem) {
+    reportError(problem);
+    return 0;
+  }
+  return persist(remaining) ? count : 0;
+}
+
 export function mountDeadlines(root, store) {
   let items = store.read();
   let editingId = null;
@@ -110,8 +124,10 @@ export function mountDeadlines(root, store) {
           ${FILTERS.map(value => `<option value="${value}">${t(value)}</option>`).join("")}
         </select>
       </label>
+      <button type="button" class="danger" data-clear-completed hidden></button>
     </div>
     <p class="status" role="status" data-deadline-status></p>
+    <button type="button" class="secondary" data-undo hidden>${translate(undoCopy, "undo")}</button>
     <div data-deadline-results></div>`;
 
   const form = root.querySelector("form");
@@ -121,8 +137,16 @@ export function mountDeadlines(root, store) {
   const lead = form.elements.namedItem("reminderLead");
   const submit = form.querySelector('[type="submit"]');
   const filter = root.querySelector('[name="deadlineFilter"]');
+  const clear = root.querySelector("[data-clear-completed]");
   const status = root.querySelector("[data-deadline-status]");
   const results = root.querySelector("[data-deadline-results]");
+  const undo = root.querySelector("[data-undo]");
+  const recordSave = deletionUndo(store, undo, previous => {
+    if (!persist(previous)) return;
+    render();
+    report(translate(undoCopy, "done"));
+    filter.focus();
+  }, key => report(translate(undoCopy, key), true));
   const reminderResults = root.querySelector("[data-deadline-reminders]");
   const exportButton = root.querySelector("[data-deadline-export]");
   const exportStatus = root.querySelector("[data-deadline-export-status]");
@@ -152,6 +176,8 @@ export function mountDeadlines(root, store) {
       }
     }
 
+    clear.hidden = !completed.length;
+    clear.textContent = t("clearCompleted", { count: completed.length });
     const byDueDate = (left, right) => left.dueDate.localeCompare(right.dueDate);
     const content = doc.createDocumentFragment();
     for (const [label, group] of [
@@ -224,6 +250,7 @@ export function mountDeadlines(root, store) {
       report(t("writeError"), true);
       return false;
     }
+    recordSave(items, next);
     items = next;
     exportStatus.textContent = "";
     return true;
@@ -307,6 +334,20 @@ export function mountDeadlines(root, store) {
   }, listeners);
 
   filter.addEventListener("change", () => renderList(displayedDay), listeners);
+  clear.addEventListener("click", () => {
+    if (items.some(item => item.completed && item.id === editingId)) {
+      report(t("finishEdit"), true);
+      title.focus();
+      return;
+    }
+    const count = clearCompleted(items, store,
+      count => view.confirm(t("confirmCompleted", { count })),
+      persist, key => report(translate(undoCopy, key), true));
+    if (!count) return;
+    render();
+    report(t("clearedCompleted", { count }));
+    undo.focus();
+  }, listeners);
 
   results.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action]");
@@ -335,13 +376,19 @@ export function mountDeadlines(root, store) {
         report(t(item.completed ? "reopened" : "markedComplete"));
         focusItemAction(itemId, "toggle");
         break;
-      case "remove":
+      case "remove": {
+        const problem = checkSnapshot(store, items);
+        if (problem) {
+          report(translate(undoCopy, problem), true);
+          return;
+        }
         if (!persist(items.filter(entry => entry !== item))) return;
         if (editingId === itemId) resetEditor();
         render();
         report(t("removed"));
-        filter.focus();
+        undo.focus();
         break;
+      }
     }
   }, listeners);
 
