@@ -1,0 +1,26 @@
+# Render Blueprint for campus-agent — prepared 2026-12-18, NOT committed/pushed.
+# Deploy in the Render dashboard: New > Blueprint > connect GitHub repo
+# body-cmd/campus-agent (public) > select this file. Free web service: $0,
+# no card required. 0.1 CPU / 512 MB RAM, 750 free instance hours/month.
+# Sleeps after 15 min idle; first request after sleep takes ~1 min to wake.
+# Filesystem is ephemeral: account/planner data in /tmp is lost on
+# spin-down/restart — fine for the demo, do not rely on it for real accounts.
+# Demo mode: no LLM key is set, so /chat answers directory/time/calculator
+# questions locally and /health reports mode=demo. To go live later, add
+# DEEPSEEK_API_KEY (or Qwen key + LLM_BASE_URL/LLM_MODEL) as an env var
+# in the Render dashboard — never commit a key.
+services:
+  - type: web
+    name: campus-agent
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: CAMPUS_DB_PATH
+        value: /tmp/campus.sqlite3
+      # No LLM key on purpose: demo mode, $0, no provider spend.
