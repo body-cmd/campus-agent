@@ -4,7 +4,7 @@
 
 A campus assistant and directory for universities in China and abroad, built with FastAPI and an OpenAI-compatible LLM API. The demo answers directory questions with official university links and works without an API key.
 
-> 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。配置模型后可进行流式对话和多轮追问。
+> 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。未选择学校时，即使没有配置模型，也可以先问“MIT 官网”，再问“那图书馆呢？”。助手会从最近六轮用户提问中查找校名。若最近一次提及多所学校、校名有歧义或未收录，助手会停止沿用之前的学校。
 
 ### 校园广场预览
 
@@ -33,7 +33,7 @@ cargo run --locked -- serve 8777
 
 ### Rust 学生工作台与账号管理
 
-在项目根目录执行 `cargo run --locked -- account 8778`，打开 [登录管理](http://127.0.0.1:8778/account) 或 [学生工作台](http://127.0.0.1:8778/planner)。登录后可同步课表、待办和收藏。各学校与个人工作区独立保存。若多台设备修改同一板块，后提交的版本会触发冲突提示。此模式的校园广场仍展示体验版内容。完整 FastAPI 服务也提供 `/account` 页面，学生工作台的“账号与同步”面板有入口。可查看其他有效会话数量、退出当前登录或退出其他会话。同一台设备的多个浏览器可能分别计数。
+在项目根目录执行 `cargo run --locked -- account 8778`，打开 [登录管理](http://127.0.0.1:8778/account) 或 [学生工作台](http://127.0.0.1:8778/planner)。登录后可同步课表、待办和收藏。各学校与个人工作区独立保存。多台设备修改同一板块时，如果条目内容和顺序一致，工作台会自动采用最新版本。若有差异，工作台会提示你选择保留本地或远端版本。此模式的校园广场仍展示体验版内容。完整 FastAPI 服务也提供 `/account` 页面，学生工作台的“账号与同步”面板有入口。可查看其他有效会话数量、退出当前登录或退出其他会话。同一台设备的多个浏览器可能分别计数。
 
 两个服务默认共用 `.data/campus.sqlite3` 和 `app/schema.sql`，可用 `CAMPUS_DB_PATH` 指定其他数据库。在同一浏览器中，127.0.0.1 上的不同端口共享登录 Cookie。Rust 账号服务仅监听本机，使用启动时显示的地址访问。公开预览和 GitHub Pages 均不包含账号服务。
 
@@ -181,6 +181,14 @@ Set `CAMPUS_DB_PATH` to a writable file on durable storage and back it up. The d
 `POST /chat` accepts `{"message":"教学日历在哪里？","school":"gdut"}`. The `school` field is optional and uses an ID from `GET /campus/schools`. A school named in the question takes precedence. A shared abbreviation such as `南大` prompts for a full name. Use `GET /campus/resources?school=gdut` to retrieve only a school's links.
 
 The optional `history` field accepts up to six complete turns, alternating `user` and `assistant` objects with a `content` string. Put the current question in `message`. Each message can contain up to 4,000 characters. The web UI keeps history in memory for the current chat.
+
+After asking “MIT library”, try “What about Tsinghua?” or “清华呢？”. Local replies and fallback source links carry a single topic across consecutive school switches. An unrelated question or multiple topics end the carryover.
+
+If a university abbreviation is ambiguous, click a suggested school or type its name. For example, after “南大图书馆”, choose “南京大学” to get its library link, then ask “几点开门？” for opening hours. This leaves your default school unchanged.
+
+You can also ask “图书馆在哪？” and supply “南京大学” in the next turn. A school name on its own carries over a single service from the immediately preceding question. To request a different service, name it explicitly, for example “南京大学校历”.
+
+Try “MIT 图书馆” → “几点开门？” → “广工呢？”. The assistant links to each library’s official hours page when available, or its library homepage otherwise. Check the linked page for holiday and branch schedules.
 
 The optional `language` field controls local replies and errors and provides the model's default reply language. Accepted codes are `zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, and `fr`.
 

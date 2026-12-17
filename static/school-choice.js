@@ -1,5 +1,26 @@
 const key = 'campus-agent:default-school:v1';
 
+// A chat reply can arrive before the school directory, including after a failed load.
+export function pendingSchoolChoices(render) {
+  let pending = null;
+  function flush(directory) {
+    if (!pending || !directory.size) return;
+    const { ids, item } = pending;
+    pending = null;
+    if (!item.isConnected) return;
+    const choices = [...new Set(ids)].map(id => directory.get(id)).filter(Boolean);
+    if (choices.length > 1) render(item, choices);
+  }
+  return {
+    offer(ids, item, directory) {
+      pending = { ids, item };
+      flush(directory);
+    },
+    flush,
+    clear() { pending = null; },
+  };
+}
+
 export function savedSchool() {
   try { return localStorage.getItem(key) || ''; }
   catch { return ''; }

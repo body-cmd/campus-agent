@@ -283,6 +283,15 @@ def test_live_prompt_uses_selected_language_and_translates_errors(live_response)
     assert events == [{"error": "Le service du modèle est temporairement indisponible. Réessayez plus tard."}, "[DONE]"]
 
 
+def test_school_switch_fallback_sources(live_response):
+    async def handler(request):
+        return httpx.Response(200, content=_answer("请参考图书馆网站。"))
+
+    history = [{"role": "user", "content": "MIT 图书馆"}, {"role": "assistant", "content": "请参考链接。"}]
+    events = asyncio.run(_collect(live_response, handler, message="清华呢？", history=history))
+    assert [source["url"] for source in events[1]["sources"]] == ["https://lib.tsinghua.edu.cn/"]
+
+
 def test_embedded_alias_clarification_stays_local_in_live_mode(live_response):
     async def handler(request):
         pytest.fail("School clarification should not call the provider")
@@ -301,3 +310,4 @@ def test_ambiguous_school_clarification_stays_local_in_live_mode(live_response):
     assert len(events) == 2 and events[-1] == "[DONE]"
     content = events[0]["content"]
     assert "南京大学" in content and "南洋理工大学" in content
+    assert set(events[0]["school_choices"]) == {"nju", "ntu-sg"}

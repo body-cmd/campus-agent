@@ -132,6 +132,45 @@ def test_school_selection_and_explicit_name(client):
         assert all(source in mit_directory for source in sources)
 
 
+@pytest.mark.parametrize(("previous", "message", "school", "url"), [
+    ("MIT 官网", "那图书馆呢？", None, "https://libraries.mit.edu/"),
+    ("MIT 官网", "图书馆", "tsinghua", "https://lib.tsinghua.edu.cn/"),
+    ("MIT 官网", "清华大学图书馆", None, "https://lib.tsinghua.edu.cn/"),
+    ("南大官网", "图书馆", None, None),
+    ("MIT 和清华大学", "图书馆", None, None),
+    ("东北大学官网", "图书馆", None, None),
+    ("MIT 官网", "南大图书馆", None, None),
+])
+def test_follow_up_school(client, previous, message, school, url):
+    history = [
+        {"role": role, "content": content}
+        for question in ["清华大学", previous, "现在几点了？"]
+        for role, content in [("user", question), ("assistant", "广东工业大学")]
+    ]
+    events = _chat_events(client.post("/chat", json={"message": message, "school": school, "history": history}))
+    urls = [source["url"] for event in events for source in event.get("sources", [])]
+    assert urls == ([url] if url else [])
+
+
+@pytest.mark.parametrize(("questions", "message", "url"), [
+    (["MIT 图书馆"], "清华呢？", "https://lib.tsinghua.edu.cn/"),
+    (["MIT library"], "What about Tsinghua?", "https://lib.tsinghua.edu.cn/"),
+    (["MIT 图书馆几点开门", "清华呢？"], "那广工呢", "https://library.gdut.edu.cn/bggk/kfsj.htm"),
+    (["MIT 图书馆"], "清华官网呢？", "https://www.tsinghua.edu.cn/"),
+    (["MIT 图书馆", "现在几点？"], "清华呢？", "https://www.tsinghua.edu.cn/"),
+    (["MIT 图书馆和校历"], "清华呢？", "https://www.tsinghua.edu.cn/"),
+    (["MIT 图书馆"], "清华有什么专业？", "https://www.tsinghua.edu.cn/"),
+])
+def test_switch_school_topic(client, questions, message, url):
+    history = [
+        {"role": role, "content": content}
+        for question in questions
+        for role, content in [("user", question), ("assistant", "校历")]
+    ]
+    events = _chat_events(client.post("/chat", json={"message": message, "history": history, "school": "mit"}))
+    assert [source["url"] for event in events for source in event.get("sources", [])] == [url]
+
+
 def test_embedded_alias_prompts_for_school_instead_of_returning_selected_scope(client):
     events = _chat_events(client.post("/chat", json={"message": "东北大学图书馆在哪？", "school": "gdut"}))
     assert any("从目录选择学校" in event.get("content", "") for event in events)

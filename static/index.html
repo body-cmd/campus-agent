@@ -113,6 +113,8 @@
   }
   .prompt:hover { border-color: #a4b7d9; background: #e8effc; }
   .prompt span + span { flex: none; color: var(--blue); }
+  .school-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .school-choices .prompt { min-height: 2.75rem; max-width: 100%; overflow-wrap: anywhere; }
 
   .transcript { display: flex; flex-direction: column; gap: .9rem; margin: 0; padding: 0; list-style: none; }
   .message {
@@ -320,7 +322,7 @@
 <script type="module">
 import { chatCopy } from '/static/chat-copy.js';
 import { lifeReply } from '/static/life-tools.js';
-import { requestedSchool as getSchool, schoolPreference } from '/static/school-choice.js';
+import { requestedSchool as getSchool, schoolPreference, pendingSchoolChoices } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
 import { parseDraft, previewDraft } from '/static/planner-draft.js';
 import { installLanguagePicker, language, regionName, schoolName, translate, normalizeSchoolQuery, schoolKeywords } from '/static/i18n.js';
@@ -362,6 +364,7 @@ const history = [];
 const requestedSchool = getSchool();
 const refreshPreference = schoolPreference(byId('remember-school'), () => schoolPicker.value, language);
 let directoryLoad;
+const schoolChoices = pendingSchoolChoices(showSchoolChoices);
 let schools = new Map();
 let directoryUrls = null;
 let chatSchool = null;
@@ -557,6 +560,7 @@ async function loadDirectory() {
       if (log.firstElementChild) startConversation(false, t('scopeChanged'));
     }
     filterSchools(chatSchool?.id ?? '');
+    schoolChoices.flush(schools);
     byId('directory-controls').hidden = false;
     directoryStatus.textContent = '';
   } catch {
@@ -601,6 +605,23 @@ function addMessage(role, speaker, text) {
   item.append(element('h3', 'speaker', speaker), body);
   log.append(item);
   return { item, content };
+}
+
+function showSchoolChoices(item, choices) {
+  followTranscript();
+  const group = element('div', 'school-choices');
+  for (const school of choices) {
+    const name = schoolName(school);
+    const button = element('button', 'prompt', name);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (activeTurn || !group.isConnected) return;
+      input.focus({ preventScroll: true });
+      ask(name);
+    });
+    group.append(button);
+  }
+  item.append(group);
 }
 
 function showSources(turn, entries) {
@@ -700,6 +721,7 @@ function applyEvent(turn, data) {
     if (!turn.reply.content.length) status.textContent = t('receiving');
     turn.reply.content.appendData(payload.content);
   }
+  if (Array.isArray(payload.school_choices)) turn.schoolChoices = payload.school_choices;
   if (Array.isArray(payload.sources) && payload.sources.length) {
     followTranscript();
     showSources(turn, payload.sources);
@@ -728,6 +750,7 @@ function finishTurn(turn, issue = '', stopped = false) {
       draft: t(restored ? 'questionRestored' : 'draftKept'),
     });
   } else {
+    if (turn.schoolChoices) schoolChoices.offer(turn.schoolChoices, turn.reply.item, schools);
     status.textContent = t('answerComplete');
   }
   updateControls();
@@ -747,6 +770,8 @@ async function ask(message) {
   if (input.value.trim() === message) input.value = '';
   retryMessage = '';
   welcome.hidden = true;
+  schoolChoices.clear();
+  log.querySelector('.school-choices')?.remove();
   addMessage('user', t('you'), message);
   const reply = addMessage('assistant', t('assistant'), '');
   const draft = parseDraft(message);
@@ -842,6 +867,7 @@ function startConversation(clearDraft, announcement) {
   cancelAnimationFrame(scrollFrame);
   scrollFrame = 0;
   history.length = 0;
+  schoolChoices.clear();
   retryMessage = '';
   log.replaceChildren();
   welcome.hidden = false;

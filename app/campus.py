@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -168,8 +169,119 @@ def resolve_school_mentions(text: str) -> SchoolMentions:
     return _mentions(_normalize(text))
 
 
+def _school_follow_up(query: str) -> bool:
+    remainder, count = _SCHOOL_PATTERN.subn("@", query)
+    return count == 1 and bool(re.fullmatch(
+        r"(?:(?:那|那么|那麼|换成|換成)\s*)?@\s*(?:呢[?。!]*|\?+)|(?:what|how) about @\s*\?*",
+        remainder,
+    ))
+
+
+_HOURS_FOLLOW_UP = re.compile(
+    r"(?:那|请问)?(?:今天|明天|周末)?(?:(?:几点|幾點|什么时候|什麼時候)(?:开门|開門|关门|關門|闭馆|閉館|开放|開放)"
+    r"|开放时间|開放時間|营业时间|几点开馆|几点闭馆|开到几点)呢?"
+    r"|(?:when|what time) does it (?:open|close)|(?:opening |closing )?hours",
+)
+
+
+def _hours_follow_up(query: str) -> bool:
+    return bool(_HOURS_FOLLOW_UP.fullmatch(query.rstrip("?!.。 ")))
+
+
+def school_choices(message: str, mentions: SchoolMentions) -> list[str]:
+    """Offer buttons only when a single school name can resolve the question."""
+    if not mentions.ambiguous or mentions.named or mentions.unlisted:
+        return []
+    if len(_SCHOOL_PATTERN.findall(_normalize(message))) != 1:
+        return []
+    return [school.id for school in mentions.ambiguous]
+
+
+def _clarified_query(query: str, previous: str) -> str:
+    """Use a bare school answer to complete the immediately preceding question."""
+    if not previous:
+        return query
+    answer = _SCHOOL_PATTERN.fullmatch(query.rstrip("。.!? "))
+    if not answer:
+        return query
+    ids = _ALIASES[answer.group()]
+    if len(ids) != 1:
+        return query
+    mentions = _mentions(previous)
+    if not (mentions.named or mentions.ambiguous or mentions.unlisted):
+        if sum(bool(pattern.search(previous)) for pattern in _TOPICS.values()) == 1:
+            return f"{answer.group()} {previous}"
+        return query
+    if ids.isdisjoint(school_choices(previous, mentions)):
+        return query
+    return _SCHOOL_PATTERN.sub(lambda _: answer.group(), previous)
+
+
+def _resolved_history(questions: Iterable[str]) -> list[str]:
+    """Collapse a clarification and its question so the old ambiguity cannot block follow-ups."""
+    resolved = []
+    for question in reversed(list(questions)):
+        query = _normalize(question)
+        if resolved:
+            clarified = _clarified_query(query, resolved[-1])
+            if clarified != query:
+                resolved[-1] = clarified
+                continue
+        resolved.append(query)
+    return resolved[::-1]
+
+
+def chat_school(
+    message: str, selected: str | None, mentions: SchoolMentions, recent_questions: Iterable[str],
+) -> str | None:
+    """Short hours questions refer to the last library, even outside the selected school."""
+    if mentions.named or mentions.ambiguous or mentions.unlisted:
+        return selected
+    hours = _hours_follow_up(_normalize(message))
+    if selected and not hours:
+        return selected
+    for query in _resolved_history(recent_questions):
+        previous = _mentions(query)
+        if previous.ambiguous or previous.unlisted or len(previous.named) > 1:
+            break
+        if hours and not (_school_follow_up(query) or _hours_follow_up(query)):
+            if _lookup_topics(query, ())[0] != ["library"]:
+                break
+            if not previous.named:
+                # A standalone library request used the selection or the latest known school.
+                if selected:
+                    break
+                hours = False
+        if previous.named:
+            return previous.named[0].id
+    return selected
+
+
+def _lookup_topics(query: str, questions: Iterable[str]) -> tuple[list[str], bool]:
+    """Resolve short follow-ups against consecutive user turns, newest first."""
+    hours = _hours_follow_up(query)
+    if not hours and not _school_follow_up(query):
+        return [key for key, pattern in _TOPICS.items() if pattern.search(query)], bool(_LIBRARY_HOURS.search(query))
+    for question in questions:
+        query = _normalize(question)
+        mentions = _mentions(query)
+        if mentions.ambiguous or mentions.unlisted or len(mentions.named) > 1:
+            break
+        if _school_follow_up(query):
+            continue
+        if _hours_follow_up(query):
+            hours = True
+            continue
+        topics = [key for key, pattern in _TOPICS.items() if pattern.search(query)]
+        if len(topics) == 1 and (not hours or topics == ["library"]):
+            return topics, hours or bool(_LIBRARY_HOURS.search(query))
+        break
+    return [], False
+
+
 def find_resources(
     text: str, school: str | None = None, *, mentions: SchoolMentions | None = None,
+    recent_questions: Iterable[str] = (),
 ) -> tuple[CampusResource, ...]:
     """A school named in the question takes precedence over the active school."""
     query = _normalize(text)
@@ -181,11 +293,11 @@ def find_resources(
         selected = (SCHOOLS[school],)
     if not selected:
         return ()
-    topics = [topic for topic, pattern in _TOPICS.items() if pattern.search(query)]
+    query, *history = _resolved_history([query, *recent_questions])
+    topics, library_hours = _lookup_topics(query, history)
     if not topics and not mentions.named:
         return ()
 
-    library_hours = "library" in topics and _LIBRARY_HOURS.search(query)
     results = []
     for entry in selected:
         resources = entry.resources

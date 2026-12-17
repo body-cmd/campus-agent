@@ -27,7 +27,8 @@ load_dotenv()
 from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
-    DEFAULT_SCHOOL, SCHOOLS, find_resources, resolve_school_mentions, resources_for, school_directory,
+    DEFAULT_SCHOOL, SCHOOLS, chat_school, find_resources, resolve_school_mentions, resources_for,
+    school_choices, school_directory,
 )
 from .chat_language import ChatLanguage  # noqa: E402
 from .llm import API_KEY, MODEL, LLMError, chat_with_model, local_reply  # noqa: E402
@@ -167,22 +168,30 @@ def _sse(event: dict) -> str:
 async def chat(req: ChatRequest) -> StreamingResponse:
     async def stream() -> AsyncGenerator[str, None]:
         mentions = resolve_school_mentions(req.message)
+        questions = [turn.content for turn in reversed(req.history) if turn.role == "user"]
+        school = chat_school(req.message, req.school, mentions, questions)
         if API_KEY and not (mentions.ambiguous or mentions.unlisted):
             history = [turn.model_dump() for turn in req.history]
             try:
                 async with aclosing(chat_with_model(
-                    req.message, app.state.http, history, school=req.school, language=req.language,
+                    req.message, app.state.http, history, school=school, language=req.language,
                 )) as events:
                     async for event in events:
                         yield _sse(event)
             except LLMError as exc:
                 yield _sse({"error": exc.public_message(req.language)})
         else:
-            resources = find_resources(req.message, req.school, mentions=mentions)
-            reply = local_reply(
-                req.message, resources, mentions, demo=not API_KEY, school=req.school, language=req.language,
+            resources = find_resources(
+                req.message, school, mentions=mentions,
+                recent_questions=questions,
             )
-            yield _sse({"content": reply})
+            reply = local_reply(
+                req.message, resources, mentions, demo=not API_KEY, school=school, language=req.language,
+            )
+            event = {"content": reply}
+            if choices := school_choices(req.message, mentions):
+                event["school_choices"] = choices
+            yield _sse(event)
             if resources:
                 yield _sse({"sources": [asdict(resource) for resource in resources]})
         yield "data: [DONE]\n\n"

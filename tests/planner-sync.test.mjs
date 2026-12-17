@@ -64,6 +64,68 @@ function fixture() {
   return { sync, next, open, until, changes };
 }
 
+test('identical edits on two devices accept the latest revision without a conflict', async () => {
+  const { sync, next, open, until } = fixture();
+  await open();
+  const store = sync.store('personal', 'timetable');
+  const item = course('Math');
+  store.write([item]);
+  const current = courses(3, [Object.fromEntries(Object.entries(item).reverse())]);
+  (await next('PUT', personalCourses)).reply({ detail: 'revision_conflict', current }, 409);
+  await until(state => !state.saving);
+  assert.deepEqual(sync.getState().conflicts, []);
+  assert.equal(sync.hasPending(), false);
+  store.write([]);
+  const put = await next('PUT', personalCourses);
+  assert.equal(put.body.revision, 3);
+  put.reply(courses(4, []));
+  await until(state => !state.pending);
+});
+
+test('a refresh clears an existing conflict only when the ordered lists match', async () => {
+  const { sync, next, open, until, changes } = fixture();
+  await open();
+  const items = [course('Math'), course('Art')];
+  sync.store('personal', 'timetable').write(items);
+  const current = courses(1, [...items].reverse());
+  (await next('PUT', personalCourses)).reply({ detail: 'revision_conflict', current }, 409);
+  await until(state => !state.saving);
+  assert.deepEqual(sync.getState().conflicts, [courseAddress]);
+  const refresh = sync.refresh();
+  (await next('GET')).reply({ username: 'alice', sections: [courses(2, items)] });
+  await refresh;
+  assert.equal(sync.hasPending(), false);
+  assert.deepEqual(sync.getState().remote, []);
+  assert.deepEqual(changes, []);
+});
+
+test('a revision-only refresh advances the next save without prompting for an update', async () => {
+  const { sync, next, open, until } = fixture();
+  const items = [course('Math')];
+  await open([courses(1, items)]);
+  const store = sync.store('personal', 'timetable');
+  const refresh = sync.refresh();
+  (await next('GET')).reply({ username: 'alice', sections: [courses(3, items)] });
+  await refresh;
+  assert.deepEqual(sync.getState().remote, []);
+  store.write([]);
+  const put = await next('PUT', personalCourses);
+  assert.equal(put.body.revision, 3);
+  put.reply(courses(4, []));
+  await until(state => !state.pending);
+});
+
+test('local edits matching a staged update need no additional save', async () => {
+  const { sync, next, open } = fixture();
+  await open([courses(1, [course('Math')])]);
+  const refresh = sync.refresh();
+  (await next('GET')).reply({ username: 'alice', sections: [courses(2, [])] });
+  await refresh;
+  sync.store('personal', 'timetable').write([]);
+  assert.equal(sync.hasPending(), false);
+  assert.deepEqual(sync.getState().remote, []);
+});
+
 test('rapid edits are visible immediately and use each acknowledged section revision', async () => {
   const { sync, next, open, until } = fixture();
   const bookmarks = section('mit', 'bookmarks', 7, ['https://mit.edu/']);

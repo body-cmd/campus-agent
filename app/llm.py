@@ -112,7 +112,9 @@ def _reject_json_constant(value: str) -> None:
     raise ValueError(f"Invalid JSON constant {value}")
 
 
-def run_tool_call(name: str, arguments: str, *, school: str | None = None) -> str:
+def run_tool_call(
+    name: str, arguments: str, *, school: str | None = None, recent_questions: Sequence[str] = (),
+) -> str:
     """Run one model-initiated tool call, return a string result."""
     spec = TOOLS.get(name)
     if spec is None:
@@ -131,8 +133,11 @@ def run_tool_call(name: str, arguments: str, *, school: str | None = None) -> st
         for key, value in args.items()
     ):
         return "tool argument error: parameters do not match the tool schema"
-    if name == "campus_lookup" and school is not None:
-        args.setdefault("school", school)
+    if name == "campus_lookup":
+        if school is not None:
+            args.setdefault("school", school)
+        # Only inject conversation context after validating model-supplied arguments.
+        args["recent_questions"] = recent_questions
     return str(spec["func"](**args))
 
 
@@ -335,6 +340,7 @@ async def chat_with_model(
     lookup_school = school
     if named:
         lookup_school = named[0].id if len(named) == 1 else None
+    recent_questions = [item["content"] for item in reversed(history) if item["role"] == "user"]
     messages = [{"role": "system", "content": context}, *history, {"role": "user", "content": message}]
     tools = openai_tools_schema()
     sources = {}
@@ -362,13 +368,18 @@ async def chat_with_model(
         messages.append(assistant)
         for call in assistant["tool_calls"]:
             function = call["function"]
-            result = run_tool_call(function["name"], function["arguments"], school=lookup_school)
+            result = run_tool_call(
+                function["name"], function["arguments"], school=lookup_school, recent_questions=recent_questions,
+            )
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             if function["name"] == "campus_lookup" and result.startswith("["):
                 # The local tool returns a JSON array of entries from the official directory.
                 for source in json.loads(result):
                     sources.setdefault(source["url"], source)
 
-    resources = list(sources.values()) if sources else [asdict(entry) for entry in find_resources(message, school)]
+    resources = list(sources.values())
+    if not resources:
+        matches = find_resources(message, school, recent_questions=recent_questions)
+        resources = [asdict(entry) for entry in matches]
     if resources:
         yield {"sources": resources}

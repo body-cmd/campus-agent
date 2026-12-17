@@ -100,12 +100,18 @@ export function createPlannerSync({
 
   function acknowledge(record, snapshot, sent) {
     record.base = snapshot;
+    record.remote = null;
     if (record.draft === sent) record.draft = null;
     record.attempted = null;
     record.error = null;
   }
 
   function stage(record, snapshot) {
+    // Only the revision changed from the editor's perspective.
+    if (sameJson(snapshot.items, record.draft ?? record.base.items)) {
+      acknowledge(record, snapshot, record.draft);
+      return;
+    }
     // A response can be lost after a commit. Recognize that exact PUT before
     // treating the revision as another device's update.
     if (record.attempted && snapshot.revision === record.base.revision + 1
@@ -274,6 +280,9 @@ export function createPlannerSync({
         if (view !== record.view) throw new Error('Planner section changed');
         if (!Array.isArray(items)) throw new TypeError('Invalid planner items');
         record.draft = structuredClone(items);
+        if (record.remote && sameJson(record.remote.items, record.draft)) {
+          acknowledge(record, record.remote, record.draft);
+        }
         notify();
         run(workspace);
       },
