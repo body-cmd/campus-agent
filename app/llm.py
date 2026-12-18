@@ -16,9 +16,11 @@ from .campus import SCHOOLS, CampusResource, SchoolMentions, find_resources, res
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
 from .tools import TOOLS, calculator, get_time
 
-BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com")
-MODEL = os.environ.get("LLM_MODEL", "deepseek-flash")
-API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
+BASE_URL = os.environ.get("LLM_BASE_URL", "https://maas-api.antdigital.com/v1")
+MODEL = os.environ.get("LLM_MODEL", "lingdt-3.0-flash")
+# LLM_API_KEY is the provider-neutral name; DEEPSEEK_API_KEY stays as a
+# legacy alias (e.g. Ant Digital MaaS uses the same Bearer-key scheme).
+API_KEY = os.environ.get("LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
 
 MAX_TOOL_ROUNDS = 3
 _SYSTEM_PROMPT = (
