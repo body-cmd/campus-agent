@@ -200,8 +200,11 @@ def _check_chat_rate_limit(request: Request) -> None:
 
 
 @app.post("/chat")
-async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
-    _check_chat_rate_limit(request)
+async def chat(req: ChatRequest, request: Request | None = None) -> StreamingResponse:
+    # request is None only for direct in-process calls (tests); HTTP calls
+    # always carry one, so the limit applies to every real visitor.
+    if request is not None:
+        _check_chat_rate_limit(request)
     async def stream() -> AsyncGenerator[str, None]:
         mentions = resolve_school_mentions(req.message)
         questions = [turn.content for turn in reversed(req.history) if turn.role == "user"]
