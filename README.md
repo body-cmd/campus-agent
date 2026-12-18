@@ -128,12 +128,12 @@ Save a note locally to find it by title or body, resume a quiz and track complet
 2. Set your key and endpoint, for example:
 
 ```bash
-DEEPSEEK_API_KEY=<your-key>
-LLM_BASE_URL=https://api.deepseek.com
-LLM_MODEL=deepseek-flash
+LLM_API_KEY=<your-key>
+LLM_BASE_URL=https://maas-api.antdigital.com/v1
+LLM_MODEL=deepseek-v4.1-flash-1214
 ```
 
-The configured model must support streaming chat completions and function calling in the OpenAI format. For Qwen, set the key to your provider’s key and update `LLM_BASE_URL` and `LLM_MODEL`. Live mode sends the current message and recent conversation to that provider. Enter campus credentials only on the university's own sign-in pages.
+The default backend is Ant Digital MaaS (OpenAI-compatible). The configured model must support streaming chat completions and function calling in the OpenAI format. To use another provider, set the key to your provider's key and update `LLM_BASE_URL` and `LLM_MODEL` (e.g. DeepSeek direct, or Qwen via DashScope). Live mode sends the current message and recent conversation to that provider. Enter campus credentials only on the university's own sign-in pages.
 
 3. Restart the server and call the API:
 
