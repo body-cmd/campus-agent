@@ -34,7 +34,7 @@ from .campus import (  # noqa: E402
     school_choices, school_directory,
 )
 from .chat_language import ChatLanguage  # noqa: E402
-from .llm import API_KEY, MODEL, LLMError, chat_with_model, local_reply  # noqa: E402
+from .llm import API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -143,9 +143,11 @@ def learn() -> FileResponse:
 
 @app.get("/health")
 def health() -> dict:
+    # Deliberately no model name: /health is public, and the backend model
+    # is not something visitors need to know. (The UI already tolerates a
+    # missing `model` field — it just hides the model note.)
     return {
         "status": "ok",
-        "model": MODEL,
         "llm_configured": bool(API_KEY),
         "mode": "live" if API_KEY else "demo",
     }

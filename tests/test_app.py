@@ -98,6 +98,7 @@ def test_health_demo_mode(client):
     assert data["status"] == "ok"
     assert data["mode"] == "demo"
     assert data["llm_configured"] is False
+    assert "model" not in data  # /health is public; the backend model stays private.
 
 
 def test_chat_streams_sse(client):
