@@ -149,15 +149,15 @@ def health() -> dict:
 
 
 @app.get("/campus/schools")
-def campus_schools() -> list[dict]:
-    return school_directory()
+def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
+    return school_directory(lang)
 
 
 @app.get("/campus/resources")
-def campus_resources(school: str = DEFAULT_SCHOOL) -> list[dict[str, str]]:
+def campus_resources(school: str = DEFAULT_SCHOOL, lang: ChatLanguage | None = None) -> list[dict[str, str]]:
     if school not in SCHOOLS:
         raise HTTPException(status_code=404, detail="学校未收录。")
-    return [asdict(resource) for resource in resources_for(school)]
+    return [asdict(resource) for resource in resources_for(school, lang)]
 
 
 def _sse(event: dict) -> str:
@@ -183,7 +183,7 @@ async def chat(req: ChatRequest) -> StreamingResponse:
         else:
             resources = find_resources(
                 req.message, school, mentions=mentions,
-                recent_questions=questions,
+                recent_questions=questions, language=req.language,
             )
             reply = local_reply(
                 req.message, resources, mentions, demo=not API_KEY, school=school, language=req.language,

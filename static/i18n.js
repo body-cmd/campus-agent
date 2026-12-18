@@ -6,6 +6,24 @@ export const languages = Object.freeze({
 });
 const preferenceKey = 'campus-agent:language';
 
+// Map a browser language tag to one of the supported UI languages.
+const browserLanguages = {
+  'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW',
+  zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr',
+};
+
+function browserLanguage() {
+  const tags = globalThis.navigator?.languages ?? [globalThis.navigator?.language];
+  for (const tag of tags) {
+    if (typeof tag !== 'string') continue;
+    const lower = tag.toLowerCase();
+    if (Object.hasOwn(browserLanguages, lower)) return browserLanguages[lower];
+    const base = lower.split('-')[0];
+    if (Object.hasOwn(browserLanguages, base)) return browserLanguages[base];
+  }
+  return 'zh-CN';
+}
+
 function currentLanguage() {
   try {
     const saved = localStorage.getItem(preferenceKey);
@@ -14,7 +32,8 @@ function currentLanguage() {
     // Storage can be disabled. A query parameter allows switching for this page.
   }
   const requested = globalThis.location && new URLSearchParams(location.search).get('lang');
-  return Object.hasOwn(languages, requested) ? requested : 'zh-CN';
+  // An explicit saved choice or ?lang= wins; otherwise follow the browser.
+  return Object.hasOwn(languages, requested) ? requested : browserLanguage();
 }
 
 export const language = currentLanguage();

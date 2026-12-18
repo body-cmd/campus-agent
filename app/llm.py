@@ -88,8 +88,9 @@ def local_reply(
             break
     if not parts:
         parts.append(chat_text(language, "no_school" if school is None else "no_match"))
-    if demo:
-        parts.insert(0, chat_text(language, "demo"))
+    # The no-key (demo) behaviour stays, but its wording is never shown to
+    # users: /health reports mode, chat replies do not. `demo` is kept in the
+    # signature for existing callers.
     return "\n".join(parts)
 
 

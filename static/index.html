@@ -421,11 +421,11 @@ function appendLinks(list, entries, seen) {
     const arrow = element('span', 'source-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     const sourceTitle = element('span', 'source-title', title);
-    sourceTitle.lang = 'zh-CN';
+    sourceTitle.lang = language;
     link.append(sourceTitle, arrow);
     if (entry.description) {
       const description = element('span', 'source-description', entry.description);
-      description.lang = 'zh-CN';
+      description.lang = language;
       link.append(description);
     }
     link.append(element('span', 'sr-only', t('opensInTab')));
@@ -534,7 +534,7 @@ async function loadDirectory() {
   reloadDirectory.hidden = true;
   directoryStatus.textContent = t('directoryLoading');
   try {
-    const response = await fetch('/campus/schools');
+    const response = await fetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
     if (!response.ok) throw new Error();
     const entries = await response.json();
     if (!Array.isArray(entries) || !entries.length) throw new Error();
@@ -585,7 +585,9 @@ async function loadMode() {
         modelNote.hidden = false;
       }
     } else if (mode === 'demo') {
-      badge.textContent = t('modeDemo');
+      // No mode wording is shown to users: the badge stays hidden and the
+      // notice only says answers come from the public directory.
+      badge.hidden = true;
       notice.textContent = t('modeDemoNotice');
     } else {
       throw new Error();

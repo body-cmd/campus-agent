@@ -58,7 +58,9 @@ def test_demo_reply_runs_tools(expression, result):
 
 def test_demo_reply_no_tool_match():
     reply = demo_reply("hello there")
-    assert "未连接模型" in reply
+    # No-key replies never show demo-mode wording to users.
+    assert "未连接模型" not in reply
+    assert "演示模式" not in reply
     assert "暂无匹配的校园资料" in reply
 
 
@@ -263,8 +265,45 @@ def test_planner_serves_page_and_browser_module(client):
 ])
 def test_chat_returns_localized_reply_and_official_sources(client, language, question, demo_text):
     events = _chat_events(client.post("/chat", json={"message": question, "language": language}))
-    assert demo_text in events[0]["content"]
+    # Chat replies never show demo-mode wording to users.
+    assert demo_text not in events[0]["content"]
     assert [source["url"] for source in events[1]["sources"]] == ["https://libraries.mit.edu/"]
+
+
+def test_chat_english_sources_use_english_titles(client):
+    # Merry Shipmas feedback (2026-12-18): an English user got Chinese-only
+    # link titles/descriptions. English cards now use the English school name
+    # plus a generic service label.
+    events = _chat_events(client.post("/chat", json={"message": "USP library", "language": "en"}))
+    content = "".join(event.get("content", "") for event in events)
+    sources = [source for event in events for source in event.get("sources", [])]
+    assert "Demo mode" not in content
+    assert sources == [{
+        "title": "University of São Paulo — Library",
+        "url": "https://www.abcd.usp.br/",
+        "description": "Library for University of São Paulo",
+    }]
+    assert all("\u4e00" not in source["title"] and "\u4e00" not in source["description"]
+               for source in sources)
+
+
+def test_chat_chinese_sources_keep_stored_titles(client):
+    events = _chat_events(client.post("/chat", json={"message": "圣保罗大学图书馆"}))
+    sources = [source for event in events for source in event.get("sources", [])]
+    assert sources[0]["title"] == "圣保罗大学图书馆与数字馆藏"
+
+
+def test_campus_directory_localises_with_lang(client):
+    directory = client.get("/campus/schools", params={"lang": "en"}).json()
+    usp = next(school for school in directory if school["id"] == "usp")
+    assert usp["resources"][1]["title"] == "University of São Paulo — Library"
+    assert usp["resources"][1]["description"] == "Library for University of São Paulo"
+    # The default (no lang) still returns the stored Chinese titles.
+    default = client.get("/campus/schools").json()
+    usp_default = next(school for school in default if school["id"] == "usp")
+    assert usp_default["resources"][1]["title"] == "圣保罗大学图书馆与数字馆藏"
+    resources = client.get("/campus/resources", params={"school": "usp", "lang": "en"}).json()
+    assert resources[1]["title"] == "University of São Paulo — Library"
 
 
 def test_chat_rejects_unsupported_language(client):

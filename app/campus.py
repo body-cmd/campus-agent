@@ -52,6 +52,79 @@ def _load_schools() -> dict[str, School]:
 
 DEFAULT_SCHOOL = "gdut"
 SCHOOLS = _load_schools()
+
+# Generic service labels used to localise result cards for non-Chinese UI
+# languages. The directory only stores Chinese titles/descriptions, so the
+# localised card is built from data that exists: the school's English name
+# plus a generic service label. It is a label, not a translation of the
+# official published description (which has no English source).
+_TOPIC_LABELS = {
+    "en": {
+        "homepage": "Official website", "teaching": "Academic affairs",
+        "calendar": "Academic calendar", "library": "Library",
+        "library_hours": "Library hours", "library_weihai": "Library (Weihai)",
+        "card": "Campus card", "student_affairs": "Student affairs",
+        "portal": "Campus portal", "careers": "Career center",
+    },
+    "ja": {
+        "homepage": "公式サイト", "teaching": "教務",
+        "calendar": "学年暦", "library": "図書館",
+        "library_hours": "図書館の開館時間", "library_weihai": "図書館（威海）",
+        "card": "キャンパスカード", "student_affairs": "学生支援",
+        "portal": "キャンパスポータル", "careers": "キャリアセンター",
+    },
+    "ko": {
+        "homepage": "공식 웹사이트", "teaching": "학사",
+        "calendar": "학사 일정", "library": "도서관",
+        "library_hours": "도서관 운영 시간", "library_weihai": "도서관(위해)",
+        "card": "캠퍼스 카드", "student_affairs": "학생 지원",
+        "portal": "캠퍼스 포털", "careers": "진로 센터",
+    },
+    "es": {
+        "homepage": "Sitio web oficial", "teaching": "Asuntos académicos",
+        "calendar": "Calendario académico", "library": "Biblioteca",
+        "library_hours": "Horario de la biblioteca", "library_weihai": "Biblioteca (Weihai)",
+        "card": "Tarjeta del campus", "student_affairs": "Asuntos estudiantiles",
+        "portal": "Portal del campus", "careers": "Centro de empleo",
+    },
+    "fr": {
+        "homepage": "Site officiel", "teaching": "Affaires académiques",
+        "calendar": "Calendrier universitaire", "library": "Bibliothèque",
+        "library_hours": "Horaires de la bibliothèque", "library_weihai": "Bibliothèque (Weihai)",
+        "card": "Carte de campus", "student_affairs": "Vie étudiante",
+        "portal": "Portail du campus", "careers": "Centre de carrière",
+    },
+}
+_DESCRIPTION_TEMPLATES = {
+    "en": "{label} for {school}",
+    "ja": "{school}の{label}",
+    "ko": "{school} {label}",
+    "es": "{label} de {school}",
+    "fr": "{label} de {school}",
+}
+
+
+def localize_resource(school: School, topic: str, resource: CampusResource, language: str | None) -> CampusResource:
+    """Return a localised copy of a directory resource for a non-Chinese UI.
+
+    Chinese (or unspecified) languages keep the stored title/description.
+    Any topic without a label for the language falls back to the stored
+    Chinese text rather than inventing a translation.
+    """
+    if language is None or language.startswith("zh"):
+        return resource
+    labels = _TOPIC_LABELS.get(language)
+    template = _DESCRIPTION_TEMPLATES.get(language)
+    if labels is None or template is None:
+        return resource
+    label = labels.get(topic)
+    if label is None:
+        return resource
+    return CampusResource(
+        f"{school.english_name} — {label}",
+        resource.url,
+        template.format(label=label, school=school.english_name),
+    )
 _AREAS = {
     school_id: {key: area[key] for key in ("name", "en", "zone")}
     for area in json.loads(Path(__file__).with_name("school_areas.json").read_text(encoding="utf-8"))
@@ -64,11 +137,15 @@ _DISPLAY = Path(__file__).with_name("school_order.txt").read_text(encoding="utf-
 _ORDER = {key: i for i, key in enumerate(_DISPLAY)}
 
 
-def resources_for(school: str) -> tuple[CampusResource, ...]:
-    return tuple(SCHOOLS[school].resources.values())
+def resources_for(school: str, language: str | None = None) -> tuple[CampusResource, ...]:
+    entry = SCHOOLS[school]
+    return tuple(
+        localize_resource(entry, topic, resource, language)
+        for topic, resource in entry.resources.items()
+    )
 
 
-def school_directory() -> list[dict]:
+def school_directory(language: str | None = None) -> list[dict]:
     return [
         {
             "id": school.id,
@@ -78,7 +155,8 @@ def school_directory() -> list[dict]:
             "area": _AREAS.get(school.id),
             "aliases": school.aliases,
             "services": {key: res.url for key, res in school.resources.items()},
-            "resources": [asdict(resource) for resource in school.resources.values()],
+            "resources": [asdict(localize_resource(school, key, res, language))
+                          for key, res in school.resources.items()],
         }
         for school in sorted(SCHOOLS.values(), key=lambda item: _ORDER.get(item.id, len(_ORDER)))
     ]
@@ -281,7 +359,7 @@ def _lookup_topics(query: str, questions: Iterable[str]) -> tuple[list[str], boo
 
 def find_resources(
     text: str, school: str | None = None, *, mentions: SchoolMentions | None = None,
-    recent_questions: Iterable[str] = (),
+    recent_questions: Iterable[str] = (), language: str | None = None,
 ) -> tuple[CampusResource, ...]:
     """A school named in the question takes precedence over the active school."""
     query = _normalize(text)
@@ -309,6 +387,6 @@ def find_resources(
                 elif library_hours and "library_hours" in resources:
                     topic = "library_hours"
             if topic in resources:
-                matches.append(resources[topic])
-        results.extend(matches or (resources["homepage"],))
+                matches.append(localize_resource(entry, topic, resources[topic], language))
+        results.extend(matches or (localize_resource(entry, "homepage", resources["homepage"], language),))
     return tuple(results)
