@@ -80,6 +80,7 @@ def test_run_tool_call_rejects_invalid_arguments(arguments):
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(main, "API_KEY", "")
+    main.reset_chat_rate_limit()
     with TestClient(main.app) as client:
         yield client
 
@@ -102,6 +103,16 @@ def test_health_demo_mode(client):
 def test_chat_streams_sse(client):
     response = client.post("/chat", json={"message": "算一下 128*46"})
     assert any("5888" in event.get("content", "") for event in _chat_events(response))
+
+
+def test_chat_rate_limit(client, monkeypatch):
+    monkeypatch.setattr(main, "CHAT_RATE_LIMIT_PER_MINUTE", 2)
+    main.reset_chat_rate_limit()
+    assert client.post("/chat", json={"message": "算一下 1+1"}).status_code == 200
+    assert client.post("/chat", json={"message": "算一下 1+2"}).status_code == 200
+    limited = client.post("/chat", json={"message": "算一下 1+3"})
+    assert limited.status_code == 429
+    assert "频繁" in limited.json()["detail"]
     assert "no-cache" in response.headers["cache-control"]
     assert response.headers["x-accel-buffering"] == "no"
 

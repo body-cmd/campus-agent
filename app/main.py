@@ -7,6 +7,9 @@ Docs: http://127.0.0.1:8000/docs
 from __future__ import annotations
 
 import json
+import os
+import time
+from collections import deque
 from collections.abc import AsyncGenerator
 from contextlib import aclosing, asynccontextmanager
 from dataclasses import asdict
@@ -16,7 +19,7 @@ from typing import Literal
 import httpx
 from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
@@ -164,8 +167,41 @@ def _sse(event: dict) -> str:
     return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
 
+# Light per-IP rate limit for the public demo /chat endpoint: one shared
+# MaaS key sits behind it, so a single visitor hammering the endpoint
+# would burn the owner's credits. Generous on purpose (20/min/IP);
+# in-memory only, so it resets when the (single) instance restarts.
+CHAT_RATE_LIMIT_PER_MINUTE = int(os.environ.get("CHAT_RATE_LIMIT_PER_MINUTE", "20"))
+_CHAT_WINDOW_SECONDS = 60.0
+_chat_requests: dict[str, deque[float]] = {}
+
+
+def reset_chat_rate_limit() -> None:
+    """Clear rate-limit state (used by tests)."""
+    _chat_requests.clear()
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _check_chat_rate_limit(request: Request) -> None:
+    now = time.monotonic()
+    ip = _client_ip(request)
+    seen = _chat_requests.setdefault(ip, deque())
+    while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
+        seen.popleft()
+    if len(seen) >= CHAT_RATE_LIMIT_PER_MINUTE:
+        raise HTTPException(status_code=429, detail="请求太频繁了，请稍后再试。")
+    seen.append(now)
+
+
 @app.post("/chat")
-async def chat(req: ChatRequest) -> StreamingResponse:
+async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
+    _check_chat_rate_limit(request)
     async def stream() -> AsyncGenerator[str, None]:
         mentions = resolve_school_mentions(req.message)
         questions = [turn.content for turn in reversed(req.history) if turn.role == "user"]
