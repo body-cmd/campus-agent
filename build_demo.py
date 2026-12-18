@@ -19,12 +19,13 @@ def build(output: Path):
     assets.mkdir(exist_ok=True)
     for name in ASSETS:
         copyfile(STATIC / name, assets / name)
-    for source, target in (("campus.html", "index.html"), ("learn.html", "learn.html"), ("life.html", "life.html")):
+    for source, target in (("campus.html", "index.html"), ("learn.html", "learn.html"), ("life.html", "life.html"), ("studio.html", "studio.html")):
         html = (STATIC / source).read_text(encoding="utf-8")
         html = html.replace('<body>', '<body data-demo>').replace('"/static/', '"./static/')
         html = html.replace('href="/"', 'href="./index.html"')
         html = html.replace('href="/campus"', 'href="./index.html"').replace('href="/learn"', 'href="./learn.html"')
         html = html.replace('href="/life"', 'href="./life.html"')
+        html = html.replace('href="/studio"', 'href="./studio.html"')
         html = html.replace('<a href="./index.html" data-en="Chat">校园问答</a>', '')
         html = html.replace('<a href="/planner" data-en="Planner">学生工作台</a>',
                             f'<a href="{FEEDBACK}" target="_blank" rel="noopener" data-en="Feedback ↗">意见反馈 ↗</a>')

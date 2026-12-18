@@ -141,6 +141,11 @@ def learn() -> FileResponse:
     return FileResponse(STATIC_DIR / "learn.html")
 
 
+@app.get("/studio", include_in_schema=False)
+def studio() -> FileResponse:
+    return FileResponse(STATIC_DIR / "studio.html")
+
+
 @app.get("/health")
 def health() -> dict:
     # Deliberately no model name: /health is public, and the backend model

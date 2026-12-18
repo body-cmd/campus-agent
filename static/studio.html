@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习工坊 · Campus Studio</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <link rel="stylesheet" href="/static/studio-tutor.css">
+  <script type="module" src="/static/studio.js"></script>
+</head>
+<body>
+<header class="top"><nav>
+  <a class="brand" href="/campus"><b>CA</b> Campus Agent</a>
+  <a href="/campus" data-en="Community">校园广场</a>
+  <a href="/learn" data-en="Study room">学习中心</a>
+  <a href="/life" data-en="Life">生活工具</a>
+  <a href="/planner" data-en="Planner">学生工作台</a>
+  <a id="locale" href="#">English</a>
+</nav></header>
+<main>
+  <div class="heading">
+    <div><h1 data-en="Campus Studio">学习工坊</h1>
+    <p id="scope"></p></div>
+    <div class="storage">
+      <small id="notice" role="status"></small>
+      <button id="erase" data-en="Clear this draft">清除当前草稿</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Studio">
+    <a href="#tutor"><b>?</b><span data-en="Tutor">作业辅导</span></a>
+    <a href="#doc"><b>W</b><span data-en="Document">文档</span></a>
+    <a href="#grid"><b>Σ</b><span data-en="Spreadsheet">表格</span></a>
+    <a href="#slides"><b>▶</b><span data-en="Slides">演示</span></a>
+  </nav>
+  <section id="studio-tutor" hidden></section>
+  <section id="studio-doc" hidden></section>
+  <section id="studio-grid" hidden></section>
+  <section id="studio-slides" hidden></section>
+  <footer data-en="One draft per tool and school on this browser. Other people using this browser can see drafts. Export your work before clearing site data.">每所学校的每个工具在本浏览器保留一份草稿。同浏览器的其他使用者也能看到，请在清除站点数据前导出。</footer>
+</main>
+</body>
+</html>

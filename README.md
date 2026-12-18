@@ -6,6 +6,24 @@ A campus assistant and directory for universities in China and abroad, built wit
 
 > 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。未选择学校时，即使没有配置模型，也可以先问“MIT 官网”，再问“那图书馆呢？”。助手会从最近六轮用户提问中查找校名。若最近一次提及多所学校、校名有歧义或未收录，助手会停止沿用之前的学校。
 
+### 学习工坊与校园互助
+
+[学习工坊桌面截图](docs/studio-desktop.png) · [课程答疑手机截图](docs/forum-mobile.png)
+
+运行本地服务后打开 [学习工坊](http://127.0.0.1:8000/studio) 或 [校园广场](http://127.0.0.1:8000/campus)。工坊也在 Rust 预览和静态构建的 `studio.html` 中提供。参见[国内外校园社区与学习工具对标](docs/campus-benchmark.md)。
+
+| 入口 | 可以做什么 |
+| --- | --- |
+| `/studio#tutor` | 六组双语知识卡、提示、解题示范与自查。配置模型的 FastAPI 服务额外提供在线分步讲解、单步提示和过程检查。点击提交才发送问题，检查模式会附上解题过程。 |
+| `/studio#doc` | 课堂笔记和小组会议模板、标题、强调、列表、实时预览、追加 TXT 或 Markdown、导出 DOCX、HTML 或 Markdown、浏览器打印为 PDF。 |
+| `/studio#grid` | 100 行 × 26 列，单元格引用、四则运算、SUM 和 AVERAGE、批量粘贴、CSV 导入导出、XLSX 导出。导入的 CSV 公式按文本处理。 |
+| `/studio#slides` | 多页演示、排版和主题、复制与排序、放映、导出 PPTX 或离线 HTML。 |
+| `/campus` | 课程答疑、选课、住宿通勤、新生与交换、社团活动、语言互换、二手和失物招领。支持按帖子与回复搜索、查看待回复和活跃讨论、本机收藏。 |
+
+每个学校的每种工坊工具在当前浏览器保留一份草稿。它们不按登录账号隔离，也不会随账号同步。共用设备请先导出，再清除草稿。原生 Office 文件仅支持导出，未接入 Microsoft 账号或 Office 在线服务。
+
+Campus Studio supports Chinese and English. Open `/studio?ui=en` for English. Try a worked example, append it to a local document and export a DOCX. Spreadsheets and presentations export to XLSX and PPTX. On shared devices, export and clear your drafts before leaving.
+
 ### 校园广场预览
 
 **[直接体验校园广场](https://body-cmd.github.io/campus-agent/)** · [学习中心](https://body-cmd.github.io/campus-agent/learn.html)
@@ -33,7 +51,11 @@ cargo run --locked -- serve 8777
 
 ### Rust 学生工作台与账号管理
 
-在待办的“全部”或“已完成”视图中，点击“清理已完成”并确认数量，即可一次删除当前工作区内所有已完成事项。未完成的待办会保留。
+工作台默认显示今日课程、逾期和未来七天内到期的待办。周栏从周一开始，圆点表示有课，方块表示有未完成的待办到期。点日期查看单日安排，用左右箭头翻周，点“今天”返回概览。
+
+待办可以按标题或类别搜索，并组合完成状态与截止范围筛选。“未来七天”包括今天。新建或编辑时，可点“今天”“明天”“一周后”或“清除日期”，保存后生效。列表筛选不改变提醒和导出范围。
+
+在待办的“全部”或“已完成”视图中，点击“清理已完成”并确认数量，即可一次删除当前工作区内所有已完成事项。搜索或限定日期时会隐藏此按钮。未完成的待办会保留。
 
 删除课程、清空课表或删除待办后，可点击“撤销删除”恢复，批量删除也可以整批恢复。课表和待办各保留最近一次删除记录，直到该板块下次保存、切换工作区或刷新页面。若其他标签页已经修改了数据，恢复前会提示刷新。
 

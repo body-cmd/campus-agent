@@ -14,7 +14,7 @@ from .campus import SCHOOLS
 
 router = APIRouter(prefix="/api/campus", dependencies=[Depends(_guard)])
 Writer = Annotated[tuple[bytes, str], Depends(_write_session)]
-LISTING_TYPES = ("lost", "found", "sale", "exchange", "study")
+LISTING_TYPES = ("lost", "found", "sale", "exchange", "study", "question", "course", "housing", "arrival", "club")
 
 
 def _listing(kind, body):

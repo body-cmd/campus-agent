@@ -1,3 +1,13 @@
+export const taskTools = {
+  'zh-CN': ['搜索待办','截止范围','不限日期','今天','明天','未来七天','无日期','重置筛选','没有匹配的待办','一周后','清除日期'],
+  'zh-TW': ['搜尋待辦','截止範圍','不限日期','今天','明天','未來七天','無日期','重設篩選','沒有符合的待辦','一週後','清除日期'],
+  en: ['Search tasks','Due','Any date','Today','Tomorrow','Next 7 days','No date','Reset filters','No matching tasks','In a week','Clear date'],
+  ja: ['タスクを検索','期限','すべての日付','今日','明日','今後7日間','期限なし','絞り込みを解除','一致するタスクなし','1週間後','日付を削除'],
+  ko: ['할 일 검색','마감일','모든 날짜','오늘','내일','향후 7일','날짜 없음','필터 초기화','일치하는 항목 없음','일주일 후','날짜 삭제'],
+  es: ['Buscar tareas','Vencimiento','Cualquier fecha','Hoy','Mañana','Próximos 7 días','Sin fecha','Quitar filtros','Sin coincidencias','En una semana','Quitar fecha'],
+  fr: ['Rechercher une tâche','Échéance','Toutes les dates','Aujourd’hui','Demain','7 prochains jours','Sans date','Réinitialiser','Aucun résultat','Dans une semaine','Effacer la date'],
+};
+
 export const deadlineCopy = {
   'zh-CN': {
     heading: '待办与截止日期',

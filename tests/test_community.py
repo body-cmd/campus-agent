@@ -102,9 +102,10 @@ def test_listing_categories_and_validation(clients):
         assert post(alice, "topic", listing=invalid).status_code == 400
     for kind in ["journal", "event", "reply"]:
         assert post(alice, kind, listing=listing).status_code == 400
-    for category in ("lost", "found", "sale", "study", "exchange"):
+    categories = ("lost", "found", "sale", "study", "exchange", "question", "course", "housing", "arrival", "club")
+    for category in categories:
         assert post(alice, "topic", listing=dict(listing, category=category)).status_code == 201
-    assert len(rows(guest)) == 5
+    assert {row["category"] for row in rows(guest)} == set(categories)
 
 
 def grant(username="bob"):

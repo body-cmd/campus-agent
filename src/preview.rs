@@ -12,6 +12,7 @@ fn page(source: &str) -> String {
         .replace("href=\"/campus\"", "href=\"./index.html\"")
         .replace("href=\"/learn\"", "href=\"./learn.html\"")
         .replace("href=\"/life\"", "href=\"./life.html\"")
+        .replace("href=\"/studio\"", "href=\"./studio.html\"")
         .replace(r#"<a href="./index.html" data-en="Chat">校园问答</a>"#, "")
         .replace(r#"<a href="/planner" data-en="Planner">学生工作台</a>"#,
             r#"<a href="https://github.com/body-cmd/campus-agent/issues/1" target="_blank" rel="noopener" data-en="Feedback ↗">意见反馈 ↗</a>"#)
@@ -35,7 +36,12 @@ pub fn collect(schools: &[School]) -> Result<Files, Box<dyn std::error::Error>> 
         let data = fs::read(&file)?;
         files.insert(file, (mime, data.into()));
     }
-    for (source, target) in [("campus", "index"), ("life", "life"), ("learn", "learn")] {
+    for (source, target) in [
+        ("campus", "index"),
+        ("life", "life"),
+        ("learn", "learn"),
+        ("studio", "studio"),
+    ] {
         let data = page(&fs::read_to_string(format!("static/{source}.html"))?);
         if !data.contains("<body data-demo>") || data.contains("href=\"/planner\"") {
             return Err(format!("Check demo markup: {source}").into());

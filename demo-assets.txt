@@ -13,3 +13,14 @@ notebook.js
 life.js
 life.css
 life-tools.js
+studio.js
+studio.css
+studio-doc.js
+studio-zip.js
+studio-grid-export.js
+studio-slides-export.js
+studio-grid.js
+studio-slides.js
+studio-tutor.js
+studio-tutor.css
+markdown.js

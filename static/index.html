@@ -231,6 +231,7 @@
       <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
       <a class="planner-link" id="open-life" href="/life">生活工具</a>
       <a class="planner-link" id="open-learn" href="/learn">学习中心</a>
+      <a class="planner-link" id="open-studio" href="/studio">学习工坊</a>
       <a class="planner-link" id="open-planner" href="/planner" data-copy="planner">学生工作台</a>
       <div class="language-control" hidden>
         <label for="language-picker" data-copy="language">语言</label>
@@ -499,6 +500,8 @@ function showSchoolPreview() {
   const workspaceSchool = preview ?? chatSchool;
   byId('open-planner').href = '/planner?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
   byId('open-learn').href = '/learn' + byId('open-planner').search;
+  byId('open-studio').textContent = language.startsWith('zh') ? '学习工坊' : 'Studio';
+  byId('open-studio').href = '/studio' + byId('open-planner').search;
   byId('open-campus').href = '/campus' + byId('open-planner').search;
   byId('open-life').href = '/life' + byId('open-planner').search;
   for (const link of document.querySelectorAll('.shortcuts a')) {

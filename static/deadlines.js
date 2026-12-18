@@ -1,9 +1,37 @@
 import { downloadFile, localDateISO, parseCalendarDate } from "./calendar.js";
-import { deadlineCopy } from "./deadline-copy.js";
+import { deadlineCopy, taskTools } from "./deadline-copy.js";
 import { undoCopy } from "./planner-copy.js";
 import { deletionUndo, checkSnapshot } from "./planner-store.js";
 import { deadlineCalendar, DEFAULT_REMINDER_LEAD, reminderLead, reminderOverview, REMINDER_LEADS } from "./deadline-reminders.js";
-import { formatDate, translate } from "./i18n.js";
+import { formatDate, language, translate } from "./i18n.js";
+
+const [searchLabel, rangeLabel, anyDate, todayLabel, tomorrow, week, noDate, reset, noMatch, later, unset] = taskTools[language];
+
+export function offsetDate(today, days) {
+  const date = parseCalendarDate(today);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+export function matchingTasks(items, text, range, today) {
+  const normalize = value => value.normalize("NFKC").toLowerCase().trim();
+  const query = normalize(text);
+  const end = offsetDate(today, 7);
+  const next = offsetDate(today, 1);
+  return items.filter(item => {
+    if (query && ![item.title, item.category, t(item.category)].some(value =>
+      typeof value === "string" && normalize(value).includes(query))) return false;
+    const date = item.dueDate;
+    switch (range) {
+      case "late": return !item.completed && date && date < today;
+      case "today": return date === today;
+      case "tomorrow": return date === next;
+      case "week": return date >= today && date < end;
+      case "none": return !date;
+      default: return true;
+    }
+  });
+}
 
 const CATEGORIES = ["作业", "考试", "报名", "其他"];
 const FILTERS = ["all", "pending", "completed"];
@@ -95,6 +123,10 @@ export function mountDeadlines(root, store) {
     <form class="planner-form" novalidate>
       <label class="field">${t("title")}<input name="title" required></label>
       <label class="field">${t("dueDateOptional")}<input name="dueDate" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <div class="quick-dates">
+        ${[[0,todayLabel],[1,tomorrow],[7,later],["",unset]].map(([days,label]) =>
+          `<button type="button" class="secondary" data-days="${days}">${label}</button>`).join("")}
+      </div>
       <label class="field">${t("category")}
         <select name="category">
           ${CATEGORIES.map(value => `<option value="${value}"${value === "其他" ? " selected" : ""}>${t(value)}</option>`).join("")}
@@ -118,12 +150,20 @@ export function mountDeadlines(root, store) {
       <p class="status" role="status" data-deadline-export-status></p>
       <div data-deadline-reminders aria-live="polite"></div>
     </section>
-    <div class="toolbar">
+    <div class="deadline-filters">
+      <label class="field">${searchLabel}<input type="search" name="taskSearch"></label>
       <label class="field">${t("filter")}
         <select name="deadlineFilter">
           ${FILTERS.map(value => `<option value="${value}">${t(value)}</option>`).join("")}
         </select>
       </label>
+      <label class="field">${rangeLabel}
+        <select name="taskRange">
+          ${[["all",anyDate],["late",t("overdue")],["today",todayLabel],["tomorrow",tomorrow],["week",week],["none",noDate]]
+            .map(([key,label]) => `<option value="${key}">${label}</option>`).join("")}
+        </select>
+      </label>
+      <button type="button" class="secondary" data-reset-filters hidden>${reset}</button>
       <button type="button" class="danger" data-clear-completed hidden></button>
     </div>
     <p class="status" role="status" data-deadline-status></p>
@@ -137,6 +177,10 @@ export function mountDeadlines(root, store) {
   const lead = form.elements.namedItem("reminderLead");
   const submit = form.querySelector('[type="submit"]');
   const filter = root.querySelector('[name="deadlineFilter"]');
+  const search = root.querySelector('[name="taskSearch"]');
+  const range = root.querySelector('[name="taskRange"]');
+  const resetButton = root.querySelector('[data-reset-filters]');
+  const narrowed = () => Boolean(search.value.trim()) || range.value !== "all";
   const clear = root.querySelector("[data-clear-completed]");
   const status = root.querySelector("[data-deadline-status]");
   const results = root.querySelector("[data-deadline-results]");
@@ -165,7 +209,7 @@ export function mountDeadlines(root, store) {
     const completed = [];
     const selection = filter.value;
 
-    for (const item of items) {
+    for (const item of matchingTasks(items, search.value, range.value, today)) {
       if (item.completed) {
         if (selection !== "pending") completed.push(item);
       } else if (selection !== "completed") {
@@ -176,7 +220,8 @@ export function mountDeadlines(root, store) {
       }
     }
 
-    clear.hidden = !completed.length;
+    clear.hidden = narrowed() || !completed.length;
+    resetButton.hidden = !narrowed() && selection === "all";
     clear.textContent = t("clearCompleted", { count: completed.length });
     const byDueDate = (left, right) => left.dueDate.localeCompare(right.dueDate);
     const content = doc.createDocumentFragment();
@@ -198,7 +243,7 @@ export function mountDeadlines(root, store) {
     if (!content.hasChildNodes()) {
       const empty = doc.createElement("p");
       empty.className = "empty";
-      empty.textContent = t(`empty_${selection}`);
+      empty.textContent = narrowed() ? noMatch : t(`empty_${selection}`);
       content.append(empty);
     }
     results.replaceChildren(content);
@@ -293,6 +338,13 @@ export function mountDeadlines(root, store) {
 
   title.addEventListener("input", () => title.setCustomValidity(""), listeners);
   dueDate.addEventListener("input", syncDateInput, listeners);
+  for (const button of form.querySelectorAll("[data-days]")) {
+    button.addEventListener("click", () => {
+      const days = button.dataset.days;
+      dueDate.value = days === "" ? "" : offsetDate(localDateISO(), Number(days));
+      dueDate.dispatchEvent(new view.Event("input", { bubbles: true }));
+    }, listeners);
+  }
   cancel.addEventListener("click", () => {
     const id = editingId;
     resetEditor();
@@ -325,7 +377,7 @@ export function mountDeadlines(root, store) {
       ? [{ id: newId(), ...fields, completed: false }, ...items]
       : items.map(item => item.id === id ? { ...item, ...fields } : item);
     if (!persist(next)) return;
-    if (id === null && filter.value === "completed") filter.value = "all";
+    if (id === null) resetFilters();
     resetEditor();
     render();
     report(t(id === null ? "added" : "saved"));
@@ -333,8 +385,20 @@ export function mountDeadlines(root, store) {
     else focusItemAction(id, "edit");
   }, listeners);
 
+  function resetFilters() {
+    search.value = "";
+    range.value = filter.value = "all";
+  }
+  resetButton.addEventListener("click", () => {
+    resetFilters();
+    renderList(displayedDay);
+    search.focus();
+  }, listeners);
+  search.addEventListener("input", () => renderList(displayedDay), listeners);
+  range.addEventListener("change", () => renderList(displayedDay), listeners);
   filter.addEventListener("change", () => renderList(displayedDay), listeners);
   clear.addEventListener("click", () => {
+    if (narrowed() || filter.value === "pending") return;
     if (items.some(item => item.completed && item.id === editingId)) {
       report(t("finishEdit"), true);
       title.focus();

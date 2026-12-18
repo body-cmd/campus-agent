@@ -13,6 +13,11 @@ const url = new URL(location.href);
 const demo = document.body.hasAttribute('data-demo');
 const sections = {
   general:[t('校友交流','Discussion')],
+  question:[t('课程答疑','Q&A'),t('想弄懂的知识点','Concept or question'),t('课程或学科','Course or subject'),t('写下你的尝试和卡住的步骤。请勿上传考试题或代写请求。','Describe your attempt and where you got stuck. No restricted exam content or requests for completed assignments.')],
+  course:[t('选课经验','Courses'),t('课程名称或代码','Course name or code'),t('院系与学期','Department and term'),t('分享先修要求、授课语言、作业量或选课建议。','Share prerequisites, language of instruction, workload or registration tips.')],
+  housing:[t('住宿通勤','Housing'),t('想了解的区域','Area of interest'),t('校区或交通方式','Campus or transport'),t('交流住宿和通勤体验。请勿发布具体门牌、个人联系方式或付款要求。','Share housing and travel tips. No exact addresses, personal contacts or payment requests.')],
+  arrival:[t('新生与交换','New arrivals'),t('入学问题','Arrival question'),t('校区与入学学期','Campus and intake'),t('交流报到、校园卡、图书馆和语言支持。请勿公开证件信息。','Ask about orientation, student cards, libraries or language support. Keep ID details private.')],
+  club:[t('社团活动','Clubs'),t('社团或活动','Club or event'),t('日期、时间与时区','Date, time and time zone'),t('说明参加条件、活动语言、无障碍条件和集合区域。','Describe who can join, language, accessibility and meeting area.')],
   lost:[t('寻物','Lost'),t('丢失物品','Lost item'),t('大致地点与日期','Approximate location and date'),t('描述外观，保留一项特征用于核对。','Describe the item. Keep one detail private for verification.')],
   found:[t('招领','Found'),t('捡到的物品','Found item'),t('拾取区域与日期','Area and date found'),t('写明交给了哪个服务台，请勿公开证件号码。','Name the service desk. Leave out ID numbers.')],
   sale:[t('二手','Secondhand'),t('物品名称','Item name'),t('价格与币种，或免费','Price and currency, or free'),t('描述成色和交接区域。平台不处理支付。','Describe condition and pickup area. No payments are processed here.')],
@@ -28,7 +33,7 @@ for (const [key,label] of Object.entries(labels)) {
   $('categories').append(chip);
   if (key !== 'all') $('category').add(new Option(label,key));
 }
-$('topic-search').ariaLabel = $('topic-search').placeholder = t('搜物品、地点、语言或课程','Item, place, language or class');
+$('topic-search').ariaLabel = $('topic-search').placeholder = t('搜索帖子、回复或用户名','Posts, replies or usernames');
 $('topic-filter').ariaLabel = t('筛选帖子','Filter posts');
 $('topic-search').oninput = renderTopics;
 $('topic-filter').onchange = renderTopics;
@@ -215,22 +220,96 @@ function services() {
   updateMaps();
 }
 
+function savedKey() {
+  return 'campus-agent:saved-topics:' + (demo ? 'demo:' : 'live:') + school.id;
+}
+function savedTopics() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(savedKey()));
+    return new Set(Array.isArray(ids) ? ids.filter(Number.isSafeInteger) : []);
+  } catch { return new Set(); }
+}
+function saveButton(id, saved) {
+  const control = button('', () => {
+    const ids = savedTopics();
+    if (saved) ids.delete(id);
+    else ids.add(id);
+    try {
+      if (ids.size) localStorage.setItem(savedKey(), JSON.stringify([...ids]));
+      else localStorage.removeItem(savedKey());
+    } catch {
+      $('save-status').textContent = t('无法更新收藏，请检查浏览器存储设置。','Could not update saved posts. Check browser storage settings.');
+      return;
+    }
+    $('save-status').textContent = '';
+    saved = !saved;
+    if (!saved && $('topic-filter').value === 'saved') {
+      renderTopics();
+      $('topic-filter').focus();
+    } else update();
+  });
+  function update() {
+    control.textContent = saved ? t('★ 已收藏','★ Saved') : t('☆ 收藏','☆ Save');
+    control.setAttribute('aria-pressed', String(saved));
+  }
+  control.className = 'topic-save';
+  update();
+  return control;
+}
+$('topic-reset').onclick = () => {
+  category = 'all';
+  $('topic-filter').value = 'all';
+  $('topic-search').value = '';
+  renderTopics();
+  $('topic-search').focus();
+};
 function renderTopics() {
   const filter = $('topic-filter').value;
   const query = normalizeSchoolQuery($('topic-search').value);
+  const terms = query.split(' ');
+  const saved = savedTopics();
+  const replies = new Map();
+  for (const entry of entries) {
+    if (entry.kind !== 'reply') continue;
+    if (!replies.has(entry.parent)) replies.set(entry.parent, []);
+    replies.get(entry.parent).push(entry);
+  }
+  for (const list of replies.values()) list.sort((a,b) => a.created - b.created);
   for (const chip of $('categories').children) chip.setAttribute('aria-pressed',String(chip.dataset.category === category));
   const result = entries.filter(entry => {
-    if (entry.kind !== 'topic' || (category !== 'all' && (entry.category || 'general') !== category)) return false;
+    const kind = entry.category || 'general';
+    if (entry.kind !== 'topic' || (category !== 'all' && kind !== category)) return false;
+    const thread = replies.get(entry.id) || [];
     if (filter === 'mine' && !entry.mine) return false;
+    if (filter === 'saved' && !saved.has(entry.id)) return false;
     if (filter === 'closed' && !entry.closed) return false;
     if (filter === 'open' && entry.closed) return false;
-    return normalizeSchoolQuery([entry.title,entry.detail,entry.body,entry.author].join(' ')).includes(query);
+    if (filter === 'unanswered' && (entry.closed || thread.length)) return false;
+    if (filter === 'active' && (entry.closed || !thread.length)) return false;
+    if (!query) return true;
+    const text = normalizeSchoolQuery([labels[kind],entry.title,entry.detail,entry.body,entry.author,
+      ...thread.flatMap(reply => [reply.body,reply.author])].join(' '));
+    return terms.every(term => text.includes(term));
   });
-  $('topic-count').textContent = result.length + t(' 条结果',' results');
-  $('topics').replaceChildren(...result.map(entry=>article(entry)));
+  if (filter === 'active') {
+    const latest = entry => replies.get(entry.id).at(-1).created;
+    result.sort((a,b) => latest(b) - latest(a));
+  }
+  const narrowed = category !== 'all' || !!query;
+  $('topic-reset').hidden = !narrowed && filter === 'all';
+  $('topic-count').textContent = result.length + t(' 条结果',result.length === 1 ? ' result' : ' results') +
+    (filter === 'active' ? t(' · 按最新回复排序',' · Latest reply first') : '');
+  $('topics').replaceChildren(...result.map(entry => article(entry,true,replies.get(entry.id),saved.has(entry.id))));
   if (!result.length) {
-    const empty = node('p',filter === 'mine' && !user ? t('登录后查看自己的帖子。','Sign in to see your posts.') :
-      t('没有匹配的帖子，可以更换分类或搜索词。','No matching posts. Try another category or search term.'));
+    let message = t('没有匹配的帖子，请换个关键词或清除筛选。','No matches. Try a different keyword or clear filters.');
+    if (filter === 'mine' && !user) message = t('登录后查看自己的帖子。','Sign in to see your posts.');
+    else if (!narrowed && filter === 'saved') message = saved.size
+      ? t('收藏的帖子已不在本校最近的可见帖子中。','Your saved posts are outside this school’s recent visible posts.')
+      : t('点击帖子下的“☆ 收藏”，即可在这里找到它。','Select ☆ Save on a post to find it here.');
+    else if (!narrowed && filter === 'active') message = t('暂无收到回复的进行中帖子。','No open posts have replies yet.');
+    else if (!narrowed && filter === 'unanswered') message = t('暂无等待首次回复的帖子。','No open posts are waiting for a first reply.');
+    else if (!narrowed && filter === 'all') message = t('本校暂无帖子。','No posts at this school yet.');
+    const empty = node('p',message);
     empty.className = 'section-note';
     $('topics').append(empty);
   }
@@ -245,10 +324,11 @@ async function changeStatus(entry) {
     if (school.id === scope) await refresh();
   } catch { alert(t('更新失败，请刷新并检查登录状态。','Update failed. Refresh and check your sign-in.')); }
 }
-function article(entry, actions = true) {
+function article(entry, actions = true, replies = [], saved = false) {
   const card = node('article','');
   const stamp = new Date(entry.created*1000).toLocaleString(language, {dateStyle:'short',timeStyle:'short'});
   card.append(node('small', [labels[entry.category],entry.day,entry.author,entry.day ? '' : stamp,
+    actions && entry.kind === 'topic' ? replies.length + t(' 条回复', replies.length === 1 ? ' reply' : ' replies') : '',
     entry.closed ? t('已结束','Closed') : ''].filter(Boolean).join(' · ')));
   if (entry.category) {
     const title = node('strong',entry.category === 'exchange' ? sections.exchange[1]+' · '+entry.title : entry.title);
@@ -272,7 +352,8 @@ function article(entry, actions = true) {
     card.append(report);
   }
   if (actions && entry.kind === 'topic') {
-    for (const reply of entries.filter(e => e.parent === entry.id).reverse()) card.append(article(reply));
+    card.append(saveButton(entry.id,saved));
+    for (const reply of replies) card.append(article(reply));
   }
   return card;
 }
@@ -354,6 +435,11 @@ async function refresh() {
         ['sale',t('微积分教材','Calculus textbook'),t('免费','Free'),t('有少量笔记，适合大一同学。','Light annotations, suitable for first-year students.')],
         ['exchange',t('普通话','Mandarin'),t('英语','English'),t('周末线上练习，每种语言各 20 分钟。','Online on weekends, 20 minutes per language.')],
         ['study',t('线性代数复习','Linear algebra review'),t('周六 14:00 · 学校当地时间','Sat 14:00 · campus time'),t('一起练习矩阵运算。','Practice matrix operations together.')],
+        ['question',t('独立事件一定互斥吗？','Are independent events mutually exclusive?'),t('概率论','Probability'),t('我想到抛两次硬币，但不知道如何验证。','I tried two coin flips. How do I check this?')],
+        ['course',t('编程入门','Intro to programming'),t('第一学期','First semester'),t('没有编程经验可以选这门课吗？','Is any prior coding experience required?')],
+        ['housing',t('从宿舍到图书馆','Residence to library'),t('步行','Walking'),t('下雨天有没有带顶棚的路线？','Is there a covered route on rainy days?')],
+        ['arrival',t('交换生报到','Exchange orientation'),t('新学期','New term'),t('在哪里领取校园卡？','Where can I pick up a student card?')],
+        ['club',t('校园摄影散步','Campus photo walk'),t('周日 10:00 校园当地时间','Sun 10:00 campus time'),t('欢迎用手机参加，集合点在图书馆入口。','Bring a phone camera. Meet at the library entrance.')],
       ].map(([category,title,detail,body],i)=>({kind:'topic',id:i+2,category,title,detail,body,author,created:Date.now()/1000})),
       {kind:'event', day, author, body:t('校园读书会 · 点击日历的 15 日查看活动', 'Reading group · select the 15th to see this event')},
       {kind:'topic', id:1, day:'', author, created:Date.now()/1000,

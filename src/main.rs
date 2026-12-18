@@ -114,6 +114,7 @@ async fn asset(State(app): State<Arc<Campus>>, uri: Uri) -> Response {
         "/" | "/campus" => "index.html",
         "/life" => "life.html",
         "/learn" => "learn.html",
+        "/studio" => "studio.html",
         path => path.trim_start_matches('/'),
     };
     match app.files.get(key) {

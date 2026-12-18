@@ -52,6 +52,34 @@ button.danger { background: #fff; color: #96263a; border-color: #eac4ca; }
 button.danger:hover { background: #fcebf0; }
 button:disabled { opacity: .55; cursor: default; }
 .toolbar, .item-actions { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.agenda-tools, .agenda-week { grid-column: 1 / -1; }
+.agenda-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem }
+.agenda-tools h2 { margin-right:auto; font-size:1.2rem }
+.agenda-tools button { min-width:2.5rem; min-height:2.5rem }
+.agenda-tools button:not([data-nav=today]) { font-size:1.35rem; line-height:1 }
+.agenda-legend { display:flex; align-items:center; gap:.35rem; color:var(--muted); font-size:.82rem; margin-right:.45rem }
+.agenda-legend em { margin-left:.45rem }
+@media (max-width: 48rem) {
+  .agenda-tools h2 { flex-basis:100% }
+  .agenda-legend { order:1; flex-basis:100% }
+}
+.agenda-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(3px,1vw,10px) }
+#agenda .agenda-week button { display:grid; gap:.2rem; justify-items:center; padding:.45rem 0; border-radius:.8rem; min-width:0 }
+#agenda .agenda-week button[aria-current] { border-color:var(--brand) }
+#agenda .agenda-week button[aria-pressed=true] { color:white; background:#154eaa }
+#agenda .agenda-week button[aria-pressed=true] small { color:inherit }
+#agenda .agenda-week small { font-size:clamp(.66rem,2.7vw,.85rem); white-space:nowrap }
+.agenda-week b { font-size:1.1rem }
+.agenda-marks { display:flex; gap:4px; height:6px }
+.agenda-marks i,.agenda-marks em,.agenda-legend i,.agenda-legend em { width:6px; height:6px; background:#148374; border-radius:50% }
+.agenda-marks em,.agenda-legend em { background:#c24512; border-radius:1px }
+[aria-pressed=true] .agenda-marks i { background:#8cf7d5 }
+[aria-pressed=true] .agenda-marks em { background:#ffd589 }
+.deadline-filters { display:flex; align-items:end; flex-wrap:wrap; gap:.6rem; margin-top:.9rem }
+.deadline-filters label { flex:1 1 8rem; min-width:0 }
+.deadline-filters label:first-child { flex-basis:100% }
+.quick-dates { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.4rem }
+.quick-dates button { font-size:.86rem }
 .item-list { padding: 0; margin: .75rem 0 0; list-style: none; }
 .item, .resource-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .65rem 0; gap: .45rem .8rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .item:last-child, .resource-row:last-child { border-bottom: 0; }

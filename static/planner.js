@@ -39,11 +39,17 @@ function scopedStore(section) {
   };
 }
 
+let agendaDate = null;
+function selectAgendaDate(date) {
+  agendaDate = date;
+  refreshAgenda();
+}
+
 function refreshAgenda() {
   if (panels.hidden) return;
   const root = document.getElementById('agenda');
   try {
-    renderAgenda(root, scopedStore('timetable').read(), scopedStore('deadlines').read());
+    renderAgenda(root, scopedStore('timetable').read(), scopedStore('deadlines').read(), agendaDate, selectAgendaDate);
   } catch {
     root.textContent = t('readError');
   }
@@ -161,7 +167,8 @@ function renderResources(focusHref) {
 function renderWorkspace() {
   refreshAgenda();
   document.querySelectorAll('a[href^="/"]').forEach(link => {
-    if (!['/', '/learn', '/campus', '/life'].includes(link.pathname)) return;
+    if (!['/', '/learn', '/campus', '/life', '/studio'].includes(link.pathname)) return;
+    if (link.pathname === '/studio') link.textContent = language.startsWith('zh') ? '学习工坊' : 'Studio';
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
     else url.searchParams.set('school', '');
