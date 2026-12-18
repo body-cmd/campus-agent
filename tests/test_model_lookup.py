@@ -52,3 +52,38 @@ def test_follow_up_tool_result_matches_published_sources(monkeypatch, previous, 
 def test_model_cannot_supply_its_own_lookup_history():
     arguments = json.dumps({"query": "清华呢？", "recent_questions": ["MIT 图书馆"]})
     assert "tool argument error" in llm.run_tool_call("campus_lookup", arguments)
+
+
+def test_tool_call_localises_lookup_with_request_language():
+    [result] = json.loads(llm.run_tool_call(
+        "campus_lookup", json.dumps({"query": "牛津大学图书馆"}), language="en",
+    ))
+    assert result["title"] == "University of Oxford — Library"
+    # The model cannot override the request language: it is not in the schema.
+    arguments = json.dumps({"query": "牛津大学图书馆", "language": "en"})
+    assert "tool argument error" in llm.run_tool_call("campus_lookup", arguments)
+
+
+def test_live_sources_are_localised_for_english_interface(monkeypatch):
+    monkeypatch.setattr(llm, "BASE_URL", "https://provider.example")
+    monkeypatch.setattr(llm, "API_KEY", "test")
+    results = []
+
+    async def handler(request):
+        messages = json.loads(request.content)["messages"]
+        if messages[-1]["role"] == "user":
+            function = {"name": "campus_lookup", "arguments": json.dumps({"query": "Where is the Oxford library?"})}
+            call = {"index": 0, "id": "lookup", "type": "function", "function": function}
+            return stream({"tool_calls": [call]}, "tool_calls")
+        results.extend(json.loads(messages[-1]["content"]))
+        return stream({"content": "See the link."}, "stop")
+
+    async def collect():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return [event async for event in llm.chat_with_model(
+                "Where is the Oxford library?", client, language="en",
+            )]
+
+    events = asyncio.run(collect())
+    assert [entry["title"] for entry in results] == ["University of Oxford — Library"]
+    assert events[-1] == {"sources": results}

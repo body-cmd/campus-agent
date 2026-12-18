@@ -71,9 +71,18 @@ def _eval(node: ast.AST) -> int | float:
     raise ValueError(f"unsupported expression part: {type(node).__name__}")
 
 
-def campus_lookup(query: str, school: str | None = None, *, recent_questions: Sequence[str] = ()) -> str:
-    """Return matching official university links as a JSON array for the model."""
-    resources = find_resources(query, school, recent_questions=recent_questions)
+def campus_lookup(
+    query: str, school: str | None = None, *, recent_questions: Sequence[str] = (),
+    language: str | None = None,
+) -> str:
+    """Return matching official university links as a JSON array for the model.
+
+    `language` is the request's interface language, never a model-supplied
+    value: it localises the returned titles/descriptions the same way the
+    chat result cards are localised. Chinese (or unspecified) keeps the
+    stored Chinese text.
+    """
+    resources = find_resources(query, school, recent_questions=recent_questions, language=language)
     return json.dumps([asdict(resource) for resource in resources], ensure_ascii=False)
 
 

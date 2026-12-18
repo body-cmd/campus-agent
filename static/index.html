@@ -126,6 +126,10 @@
   .speaker { margin-bottom: .25rem; font-size: .76rem; color: var(--muted); }
   .user .speaker { color: #e8efff; }
   .message-body { white-space: pre-wrap; font-size: .95rem; line-height: 1.7; }
+  .message-body p { margin: 0 0 .5rem; }
+  .message-body p:last-child { margin-bottom: 0; }
+  .message-body a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .message-body code { font-size: .85em; background: #eef2f9; padding: .1em .3em; border-radius: .25rem; }
   .message-body:empty { display: none; }
   .pending .message-body:empty { display: block; }
   .pending .message-body:empty::before {
@@ -321,6 +325,7 @@
 </main>
 <script type="module">
 import { chatCopy } from '/static/chat-copy.js';
+import { renderMarkdown } from '/static/markdown.js';
 import { lifeReply } from '/static/life-tools.js';
 import { requestedSchool as getSchool, schoolPreference, pendingSchoolChoices } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
@@ -601,12 +606,25 @@ async function loadMode() {
 
 function addMessage(role, speaker, text) {
   const item = element('li', `message ${role}`);
-  const body = element('p', 'message-body');
+  // A <div> (not <p>) so a finished assistant reply can hold rendered
+  // markdown paragraphs inside it.
+  const body = element('div', 'message-body');
   const content = document.createTextNode(text);
   body.append(content);
   item.append(element('h3', 'speaker', speaker), body);
   log.append(item);
-  return { item, content };
+  return { item, body, content };
+}
+
+// Render a finished assistant reply as safe HTML markdown. Streaming keeps
+// appending plain text to the text node; only the completed reply is
+// rendered, so half-written markup never flashes as broken HTML.
+function renderReply(turn) {
+  const text = turn.reply.content.data;
+  if (!text.trim()) return;
+  const template = document.createElement('template');
+  template.innerHTML = renderMarkdown(text);
+  turn.reply.body.replaceChildren(template.content);
 }
 
 function showSchoolChoices(item, choices) {
@@ -742,6 +760,7 @@ function finishTurn(turn, issue = '', stopped = false) {
   const focusInput = document.activeElement === stop;
   followTranscript();
   activeTurn = null;
+  renderReply(turn);
   turn.reply.item.classList.remove('pending');
   if (issue) {
     turn.reply.item.append(element('p', 'message-issue', issue));

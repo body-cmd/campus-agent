@@ -13,6 +13,14 @@ def test_library_opening_hours_points_to_the_specific_official_page():
         assert result["url"] == "https://library.gdut.edu.cn/bggk/kfsj.htm"
 
 
+def test_lookup_localises_titles_for_a_non_chinese_language():
+    [result] = json.loads(campus_lookup("牛津大学图书馆开放时间", language="en"))
+    assert result["title"] == "University of Oxford — Library"
+    assert result["description"] == "Library for University of Oxford"
+    [chinese] = json.loads(campus_lookup("牛津大学图书馆开放时间"))
+    assert chinese["title"] == "牛津大学博德利图书馆系统"
+
+
 def test_lookup_combines_topics_and_deduplicates_synonyms():
     results = json.loads(campus_lookup("广工怎么选课、查我的成绩？校历和教学日历也想看"))
     assert [result["url"] for result in results] == [

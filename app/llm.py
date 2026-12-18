@@ -117,6 +117,7 @@ def _reject_json_constant(value: str) -> None:
 
 def run_tool_call(
     name: str, arguments: str, *, school: str | None = None, recent_questions: Sequence[str] = (),
+    language: ChatLanguage | None = None,
 ) -> str:
     """Run one model-initiated tool call, return a string result."""
     spec = TOOLS.get(name)
@@ -140,7 +141,11 @@ def run_tool_call(
         if school is not None:
             args.setdefault("school", school)
         # Only inject conversation context after validating model-supplied arguments.
+        # The request language is injected the same way (the model cannot
+        # supply it: "language" is not in the tool schema, so a model-passed
+        # value fails validation above).
         args["recent_questions"] = recent_questions
+        args["language"] = language
     return str(spec["func"](**args))
 
 
@@ -372,7 +377,8 @@ async def chat_with_model(
         for call in assistant["tool_calls"]:
             function = call["function"]
             result = run_tool_call(
-                function["name"], function["arguments"], school=lookup_school, recent_questions=recent_questions,
+                function["name"], function["arguments"], school=lookup_school,
+                recent_questions=recent_questions, language=language,
             )
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             if function["name"] == "campus_lookup" and result.startswith("["):
@@ -382,7 +388,7 @@ async def chat_with_model(
 
     resources = list(sources.values())
     if not resources:
-        matches = find_resources(message, school, recent_questions=recent_questions)
+        matches = find_resources(message, school, recent_questions=recent_questions, language=language)
         resources = [asdict(entry) for entry in matches]
     if resources:
         yield {"sources": resources}
