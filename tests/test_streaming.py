@@ -8,6 +8,7 @@ from contextlib import aclosing
 import httpx
 import pytest
 from anyio.lowlevel import checkpoint
+from starlette.requests import Request
 
 from app import llm, main
 
@@ -61,7 +62,9 @@ def live_response(monkeypatch):
 
     async def make_response(provider: httpx.AsyncClient, **request):
         monkeypatch.setattr(main.app.state, "http", provider, raising=False)
-        return await main.chat(main.ChatRequest(**request))
+        main.reset_chat_rate_limit()
+        scope = {"type": "http", "method": "POST", "headers": [], "client": ("testclient", 50000)}
+        return await main.chat(main.ChatRequest(**request), Request(scope))
 
     return make_response
 

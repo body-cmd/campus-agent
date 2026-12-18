@@ -103,6 +103,8 @@ def test_health_demo_mode(client):
 def test_chat_streams_sse(client):
     response = client.post("/chat", json={"message": "算一下 128*46"})
     assert any("5888" in event.get("content", "") for event in _chat_events(response))
+    assert "no-cache" in response.headers["cache-control"]
+    assert response.headers["x-accel-buffering"] == "no"
 
 
 def test_chat_rate_limit(client, monkeypatch):
@@ -113,8 +115,6 @@ def test_chat_rate_limit(client, monkeypatch):
     limited = client.post("/chat", json={"message": "算一下 1+3"})
     assert limited.status_code == 429
     assert "频繁" in limited.json()["detail"]
-    assert "no-cache" in response.headers["cache-control"]
-    assert response.headers["x-accel-buffering"] == "no"
 
 
 def test_demo_campus_sources_use_official_opening_hours(client):
