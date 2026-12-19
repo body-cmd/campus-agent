@@ -16,7 +16,7 @@ from anyio import CancelScope
 
 from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, resolve_school_mentions
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
-from .search import _EXTRACT_MAX_ATTEMPTS, build_search_service
+from .search import _EXTRACT_MAX_ATTEMPTS, build_search_service, match_articles
 from .tools import TOOLS, calculator, get_time
 
 logger = logging.getLogger(__name__)
@@ -405,13 +405,21 @@ async def _search_context(
     # timeout); the first success becomes full-text evidence. Failures keep the snippets.
     attempts = 0
     extracted_at = 0
+    pool: tuple = ()  # article links parsed from the extracted page, each beside its own date
     for entry in evidence[:_EXTRACT_MAX_ATTEMPTS]:
         attempts += 1
         page = await _search.extract_page(entry["url"])
         if page.text:
+            # A search hit is often an archive page ("/news/23.htm", items from years ago). When every parsed
+            # date is old, read the site's live first page of the same list and use that one instead.
+            newer = await _search.newer_list_page(entry["url"], page.articles) if page.articles else None
+            if newer:
+                entry["url"], page = newer
             entry["text"] = page.text[:_EXTRACT_EXCERPT_CHARS]
             if page.articles:  # real links parsed from the page, each beside its own date
-                entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in page.articles]
+                pool = page.articles
+                entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url}
+                                     for a in sorted(page.articles, key=lambda a: a.date, reverse=True)]
             else:  # only the page itself can be linked; say so, so the model does not fall back to the homepage
                 entry["cite_url"] = entry["url"]
             logger.info("articles step: page=%s extracted_chars=%d article_links=%d%s", entry["url"],
@@ -419,6 +427,20 @@ async def _search_context(
                         "" if page.articles else " (none parsed; evidence carries the list page url only)")
             extracted_at = attempts
             break
+    if pool:
+        # Structural, not left to the model: a snippet that names one of the parsed articles carries that
+        # article's url (and date) with it. Titles are matched exactly; no url is ever invented.
+        extracted_url = next(e["url"] for e in evidence if "text" in e)
+        kept = []
+        for entry in evidence:
+            if "text" not in entry:
+                if entry["url"] == extracted_url:
+                    continue  # the page itself is already present, with its text and article links
+                hits = match_articles(entry["excerpt"], pool)
+                if hits:
+                    entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in hits]
+            kept.append(entry)
+        evidence = kept
     if extracted_at:
         logger.info("extract outcome: succeeded on attempt %d of %d", extracted_at, attempts)
     else:
@@ -434,7 +456,8 @@ _SEARCH_INSTRUCTIONS = (
     "for every dated item or fact you report, cite the url of the excerpt that supports it right next to "
     "that item, and use only urls present in the excerpts; never substitute the university homepage or invent a link. "
     "When an excerpt has an \"articles\" list, cite the article url whose date and title match the item you report, "
-    "rather than the list page's url; if no article matches, cite the excerpt's own url. "
+    "rather than the list page's url, and take the item's date from that list; if no article matches, "
+    "cite the excerpt's own url. "
     "When an excerpt has a \"cite_url\" instead (no article links could be read), give that exact url, as a link, "
     "next to every item taken from that excerpt's text, so the reader lands on that very page and not the homepage. "
     "Check dates and campus before stating hours. Use general knowledge only for stable facts. "

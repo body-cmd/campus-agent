@@ -380,3 +380,105 @@ def test_cite_url_absent_when_article_urls_exist(monkeypatch):
     page = ExtractedPage("学校要闻", (ArticleLink("冬季运动会", "https://www.gdut.edu.cn/info/1/1.htm", "2026-12-18"),))
     prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=page)
     assert '"articles": [' in prompt and '"cite_url": "' not in prompt
+
+
+# ---- archive page vs. current list page, and structural article citations ------------------------------------
+
+_FIXTURES = __import__("pathlib").Path(__file__).parent / "fixtures"
+_ARCHIVE = "https://www.gdut.edu.cn/index/ggxw/23.htm"
+_CURRENT = "https://www.gdut.edu.cn/index/ggxw.htm"
+_QUESTION = "广东工业大学最近有什么新闻"
+
+
+def _live_service(monkeypatch, *, current_status=200, seen=None):
+    """A real SearchService over a mocked Tavily extract (date-less markdown of the ARCHIVE page, as live)
+    and mocked page HTML: archive fixture at /23.htm, current fixture at /ggxw.htm."""
+    import app.search as search_module
+    from unittest.mock import AsyncMock
+    from app.search import SearchOutcome, SearchResult, SearchService, TavilySearchProvider
+
+    seen = [] if seen is None else seen
+
+    async def public(host):
+        return True
+
+    async def handler(request):
+        seen.append((request.method, request.url.path))
+        if request.method == "POST":  # Tavily extract: links but no dates
+            body = "\n".join(f"[第{i}条旧新闻标题](../../info/1709/{100 + i}.htm)" for i in range(8))
+            return httpx.Response(200, json={"results": [{"url": _ARCHIVE, "raw_content": body}]})
+        name = "gdut_ggxw_23.html" if request.url.path.endswith("/23.htm") else "gdut_ggxw.html"
+        if request.url.path == "/index/ggxw.htm" and current_status != 200:
+            return httpx.Response(current_status)
+        return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"},
+                              content=(_FIXTURES / name).read_bytes())
+
+    from datetime import date
+    monkeypatch.setattr(search_module, "_host_is_public", public)
+    monkeypatch.setattr(search_module, "_today_cst", lambda: date(2026, 12, 19))
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    service = SearchService([TavilySearchProvider("tvly-test-key", client)])
+    hits = (
+        SearchResult("广工要闻", _ARCHIVE, "学校要闻 往期新闻列表", 0.9),
+        SearchResult("研修班", "https://www.gdut.edu.cn/xw/7.htm", "学校举办“擎旗班”第一期党员骨干先锋赋能研修班，近日在大学城举行", 0.5),
+    )
+    monkeypatch.setattr(service, "search", AsyncMock(return_value=SearchOutcome(results=hits, provider="tavily")))
+    monkeypatch.setattr(llm, "_search", service)
+    return service, seen
+
+
+def _ask(prompt_sink):
+    async def handler(request):
+        prompt_sink.append(str(json.loads(request.content)["messages"]))
+        return stream({"content": "答复"}, "stop")
+
+    async def collect():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return [e async for e in llm.chat_with_model(_QUESTION, client)]
+
+    asyncio.run(collect())
+    return prompt_sink[0]
+
+
+def test_archive_hit_is_replaced_by_the_current_list_page_with_recent_article_urls(monkeypatch):
+    _, seen = _live_service(monkeypatch)
+    prompt = _ask([])
+    # recent items, each with its own real article url and date; nothing from the 2016 archive
+    assert ('{"date": "2026-12-18", "title": "广东工业大学与香港都会大学签署创新创业人才培养框架合作协议v", '
+            '"url": "https://www.gdut.edu.cn/info/1709/24122.htm"}') in prompt
+    assert "https://www.gdut.edu.cn/info/1709/24114.htm" in prompt and "2016-" not in prompt
+    # the evidence entry now names the current list page, never the archive page or the homepage
+    assert f"'url': '{_CURRENT}'" not in prompt  # JSON, not a Python repr
+    assert f'"url": "{_CURRENT}"' in prompt and _ARCHIVE not in prompt
+    assert ("GET", "/index/ggxw.htm") in seen
+
+
+def test_snippet_naming_an_article_carries_that_articles_url(monkeypatch):
+    _live_service(monkeypatch)
+    prompt = _ask([])
+    snippet_entry = prompt[prompt.index('"url": "https://www.gdut.edu.cn/xw/7.htm"'):]
+    assert ('"articles": [{"date": "2026-12-16", "title": "学校举办“擎旗班”第一期党员骨干先锋赋能研修班", '
+            '"url": "https://www.gdut.edu.cn/info/1709/24116.htm"}]') in snippet_entry
+    assert '"cite_url": "' not in prompt  # every cited page has real article urls
+
+
+def test_current_page_unreachable_keeps_archive_urls_and_never_invents_any(monkeypatch):
+    _live_service(monkeypatch, current_status=500)
+    prompt = _ask([])
+    assert _CURRENT not in prompt
+    assert "info/1709/24122.htm" not in prompt  # nothing recent was ever parsed, so nothing recent is cited
+    assert '"url": "%s"' % _ARCHIVE in prompt
+
+
+def test_fresh_pages_cause_no_extra_fetch_and_list_url_is_cited_only_without_articles(monkeypatch):
+    from unittest.mock import AsyncMock
+    from app.search import ArticleLink, ExtractedPage
+    from app.search import current_list_url
+
+    fresh = ExtractedPage("学校要闻", (ArticleLink("冬季运动会", "https://www.gdut.edu.cn/info/1/1.htm", "2026-12-18"),))
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=fresh)
+    assert '"articles": [' in prompt and '"cite_url": "' not in prompt
+    bare = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=ExtractedPage("学校要闻 12-18"))
+    assert '"cite_url": "https://www.gdut.edu.cn/news/1"' in bare and '"articles": [' not in bare
+    assert current_list_url("https://www.gdut.edu.cn/index/ggxw/23.htm") == "https://www.gdut.edu.cn/index/ggxw.htm"
+    assert current_list_url("https://www.gdut.edu.cn/index/ggxw.htm") is None

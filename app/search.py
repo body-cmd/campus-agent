@@ -262,6 +262,47 @@ def extract_article_links(
     return tuple(found.values())
 
 
+_PAGINATED = re.compile(r"^(?P<parent>/.+?)/\d+(?P<ext>\.html?)$", re.I)
+_STALE_DAYS = 45  # a news list whose newest item is older than this is an archive page, not the current one
+
+
+def current_list_url(url: str) -> str | None:
+    """The first page of a paginated news list. Many CMS templates keep the live list at "/news.htm" and
+    the archive pages at "/news/23.htm"; a search engine often returns the archive page. None when the
+    path is not of that shape. The result is only ever fetched, and trusted only if it yields newer links."""
+    try:
+        parts = urlsplit(clean_page_url(url))
+    except ValueError:
+        return None
+    found = _PAGINATED.match(parts.path)
+    if not found:
+        return None
+    return urlunsplit((parts.scheme, parts.netloc, found["parent"] + found["ext"], "", ""))
+
+
+def is_stale(articles: Sequence[ArticleLink], today: date | None = None) -> bool:
+    today = today or _today_cst()
+    return bool(articles) and max(a.date for a in articles) < (today - timedelta(days=_STALE_DAYS)).isoformat()
+
+
+def _title_key(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
+def match_articles(text: str, articles: Sequence[ArticleLink]) -> tuple[ArticleLink, ...]:
+    """The articles whose title appears in text (search snippets often cut a title short, so its first
+    12 characters are enough). Matching is by title only; a URL is never made up."""
+    haystack = _title_key(text)
+    if not haystack:
+        return ()
+    matched = []
+    for article in articles:
+        key = _title_key(article.title)
+        if len(key) >= 6 and (key in haystack or (len(key) > 12 and key[:12] in haystack)):
+            matched.append(article)
+    return tuple(matched)
+
+
 class _HtmlToMarkdown(HTMLParser):
     """Just enough HTML to read a news list: links become markdown links (all text inside an
     anchor, including a date in <i>/<span>, becomes the label), block ends become line breaks."""
@@ -602,20 +643,26 @@ class TavilySearchProvider:
     async def _articles_from_html(self, url: str) -> tuple[ArticleLink, ...]:
         """The markdown extract of a list page can lose its dates (many CMS templates put them in <i> or
         <span> tags). Read the page's own HTML once and pair the links with their dates there. Never raises."""
+        return (await self.page_from_html(url)).articles
+
+    async def page_from_html(self, url: str, *, max_chars: int = _EXTRACT_MAX_CHARS) -> ExtractedPage:
+        """Fetch a public https page directly (no Tavily call) and return its text plus dated article
+        links. An ineligible, unreachable or non-HTML page gives an empty page. Never raises."""
+        url = clean_page_url(url)
         page = urlsplit(url)
         where = f"{page.hostname}{page.path}"
         try:
             html = await _fetch_html(url, self._client)
         except (httpx.HTTPError, ValueError, OSError) as exc:
             logger.info("articles html fallback: page=%s failed=%s", where, type(exc).__name__)
-            return ()
+            return ExtractedPage("", ())
         if not html:
             logger.info("articles html fallback: page=%s skipped (not a public https html page)", where)
-            return ()
+            return ExtractedPage("", ())
         markdown = html_to_markdown(html)
         articles = extract_article_links(markdown, url)
         logger.info("articles html fallback: page=%s count=%d html_chars=%d", where, len(articles), len(html))
-        return articles
+        return ExtractedPage(_clean_text(_flatten_markdown(markdown[:_EXTRACT_PARSE_CHARS]), limit=max_chars), articles)
 
 
 class ExaSearchProvider:
@@ -781,6 +828,35 @@ class SearchService:
             *(SearchResult(a.title, a.url, a.date) for a in page.articles),
         ], provider.name)
         return page
+
+    async def newer_list_page(
+        self, url: str, articles: Sequence[ArticleLink],
+    ) -> tuple[str, ExtractedPage] | None:
+        """When `articles` came from an archive page (its newest item is old), read the live first page of the
+        same list straight from the site. Returns (page_url, page) only if that page really holds newer
+        dated links; otherwise None and the caller keeps what it has."""
+        provider = next((p for p in self.providers if hasattr(p, "page_from_html")), None)
+        candidate = current_list_url(url)
+        if provider is None or candidate is None or not is_stale(articles):
+            return None
+        key = (normalize_url(candidate), "list")
+        cached = self._extract_cache.get(key)
+        if cached:
+            page = ExtractedPage(cached[0].snippet, tuple(ArticleLink(r.title, r.url, r.snippet) for r in cached[1:]))
+        else:
+            page = await provider.page_from_html(candidate)
+            if page.text and page.articles:
+                self._extract_cache.put(key, [
+                    SearchResult("", candidate, page.text),
+                    *(SearchResult(a.title, a.url, a.date) for a in page.articles),
+                ], provider.name)
+        newest = max((a.date for a in page.articles), default="")
+        if len(page.articles) < _PAGE_FETCH_MIN_LINKS or newest <= max(a.date for a in articles):
+            logger.info("current list page: %s not newer than archive page (articles=%d)", candidate, len(page.articles))
+            return None
+        logger.info("current list page: using %s (articles=%d newest=%s) instead of archive page", candidate,
+                    len(page.articles), newest)
+        return candidate, page
 
     async def search(
         self, query: str, *, max_results: int = _DEFAULT_MAX_RESULTS,

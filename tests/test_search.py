@@ -514,3 +514,20 @@ def test_search_result_urls_lose_double_slashes():
     client = _mock_client(lambda r: httpx.Response(200, json=body))
     results = asyncio.run(TavilySearchProvider("tvly-test-key", client).search("广工 新闻"))
     assert [r.url for r in results] == [GGXW_23]
+
+
+def test_current_list_url_stale_check_and_title_matching():
+    from app.search import ArticleLink, current_list_url, is_stale, match_articles
+
+    assert current_list_url("https://www.gdut.edu.cn//index/ggxw/23.htm?x=1#a") == GGXW
+    assert current_list_url("https://www.gdut.edu.cn/index/ggxw.htm") is None
+    assert current_list_url("https://www.gdut.edu.cn/") is None
+    old = (ArticleLink("某条旧新闻标题", "https://www.gdut.edu.cn/info/1/1.htm", "2016-01-27"),)
+    new = (ArticleLink("某条新新闻标题", "https://www.gdut.edu.cn/info/1/2.htm", "2026-12-18"),)
+    assert is_stale(old, TODAY) and not is_stale(new, TODAY) and not is_stale((), TODAY)
+    both = old + new
+    assert match_articles("近日，某条新新闻标题 在校内举行", both) == new
+    assert match_articles("某条新新…", both) == ()  # cut-off titles under 12 chars never guess
+    assert match_articles("", both) == ()
+    long = (ArticleLink("学校举办擎旗班第一期党员骨干先锋赋能研修班", "https://www.gdut.edu.cn/info/1/3.htm", "2026-12-16"),)
+    assert match_articles("学校举办“擎旗班”第一期党员骨干…", long) == long
