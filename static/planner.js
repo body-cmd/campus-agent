@@ -223,6 +223,8 @@ async function loadSchools() {
 }
 
 loadSchools().then(account.initialize).then(() => {
+  const loading = document.getElementById('planner-loading');
+  if (loading) loading.hidden = true;
   if (!panels.hidden) {
     try {
       restoreDraft(schoolPicker.value);

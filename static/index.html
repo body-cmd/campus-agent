@@ -386,7 +386,8 @@ function localizePage() {
   byId('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
   byId('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
   const navWords = { 'zh-CN':['学习中心','学习工坊'], 'zh-TW':['學習中心','學習工坊'], en:['Study room','Studio'], ja:['学習室','スタジオ'], ko:['학습실','스튜디오'], es:['Sala de estudio','Estudio'], fr:['Espace d’étude','Studio'] }[language] || ['Study room','Studio'];
-  byId('open-learn').textContent = navWords[0];
+  const navText = (key) => ({ 'Study room': navWords[0], Studio: navWords[1] }[key] ?? key);
+  byId('open-learn').textContent = navText('Study room');
   document.title = `${t('brand')} · campus-agent`;
   for (const node of document.querySelectorAll('[data-copy]')) {
     node.textContent = t(node.dataset.copy, questionLimit);
