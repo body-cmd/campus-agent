@@ -540,3 +540,41 @@ def test_full_news_list_keeps_links_after_fifteenth_row():
                    for i in range(1, 20))
     articles = extract_article_links(html_to_markdown(html), "https://example.edu/news")
     assert [a.url for a in articles[15:]] == [f"https://example.edu/item/{i}" for i in range(16, 20)]
+
+@pytest.mark.parametrize("status", [401, 429, 500])
+def test_tavily_http_failures_degrade_as_search_errors(status):
+    async def handler(request):
+        return httpx.Response(status, text="provider detail")
+    provider = TavilySearchProvider("test-key", _mock_client(handler))
+    with pytest.raises(Exception, match=str(status)):
+        asyncio.run(provider.search("campus"))
+
+@pytest.mark.parametrize("response", [httpx.Response(200, content=b""), httpx.Response(200, content=b"{bad")])
+def test_tavily_empty_or_malformed_json_degrades(response):
+    async def handler(request):
+        return response
+    provider = TavilySearchProvider("test-key", _mock_client(handler))
+    with pytest.raises(Exception, match="invalid JSON"):
+        asyncio.run(provider.search("campus"))
+
+def test_tavily_timeout_retries_then_degrades():
+    calls = 0
+    async def handler(request):
+        nonlocal calls
+        calls += 1
+        raise httpx.ReadTimeout("timed out", request=request)
+    provider = TavilySearchProvider("test-key", _mock_client(handler))
+    with pytest.raises(Exception, match="unavailable"):
+        asyncio.run(provider.search("campus"))
+    assert calls == 2
+
+def test_search_service_malformed_records_and_honest_fallback():
+    class Broken:
+        name = "broken"
+        async def search(self, query, **kwargs):
+            return [{"url": None}, "bad"]
+    service = SearchService([Broken()])
+    outcome = asyncio.run(service.search("campus"))
+    assert outcome.results == ()
+    assert outcome.degraded
+    assert "usable" in outcome.degraded

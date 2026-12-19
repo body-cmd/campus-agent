@@ -483,6 +483,8 @@ def dedupe_results(results: Sequence[SearchResult]) -> list[SearchResult]:
     """Keep the highest-scoring result per normalized URL, in score order."""
     best: dict[str, SearchResult] = {}
     for result in results:
+        if not isinstance(result, SearchResult):
+            continue
         if not _is_safe_url(result.url):
             continue
         key = normalize_url(result.url)
@@ -909,6 +911,10 @@ class SearchService:
                 logger.info("search degraded: %s", last_error)
                 continue
             deduped = dedupe_results(results)
+            if not deduped:
+                last_error = f"{provider.name} returned no usable results"
+                logger.info("search degraded: %s", last_error)
+                continue
             self.cache.put(key, deduped, provider.name)
             return SearchOutcome(results=tuple(deduped), provider=provider.name)
         degraded = last_error or "all_search_providers_failed"
