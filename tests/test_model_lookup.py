@@ -245,6 +245,29 @@ def test_extract_attempts_bounded_at_three(monkeypatch):
     assert extract.await_count == 3 and "THIRD-FULLTEXT" in prompt
 
 
+def test_news_evidence_attaches_each_url_and_forbids_false_fetch_disclaimer(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value="FULLTEXT 2026-12-01"))
+    for url in ("https://www.gdut.edu.cn/news/1", "https://www.gdut.edu.cn/news/2"):
+        assert url in prompt
+    # Each url sits in the same JSON object as the excerpt it supports.
+    assert '"url": "https://www.gdut.edu.cn/news/1", "excerpt": "snippet-one"' in prompt
+    assert '"url": "https://www.gdut.edu.cn/news/2", "excerpt": "snippet-two"' in prompt
+    assert "cite the url of the excerpt that supports it right next to that item" in prompt
+    assert "never substitute the university homepage or invent a link" in prompt
+    assert "do not say you cannot fetch or access information in real time" in prompt
+    assert "only limitations that are actually true" in prompt
+
+
+def test_snippet_only_evidence_still_carries_urls_and_instructions(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""))
+    assert "https://www.gdut.edu.cn/news/1" in prompt and "https://www.gdut.edu.cn/news/2" in prompt
+    assert "cite the url of the excerpt" in prompt and '"text"' not in prompt
+
+
 @pytest.mark.parametrize(("day", "hours"), [(18, "08:30–22:30"), (19, "09:30–21:00")])
 def test_gdut_regular_hours_in_beijing(monkeypatch, day, hours):
     from datetime import datetime, timezone
