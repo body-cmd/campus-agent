@@ -26,3 +26,7 @@ studio-slides.js
 studio-tutor.js
 studio-tutor.css
 markdown.js
+
+i18n-polish.css
+photos.css
+school-photos.js
