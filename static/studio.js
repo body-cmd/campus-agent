@@ -20,12 +20,13 @@ if (!demo) {
   } catch { offline = true; }
 }
 document.documentElement.lang = en ? 'en' : 'zh-CN';
+document.title = t('Campus Studio', '学习工坊');
 if (en) {
   for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
   el('locale').textContent = '简体中文';
 }
 el('scope').textContent = (school || t('Personal', '个人空间')) + ' · ' + t('Local drafts', '本地草稿');
-for (const link of document.querySelectorAll('.top a:not(#locale)')) {
+for (const link of document.querySelectorAll('.masthead a:not(#locale)')) {
   const url = new URL(link.href);
   if (url.origin !== location.origin) continue;
   url.searchParams.set('school', school);

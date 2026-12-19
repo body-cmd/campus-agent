@@ -569,7 +569,7 @@ function pick(item) {
   refreshPreference();
   $('name').textContent = schoolName(item);
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
-  $('region').textContent = [...new Set([regionName(item.region),areaName(item),zh ? item.english_name : item.name])].join(' · ');
+  $('region').textContent = [...new Set([regionName(item.region),areaName(item)])].join(' · ');
   campusTime();
   for (const anchor of document.querySelectorAll('.masthead a,#login')) {
     const destination = new URL(anchor.href);

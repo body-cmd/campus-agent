@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {budgetFor,cents,splitBill,daysUntil,datesCalendar,finalScore,lifeReply} from '../static/life-tools.js';
+import {budgetFor,cents,splitBill,daysUntil,datesCalendar,finalScore,lifeReply,exampleAwards,pendingAwards} from '../static/life-tools.js';
 
 test('budget uses cents and selected month only',()=>{
   const rows = ['2026-12-01','2026-12-31','2027-01-01'].map(day=>({day,amount:cents('0.15'),category:2}));
@@ -70,4 +70,30 @@ test('chat uses the active school and skips past dates and closed applications',
     if (original) Object.defineProperty(globalThis,'localStorage',original);
     else delete globalThis.localStorage;
   }
+});
+
+test('example scholarships are labelled, upcoming and match the stored award shape',()=>{
+  const rows = exampleAwards('2026-12-20',(cn,en)=>en);
+  assert.equal(rows.length,3);
+  assert.ok(rows.every(row=>row.title.startsWith('Example · ')));
+  assert.equal(new Set(rows.map(row=>row.id)).size,3);
+  assert.deepEqual(rows.map(row=>row.day),['2027-01-19','2027-02-03','2027-02-18']);
+  for (const row of rows) {
+    assert.equal(row.stage,0);
+    assert.equal(typeof row.funding,'string');
+    assert.ok(row.documents.length && row.documents.every(doc=>typeof doc.name==='string' && doc.done===false));
+  }
+  assert.equal(pendingAwards(rows,'2026-12-20').length,3);
+  assert.match(exampleAwards('2026-12-20',(cn)=>cn)[0].title,/^示例 · /);
+});
+test('empty scholarships tab explains itself and offers the example loader',async()=>{
+  const {readFile} = await import('node:fs/promises');
+  const script = await readFile(new URL('../static/life.js',import.meta.url),'utf8');
+  assert.match(script,/if \(!data\.awards\.length\) \{[^]*load-award-examples[^]*exampleAwards\(today,t\)/);
+  const html = await readFile(new URL('../static/life.html',import.meta.url),'utf8');
+  assert.equal(html.match(/<form id="award">/g).length,1);
+  assert.match(html,/<button type="submit" id="award-submit"/);
+  assert.match(html,/<p id="award-status" role="alert">/);
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,ids.length);
 });

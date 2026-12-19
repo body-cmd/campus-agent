@@ -1,5 +1,6 @@
 export const accountCopy = {
   'zh-CN': {
+    manage: '管理登录会话',
     title: '账号与同步', access: '登录或注册', username: '用户名', password: '密码', signIn: '登录', register: '注册', signOut: '退出登录',
     credentials: '用户名由 3–32 个英文字母、数字、点、下划线或连字符组成。注册密码为 12–128 个字符。',
     guest: '当前使用本机记录。登录后可跨设备同步。', opening: '正在连接账号…', ready: '已登录 {username}，同步已完成。', saving: '正在保存 {username} 的更改…',
@@ -16,6 +17,7 @@ export const accountCopy = {
     privacy: '已登录的课表、待办和收藏保存到该账号。此浏览器的访客记录可单独导入。',
   },
   'zh-TW': {
+    manage: '管理登入工作階段',
     title: '帳號與同步', access: '登入或註冊', username: '帳號名稱', password: '密碼', signIn: '登入', register: '註冊', signOut: '登出',
     credentials: '帳號名稱為 3–32 個英文字母、數字、句點、底線或連字號。註冊密碼為 12–128 個字元。',
     guest: '目前使用本機紀錄。登入後可跨裝置同步。', opening: '正在連線…', ready: '已登入 {username}，同步完成。', saving: '正在儲存 {username} 的變更…',
@@ -32,6 +34,7 @@ export const accountCopy = {
     privacy: '登入後的課表、待辦和收藏會儲存到該帳號。此瀏覽器的訪客紀錄可另外匯入。',
   },
   en: {
+    manage: 'Manage sessions',
     title: 'Account and sync', access: 'Sign in or register', username: 'Username', password: 'Password', signIn: 'Sign in', register: 'Register', signOut: 'Sign out',
     credentials: 'Use 3–32 letters, digits, periods, underscores or hyphens in your username, and 12–128 characters in your new password.',
     guest: 'You are using records in this browser. Sign in to sync across devices.', opening: 'Connecting to your account…', ready: 'Signed in as {username}. Synced.', saving: 'Saving changes for {username}…',
@@ -48,6 +51,7 @@ export const accountCopy = {
     privacy: 'Signed-in classes, tasks and bookmarks are saved to your account. You can import guest records from this browser.',
   },
   ja: {
+    manage: 'セッションを管理',
     title: 'アカウントと同期', access: 'ログインまたは登録', username: 'ユーザー名', password: 'パスワード', signIn: 'ログイン', register: '登録', signOut: 'ログアウト',
     credentials: 'ユーザー名は英数字、ピリオド、アンダースコア、ハイフンで3〜32文字、登録パスワードは12〜128文字です。',
     guest: 'このブラウザーの記録を使用中です。ログインすると端末間で同期できます。', opening: 'アカウントに接続中…', ready: '{username} としてログイン中。同期済みです。', saving: '{username} の変更を保存中…',
@@ -64,6 +68,7 @@ export const accountCopy = {
     privacy: 'ログイン中の時間割、タスク、ブックマークはアカウントに保存されます。このブラウザーのゲスト記録も取り込めます。',
   },
   ko: {
+    manage: '세션 관리',
     title: '계정 및 동기화', access: '로그인 또는 가입', username: '사용자 이름', password: '비밀번호', signIn: '로그인', register: '가입', signOut: '로그아웃',
     credentials: '사용자 이름은 영문, 숫자, 마침표, 밑줄, 하이픈으로 3~32자이며, 새 비밀번호는 최소 12자, 최대 128자입니다.',
     guest: '이 브라우저의 기록을 사용 중입니다. 로그인하면 여러 기기에서 동기화됩니다.', opening: '계정에 연결 중…', ready: '{username}(으)로 로그인했습니다. 동기화되었습니다.', saving: '{username}의 변경 사항을 저장 중…',
@@ -80,6 +85,7 @@ export const accountCopy = {
     privacy: '로그인 중의 시간표, 할 일과 즐겨찾기는 계정에 저장됩니다. 이 브라우저의 비회원 기록을 가져올 수 있습니다.',
   },
   es: {
+    manage: 'Administrar sesiones',
     title: 'Cuenta y sincronización', access: 'Iniciar sesión o registrarse', username: 'Usuario', password: 'Contraseña', signIn: 'Iniciar sesión', register: 'Registrarse', signOut: 'Cerrar sesión',
     credentials: 'Usa de 3 a 32 letras, cifras, puntos, guiones bajos o guiones en el usuario, y de 12 a 128 caracteres en la contraseña nueva.',
     guest: 'Usas datos de este navegador. Inicia sesión para sincronizarlos entre dispositivos.', opening: 'Conectando con tu cuenta…', ready: 'Sesión de {username} iniciada. Datos sincronizados.', saving: 'Guardando cambios de {username}…',
@@ -96,6 +102,7 @@ export const accountCopy = {
     privacy: 'Tus clases, tareas y favoritos se guardan en tu cuenta al iniciar sesión. Puedes importar datos locales de este navegador.',
   },
   fr: {
+    manage: 'Gérer les sessions',
     title: 'Compte et synchronisation', access: 'Se connecter ou s’inscrire', username: 'Nom d’utilisateur', password: 'Mot de passe', signIn: 'Se connecter', register: 'S’inscrire', signOut: 'Se déconnecter',
     credentials: 'Utilisez de 3 à 32 lettres, chiffres, points ou tirets pour le nom, et de 12 à 128 caractères pour le nouveau mot de passe.',
     guest: 'Vous utilisez les données de ce navigateur. Connectez-vous pour les synchroniser entre appareils.', opening: 'Connexion au compte…', ready: 'Connecté en tant que {username}. Données synchronisées.', saving: 'Enregistrement des modifications de {username}…',

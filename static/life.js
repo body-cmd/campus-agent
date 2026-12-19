@@ -1,7 +1,7 @@
-import {language, schoolName} from './i18n.js';
+import {installLanguagePicker, language, schoolName} from './i18n.js';
 import {requestedSchool} from './school-choice.js';
 import {localDateISO, downloadFile, parseCalendarDate} from './calendar.js';
-import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey, pendingAwards} from './life-tools.js';
+import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey, pendingAwards,exampleAwards} from './life-tools.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
@@ -33,6 +33,8 @@ if (!zh) {
   $('bill').elements.people.placeholder = 'Alex 80\nJo 20\nSam 0';
   $('bill').elements.people.ariaLabel = 'Names and payments';
 }
+installLanguagePicker($('planner-language'));
+$('planner-language').ariaLabel = t('语言','Language');
 for (const link of document.querySelectorAll('.masthead a')) {
   const url = new URL(link.href);
   if (url.origin !== location.origin) continue;
@@ -199,6 +201,19 @@ function renderAwards() {
     });
     item.append(checklist);
   },t('暂无匹配的奖学金申请。','No matching scholarships.'));
+  if (!data.awards.length) {
+    const box = $('award-list').firstElementChild;
+    box.replaceChildren(node('div',t('还没有奖学金申请。','No scholarships tracked yet.')));
+    box.firstChild.append(node('small',t('可以在上方添加，或一键载入 3 个示例，看看截止日提醒和材料清单如何工作（示例可随时删除）。',
+      'Add one above, or load 3 examples to see deadline reminders and document checklists (you can delete them any time).')));
+    const load = node('button',t('载入示例奖学金','Load example scholarships'));
+    load.id = 'load-award-examples';
+    load.type = 'button';
+    load.onclick = () => {
+      if (!commit({awards:exampleAwards(today,t)})) $('award-status').textContent = storageError;
+    };
+    box.append(load);
+  }
 }
 $('pending').onchange = renderAwards;
 function render() {
@@ -253,10 +268,15 @@ for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','job
   const form = $(formId);
   form.onsubmit = event => {
     event.preventDefault();
+    const report = message => {
+      $('notice').textContent = message;
+      if (type==='awards') $('award-status').textContent = message;
+    };
+    if (type==='awards') $('award-status').textContent = '';
     const row = Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
     if ((type!=='expenses' && type!=='limits' && !row.title) || (type==='jobs' && !row.company) ||
         (row.day && !parseCalendarDate(row.day))) {
-      $('notice').textContent = t('请检查名称和日期。','Check the name and date.');
+      report(t('请检查名称和日期。','Check the name and date.'));
       return;
     }
     if ('amount' in row) {
@@ -284,6 +304,8 @@ for (const [formId,type] of [['expense','expenses'],['exam','exams'],['job','job
     if (commit({[type]:[row,...data[type]]})) {
       form.reset();
       if (type==='expenses') form.elements.day.value = row.day;
+    } else if (type==='awards') {
+      $('award-status').textContent = $('notice').textContent || storageError;
     }
   };
 }

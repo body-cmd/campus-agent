@@ -48,3 +48,7 @@
 .studio-tutor summary { padding: .7rem 0; font-weight: 600; }
 .studio-tutor p { margin: .35rem 0 1rem; }
 .studio-tutor [data-notes] { margin-top: .7rem; }
+.studio-tutor [data-answer][data-rendered] { white-space: normal; }
+.studio-tutor [data-answer] p { margin: .4rem 0; }
+.studio-tutor [data-answer] code { background: #12857922; border-radius: .3rem; padding: .05rem .3rem; }
+.studio-tutor [data-answer] a { color: #09625e; text-decoration: underline; }

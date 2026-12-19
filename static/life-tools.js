@@ -73,6 +73,22 @@ export function pendingAwards(rows = [], today = localDateISO()) {
   return rows.filter(row=>row.stage===0 && row.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
 }
 
+// Starter scholarships shown from the empty Scholarships tab; titles carry an Example label.
+export function addDays(day,days) {
+  const date = parseCalendarDate(day);
+  date.setUTCDate(date.getUTCDate()+days);
+  return date.toISOString().slice(0,10);
+}
+export function exampleAwards(from,tr = (cn,en)=>en) {
+  const doc = name => ({name,done:false});
+  const label = tr('示例 · ','Example · ');
+  return [
+    {title:label+tr('国家奖学金','National Scholarship'),day:addDays(from,30),funding:'CNY 8000',docs:[tr('成绩单','Transcript'),tr('获奖证书','Award certificates'),tr('个人陈述','Personal statement')]},
+    {title:label+tr('校级优秀学生奖学金','University Merit Scholarship'),day:addDays(from,45),funding:'CNY 3000',docs:[tr('成绩单','Transcript'),tr('推荐信','Reference letter')]},
+    {title:label+tr('海外交流奖学金','Study Abroad Scholarship'),day:addDays(from,60),funding:'USD 800',docs:[tr('语言成绩','Language score'),tr('研究计划','Study plan')]},
+  ].map((row,index)=>({id:'example-'+index+'-'+crypto.getRandomValues(new Uint32Array(2)).join('-'),example:true,title:row.title,day:row.day,
+    funding:row.funding,stage:0,documents:row.docs.map(doc)}));
+}
 export function lifeReply(message, school = '', today = localDateISO()) {
   const input = message.normalize('NFKC').replace(/[?。!]+$/, '').trim();
   const money = /^(?:我)?(?:本月|这个月)(?:生活费|预算)?(?:花了多少|还剩多少|用了多少)(?:钱|元)?$/.test(input);

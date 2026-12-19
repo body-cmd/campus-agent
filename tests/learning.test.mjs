@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {extractNotes, practice, timerText} from '../static/learning.js';
+import {extractNotes, noteTitle, practice, timerText} from '../static/learning.js';
 
 test('Markdown pairs become unique cards while plain sentences stay excerpts', () => {
   const {cards, points} = extractNotes('- **栈**：后进先出\n栈：重复\nQueue is FIFO\n普通段落。\nhttps://example.org');
@@ -38,4 +38,14 @@ test('timer rounds up fractional seconds and clamps late ticks', () => {
   assert.equal(timerText(59999),'01:00');
   assert.equal(timerText(1),'00:01');
   assert.equal(timerText(-500),'00:00');
+});
+
+test('saved note titles break at a word boundary', () => {
+  assert.equal(noteTitle('Short title\nsecond line'), 'Short title');
+  assert.equal(noteTitle('\n  Opportunity cost: the value of the next best alternative forgone when choosing'),
+    'Opportunity cost: the value of the next best…');
+  assert.equal(noteTitle('a'.repeat(48)), 'a'.repeat(48));
+  assert.equal(noteTitle('word '.repeat(9) + 'tail'), 'word word word word word word word word word…');
+  assert.equal(noteTitle('机会成本'.repeat(20)), '机会成本'.repeat(12) + '…');
+  assert.equal(noteTitle(''), '');
 });

@@ -42,3 +42,4 @@ output:empty,#totals:empty { display:none }
   .tools { gap:.1rem }
   nav a { font-size:.8rem; padding:.45rem }
 }
+#award-status:not(:empty) { color:#923309; padding:.2rem .4rem }

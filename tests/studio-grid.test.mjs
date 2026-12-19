@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { xlsx } from '../static/studio-grid-export.js';
-import { calculate, exportCSV, insertTable, parseTable, mountGrid } from '../static/studio-grid.js';
+import { calculate, exportCSV, insertTable, parseTable, mountGrid, sampleRows } from '../static/studio-grid.js';
 
 test('entry point and recalculation across dependent cells', () => {
   assert.equal(typeof mountGrid, 'function');
@@ -103,5 +103,14 @@ test('XLSX keeps literals inert and refuses unsafe, stale and failed formulas', 
   const sheet = parts['xl/worksheets/sheet1.xml'];
   for (const text of ['=SUM(A1:A2)', 'https://example.org', '001', ' &lt;f&gt;&amp;中文 ', '#CYCLE!', '#DIV/0!']) {
     assert.ok(sheet.includes('<t xml:space="preserve">' + text + '</t>'));
+  }
+});
+
+test('first-visit sample rows give a non-empty export in both languages', () => {
+  for (const t of [(en) => en, (en, zh) => zh]) {
+    const rows = sampleRows(t);
+    const cells = Object.fromEntries(rows.flatMap((row, r) => row.map((v, c) => [String.fromCharCode(65 + c) + (r + 1), v])));
+    assert.equal(calculate(cells).B5, '65.5');
+    assert.match(exportCSV(cells), /\n.*,"?65\.5"?/);
   }
 });

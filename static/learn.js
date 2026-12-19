@@ -1,4 +1,5 @@
-import { language } from './i18n.js';
+import { installLanguagePicker, language } from './i18n.js';
+import { noteTitle } from './learning.js';
 import { downloadFile } from './calendar.js';
 import { extractNotes, practice, timerText } from './learning.js';
 import { notebook } from './notebook.js';
@@ -25,6 +26,9 @@ if (!zh) {
   el('search-notes').ariaLabel = el('search-notes').placeholder = 'Search titles or text';
   document.title = 'Study room';
 }
+const picker = el('planner-language');
+installLanguagePicker(picker);
+picker.ariaLabel = text('语言','Language');
 const title = document.title;
 let session;
 let points = [];
@@ -67,7 +71,7 @@ function save(auto = false) {
     return;
   }
   try {
-    const name = nameField.value.trim() || notes.value.trim().split('\n')[0].slice(0, 48);
+    const name = nameField.value.trim() || noteTitle(notes.value);
     active = book().save(active, { name, body: notes.value, progress: session?.snapshot(), focus: count });
     nameField.value = name;
     if (!auto) search.value = '';

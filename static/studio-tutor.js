@@ -1,3 +1,5 @@
+import { renderMarkdown } from './markdown.js';
+
 // Each lesson pairs a concept with a problem, a first move, a solution and a check.
 function lessons(t) {
   return [
@@ -39,7 +41,7 @@ function lessons(t) {
     },
     {
       match: /python|code|loop|range\(|programming|编程|循环|代码/i,
-      title: t('Python · Loop tracing', 'Python · 循环追踪'),
+      title: t('Programming · Loop tracing', '编程 · 循环追踪'),
       idea: t('range(start, stop) includes start and excludes stop. Trace each update in order.', 'range(start, stop) 包含起点，不包含终点。按顺序记录每次更新。'),
       problem: t('What does this print?', '输出是什么？') + '\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)',
       hint: t('List the values of i before computing s.', '先列出 i 的取值，再计算 s。'),
@@ -151,7 +153,19 @@ export function mountTutor(root, api) {
   const question = get('[name=question]'), work = get('[name=work]'), mode = get('[name=mode]'),
     topic = get('[name=topic]'), status = get('[role=status]'), answer = get('[data-answer]'),
     send = get('[data-send]'), stop = get('[data-stop]'), reply = get('[data-reply]');
-  let active, storageWarning = false;
+  let active, storageWarning = false, raw = '';
+  // Replies stream as plain text, then render as sanitized markdown once complete.
+  function paint() {
+    if (!globalThis.document) return;
+    const template = document.createElement('template');
+    template.innerHTML = renderMarkdown(raw);
+    answer.replaceChildren(template.content);
+    answer.setAttribute('data-rendered', '');
+  }
+  function resetAnswer() {
+    raw = answer.textContent = '';
+    if (globalThis.document) answer.removeAttribute('data-rendered');
+  }
   const warn = () => {
     if (!storageWarning) api.notify(t('Local draft storage unavailable.', '本地草稿存储不可用。'));
     storageWarning = true;
@@ -201,14 +215,14 @@ export function mountTutor(root, api) {
     const c = cards[topic.value];
     api.toDoc([c.title,c.idea,c.problem,c.hint,c.steps,c.check].join('\n\n'));
   };
-  get('[data-doc]').onclick = () => api.toDoc(answer.textContent);
-  get('[data-save]').onclick = () => api.download('tutor.txt', answer.textContent, 'text/plain;charset=utf-8');
+  get('[data-doc]').onclick = () => api.toDoc(raw);
+  get('[data-save]').onclick = () => api.download('tutor.txt', raw, 'text/plain;charset=utf-8');
 
   function busy(value) {
     stop.hidden = !value;
     send.hidden = value || api.demo;
     question.disabled = work.disabled = mode.disabled = get('[data-local]').disabled = value;
-    get('[data-doc]').disabled = get('[data-save]').disabled = value || !answer.textContent.trim();
+    get('[data-doc]').disabled = get('[data-save]').disabled = value || !raw.trim();
   }
   function cancel() {
     if (!active) return;
@@ -220,7 +234,8 @@ export function mountTutor(root, api) {
   stop.onclick = () => { cancel(); send.focus(); };
   get('[data-clear]').onclick = () => {
     cancel();
-    question.value = work.value = answer.textContent = status.textContent = '';
+    question.value = work.value = status.textContent = '';
+    resetAnswer();
     reply.hidden = true;
     persist();
     question.focus();
@@ -240,7 +255,7 @@ export function mountTutor(root, api) {
       return;
     }
     const controller = active = new AbortController();
-    answer.textContent = '';
+    resetAnswer();
     reply.hidden = true;
     busy(true);
     stop.focus();
@@ -257,10 +272,12 @@ export function mountTutor(root, api) {
         if (active !== controller) return;
         if (reply.hidden) status.textContent = t('Receiving reply…', '正在接收回复…');
         reply.hidden = false;
-        answer.textContent += chunk;
+        raw += chunk;
+        answer.textContent = raw;
       }, t);
       if (active !== controller) return;
-      if (!answer.textContent.trim()) throw new TutorError(t('Empty reply.', '回复为空。'));
+      if (!raw.trim()) throw new TutorError(t('Empty reply.', '回复为空。'));
+      paint();
       status.textContent = t('Reply complete. Verify important steps.', '回复完成，请核对关键步骤。');
     } catch (error) {
       if (active !== controller) return;

@@ -11,7 +11,8 @@
 <body>
 <header class="masthead"><div class="masthead-inner">
   <a class="brand" href="/"><span class="brand-mark">校</span><span data-en="Campus Assistant">高校校园助手</span></a>
-  <nav>
+  <div class="masthead-tools">
+  <nav aria-label="Main">
     <a href="/" data-en="Chat">校园问答</a>
     <a href="/campus" data-en="Campus">校园广场</a>
     <a href="/life" aria-current="page" data-en="Life">生活工具</a>
@@ -19,6 +20,8 @@
     <a href="/studio" data-en="Studio">学习工坊</a>
     <a href="/planner" data-en="Planner">学生工作台</a>
   </nav>
+  <select id="planner-language" aria-label="语言"></select>
+  </div>
 </div></header>
 <main class="workspace">
   <div class="overview">
@@ -100,12 +103,13 @@
         </div>
         <p class="section-note" data-en="Use the date in the award notice. Check the exact time and time zone before submitting.">请按公告填写截止日期，提交前核对具体时间和时区。</p>
         <form id="award">
-          <label><span data-en="Scholarship name">项目名称</span><input name="title" required maxlength="100"></label>
-          <label><span data-en="Deadline">申请截止日</span><input type="date" name="day" required></label>
-          <label><span data-en="Funding (optional)">资助金额（选填）</span><input name="funding" maxlength="40" placeholder="CNY 5000 / USD 800"></label>
-          <label class="wide"><span data-en="Documents, one per line (optional)">材料清单，每行一项（选填）</span><textarea name="documents" rows="3" maxlength="800" placeholder="成绩单&#10;推荐信&#10;个人陈述"></textarea></label>
-          <button data-en="Track scholarship">添加申请</button>
+          <label><span data-en="Scholarship name">项目名称</span><input id="award-title" name="title" required maxlength="100"></label>
+          <label><span data-en="Deadline">申请截止日</span><input id="award-day" type="date" name="day" required></label>
+          <label><span data-en="Funding (optional)">资助金额（选填）</span><input id="award-funding" name="funding" maxlength="40" placeholder="CNY 5000 / USD 800"></label>
+          <label class="wide"><span data-en="Documents, one per line (optional)">材料清单，每行一项（选填）</span><textarea id="award-documents" name="documents" rows="3" maxlength="800" placeholder="成绩单&#10;推荐信&#10;个人陈述"></textarea></label>
+          <button type="submit" id="award-submit" data-en="Track scholarship">添加申请</button>
         </form>
+        <p id="award-status" role="alert"></p>
         <ul id="award-list"></ul>
       </section>
     </div>

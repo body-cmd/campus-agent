@@ -64,3 +64,16 @@ export function timerText(ms) {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
   return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2,'0')).join(':');
 }
+
+// Default title for a saved note: its first non-empty line, cut at a word boundary.
+// Text without spaces (such as Chinese) has no boundary and is cut at the limit.
+export function noteTitle(text, limit = 48) {
+  const line = text.split(/\r?\n/).map(part => part.trim()).find(Boolean) ?? '';
+  const chars = [...line];
+  if (chars.length <= limit) return line;
+  const head = chars.slice(0, limit).join('');
+  const midWord = !/\s/.test(chars[limit]);
+  const space = midWord ? head.search(/\s\S*$/) : -1;
+  const cut = space > 0 ? head.slice(0, space) : head;
+  return cut.replace(/[\s,;:，；：、.]+$/u, '') + '…';
+}

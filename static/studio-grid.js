@@ -245,11 +245,24 @@ const styles = `
 @media(max-width:650px){.sg-sheet textarea{font-size:16px;height:44px}.sg-sheet .sg-tools strong{width:100%}}
 `;
 
+export function sampleRows(t) {
+  return [
+    [t('Item', '项目'), t('Amount', '金额')],
+    [t('Textbooks', '教材'), '45'],
+    [t('Lunch', '午餐'), '12.5'],
+    [t('Transit', '交通'), '8'],
+    [t('Total', '合计'), '=SUM(B2:B4)'],
+  ];
+}
+
 export function mountGrid(root, api) {
   const t = (en, zh) => api.en ? en : zh;
   const title = t('Spreadsheet', '电子表格');
   const saved = api.load();
   let cells = {};
+  // A first visit starts with sample rows so a first export is not an empty file.
+  if (!saved) cells = Object.fromEntries(sampleRows(t).flatMap((row, r) =>
+    row.map((value, c) => [address(r, c), value])));
   for (const [key, value] of Object.entries(saved?.cells ?? {})) {
     if (valid(key) && typeof value === 'string' && value && value.length <= MAX_TEXT + 1) cells[key] = value;
   }
