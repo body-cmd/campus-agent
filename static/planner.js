@@ -193,7 +193,7 @@ schoolPicker.addEventListener('change', () => {
 async function loadSchools() {
   const requested = requestedSchool();
   try {
-    const response = await fetch('/campus/schools');
+    const response = await fetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
     if (!response.ok) throw new Error('School directory unavailable');
     const groups = new Map();
     for (const school of await response.json()) {

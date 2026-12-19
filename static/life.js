@@ -41,7 +41,7 @@ for (const link of document.querySelectorAll('.masthead a')) {
 }
 $('school').add(new Option(t('个人工作区','Personal'), ''));
 if (school) $('school').add(new Option(school,school,true,true));
-fetch(document.body.hasAttribute('data-demo') ? './schools.json' : '/campus/schools')
+fetch(document.body.hasAttribute('data-demo') ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`)
   .then(response=>response.json()).then(items=>{
     for (const item of items) {
       if (item.id === school) $('school').options[1].textContent = schoolName(item);

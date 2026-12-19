@@ -532,7 +532,7 @@ $('school').onchange = () => {
   if (item) pick(item);
 };
 try {
-  const res = await fetch(demo ? './schools.json' : '/campus/schools');
+  const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
   schools = await res.json();
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
