@@ -16,14 +16,18 @@ Rules for this module:
 """
 from __future__ import annotations
 
+import asyncio
+import ipaddress
 import logging
 import os
 import re
+import socket
 import time
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 from typing import Protocol
 from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 
@@ -44,6 +48,8 @@ __all__ = [
     "ArticleLink",
     "ExtractedPage",
     "extract_article_links",
+    "clean_page_url",
+    "html_to_markdown",
     "dedupe_results",
     "normalize_query",
     "normalize_url",
@@ -57,6 +63,10 @@ _EXTRACT_MAX_ATTEMPTS = 3  # top results tried per question; each attempt has it
 _EXTRACT_MAX_CHARS = 3000  # excerpt cap, applied before caching and before reaching the model
 _EXTRACT_PARSE_CHARS = 200_000  # markdown scanned for links; the model only ever sees the bounded excerpt
 _MAX_ARTICLE_LINKS = 15
+_PAGE_FETCH_TIMEOUT_SECONDS = 6.0
+_PAGE_FETCH_MAX_BYTES = 1_000_000
+_PAGE_FETCH_MAX_REDIRECTS = 3
+_PAGE_FETCH_MIN_LINKS = 3  # fewer links than this is an article, not a list worth a second fetch
 _CACHE_TTL_SECONDS = 3600
 _CACHE_MAX_ENTRIES = 200
 _TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
@@ -136,7 +146,9 @@ def _article_url(href: str, page_url: str) -> str | None:
         page = urlsplit(page_url)
     except ValueError:
         return None
-    if not absolute.isascii() or not _is_safe_url(absolute) or any(c.isspace() for c in absolute):
+    # Cited, never fetched, so plain http is fine for a same-site link (some university news hosts are http-only).
+    if (not absolute.isascii() or any(c.isspace() for c in absolute) or parts.scheme not in ("http", "https")
+            or not parts.hostname or parts.username is not None):
         return None
     if _base_domain(parts.hostname or "") != _base_domain(page.hostname or ""):
         return None
@@ -147,58 +159,221 @@ def _article_url(href: str, page_url: str) -> str | None:
     return absolute
 
 
+_MD_LINK_ANY = re.compile(r"\[((?:[^\]\[]|\n){1,400}?)\]\(\s*(<?[^)\s>]+>?(?:\s+\"[^\"]*\")?)\s*\)")
+
+
+def _join_link_labels(markdown: str) -> str:
+    """Put a link label that spans several lines ("[title\\n\\n2026-12-01](url)") on one line, so the
+    title and the date inside the same link stay together."""
+    def join(match: re.Match[str]) -> str:
+        label = " ".join(match[1].split())
+        return f"[{label}]({match[2]})" if label else match[0]
+    return _MD_LINK_ANY.sub(join, markdown)
+
+
+def _split_label_date(label: str, today: date | None) -> tuple[str, str | None]:
+    """A date at the very start or end of a link label ("title 2026-12-01") is the item's date.
+    A trailing date is also cut from the title. A year-less date must be set apart by a space, so
+    "1.2版本" is never read as January 2nd. Dates inside a title stay part of it."""
+    stripped = label.strip()
+    for match in _DATE.finditer(stripped):
+        at_end = match.end() == len(stripped)
+        at_start = match.start() == 0
+        if not (at_end or at_start):
+            continue
+        if not match[1]:
+            spaced = (at_end and stripped[match.start() - 1:match.start()].isspace()) or (
+                at_start and stripped[match.end():match.end() + 1].isspace())
+            if not spaced:
+                continue
+        iso = _iso_date(match, today)
+        if iso:
+            if at_end and not at_start:
+                return stripped[:match.start()].rstrip(" \t|-:：·"), iso
+            return stripped, iso
+    return label, None
+
+
 def extract_article_links(
     markdown: str, page_url: str, *, limit: int = _MAX_ARTICLE_LINKS, today: date | None = None,
 ) -> tuple[ArticleLink, ...]:
     """Pair markdown links with the date printed beside them on a news-list page.
 
-    A link is kept only when a date (with or without a year) appears on its own line (nearest date wins), or when it is
-    alone on a line next to a date-only line. Nothing is guessed: undated links are dropped.
+    A date is accepted inside the link label (at its start or end), on the same line (nearest wins),
+    or alone on the line above or below a link that sits alone on its line. When a page repeats the
+    "date above" or "date below" arrangement, that arrangement decides. Nothing is guessed: undated
+    links are dropped.
     """
-    lines = markdown.splitlines()
+    page_url = clean_page_url(page_url)
+    lines = _join_link_labels(_MD_IMAGE.sub("", markdown)).splitlines()
     date_only = [bool(_DATE.fullmatch(ln.strip(" \t*_#>|-[]()"))) for ln in lines]
     found: dict[str, ArticleLink] = {}
 
-    def neighbour(index: int, step: int) -> str | None:
+    def adjacent(index: int, step: int) -> int | None:
         j = index + step
         while 0 <= j < len(lines) and not lines[j].strip():
             j += step
-        if not (0 <= j < len(lines) and date_only[j]):
-            return None
-        if step > 0:  # a date below belongs to the link below it, if there is one
-            k = j + 1
+        return j if 0 <= j < len(lines) and date_only[j] else None
+
+    lone = [i for i, ln in enumerate(lines)
+            if len(_MD_LINK.findall(ln)) == 1 and not date_only[i]]
+    above_votes = sum(adjacent(i, -1) is not None for i in lone)
+    below_votes = sum(adjacent(i, 1) is not None for i in lone)
+    layout = "above" if above_votes > below_votes else "below" if below_votes > above_votes else None
+
+    def neighbour(index: int) -> str | None:
+        above, below = adjacent(index, -1), adjacent(index, 1)
+        if layout == "above":
+            below = None
+        elif layout == "below":
+            above = None
+        elif below is not None and above is None:  # unclear layout: a date below that leads the next link is not ours
+            k = below + 1
             while k < len(lines) and not lines[k].strip():
                 k += 1
             if k < len(lines) and _MD_LINK.search(lines[k]):
-                return None
-        return _iso_date(_DATE.search(lines[j]), today)
+                below = None
+        chosen = above if above is not None else below
+        return _iso_date(_DATE.search(lines[chosen]), today) if chosen is not None else None
 
     for i, line in enumerate(lines):
-        links = [m for m in _MD_LINK.finditer(_MD_IMAGE.sub("", line))]
+        links = list(_MD_LINK.finditer(line))
         if not links:
             continue
-        flat = _MD_IMAGE.sub("", line)
         spans = [(m.start(), m.end()) for m in links]
         # A year-less date inside a link's own label or target ("1.2版本") is not a publication date.
-        dates = [(m.start(), _iso_date(m, today)) for m in _DATE.finditer(flat)
+        dates = [(m.start(), _iso_date(m, today)) for m in _DATE.finditer(line)
                  if m[1] or not any(a <= m.start() < b for a, b in spans)]
         dates = [(pos, d) for pos, d in dates if d]
         for link in links:
             title, href = " ".join(link[1].split()), link[2]
+            title, iso = _split_label_date(title, today)
             if len(title) < 4 or _DATE.fullmatch(title):
                 continue
-            if dates:
+            if iso is None and dates:
                 iso = min(dates, key=lambda d: abs(d[0] - link.start()))[1]
-            elif len(links) == 1:
-                iso = neighbour(i, -1) or neighbour(i, 1)
-            else:
-                iso = None
+            elif iso is None and len(links) == 1:
+                iso = neighbour(i)
             url = _article_url(href, page_url) if iso else None
             if url and url not in found:
                 found[url] = ArticleLink(title[:120], url, iso)
             if len(found) >= limit:
                 return tuple(found.values())
     return tuple(found.values())
+
+
+class _HtmlToMarkdown(HTMLParser):
+    """Just enough HTML to read a news list: links become markdown links (all text inside an
+    anchor, including a date in <i>/<span>, becomes the label), block ends become line breaks."""
+
+    _BLOCK = {"p", "div", "li", "ul", "ol", "tr", "br", "table", "h1", "h2", "h3", "h4", "h5", "h6",
+              "dt", "dd", "section", "article"}
+    _SKIP = {"script", "style", "noscript", "template"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self._skip = 0
+        self._href: str | None = None
+        self._label: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag in self._SKIP:
+            self._skip += 1
+        elif tag == "a" and self._href is None:
+            href = dict(attrs).get("href") or ""
+            self._href = href.strip()
+            self._label = []
+        elif tag in self._BLOCK:
+            (self._label if self._href is not None else self.parts).append(" " if self._href is not None else "\n")
+        elif tag in ("td", "th") and self._href is None:
+            self.parts.append(" | ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self._SKIP and self._skip:
+            self._skip -= 1
+        elif tag == "a" and self._href is not None:
+            label = " ".join("".join(self._label).split()).replace("[", "(").replace("]", ")")
+            href, self._href = self._href, None
+            if label and href and not re.search(r"[\s()<>]", href) and not href.lower().startswith(("javascript:", "#")):
+                self.parts.append(f"[{label}]({href})")
+            elif label:
+                self.parts.append(label)
+        elif tag in self._BLOCK:
+            (self._label if self._href is not None else self.parts).append(" " if self._href is not None else "\n")
+
+    def handle_data(self, data: str) -> None:
+        if self._skip:
+            return
+        (self._label if self._href is not None else self.parts).append(data)
+
+
+def html_to_markdown(html: str) -> str:
+    parser = _HtmlToMarkdown()
+    try:
+        parser.feed(html.lstrip("\ufeff"))
+        parser.close()
+    except Exception:  # malformed markup must never break a chat answer
+        return ""
+    lines = (" ".join(line.split()) for line in "".join(parser.parts).splitlines())
+    return "\n".join(line for line in lines if line)
+
+
+def clean_page_url(url: str) -> str:
+    """Collapse repeated slashes in the path (".../ggxw//23.htm"); relative links resolve against it."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return url
+    if "//" not in parts.path:
+        return url
+    return urlunsplit((parts.scheme, parts.netloc, re.sub(r"/{2,}", "/", parts.path), parts.query, parts.fragment))
+
+
+async def _host_is_public(host: str) -> bool:
+    """True only when every address the host resolves to is a public one (no SSRF into the server's network)."""
+    try:
+        infos = await asyncio.get_running_loop().getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    except (OSError, UnicodeError):
+        return False
+    try:
+        return bool(infos) and all(ipaddress.ip_address(info[4][0]).is_global for info in infos)
+    except ValueError:
+        return False
+
+
+async def _fetch_html(url: str, client: httpx.AsyncClient | None) -> str:
+    """GET a public https HTML page (no cookies, no key). Each redirect hop must stay on https and a public
+    host; the body is capped. Returns "" when the page is not eligible or not HTML."""
+    async def get(c: httpx.AsyncClient) -> str:
+        current = url
+        for _ in range(_PAGE_FETCH_MAX_REDIRECTS + 1):
+            host = urlsplit(current).hostname or ""
+            if not _is_safe_url(current) or not await _host_is_public(host):
+                return ""
+            async with c.stream("GET", current, headers={"Accept": "text/html", "User-Agent": "campus-agent/1"},
+                                timeout=_PAGE_FETCH_TIMEOUT_SECONDS) as response:
+                if response.is_redirect and response.headers.get("location"):
+                    current = clean_page_url(urljoin(current, response.headers["location"]))
+                    continue
+                if response.status_code >= 400 or "html" not in response.headers.get("content-type", "").lower():
+                    return ""
+                body = bytearray()
+                async for chunk in response.aiter_bytes():
+                    body.extend(chunk)
+                    if len(body) >= _PAGE_FETCH_MAX_BYTES:
+                        break
+                charset = response.charset_encoding or "utf-8"
+                try:
+                    return bytes(body).decode(charset, errors="replace")
+                except LookupError:
+                    return bytes(body).decode("utf-8", errors="replace")
+        return ""
+
+    if client is not None:
+        return await get(client)
+    async with httpx.AsyncClient(trust_env=False, follow_redirects=False) as own:
+        return await get(own)
 
 
 def _log_articles(url: str, markdown: str, articles: Sequence[ArticleLink]) -> None:
@@ -361,6 +536,7 @@ class TavilySearchProvider:
             url = item.get("url", "")
             if not isinstance(url, str) or not _is_safe_url(url):
                 continue
+            url = clean_page_url(url)
             try:
                 score = float(item.get("score", 0.0) or 0.0)
             except (TypeError, ValueError):
@@ -387,6 +563,7 @@ class TavilySearchProvider:
         """
         if not _is_safe_url(url):
             raise SearchError("tavily extract refused a non-https url")
+        url = clean_page_url(url)
         body = {"urls": [url], "extract_depth": "basic", "format": "markdown"}
         headers = {"Authorization": f"Bearer {self._api_key}"}
         try:
@@ -416,8 +593,29 @@ class TavilySearchProvider:
                 if text:
                     articles = extract_article_links(content, url)
                     _log_articles(url, content, articles)
+                    if not articles and len(_MD_LINK.findall(content)) >= _PAGE_FETCH_MIN_LINKS:
+                        articles = await self._articles_from_html(url)
                     return ExtractedPage(text, articles)
         return ExtractedPage("", ())
+
+
+    async def _articles_from_html(self, url: str) -> tuple[ArticleLink, ...]:
+        """The markdown extract of a list page can lose its dates (many CMS templates put them in <i> or
+        <span> tags). Read the page's own HTML once and pair the links with their dates there. Never raises."""
+        page = urlsplit(url)
+        where = f"{page.hostname}{page.path}"
+        try:
+            html = await _fetch_html(url, self._client)
+        except (httpx.HTTPError, ValueError, OSError) as exc:
+            logger.info("articles html fallback: page=%s failed=%s", where, type(exc).__name__)
+            return ()
+        if not html:
+            logger.info("articles html fallback: page=%s skipped (not a public https html page)", where)
+            return ()
+        markdown = html_to_markdown(html)
+        articles = extract_article_links(markdown, url)
+        logger.info("articles html fallback: page=%s count=%d html_chars=%d", where, len(articles), len(html))
+        return articles
 
 
 class ExaSearchProvider:
@@ -478,6 +676,7 @@ class ExaSearchProvider:
             url = item.get("url", "")
             if not isinstance(url, str) or not _is_safe_url(url):
                 continue
+            url = clean_page_url(url)
             highlights = item.get("highlights")
             snippet = ""
             if isinstance(highlights, list):

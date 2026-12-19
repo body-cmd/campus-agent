@@ -412,6 +412,8 @@ async def _search_context(
             entry["text"] = page.text[:_EXTRACT_EXCERPT_CHARS]
             if page.articles:  # real links parsed from the page, each beside its own date
                 entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in page.articles]
+            else:  # only the page itself can be linked; say so, so the model does not fall back to the homepage
+                entry["cite_url"] = entry["url"]
             logger.info("articles step: page=%s extracted_chars=%d article_links=%d%s", entry["url"],
                         len(page.text), len(page.articles),
                         "" if page.articles else " (none parsed; evidence carries the list page url only)")
@@ -433,6 +435,8 @@ _SEARCH_INSTRUCTIONS = (
     "that item, and use only urls present in the excerpts; never substitute the university homepage or invent a link. "
     "When an excerpt has an \"articles\" list, cite the article url whose date and title match the item you report, "
     "rather than the list page's url; if no article matches, cite the excerpt's own url. "
+    "When an excerpt has a \"cite_url\" instead (no article links could be read), give that exact url, as a link, "
+    "next to every item taken from that excerpt's text, so the reader lands on that very page and not the homepage. "
     "Check dates and campus before stating hours. Use general knowledge only for stable facts. "
     "The search (and page extraction, where an excerpt has a text field) already succeeded, so do not say you "
     "cannot fetch or access information in real time; state only limitations that are actually true, "

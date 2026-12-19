@@ -358,3 +358,25 @@ def test_failed_extract_then_markdown_extract_supplies_article_links(monkeypatch
 
     asyncio.run(collect())
     assert article in seen[0] and "snippet-one" in seen[0]
+
+
+def test_list_page_url_is_the_citation_when_no_article_url_exists(monkeypatch):
+    """The extracted page has no parsable article links: evidence must carry the list page as the url to cite,
+    only that url (nothing invented), and the instruction must forbid falling back to the homepage."""
+    from unittest.mock import AsyncMock
+    from app.search import ExtractedPage
+
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=ExtractedPage("学校要闻 12-18 冬季运动会"))
+    assert '"cite_url": "https://www.gdut.edu.cn/news/1"' in prompt
+    assert '"articles": [' not in prompt
+    assert "cite_url" in llm._SEARCH_INSTRUCTIONS and "not the homepage" in llm._SEARCH_INSTRUCTIONS
+    assert "never substitute the university homepage or invent a link" in llm._SEARCH_INSTRUCTIONS
+
+
+def test_cite_url_absent_when_article_urls_exist(monkeypatch):
+    from unittest.mock import AsyncMock
+    from app.search import ArticleLink, ExtractedPage
+
+    page = ExtractedPage("学校要闻", (ArticleLink("冬季运动会", "https://www.gdut.edu.cn/info/1/1.htm", "2026-12-18"),))
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=page)
+    assert '"articles": [' in prompt and '"cite_url": "' not in prompt

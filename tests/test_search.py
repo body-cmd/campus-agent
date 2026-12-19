@@ -358,3 +358,159 @@ def test_extract_page_logs_why_no_articles_were_parsed(caplog):
     assert "count=0 reason=no markdown links" in lines[1]
     assert "count=1" in lines[2] and "www.gdut.edu.cn/xwzx/xyxw.htm" in lines[2]
     assert "tvly" not in "".join(lines)
+
+
+# --- Real GDUT news-list layout -------------------------------------------------------------------
+# https://www.gdut.edu.cn/index/ggxw.htm renders every item as <A href><P>title</P><I>date</I></A>: the date is an
+# <I> element INSIDE the anchor, not text beside it. A markdown converter that drops <i> (as Tavily's did, dates=0)
+# leaves bare links. The fixtures are verbatim excerpts of the live page (see tests/fixtures).
+from pathlib import Path  # noqa: E402
+
+from app import search as search_module  # noqa: E402
+from app.search import clean_page_url, html_to_markdown  # noqa: E402
+
+FIXTURES = Path(__file__).parent / "fixtures"
+GGXW = "https://www.gdut.edu.cn/index/ggxw.htm"
+GGXW_23 = "https://www.gdut.edu.cn/index/ggxw/23.htm"
+
+
+def test_clean_page_url_collapses_double_slash_in_path_only():
+    assert clean_page_url("https://www.gdut.edu.cn//index/ggxw/23.htm") == GGXW_23
+    assert clean_page_url("https://www.gdut.edu.cn/a//b///c.htm?u=http://x.cn//y#f") == \
+        "https://www.gdut.edu.cn/a/b/c.htm?u=http://x.cn//y#f"
+    assert clean_page_url(GGXW) == GGXW
+
+
+def test_real_page_html_becomes_markdown_links_with_the_date_inside_the_label():
+    md = html_to_markdown((FIXTURES / "gdut_ggxw.html").read_text(encoding="utf-8"))
+    assert "[广东工业大学与香港都会大学签署创新创业人才培养框架合作协议v 2026-12-18](../info/1709/24122.htm)" in md
+    assert "<" not in md and "padding-left" not in md
+
+
+def test_real_current_list_page_dates_and_relative_links_are_parsed():
+    md = html_to_markdown((FIXTURES / "gdut_ggxw.html").read_text(encoding="utf-8"))
+    found = extract_article_links(md, GGXW, today=date(2026, 12, 19))
+    assert [(a.date, a.url) for a in found] == [
+        ("2026-12-18", "https://www.gdut.edu.cn/info/1709/24122.htm"),
+        ("2026-12-18", "https://www.gdut.edu.cn/info/1709/24120.htm"),
+        ("2026-12-16", "https://www.gdut.edu.cn/info/1709/24117.htm"),
+        ("2026-12-16", "https://www.gdut.edu.cn/info/1709/24116.htm"),
+        ("2026-12-15", "https://www.gdut.edu.cn/info/1709/24114.htm"),
+    ]
+    assert found[0].title == "广东工业大学与香港都会大学签署创新创业人才培养框架合作协议v"  # trailing date cut off
+    assert not any(a.url.rstrip("/").endswith("gdut.edu.cn") for a in found)  # no homepage / nav links
+
+
+def test_real_page_23_with_double_slash_url_and_http_news_host():
+    md = html_to_markdown((FIXTURES / "gdut_ggxw_23.html").read_text(encoding="utf-8"))
+    found = extract_article_links(md, "https://www.gdut.edu.cn//index/ggxw/23.htm", today=date(2026, 12, 19))
+    assert [(a.date, a.url) for a in found] == [
+        ("2016-01-27", "https://www.gdut.edu.cn/info/1709/22954.htm"),
+        ("2016-01-14", "https://www.gdut.edu.cn/info/1709/16336.htm"),
+        ("2015-11-10", "https://www.gdut.edu.cn/info/1709/7428.htm"),
+        ("2015-10-31", "http://gdutnews.gdut.edu.cn/neirongye.jsp?urltype=news.NewsContentUrl&wbtreeid=1013&wbnewsid=4378"),
+        ("2015-10-28", "http://gdutnews.gdut.edu.cn/content.aspx?id=1350"),
+    ]
+
+
+@pytest.mark.parametrize("markdown", [
+    "[学校召开卓越工程师培养工作会 2026-12-14](/info/1709/1.htm)",                     # date at the end of the label
+    "[2026-12-14 学校召开卓越工程师培养工作会](/info/1709/1.htm)",                     # date at the start of the label
+    "[学校召开卓越工程师培养工作会\n\n2026-12-14](/info/1709/1.htm)",                   # label spanning lines
+    "[学校召开卓越工程师培养工作会](/info/1709/1.htm)\n\n2026-12-14",                  # date line below
+    "2026-12-14\n\n[学校召开卓越工程师培养工作会](/info/1709/1.htm)",                  # date line above
+    "| [学校召开卓越工程师培养工作会](/info/1709/1.htm) | 2026-12-14 |",               # table column
+    "2026年12月14日 · [学校召开卓越工程师培养工作会](/info/1709/1.htm)",               # date before, same line
+])
+def test_date_arrangements_all_pair_with_their_link(markdown):
+    found = extract_article_links(markdown, GGXW, today=date(2026, 12, 19))
+    assert [(a.date, a.url) for a in found] == [("2026-12-14", "https://www.gdut.edu.cn/info/1709/1.htm")]
+
+
+def test_repeated_date_below_and_date_above_layouts_pair_every_item():
+    below = "\n".join(f"[第{n}条校园新闻标题](/info/1709/{n}.htm)\n2026-12-{10 + n}\n" for n in range(1, 4))
+    above = "\n".join(f"2026-12-{10 + n}\n[第{n}条校园新闻标题](/info/1709/{n}.htm)\n" for n in range(1, 4))
+    for markdown in (below, above):
+        found = extract_article_links(markdown, GGXW, today=date(2026, 12, 19))
+        assert [(a.url.rsplit("/", 1)[1], a.date) for a in found] == [
+            ("1.htm", "2026-12-11"), ("2.htm", "2026-12-12"), ("3.htm", "2026-12-13")]
+
+
+def test_year_less_label_date_needs_a_space_and_versions_are_not_dates():
+    assert extract_article_links("[1.2版本发布说明](/info/1/1.htm)", GGXW, today=TODAY) == ()
+    found = extract_article_links("[元旦放假通知 12-18](/info/1/2.htm)", GGXW, today=TODAY)
+    assert [(a.title, a.date) for a in found] == [("元旦放假通知", "2026-12-18")]
+
+
+def _no_date_markdown(n=12):
+    """What the live log reported: links present, dates=0."""
+    return "\n".join(f"[第{i}条校园新闻标题](../../info/1709/{100 + i}.htm)" for i in range(n))
+
+
+def _html_fallback_client(html, seen):
+    async def handler(request):
+        seen.append(request.method)
+        if request.method == "POST":
+            return httpx.Response(200, json={"results": [{"url": GGXW_23, "raw_content": _no_date_markdown()}]})
+        return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, content=html.encode("utf-8"))
+    return _mock_client(handler)
+
+
+def test_dateless_markdown_falls_back_to_the_pages_own_html(monkeypatch, caplog):
+    async def public(host):
+        return True
+    monkeypatch.setattr(search_module, "_host_is_public", public)
+    html = (FIXTURES / "gdut_ggxw_23.html").read_text(encoding="utf-8")
+    seen = []
+    with caplog.at_level(logging.INFO, logger="app.search"):
+        page = asyncio.run(TavilySearchProvider("tvly-test-key", _html_fallback_client(html, seen))
+                           .extract_page("https://www.gdut.edu.cn//index/ggxw/23.htm"))
+    assert seen == ["POST", "GET"]
+    assert [a.date for a in page.articles][:2] == ["2016-01-27", "2016-01-14"]
+    assert page.articles[0].url == "https://www.gdut.edu.cn/info/1709/22954.htm"
+    messages = " ".join(r.getMessage() for r in caplog.records)
+    assert "links found but no dates beside them" in messages and "html fallback: page=www.gdut.edu.cn/index/ggxw/23.htm count=5" in messages
+    assert "tvly" not in messages
+
+
+def test_html_fallback_never_fetches_a_non_public_host_or_a_page_with_few_links(monkeypatch):
+    async def private(host):
+        return False
+    monkeypatch.setattr(search_module, "_host_is_public", private)
+    html = (FIXTURES / "gdut_ggxw_23.html").read_text(encoding="utf-8")
+    seen = []
+    page = asyncio.run(TavilySearchProvider("tvly-test-key", _html_fallback_client(html, seen)).extract_page(GGXW_23))
+    assert seen == ["POST"] and page.articles == () and page.text
+
+    async def public(host):
+        return True
+    monkeypatch.setattr(search_module, "_host_is_public", public)
+    seen.clear()
+    few = _mock_client(lambda r: (seen.append(r.method), httpx.Response(
+        200, json={"results": [{"url": GGXW_23, "raw_content": "[一篇普通文章](/info/1/1.htm) 正文"}]}))[1])
+    asyncio.run(TavilySearchProvider("tvly-test-key", few).extract_page(GGXW_23))
+    assert seen == ["POST"]
+
+
+def test_html_fallback_failure_or_non_html_degrades_quietly(monkeypatch):
+    async def public(host):
+        return True
+    monkeypatch.setattr(search_module, "_host_is_public", public)
+
+    def client(get_response):
+        async def handler(request):
+            if request.method == "POST":
+                return httpx.Response(200, json={"results": [{"url": GGXW_23, "raw_content": _no_date_markdown()}]})
+            return get_response
+        return _mock_client(handler)
+
+    for response in (httpx.Response(500), httpx.Response(200, headers={"content-type": "application/pdf"}, content=b"%PDF")):
+        page = asyncio.run(TavilySearchProvider("tvly-test-key", client(response)).extract_page(GGXW_23))
+        assert page.articles == () and page.text
+
+
+def test_search_result_urls_lose_double_slashes():
+    body = {"results": [{"title": "广工新闻", "url": "https://www.gdut.edu.cn//index/ggxw/23.htm", "content": "x", "score": 1}]}
+    client = _mock_client(lambda r: httpx.Response(200, json=body))
+    results = asyncio.run(TavilySearchProvider("tvly-test-key", client).search("广工 新闻"))
+    assert [r.url for r in results] == [GGXW_23]
