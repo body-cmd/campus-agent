@@ -206,3 +206,25 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity
 .demo-info, .draft-example { background:var(--cb-paper-deep); color:var(--cb-ink); border-radius:var(--cb-radius); }
 .school-star[aria-pressed=true] { background:#f5dfd8; color:var(--cb-accent-dark); border-color:var(--cb-accent); }
 @media(max-width:37rem) { .masthead-inner,.workspace { width:min(100% - 1.25rem,74rem); } .card { border-radius:4px; } .hero { padding:1.1rem .85rem; } }
+
+/* Campus Bulletin alignment for page-specific legacy rules */
+button, .button { background:var(--cb-accent); color:#fff; border:1px solid var(--cb-accent); border-radius:var(--cb-radius); box-shadow:2px 2px 0 var(--cb-ink); }
+button:hover, .button:hover { background:var(--cb-accent-dark); }
+button.secondary, .secondary { background:transparent; color:var(--cb-ink); border:1px solid var(--cb-line); box-shadow:none; }
+button.secondary:hover, .secondary:hover { background:var(--cb-paper-deep); border-color:var(--cb-ink); }
+input:not([type=checkbox]), select, textarea { background:#fffdf9; border:1px solid var(--cb-line); border-radius:var(--cb-radius); color:var(--cb-ink); }
+.planner-form { background:var(--cb-paper-deep); border:1px solid var(--cb-line); border-radius:var(--cb-radius); }
+#library { background:var(--cb-paper-deep); }
+.planner-panel h2:before { background:var(--cb-accent); }
+#map,#journal,#events,#calendar,#forum { --tint:var(--cb-accent); }
+#highlight, article, .item, .resource-row { background:#fffdf9; border-color:var(--cb-line); }
+#days button[aria-pressed=true], #agenda .agenda-week button[aria-pressed=true] { background:var(--cb-accent); color:#fff; }
+#categories button[aria-pressed=true] { background:var(--cb-accent); }
+article button, .topic-save { color:var(--cb-accent-dark); }
+article button:hover { background:var(--cb-paper-deep); }
+.status, #campus-clock { color:var(--cb-muted); }
+@media(max-width:37rem) {
+  .board, .panels { gap:.75rem; }
+  .planner-panel { padding:.85rem; }
+  .planner-form { grid-template-columns:minmax(0,1fr); }
+}
