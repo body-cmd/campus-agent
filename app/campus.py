@@ -185,7 +185,7 @@ _CJK_SCHOOL_TOKEN = re.compile(
 )
 
 _LIBRARY_HOURS = re.compile(
-    r"开放|開放|开门|開門|关门|關門|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
+    r"开放|開放|开门|開門|关门|關門|开馆|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
     r"|이용시간|이용 시간|\b(?:hours|open|close|horarios?|horários?|öffnungszeiten|heures? d[’']ouverture|horaires?)\b"
 )
 _TOPICS = {
@@ -256,7 +256,7 @@ def _school_follow_up(query: str) -> bool:
 
 
 _HOURS_FOLLOW_UP = re.compile(
-    r"(?:那|请问)?(?:今天|明天|周末)?(?:(?:几点|幾點|什么时候|什麼時候)(?:开门|開門|关门|關門|闭馆|閉館|开放|開放)"
+    r"(?:那|请问)?(?:今天|明天|周末)?(?:(?:几点|幾點|什么时候|什麼時候)(?:开门|開門|关门|關門|开馆|闭馆|閉館|开放|開放)"
     r"|开放时间|開放時間|营业时间|几点开馆|几点闭馆|开到几点)呢?"
     r"|(?:when|what time) does it (?:open|close)|(?:opening |closing )?hours",
 )

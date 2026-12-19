@@ -9,6 +9,7 @@ from collections import defaultdict
 from collections.abc import AsyncGenerator, Sequence
 from contextlib import aclosing
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta, timezone
 
 import httpx
 from anyio import CancelScope
@@ -64,6 +65,23 @@ def demo_reply(message: str) -> str:
     return local_reply(message, find_resources(message, mentions=mentions), mentions, demo=True)
 
 
+def _gdut_hours(message: str, resources: Sequence[CampusResource]) -> str:
+    """Transcribed from the first row of the official timetable image on 2026-12-19."""
+    url = SCHOOLS["gdut"].resources["library_hours"].url
+    if not any(resource.url == url for resource in resources) or _LINK.search(message):
+        return ""
+    today = datetime.now(timezone(timedelta(hours=8))).date()
+    panyu = "09:30–21:00" if today.weekday() >= 5 else "08:30–22:30"
+    return (
+        "广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n"
+        "大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。"
+        "番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n"
+        f"今天（北京时间 {today}，周{'一二三四五六日'[today.weekday()]}）按常规表，番禺为 {panyu}。"
+        "节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。"
+        f"服务台、借阅区等另有时间，详见 {url}"
+    )
+
+
 def local_reply(
     message: str,
     resources: tuple[CampusResource, ...],
@@ -83,6 +101,8 @@ def local_reply(
     elif resources:
         titles = separator.join(resource.title for resource in resources)
         parts.append(chat_text(language, "sources", titles=titles))
+        if chinese and (hours := _gdut_hours(message, resources)):
+            parts.append(hours)
     if mentions.unlisted:
         parts.append(chat_text(language, "unlisted"))
     if _CURRENT_TIME.search(message):
@@ -335,7 +355,7 @@ _search = build_search_service()
 logger.info("search providers configured: count=%d names=%s",
             len(_search.providers), ",".join(p.name for p in _search.providers) or "none")
 _FACT = re.compile(
-    r"几点|幾點|开门|关门|闭馆|开放时间|今天|明天|本周|最新|最近|近日|近期|新闻|什么时候|何时|多少|哪天|截止|"
+    r"几点|幾點|开门|关门|开馆|闭馆|开放时间|今天|明天|本周|最新|最近|近日|近期|新闻|什么时候|何时|多少|哪天|截止|"
     r"费用|学费|电话|地址|排名|政策|申请条件|校长|成立时间|"
     r"\b(?:hours|opens?|closes?|today|tomorrow|latest|when|how much|how many|"
     r"deadline|tuition|fees?|phone|address|ranking|policy|who|requirements)\b", re.I,
@@ -416,6 +436,14 @@ async def chat_with_model(
     recent_questions = [item["content"] for item in reversed(history) if item["role"] == "user"]
     matches = find_resources(message, school, recent_questions=recent_questions, language=language)
     evidence = await _search_context(message, SCHOOLS.get(lookup_school), matches)
+    if hours := _gdut_hours(message, matches):
+        context += (
+            " Official GDUT timetable follows. Cite its URL and verification date. "
+            "Give the requested campus or all campus groups if unspecified. "
+            "Label regular hours as provisional. Only override with an official notice covering "
+            "the requested date and campus. Never infer service desk hours from opening hours.\n"
+            + hours
+        )
     user_content = message
     if evidence:
         context += _SEARCH_INSTRUCTIONS + f" Server time: {get_time()}."

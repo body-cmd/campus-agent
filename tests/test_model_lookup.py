@@ -110,8 +110,17 @@ def test_directory_before_search(monkeypatch, question, expected_calls):
     search = AsyncMock(return_value=SearchOutcome(results=(result,)))
     monkeypatch.setattr(llm._search, "search", search)
 
+    monkeypatch.setattr(llm._search, "extract", AsyncMock(return_value="开放时间（图片）"))
+
     async def handler(request):
         messages = json.loads(request.content)["messages"]
+        system = messages[0]["content"]
+        assert ("07:30–22:30" in system) == bool(expected_calls)
+        if expected_calls:
+            assert "番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00" in system
+            assert "https://library.gdut.edu.cn/bggk/kfsj.htm" in system
+            assert "2026-12-19" in system
+            assert "开放时间（图片）" in messages[-1]["content"]
         assert ("mock hours 08:30" in str(messages)) == bool(expected_calls)
         return stream({"content": "答复"}, "stop")
 
@@ -200,3 +209,22 @@ def test_extract_failure_falls_back_to_snippets(monkeypatch, extract_result):
     prompt = _run_news_question(monkeypatch, extract)
     assert "snippet-one" in prompt and "snippet-two" in prompt
     assert '"text"' not in prompt
+
+
+@pytest.mark.parametrize(("day", "hours"), [(18, "08:30–22:30"), (19, "09:30–21:00")])
+def test_gdut_regular_hours_in_beijing(monkeypatch, day, hours):
+    from datetime import datetime, timezone
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, day - 1, 16, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(llm, "datetime", Clock)
+    reply = llm.demo_reply("广工图书馆今天几点开门")
+    assert "大学城、龙洞、东风路、揭阳校区每天 07:30–22:30" in reply
+    assert f"北京时间 2026-12-{day}" in reply
+    assert f"番禺为 {hours}" in reply
+    assert "临时调整以馆方公告为准" in reply
+    assert "https://library.gdut.edu.cn/bggk/kfsj.htm" in reply
+    assert "番禺" not in llm.demo_reply("清华图书馆今天几点开门")
