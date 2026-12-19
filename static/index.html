@@ -231,8 +231,8 @@
     <div class="masthead-actions">
       <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
       <a class="planner-link" id="open-life" href="/life">生活工具</a>
-      <a class="planner-link" id="open-learn" href="/learn">学习中心</a>
-      <a class="planner-link" id="open-studio" href="/studio">学习工坊</a>
+      <a class="planner-link" id="open-learn" data-nav-key="study" href="/learn">学习中心</a>
+      <a class="planner-link" id="open-studio" data-nav-key="studio" href="/studio">学习工坊</a>
       <a class="planner-link" id="open-planner" href="/planner" data-copy="planner">学生工作台</a>
       <div class="language-control" hidden>
         <label for="language-picker" data-copy="language">语言</label>
@@ -385,7 +385,8 @@ class ChatProblem extends Error {}
 function localizePage() {
   byId('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
   byId('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
-  byId('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
+  const navWords = { 'zh-CN':['学习中心','学习工坊'], 'zh-TW':['學習中心','學習工坊'], en:['Study room','Studio'], ja:['学習室','スタジオ'], ko:['학습실','스튜디오'], es:['Sala de estudio','Estudio'], fr:['Espace d’étude','Studio'] }[language] || ['Study room','Studio'];
+  byId('open-learn').textContent = navWords[0];
   document.title = `${t('brand')} · campus-agent`;
   for (const node of document.querySelectorAll('[data-copy]')) {
     node.textContent = t(node.dataset.copy, questionLimit);
@@ -502,7 +503,7 @@ function showSchoolPreview() {
   const workspaceSchool = preview ?? chatSchool;
   byId('open-planner').href = '/planner?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
   byId('open-learn').href = '/learn' + byId('open-planner').search;
-  byId('open-studio').textContent = language.startsWith('zh') ? '学习工坊' : 'Studio';
+  byId('open-studio').textContent = navWords[1];
   byId('open-studio').href = '/studio' + byId('open-planner').search;
   byId('open-campus').href = '/campus' + byId('open-planner').search;
   byId('open-life').href = '/life' + byId('open-planner').search;

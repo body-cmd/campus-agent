@@ -5,7 +5,8 @@ import {setSchoolBackground} from './school-background.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
-const t = (cn,en) => zh ? cn : en;
+const translations = {ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Studio','Agenda']};
+const t = (cn,en) => zh ? cn : (translations[language]?.[({Chat:0,Campus:1,Life:2,'Study room':3,Studio:4,Planner:5}[en])] ?? en);
 const input = id => $(id).querySelector('input');
 const dialog = document.querySelector('dialog');
 const frame = document.querySelector('iframe');
