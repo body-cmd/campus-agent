@@ -69,8 +69,8 @@ body {
   background:linear-gradient(145deg,var(--cb-accent),var(--cb-accent-dark));
   box-shadow:inset 0 1px 2px #ffffff8a,0 3px 6px var(--cb-shadow);
 }
-.shortcuts :nth-child(2) svg { background:linear-gradient(145deg,#52dfbc,#0aa987) }
-.shortcuts :nth-child(3) svg { background:linear-gradient(145deg,#c09aff,#7756ed) }
+.shortcuts :nth-child(2) svg { background:linear-gradient(145deg,#e6dccb,#e6dccb) }
+.shortcuts :nth-child(3) svg { background:linear-gradient(145deg,#e6dccb,#e6dccb) }
 .shortcuts :nth-child(4) svg { background:linear-gradient(145deg,#ffbe66,#f87548) }
 .prompt-grid { display:flex; flex-wrap:wrap; gap:.5rem }
 .prompt { min-height:2.4rem; border-radius:24px; font-size:.84rem; padding:.5rem .85rem }
@@ -157,7 +157,7 @@ dialog.study { background:#fbf8f2 }
   .timeline { scrollbar-gutter:auto }
 }
 @media(prefers-reduced-transparency:reduce) {
-  .card,.masthead,.planner-panel,dialog.study { background:#f5f8ff }
+  .card,.masthead,.planner-panel,dialog.study { background:#e6dccb }
 }
 
 /* Campus Bulletin visual system */
@@ -228,3 +228,23 @@ article button:hover { background:var(--cb-paper-deep); }
   .planner-panel { padding:.85rem; }
   .planner-form { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Paper-and-ink manuscript system */
+:root {
+  --cb-paper:#f3ede1; --cb-paper-deep:#e6dccb; --cb-ink:#211d18; --cb-muted:#62584d;
+  --cb-line:#b9aa95; --cb-accent:#a63224; --cb-accent-dark:#762218;
+  --cb-display:'Ma Shan Zheng','Cormorant Garamond','Noto Serif SC','Noto Serif JP','Noto Serif KR','Kaiti SC',KaiTi,serif;
+  --cb-text:'Noto Serif SC','Noto Serif JP','Noto Serif KR','EB Garamond','Songti SC',SimSun,serif;
+  --cb-shadow:0 8px 22px rgba(54,40,25,.10);
+  font-family:var(--cb-text);
+}
+body { font-family:var(--cb-text); background-color:var(--cb-paper); background-image:radial-gradient(rgba(70,52,32,.12) .45px,transparent .55px),linear-gradient(115deg,rgba(255,255,255,.22),transparent 48%,rgba(100,70,40,.05)); background-size:7px 7px,100% 100%; }
+body::before { opacity:.12; background-image:repeating-linear-gradient(0deg,rgba(70,52,32,.08) 0 1px,transparent 1px 4px); mix-blend-mode:multiply; }
+.brand-mark { background:var(--cb-accent); color:#fff; }
+.brand h1,h1,h2,h3,h4 { font-family:var(--cb-display); font-weight:600; line-height:1.25; }
+.card,.planner-panel,dialog.study,.masthead { background:rgba(251,248,242,.88); border-color:var(--cb-line); box-shadow:var(--cb-shadow); }
+.button,button,.shortcuts svg { background:var(--cb-accent); }
+.shortcuts :nth-child(2) svg,.shortcuts :nth-child(3) svg,.shortcuts :nth-child(4) svg { background:var(--cb-accent); }
+.hero { background:var(--cb-paper-deep); }
+.message.user { background:var(--cb-accent); }
+@media(prefers-reduced-transparency:reduce){.card,.masthead,.planner-panel,dialog.study{background:var(--cb-paper);}}
