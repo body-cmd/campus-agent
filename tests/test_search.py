@@ -531,3 +531,12 @@ def test_current_list_url_stale_check_and_title_matching():
     assert match_articles("", both) == ()
     long = (ArticleLink("学校举办擎旗班第一期党员骨干先锋赋能研修班", "https://www.gdut.edu.cn/info/1/3.htm", "2026-12-16"),)
     assert match_articles("学校举办“擎旗班”第一期党员骨干…", long) == long
+
+
+def test_full_news_list_keeps_links_after_fifteenth_row():
+    from app.search import extract_article_links, html_to_markdown
+
+    html = "".join(f'<li><a href="/item/{i}"><p>校园新闻第{i}条</p><i>2026-12-04</i></a></li>'
+                   for i in range(1, 20))
+    articles = extract_article_links(html_to_markdown(html), "https://example.edu/news")
+    assert [a.url for a in articles[15:]] == [f"https://example.edu/item/{i}" for i in range(16, 20)]

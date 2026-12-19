@@ -407,6 +407,9 @@ def _live_service(monkeypatch, *, current_status=200, seen=None):
         if request.method == "POST":  # Tavily extract: links but no dates
             body = "\n".join(f"[第{i}条旧新闻标题](../../info/1709/{100 + i}.htm)" for i in range(8))
             return httpx.Response(200, json={"results": [{"url": _ARCHIVE, "raw_content": body}]})
+        if request.url.path == "/index/mtgg.htm":
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"},
+                                  content=(_FIXTURES / "gdut_mtgg.html").read_bytes())
         name = "gdut_ggxw_23.html" if request.url.path.endswith("/23.htm") else "gdut_ggxw.html"
         if request.url.path == "/index/ggxw.htm" and current_status != 200:
             return httpx.Response(current_status)
@@ -482,3 +485,27 @@ def test_fresh_pages_cause_no_extra_fetch_and_list_url_is_cited_only_without_art
     assert '"cite_url": "https://www.gdut.edu.cn/news/1"' in bare and '"articles": [' not in bare
     assert current_list_url("https://www.gdut.edu.cn/index/ggxw/23.htm") == "https://www.gdut.edu.cn/index/ggxw.htm"
     assert current_list_url("https://www.gdut.edu.cn/index/ggxw.htm") is None
+
+
+def test_secondary_list_matches_its_own_headlines_and_keeps_unlinked_text(monkeypatch):
+    from app.search import SearchResult, SearchOutcome
+
+    service, seen = _live_service(monkeypatch)
+    media = "https://www.gdut.edu.cn/index/mtgg.htm"
+    snippet = ("2026-12-17 【仪器信息网】探索不止，步履不停--对话赛默飞高校分析测试青年人才支撑计划入选人与平台导师 "
+               "2026-12-16 【广州日报】建军百年，等你入列！广州启动2027年国防教育暨征兵宣传进百校活动 "
+               "2026-12-14 【南方+】科技助农结“甜果”！广东工业大学科技特派员持续助力澄海林檎产业发展 "
+               "2026-12-14 【广州日报】广工：把论文写在大湾区先进制造业产线里｜广东高校分类改革实录① "
+               "2026-12-14 只有文字没有链接的新闻 学校举办“擎旗班”第一期党员骨干先锋赋能研修班")
+    service.search.return_value = SearchOutcome(results=(
+        SearchResult("广工要闻", _ARCHIVE, "往期新闻"),
+        SearchResult("媒体广工", media, snippet),
+    ))
+    prompt = _ask([])
+    entry = prompt[prompt.index(f'"url": "{media}"'):]
+    for article in ("24119", "24115", "24112", "24111"):
+        assert entry.count(f"https://www.gdut.edu.cn/info/2045/{article}.htm") == 1
+    assert "info/1709/24116.htm" in entry
+    assert "只有文字没有链接的新闻" in entry and '"title": "只有文字没有链接的新闻"' not in entry
+    assert seen.count(("GET", "/index/mtgg.htm")) == 1
+    assert sum(method == "POST" for method, _ in seen) == 1

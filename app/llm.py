@@ -1,6 +1,7 @@
 """OpenAI-compatible streaming client and deterministic no-key demo replies."""
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -428,19 +429,18 @@ async def _search_context(
             extracted_at = attempts
             break
     if pool:
-        # Structural, not left to the model: a snippet that names one of the parsed articles carries that
-        # article's url (and date) with it. Titles are matched exactly; no url is ever invented.
         extracted_url = next(e["url"] for e in evidence if "text" in e)
-        kept = []
-        for entry in evidence:
-            if "text" not in entry:
-                if entry["url"] == extracted_url:
-                    continue  # the page itself is already present, with its text and article links
-                hits = match_articles(entry["excerpt"], pool)
-                if hits:
-                    entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in hits]
-            kept.append(entry)
-        evidence = kept
+        evidence = [e for e in evidence if "text" in e or e["url"] != extracted_url]
+
+        async def attach_articles(entry):
+            # A single snippet can contain both shared headlines and items unique to its own list.
+            local = await _search.snippet_articles(extracted_url, entry["url"], entry["excerpt"])
+            shared = match_articles(entry["excerpt"], pool)
+            hits = {a.url: a for a in (*local, *shared)}
+            if hits:
+                entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in hits.values()]
+
+        await asyncio.gather(*(attach_articles(e) for e in evidence if "text" not in e))
     if extracted_at:
         logger.info("extract outcome: succeeded on attempt %d of %d", extracted_at, attempts)
     else:

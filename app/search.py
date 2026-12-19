@@ -62,7 +62,7 @@ _EXTRACT_TIMEOUT_SECONDS = 6.0  # one extract call per question; shorter than se
 _EXTRACT_MAX_ATTEMPTS = 3  # top results tried per question; each attempt has its own short timeout
 _EXTRACT_MAX_CHARS = 3000  # excerpt cap, applied before caching and before reaching the model
 _EXTRACT_PARSE_CHARS = 200_000  # markdown scanned for links; the model only ever sees the bounded excerpt
-_MAX_ARTICLE_LINKS = 15
+_MAX_ARTICLE_LINKS = 25  # cover a full 17–20 row news page while bounding prompt size
 _PAGE_FETCH_TIMEOUT_SECONDS = 6.0
 _PAGE_FETCH_MAX_BYTES = 1_000_000
 _PAGE_FETCH_MAX_REDIRECTS = 3
@@ -829,6 +829,37 @@ class SearchService:
         ], provider.name)
         return page
 
+    async def _html_list(self, provider, url: str) -> ExtractedPage:
+        key = (normalize_url(url), "list")
+        cached = self._extract_cache.get(key)
+        if cached:
+            page = ExtractedPage(cached[0].snippet, tuple(ArticleLink(r.title, r.url, r.snippet) for r in cached[1:]))
+        else:
+            page = await provider.page_from_html(url)
+            if page.text and page.articles:
+                self._extract_cache.put(key, [
+                    SearchResult("", url, page.text),
+                    *(SearchResult(a.title, a.url, a.date) for a in page.articles),
+                ], provider.name)
+        return page
+
+    async def snippet_articles(
+        self, source: str, url: str, excerpt: str,
+    ) -> tuple[ArticleLink, ...]:
+        """Look up dated snippets on their own campus page, without another search or extract."""
+        if not _DATE.search(excerpt) or not _is_safe_url(url):
+            return ()
+        if _base_domain(urlsplit(source).hostname or "") != _base_domain(urlsplit(url).hostname or ""):
+            return ()
+        provider = next((p for p in self.providers if hasattr(p, "page_from_html")), None)
+        if provider is None:
+            return ()
+        try:
+            page = await asyncio.wait_for(self._html_list(provider, url), timeout=3)
+        except TimeoutError:
+            return ()
+        return match_articles(excerpt, page.articles)
+
     async def newer_list_page(
         self, url: str, articles: Sequence[ArticleLink],
     ) -> tuple[str, ExtractedPage] | None:
@@ -839,17 +870,7 @@ class SearchService:
         candidate = current_list_url(url)
         if provider is None or candidate is None or not is_stale(articles):
             return None
-        key = (normalize_url(candidate), "list")
-        cached = self._extract_cache.get(key)
-        if cached:
-            page = ExtractedPage(cached[0].snippet, tuple(ArticleLink(r.title, r.url, r.snippet) for r in cached[1:]))
-        else:
-            page = await provider.page_from_html(candidate)
-            if page.text and page.articles:
-                self._extract_cache.put(key, [
-                    SearchResult("", candidate, page.text),
-                    *(SearchResult(a.title, a.url, a.date) for a in page.articles),
-                ], provider.name)
+        page = await self._html_list(provider, candidate)
         newest = max((a.date for a in page.articles), default="")
         if len(page.articles) < _PAGE_FETCH_MIN_LINKS or newest <= max(a.date for a in articles):
             logger.info("current list page: %s not newer than archive page (articles=%d)", candidate, len(page.articles))
