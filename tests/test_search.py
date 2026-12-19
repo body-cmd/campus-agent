@@ -191,3 +191,50 @@ def test_malformed_provider_response_degrades():
     service = SearchService([TavilySearchProvider("tvly-test", _mock_client(handler))])
     outcome = asyncio.run(service.search("广东工业大学 图书馆"))
     assert outcome.results == () and not outcome.ok
+
+
+EXTRACT_BODY = {"results": [{"url": "https://www.gdut.edu.cn/news/1", "raw_content": "  正文  第一段\n第二段  " + "长" * 5000}],
+                "failed_results": []}
+
+
+def test_tavily_extract_posts_one_url_and_bounds_text():
+    seen = {}
+
+    async def handler(request):
+        seen["url"] = str(request.url)
+        seen["auth"] = request.headers.get("authorization")
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, json=EXTRACT_BODY)
+
+    provider = TavilySearchProvider("tvly-test-key", _mock_client(handler))
+    text = asyncio.run(provider.extract("https://www.gdut.edu.cn/news/1"))
+    assert seen["url"] == "https://api.tavily.com/extract"
+    assert seen["auth"] == "Bearer tvly-test-key"
+    assert seen["body"]["urls"] == ["https://www.gdut.edu.cn/news/1"]
+    assert text.startswith("正文 第一段 第二段") and len(text) == 3000
+
+
+def test_service_extract_caches_and_degrades_to_empty():
+    calls = {"n": 0, "status": 200}
+
+    async def handler(request):
+        calls["n"] += 1
+        if calls["status"] != 200:
+            return httpx.Response(calls["status"], json={"error": "tvly-test-key leak"})
+        return httpx.Response(200, json=EXTRACT_BODY)
+
+    service = SearchService([TavilySearchProvider("tvly-test", _mock_client(handler))])
+    url = "https://www.gdut.edu.cn/news/1"
+    assert asyncio.run(service.extract(url))
+    assert asyncio.run(service.extract(url + "?utm_source=x"))  # same normalised URL, from cache
+    assert calls["n"] == 1
+    calls["status"] = 500
+    assert asyncio.run(service.extract("https://www.gdut.edu.cn/news/2")) == ""  # failure -> ""
+    assert asyncio.run(service.extract("http://insecure.example/")) == ""  # non-https never fetched
+    assert calls["n"] == 2
+
+
+def test_service_extract_without_provider_makes_no_call():
+    assert asyncio.run(SearchService([]).extract("https://www.gdut.edu.cn/")) == ""
+    exa = ExaSearchProvider("exa-test", _mock_client(lambda r: pytest.fail("exa has no extract")))
+    assert asyncio.run(SearchService([exa]).extract("https://www.gdut.edu.cn/")) == ""

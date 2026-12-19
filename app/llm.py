@@ -340,6 +340,7 @@ _FACT = re.compile(
     r"\b(?:hours|opens?|closes?|today|tomorrow|latest|when|how much|how many|"
     r"deadline|tuition|fees?|phone|address|ranking|policy|who|requirements)\b", re.I,
 )
+_EXTRACT_EXCERPT_CHARS = 3000
 _LINK = re.compile(r"链接|网址|入口|网页|網站|网站|\b(?:link|url|website|page)\b", re.I)
 
 
@@ -371,7 +372,14 @@ async def _search_context(
     if not evidence:
         logger.info("search outcome: degraded reason=results without snippets")
         return ""
-    logger.info("search outcome: ok provider=%s results=%d", outcome.provider, len(evidence))
+    # One extract call, for the top result only; failure keeps the snippets.
+    top = next((r for r in outcome.results if r.snippet), None)
+    if top is not None:
+        text = await _search.extract(top.url)
+        if text:
+            evidence[0]["text"] = text[:_EXTRACT_EXCERPT_CHARS]
+    logger.info("search outcome: ok provider=%s results=%d extracted=%s",
+                outcome.provider, len(evidence), "text" in evidence[0])
     return json.dumps(evidence, ensure_ascii=False)
 
 

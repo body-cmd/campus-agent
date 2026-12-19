@@ -48,6 +48,8 @@ __all__ = [
 _MAX_QUERY_CHARS = 400  # Tavily's documented query limit; Exa accepts longer.
 _DEFAULT_MAX_RESULTS = 5
 _DEFAULT_TIMEOUT_SECONDS = 10.0
+_EXTRACT_TIMEOUT_SECONDS = 6.0  # one extract call per question; shorter than search so latency stays bounded
+_EXTRACT_MAX_CHARS = 3000  # excerpt cap, applied before caching and before reaching the model
 _CACHE_TTL_SECONDS = 3600
 _CACHE_MAX_ENTRIES = 200
 _TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
@@ -221,6 +223,40 @@ class TavilySearchProvider:
         return dedupe_results(results)
 
 
+    async def extract(self, url: str, *, max_chars: int = _EXTRACT_MAX_CHARS) -> str:
+        """POST /extract for one URL; returns a bounded plain-text excerpt or raises SearchError."""
+        if not _is_safe_url(url):
+            raise SearchError("tavily extract refused a non-https url")
+        body = {"urls": [url], "extract_depth": "basic", "format": "text"}
+        headers = {"Authorization": f"Bearer {self._api_key}"}
+        try:
+            if self._client is not None:
+                response = await self._client.post(
+                    f"{self.base_url}/extract", headers=headers, json=body,
+                    timeout=_EXTRACT_TIMEOUT_SECONDS,
+                )
+            else:
+                async with httpx.AsyncClient(trust_env=False, timeout=_EXTRACT_TIMEOUT_SECONDS) as client:
+                    response = await client.post(f"{self.base_url}/extract", headers=headers, json=body)
+        except httpx.HTTPError as exc:
+            raise SearchError(f"tavily extract failed: {type(exc).__name__}") from exc
+        if response.status_code >= 400:
+            raise SearchError(f"tavily extract failed ({response.status_code})")
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise SearchError("tavily extract returned invalid JSON") from exc
+        raw = payload.get("results") if isinstance(payload, dict) else None
+        if not isinstance(raw, list):
+            raise SearchError("tavily extract returned an unexpected response")
+        for item in raw:
+            if isinstance(item, dict):
+                text = _clean_text(item.get("raw_content"), limit=max_chars)
+                if text:
+                    return text
+        return ""
+
+
 class ExaSearchProvider:
     """Exa: POST https://api.exa.ai/search, x-api-key auth, type=fast (cheapest)."""
 
@@ -353,6 +389,28 @@ class SearchService:
     def __init__(self, providers: Sequence[SearchProvider], *, cache: InMemorySearchCache | None = None):
         self.providers = list(providers)
         self.cache = cache if cache is not None else InMemorySearchCache()
+        # Same TTL and size cap as search results; only non-empty extractions are stored.
+        self._extract_cache = InMemorySearchCache()
+
+    async def extract(self, url: str) -> str:
+        """Best-effort full-text excerpt for one URL. Any failure returns "" (callers keep snippets)."""
+        provider = next((p for p in self.providers if hasattr(p, "extract")), None)
+        if provider is None or not _is_safe_url(url):
+            return ""
+        key = (normalize_url(url),)
+        cached = self._extract_cache.get(key)
+        if cached:
+            return cached[0].snippet
+        try:
+            text = await provider.extract(url)
+        except SearchError as exc:
+            logger.info("extract degraded: provider=%s error=%s", provider.name, exc)
+            return ""
+        if not text:
+            logger.info("extract degraded: provider=%s empty", provider.name)
+            return ""
+        self._extract_cache.put(key, [SearchResult("", url, text)], provider.name)
+        return text
 
     async def search(
         self, query: str, *, max_results: int = _DEFAULT_MAX_RESULTS,
