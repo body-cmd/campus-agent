@@ -117,3 +117,30 @@ def test_directory_before_search(monkeypatch, question, expected_calls):
     if expected_calls:
         assert "广东工业大学" in search.await_args.args[0]
         assert "gdut.edu.cn" in events[-1]["sources"][0]["url"]
+
+
+@pytest.mark.parametrize("question", [
+    "广东工业大学最近有什么新闻",
+    "广东工业大学近日有什么新闻",
+    "广东工业大学近期有什么动态",
+    "广东工业大学有什么新闻",
+])
+def test_recency_words_pass_search_gate(monkeypatch, question):
+    from unittest.mock import AsyncMock
+    from app.search import SearchOutcome, SearchResult
+
+    result = SearchResult("news", "https://www.gdut.edu.cn/news", "mock news 12-01")
+    search = AsyncMock(return_value=SearchOutcome(results=(result,)))
+    monkeypatch.setattr(llm._search, "search", search)
+
+    async def handler(request):
+        assert "mock news 12-01" in str(json.loads(request.content)["messages"])
+        return stream({"content": "答复"}, "stop")
+
+    async def collect():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return [event async for event in llm.chat_with_model(question, client)]
+
+    asyncio.run(collect())
+    assert search.await_count == 1
+    assert "广东工业大学" in search.await_args.args[0]

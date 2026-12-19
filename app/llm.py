@@ -335,7 +335,7 @@ _search = build_search_service()
 logger.info("search providers configured: count=%d names=%s",
             len(_search.providers), ",".join(p.name for p in _search.providers) or "none")
 _FACT = re.compile(
-    r"几点|幾點|开门|关门|闭馆|开放时间|今天|明天|本周|最新|什么时候|何时|多少|哪天|截止|"
+    r"几点|幾點|开门|关门|闭馆|开放时间|今天|明天|本周|最新|最近|近日|近期|新闻|什么时候|何时|多少|哪天|截止|"
     r"费用|学费|电话|地址|排名|政策|申请条件|校长|成立时间|"
     r"\b(?:hours|opens?|closes?|today|tomorrow|latest|when|how much|how many|"
     r"deadline|tuition|fees?|phone|address|ranking|policy|who|requirements)\b", re.I,
