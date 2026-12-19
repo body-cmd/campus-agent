@@ -1,1 +1,74 @@
-{}
+{
+  "gdut": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/%E5%B9%BF%E5%B7%A5%E5%A4%A7%E4%B8%9C%E9%A3%8E%E8%B7%AF%E6%A0%A1%E5%8C%BA%E5%8D%97%E8%8B%91%E5%A4%A7%E9%97%A8.jpg",
+    "author": "Lhzss8",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E5%B7%A5%E5%A4%A7%E4%B8%9C%E9%A3%8E%E8%B7%AF%E6%A0%A1%E5%8C%BA%E5%8D%97%E8%8B%91%E5%A4%A7%E9%97%A8.jpg"
+  },
+  "tsinghua": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Streetview_of_Tsinghua_University.jpg",
+    "author": "HoweyYuan",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Streetview_of_Tsinghua_University.jpg"
+  },
+  "pku": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/The_scenery_of_Yannan_Garden_of_Peking_University.jpg",
+    "author": "星外之神",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_scenery_of_Yannan_Garden_of_Peking_University.jpg"
+  },
+  "fudan": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Fudan_University_Jiangwan_Campus.jpg",
+    "author": "Prcmise",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fudan_University_Jiangwan_Campus.jpg"
+  },
+  "sjtu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Shanghai_Jiao_Tong_University_Gate.jpg",
+    "author": "Yxh1433",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Jiao_Tong_University_Gate.jpg"
+  },
+  "zju": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/After_snow_-_International_Campus%2C_Zhejiang_University.png",
+    "author": "HNlander",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:After_snow_-_International_Campus,_Zhejiang_University.png"
+  },
+  "nju": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Main_Gate_of_Nanjing_University_Gulou_Campus_2012-11.JPG",
+    "author": "猫猫的日记本",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Main_Gate_of_Nanjing_University_Gulou_Campus_2012-11.JPG"
+  },
+  "ustc": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Gate_of_USTC.JPG",
+    "author": "Ryanli",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gate_of_USTC.JPG"
+  },
+  "whu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Wuhan_University_Library_Front_View.jpg",
+    "author": "Yxh1433",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wuhan_University_Library_Front_View.jpg"
+  },
+  "hust": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Huazhong_University_of_Science_and_Technology_-_main_square_-_snow_-_P1050005.JPG",
+    "author": "Vmenkov",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Huazhong_University_of_Science_and_Technology_-_main_square_-_snow_-_P1050005.JPG"
+  },
+  "sysu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/%E5%8E%9F%E5%9B%BD%E7%AB%8B%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%82%B2%E9%A6%86.jpg",
+    "author": "TimWu007",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E5%9B%BD%E7%AB%8B%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%82%B2%E9%A6%86.jpg"
+  },
+  "scu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Sichuan_University_Jiangan_Library.jpg",
+    "author": "Eike.Binternagel",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sichuan_University_Jiangan_Library.jpg"
+  }
+}
