@@ -84,7 +84,9 @@ export function installLanguagePicker(select) {
 }
 
 export function schoolName(school) {
-  return language.startsWith('zh') ? school.name : school.english_name;
+  if (language.startsWith('zh')) return school.name;
+  const localized = school[`name_${language.replace('-', '_')}`] || school[`name_${language}`];
+  return localized || school.english_name || school.name;
 }
 
 const regions = {

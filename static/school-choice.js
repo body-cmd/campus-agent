@@ -40,7 +40,7 @@ export function schoolPreference(button, current, language) {
     button.hidden = !id;
     button.setAttribute('aria-pressed', String(selected));
     button.textContent = selected
-      ? (zh ? '★ 已设为我的学校 · 取消' : '★ My school · Remove')
+      ? ({'zh-CN':'★ 已设为我的学校 · 取消','zh-TW':'★ 已設為我的學校 · 取消',en:'★ My school · Remove',ja:'★ マイスクール · 解除',ko:'★ 내 학교 · 삭제',es:'★ Mi universidad · Quitar',fr:'★ Mon établissement · Retirer'}[language] || '★ My school · Remove')
       : (zh ? '☆ 设为我的学校' : '☆ Set as my school');
     button.title = zh ? '仅在此浏览器记住，下次打开时自动选择' : 'Remember in this browser only';
   }

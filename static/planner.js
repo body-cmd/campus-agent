@@ -10,9 +10,15 @@ import { restoreDraft } from './planner-draft.js';
 import { requestedSchool } from './school-choice.js';
 
 const t = (key, vars) => translate(plannerCopy, key, vars);
-document.getElementById('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
-document.getElementById('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
-document.getElementById('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
+const navLabels = {
+  'zh-CN': ['学习中心', '校园广场', '生活工具'], 'zh-TW': ['學習中心', '校園廣場', '生活工具'],
+  en: ['Study room', 'Campus', 'Life'], ja: ['学習室', 'キャンパス広場', '生活ツール'],
+  ko: ['스터디룸', '캠퍼스 광장', '생활 도구'], es: ['Sala de estudio', 'Campus', 'Vida'], fr: ['Salle d’étude', 'Campus', 'Vie'],
+};
+const [learnLabel, campusLabel, lifeLabel] = navLabels[language] || navLabels.en;
+document.getElementById('open-learn').textContent = learnLabel;
+document.getElementById('open-campus').textContent = campusLabel;
+document.getElementById('open-life').textContent = lifeLabel;
 document.title = t('title');
 for (const node of document.querySelectorAll('[data-copy]')) node.textContent = t(node.dataset.copy);
 for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', t(node.dataset.label));
@@ -200,7 +206,7 @@ function renderWorkspace() {
   refreshAgenda();
   document.querySelectorAll('a[href^="/"]').forEach(link => {
     if (!['/', '/learn', '/campus', '/life', '/studio'].includes(link.pathname)) return;
-    if (link.pathname === '/studio') link.textContent = language.startsWith('zh') ? '学习工坊' : 'Studio';
+    if (link.pathname === '/studio') link.textContent = ({'zh-CN':'学习工坊','zh-TW':'學習工坊',en:'Studio',ja:'スタジオ',ko:'스튜디오',es:'Estudio',fr:'Studio'})[language] || 'Studio';
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
     else url.searchParams.set('school', '');
