@@ -100,7 +100,7 @@ export const timetableCopy = {
     manualTime: "Choose a weekday and make sure the end time is after the start time.",
     manualClash: "This overlaps with “{name}” ({start}–{end}). Choose a different time.",
     importHeading: "Import timetable",
-    importNote: "Choose a UTF-8 .csv or .ics file (up to {size} KiB and {rows} entries). CSV headers are name, weekday, start, end, and optional location. Use 1–7 (Monday–Sunday) or weekday abbreviations, and HH:MM times.",
+    importNote: "Choose a UTF-8 .csv or .ics file (up to {size} KiB and {rows} entries). CSV headers are name, weekday, start, end, and optional location. Use 1–7 (Monday–Sunday) or weekday abbreviations, and HH:MM times (24-hour clock).",
     importFile: "Timetable file", previewAction: "Preview import", downloadCsv: "Download CSV template",
     templateName: "Mathematics", templateLocation: "Room 101", previewHeading: "Import preview",
     icsPolicy: "Calendar events become weekly time slots. Times are kept as written. Time zones (including UTC), specific dates, and recurrence counts and end dates are ignored. Only weekly rules without exceptions are supported.",

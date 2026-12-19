@@ -8,12 +8,12 @@
   :root {
     color-scheme: light;
     font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #1d1b18;
-    background: #f5f0e7;
-    --muted: #625d54;
-    --line: #cfc5b5;
-    --blue: #c4472d;
-    --pale: #e9e1d3;
+    color: #162643;
+    background: #f2f5fa;
+    --muted: #53647e;
+    --line: #dce4ef;
+    --blue: #214da8;
+    --pale: #f3f6fc;
     --danger: #9a342a;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -34,16 +34,18 @@
   .masthead-inner { min-height: 4.5rem; flex-wrap: wrap; justify-content: space-between; padding-block: .6rem; }
   .brand-mark {
     display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
-    border-radius: .75rem; background: var(--blue); color: #fff; font-size: 1.25rem; font-weight: 750;
+    border-radius: .75rem; background: #173e80; color: #fff; font-size: 1.25rem; font-weight: 750;
   }
   .brand p { color: var(--muted); font-size: .75rem; margin-top: .1rem; }
   .masthead-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .35rem .7rem; margin-inline-start: auto; }
   .language-control { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .82rem; }
   .language-control select {
     min-height: 2.4rem; padding: .3rem .4rem; border: 1px solid #bdcbe0;
-    border-radius: .55rem; background: #fff; color: var(--blue);
+    border-radius: .55rem; background: #fff; color: #284778;
   }
-  .planner-link { color: var(--blue); font-size: .87rem; font-weight: 650; text-underline-offset: .14em; }
+  .planner-link { color: #173e80; font-size: .87rem; font-weight: 650; text-underline-offset: .14em; }
+  @font-face { font-family: "LatinCalligraphy"; src: local("Cormorant Garamond"); unicode-range: U+0000-024F; }
+  h1, h2, h3, h4 { font-family: LatinCalligraphy, system-ui, sans-serif; }
   h1 { font-size: 1.15rem; line-height: 1.35; }
   .mode {
     display: inline-flex; align-items: center; gap: .45rem; flex-shrink: 0;
@@ -52,7 +54,7 @@
   }
   .mode::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
   .mode[data-mode="demo"] { background: #fff5df; color: #745015; border-color: #f1dfb9; }
-  .mode[data-mode="live"] { background: #f5dfd8; color: #96321f; border-color: #c4472d; }
+  .mode[data-mode="live"] { background: #e9f7ee; color: #1f6742; border-color: #cce9d7; }
 
   .workspace {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 28%); align-items: start;
@@ -80,8 +82,8 @@
     text-align: center; font-size: .875rem; font-weight: 650; cursor: pointer;
   }
   .button { background: var(--blue); color: #fff; }
-  .button:hover { background: #96321f; }
-  .quiet-button { background: #fff; color: var(--blue); border-color: var(--line); }
+  .button:hover { background: #173b86; }
+  .quiet-button { background: #fff; color: #284778; border-color: var(--line); }
   .quiet-button:hover { background: var(--pale); border-color: #aebed8; }
   .directory-jump { display: none; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
 
@@ -109,7 +111,7 @@
   .prompt {
     display: flex; min-height: 3.3rem; align-items: center; justify-content: space-between; gap: .5rem;
     padding: .65rem .75rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--pale);
-    color: var(--blue); text-align: left; font-size: .875rem; line-height: 1.45; cursor: pointer;
+    color: #23467d; text-align: left; font-size: .875rem; line-height: 1.45; cursor: pointer;
   }
   .prompt:hover { border-color: #a4b7d9; background: #e8effc; }
   .prompt span + span { flex: none; color: var(--blue); }
@@ -121,16 +123,13 @@
     max-width: 93%; padding: .7rem .9rem; border-radius: .85rem;
     background: var(--pale); overflow-wrap: anywhere;
   }
-  .message.user { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: .25rem; }
+  .message.user { align-self: flex-end; background: #214da8; color: #fff; border-bottom-right-radius: .25rem; }
   .message.assistant { align-self: flex-start; border: 1px solid var(--line); border-bottom-left-radius: .25rem; }
   .speaker { margin-bottom: .25rem; font-size: .76rem; color: var(--muted); }
   .user .speaker { color: #e8efff; }
   .message-body { white-space: pre-wrap; font-size: .95rem; line-height: 1.7; }
   .message-body p { margin: 0 0 .5rem; }
   .message-body p:last-child { margin-bottom: 0; }
-  .message-body .table-scroll { overflow-x: auto; margin-block: .5rem; }
-  .message-body table { border-collapse: collapse; white-space: normal; }
-  .message-body th, .message-body td { border: 1px solid #bbc6d6; padding: .3rem .6rem; text-align: start; }
   .message-body a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
   .message-body code { font-size: .85em; background: #eef2f9; padding: .1em .3em; border-radius: .25rem; }
   .message-body:empty { display: none; }
@@ -170,7 +169,7 @@
   .directory-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
   .directory-label {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .4rem; margin-bottom: .28rem;
-    color: var(--blue); font-size: .8rem; font-weight: 700;
+    color: #284778; font-size: .8rem; font-weight: 700;
   }
   .directory-label span { color: var(--muted); font-weight: 500; }
   .directory-controls input, .directory-controls select {
@@ -186,7 +185,7 @@
   .source-link {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .17rem .65rem;
     align-items: start; padding: .66rem .35rem; border-radius: .4rem;
-    color: var(--blue); text-decoration: none; overflow-wrap: anywhere;
+    color: #23467d; text-decoration: none; overflow-wrap: anywhere;
   }
   .source-link:hover { background: #eaf0fd; }
   .source-link:hover .source-title { text-decoration: underline; text-underline-offset: .2em; }
@@ -222,8 +221,7 @@
   }
 </style>
 <link rel="stylesheet" href="/static/glass.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="/static/i18n-polish.css">
-<link rel="stylesheet" href="/static/photos.css"></head>
+</head>
 <body>
 <header class="masthead">
   <div class="masthead-inner">
@@ -330,7 +328,6 @@
 </main>
 <script type="module">
 import { chatCopy } from '/static/chat-copy.js';
-import { studioTranslator } from '/static/studio-copy.js';
 import { renderMarkdown } from '/static/markdown.js';
 import { lifeReply } from '/static/life-tools.js';
 import { requestedSchool as getSchool, schoolPreference, pendingSchoolChoices } from '/static/school-choice.js';
@@ -385,11 +382,10 @@ let scrollFrame = 0;
 
 class ChatProblem extends Error {}
 
-const navText = studioTranslator(language);
 function localizePage() {
-  byId('open-campus').textContent = navText('Campus','校园广场');
-  byId('open-life').textContent = navText('Life','生活工具');
-  byId('open-learn').textContent = navText('Study room','学习中心');
+  byId('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
+  byId('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
+  byId('open-learn').textContent = language.startsWith('zh') ? '学习中心' : 'Study room';
   document.title = `${t('brand')} · campus-agent`;
   for (const node of document.querySelectorAll('[data-copy]')) {
     node.textContent = t(node.dataset.copy, questionLimit);
@@ -506,7 +502,7 @@ function showSchoolPreview() {
   const workspaceSchool = preview ?? chatSchool;
   byId('open-planner').href = '/planner?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
   byId('open-learn').href = '/learn' + byId('open-planner').search;
-  byId('open-studio').textContent = navText('Studio','学习工坊');
+  byId('open-studio').textContent = language.startsWith('zh') ? '学习工坊' : 'Studio';
   byId('open-studio').href = '/studio' + byId('open-planner').search;
   byId('open-campus').href = '/campus' + byId('open-planner').search;
   byId('open-life').href = '/life' + byId('open-planner').search;
@@ -805,9 +801,9 @@ async function ask(message) {
   addMessage('user', t('you'), message);
   const reply = addMessage('assistant', t('assistant'), '');
   const draft = parseDraft(message);
-  const local = lifeReply(message,chatSchool?.id,undefined,language) ?? studyReply(message,language);
+  const local = lifeReply(message,chatSchool?.id) ?? studyReply(message);
   if (draft || local) {
-    if (draft) previewDraft(draft, reply, chatSchool?.id ?? '', chatSchool ? schoolName(chatSchool) : navText('Personal','个人工作区'));
+    if (draft) previewDraft(draft, reply, chatSchool?.id ?? '', chatSchool ? schoolName(chatSchool) : '个人工作区');
     else reply.content.data = local;
     status.textContent = '';
     updateControls();
@@ -929,5 +925,5 @@ updateControls();
 directoryLoad = loadDirectory();
 loadMode();
 </script>
-<script type="module" src="/static/school-photos.js"></script></body>
+</body>
 </html>

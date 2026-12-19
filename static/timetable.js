@@ -72,7 +72,7 @@ function showStatus(node, message, isError = false) {
 function mountTimetableImport(root, store, persist) {
   root.innerHTML = `
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
-    <p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p>
+    <details class="timetable-import-help"><summary>${copy("importNote", IMPORT_LIMITS).split(".")[0]}.</summary><p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p></details>
     <form class="planner-form" data-timetable-import aria-describedby="timetable-import-note" novalidate>
       <label class="field import-file">${copy("importFile")} <input name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required aria-label="${copy("importFile")}"></label>
       <div class="toolbar">
