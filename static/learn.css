@@ -39,3 +39,6 @@
   #quiz { order:1 }
   .desk button { padding-inline:.65rem }
 }
+#choices button { display:block; margin:.5rem 0; white-space:normal; overflow-wrap:anywhere; max-width:100%; height:auto }
+#choices, .flash { overflow-wrap:anywhere }
+#online input { width:auto }

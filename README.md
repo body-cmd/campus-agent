@@ -17,6 +17,7 @@ A static, fictional-data preview is also published on GitHub Pages: [校园广�
 - **Campus Studio** at `/studio`: a tutor with worked examples and step hints, a document editor (DOCX, HTML, Markdown export), a 100 × 26 spreadsheet (CSV import, XLSX export) and slides (PPTX or offline HTML export). Drafts stay in the browser.
 - **Seven languages.** Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish and French in chat, the planner and Studio. Directory descriptions keep their published Chinese wording.
 - **Student planner, life tools and community.** Timetable and deadline planner with account sync (`/planner`), expense and exam tools (`/life`), a study room (`/learn`) and a school forum with moderation (`/campus#forum`).
+- **Flashcards and quick quizzes** (`/learn`). Paste notes or highlight a passage, generate cards, then reveal answers or try up to five multiple-choice questions. Local rules use definitions and sentence completion. Opting into the configured online model sends the chosen text to chat. Save locally to retain the deck with its note in this browser, shared across logins at the same school.
 
 ## How the pieces fit
 

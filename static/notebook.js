@@ -21,7 +21,7 @@ export function notebook(storage, school) {
         id: previous?.id ?? crypto.getRandomValues(new Uint32Array(4)).join('-'),
         revision: (previous?.revision ?? 0) + 1,
         name: changes.name, body: changes.body, progress: changes.progress ?? null,
-        focus: changes.focus, updated: Date.now(),
+        ...(changes.deck ? {deck: changes.deck} : {}), focus: changes.focus, updated: Date.now(),
       };
       entries.unshift(next);
     }

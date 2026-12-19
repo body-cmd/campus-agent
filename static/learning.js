@@ -77,3 +77,44 @@ export function noteTitle(text, limit = 48) {
   const cut = space > 0 ? head.slice(0, space) : head;
   return cut.replace(/[\s,;:，；：、.]+$/u, '') + '…';
 }
+
+// Keep explicit definitions first. For prose, recall a keyword and finish
+// a key sentence using the original wording, without inventing facts.
+export async function makeDeck(source, model) {
+  if (model) {
+    try {
+      const raw = await model(source);
+      const cards = JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi, ''));
+      if (Array.isArray(cards) && cards.length && cards.length <= 10 &&
+          cards.every(c => [c?.term, c?.answer].every(v =>
+            typeof v === 'string' && v.trim() && v.length <= 500))) {
+        return {mode:'model', cards:cards.map(({term, answer}) => ({term, answer}))};
+      }
+    } catch { /* Offline, interrupted or malformed reply. */ }
+  }
+  const {cards, points} = extractNotes(source);
+  for (const line of points) {
+    if (line.length > 500 || extractNotes(line).cards.length || /https?:\/\//i.test(line)) continue;
+    const words = [...line.matchAll(/\p{Script=Han}{1,3}|[\p{L}\p{N}]+/gu)];
+    if (words.length < 3) continue;
+    const keyword = words.slice(0,-1).sort((a,b) => b[0].length - a[0].length)[0][0];
+    cards.push({term:line.replaceAll(keyword,'____'), answer:keyword});
+    const split = words[Math.ceil(words.length / 2)].index;
+    cards.push({term:line.slice(0,split).trim() + ' …', answer:line.slice(split)});
+  }
+  return {mode:'local', cards};
+}
+
+export function quizItems(cards) {
+  const answers = [...new Set(cards.map(c => c.answer))];
+  if (answers.length < 2) return [];
+  return cards.slice(0,5).map(({term,answer}) => {
+    const options = answers.filter(a => a !== answer).slice(0,3);
+    options.splice(Math.floor(Math.random() * (options.length + 1)),0,answer);
+    return {term, answer, options};
+  });
+}
+
+export function quizScore(items, picks) {
+  return items.filter((item,i) => item.answer === picks[i]).length;
+}

@@ -47,8 +47,10 @@
           <button id="import" class="secondary" data-en="Import file">导入文件</button>
           <button id="clear" class="secondary" data-en="Clear">清空</button>
           <button id="save-note" class="secondary" data-en="Save locally">保存到本机</button>
-          <button id="build" data-en="Extract key points">提取要点</button>
+          <button id="build" data-en="Generate cards & quiz">生成自测卡和测验</button>
         </div>
+        <p class="section-note" data-en="Uses selected text or the entire note. Save locally to keep the cards.">使用选中文字或整篇笔记。点击「保存到本机」保留卡片。</p>
+        <label id="online" hidden><input type="checkbox" id="use-model"><span data-en="Send this text to the online model (up to 3,500 characters)">将这段文字发送给在线模型（最多 3500 字）</span></label>
         <p role="status" id="notice"></p>
         <p role="status" id="save-status" class="section-note"></p>
       </section>
@@ -77,6 +79,7 @@
           <h2 data-en="Flashcards">自测卡</h2>
           <span id="progress"></span>
         </div>
+        <p class="section-note" id="mode"></p>
         <div class="flash" aria-live="polite">
           <h3 id="question"></h3>
           <p id="answer" hidden></p>
@@ -88,6 +91,9 @@
           <button id="review" data-en="Review mistakes" hidden>重练错题</button>
           <button id="restart" class="secondary" data-en="Restart all" hidden>全部重练</button>
         </div>
+        <hr>
+        <h3 data-en="Quick quiz">随堂小测</h3>
+        <div id="choices" aria-live="polite"></div>
       </section>
       <section class="planner-panel" id="library">
         <div class="panel-heading">

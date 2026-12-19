@@ -49,3 +49,42 @@ test('saved note titles break at a word boundary', () => {
   assert.equal(noteTitle('机会成本'.repeat(20)), '机会成本'.repeat(12) + '…');
   assert.equal(noteTitle(''), '');
 });
+
+import {makeDeck, quizItems, quizScore} from '../static/learning.js';
+import {notebook} from '../static/notebook.js';
+
+test('offline definitions, cloze and key sentences require no model or network', async t => {
+  const network = t.mock.method(globalThis, 'fetch', () => { throw Error(); });
+  const deck = await makeDeck('Stack: LIFO\nQueue: FIFO\nPlants convert sunlight into chemical energy.');
+  assert.equal(network.mock.callCount(),0);
+  assert.equal(deck.mode,'local');
+  assert.deepEqual(deck.cards[0], {term:'Stack',answer:'LIFO'});
+  assert.ok(deck.cards.some(c => c.term.includes('____')));
+  assert.ok(deck.cards.some(c => c.term.endsWith('…')));
+});
+
+test('quiz includes unique options and counts only correct picks', async () => {
+  const {cards} = await makeDeck('栈：后进先出\n队列：先进先出');
+  const items = quizItems(cards);
+  assert.equal(items.length,2);
+  for (const item of items) assert.deepEqual(new Set(item.options),new Set(cards.map(c => c.answer)));
+  assert.equal(quizScore(items,['后进先出','后进先出']),1);
+  assert.equal(quizScore(items,items.map(i => i.answer)),2);
+  assert.deepEqual(quizItems(cards.slice(0,1)),[]);
+});
+
+test('model decks survive notebook reload only at the selected school', async () => {
+  const data = new Map();
+  const storage = {getItem:k => data.get(k), setItem:(k,v) => data.set(k,v)};
+  const deck = await makeDeck('Stack: LIFO', async () => '[{"term":"Which order?","answer":"LIFO"}]');
+  assert.equal(deck.mode,'model');
+  notebook(storage,'mit').save(null,{name:'CS',body:'Stack: LIFO',deck,focus:0});
+  assert.deepEqual(notebook(storage,'mit').list()[0].deck,deck);
+  assert.deepEqual(notebook(storage,'pku').list(),[]);
+});
+
+test('broken model responses fall back to labeled local cards', async () => {
+  for (const model of [async () => '[{}]',async () => { throw Error(); }]) {
+    assert.deepEqual(await makeDeck('Stack: LIFO',model),await makeDeck('Stack: LIFO'));
+  }
+});

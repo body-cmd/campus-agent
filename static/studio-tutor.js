@@ -95,7 +95,7 @@ function lessons(t) {
 
 class TutorError extends Error {}
 
-async function streamAnswer(response, append, t) {
+export async function streamAnswer(response, append, t) {
   if (!response.ok) throw new TutorError(response.status === 429
     ? t('Too many requests. Try again later.', '请求过于频繁，请稍后重试。')
     : t('Tutor unavailable', '在线辅导暂不可用') + ' (' + response.status + ')');
