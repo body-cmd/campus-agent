@@ -258,6 +258,10 @@ def test_news_evidence_attaches_each_url_and_forbids_false_fetch_disclaimer(monk
     assert "never substitute the university homepage or invent a link" in prompt
     assert "do not say you cannot fetch or access information in real time" in prompt
     assert "only limitations that are actually true" in prompt
+    # The model must emit clean URLs: the renderer once linked prose glued onto a URL.
+    assert "[short title](https://full-url)" in prompt
+    assert "Never put a space, Chinese text, full-width punctuation, a closing parenthesis" in prompt
+    assert "never put a sentence in the link target" in prompt
 
 
 def test_snippet_only_evidence_still_carries_urls_and_instructions(monkeypatch):

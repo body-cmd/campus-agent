@@ -54,3 +54,64 @@ test('plain text without markdown keeps its text', () => {
   assert.equal(renderMarkdown('广工图书馆在大学城校区。'), '<p>广工图书馆在大学城校区。</p>');
   assert.equal(renderMarkdown(''), '');
 });
+
+// Regression: a live news answer linked "https://www.gdut.edu.cn)/" and put a
+// whole Chinese sentence into a media link's href. Bare URLs used to run on
+// through CJK text and full-width punctuation.
+const hrefsOf = (html) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+
+function assertCleanHrefs(html) {
+  const hrefs = hrefsOf(html);
+  for (const href of hrefs) {
+    assert.ok(/^https?:\/\/[\x21-\x7e]+$/.test(href), `non-ASCII or space in ${href}`);
+    assert.ok(!/[\u0080-\uffff\s]/.test(href) && !href.includes('%EF%BC') && !/%E[3-9]/i.test(href), `CJK in ${href}`);
+    assert.ok(!/[.,;:!?'"*]$/.test(href), `trailing punctuation in ${href}`);
+    let depth = 0;
+    for (const ch of href) { if (ch === '(') depth++; if (ch === ')') depth--; assert.ok(depth >= 0, `unbalanced ) in ${href}`); }
+    assert.equal(depth, 0, `unbalanced ( in ${href}`);
+    assert.doesNotThrow(() => new URL(href));
+  }
+  return hrefs;
+}
+
+test('a bare URL inside full-width parentheses does not swallow the closing parenthesis', () => {
+  const html = renderMarkdown('官网（https://www.gdut.edu.cn）/');
+  assert.deepEqual(assertCleanHrefs(html), ['https://www.gdut.edu.cn/']);
+  assert.ok(html.includes('）/'));
+});
+
+test('a bare URL stops before Chinese text and full-width punctuation', () => {
+  for (const text of [
+    '来源：https://www.gdut.edu.cn/，详见通知',
+    '媒体报道https://www.gdut.edu.cn/媒体报道显示本校获奖。更多',
+    '见 https://www.gdut.edu.cn/news/1。',
+    '(https://www.gdut.edu.cn/news/1).',
+    '(see https://www.gdut.edu.cn/news/1)',
+  ]) {
+    const hrefs = assertCleanHrefs(renderMarkdown(text));
+    assert.equal(hrefs.length, 1, text);
+    assert.ok(hrefs[0].startsWith('https://www.gdut.edu.cn/'), text);
+    assert.ok(!hrefs[0].includes('%'), text);
+  }
+});
+
+test('markdown links keep balanced parentheses and drop a trailing slash outside them', () => {
+  assert.deepEqual(assertCleanHrefs(renderMarkdown('[官网](https://www.gdut.edu.cn)/')), ['https://www.gdut.edu.cn/']);
+  assert.deepEqual(assertCleanHrefs(renderMarkdown('([官网](https://www.gdut.edu.cn))')), ['https://www.gdut.edu.cn/']);
+  assert.deepEqual(assertCleanHrefs(renderMarkdown('[x](https://en.wikipedia.org/wiki/A_(b))')), ['https://en.wikipedia.org/wiki/A_(b)']);
+});
+
+test('link targets with spaces, CJK text or trailing punctuation are never linked', () => {
+  for (const text of [
+    '[媒体](https://www.gdut.edu.cn/媒体报道显示本校获奖)',
+    '[媒体](https://www.gdut.edu.cn/a，b)',
+    '[x](https://www.gdut.edu.cn/news.)',
+    '[x](https://www.gdut.edu.cn/ 中文 句子)',
+    '[x]((https://www.gdut.edu.cn/)',
+  ]) {
+    const html = renderMarkdown(text);
+    for (const href of assertCleanHrefs(html)) assert.ok(!/[\u0080-\uffff]|%/.test(href), text);
+    assert.ok(!html.includes('href="https://www.gdut.edu.cn/%'), text);
+  }
+  assert.ok(renderMarkdown('[媒体](https://www.gdut.edu.cn/媒体报道)').includes('[媒体](https://www.gdut.edu.cn/媒体报道)'));
+});

@@ -18,7 +18,23 @@ export function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
 }
 
+// A href is accepted only when it is a plain-ASCII http(s) URL: no whitespace,
+// control or CJK/full-width characters (those mean the model glued prose onto
+// the URL), no trailing punctuation, and balanced parentheses.
+const ASCII_URL_RE = /^[\x21-\x7e]+$/;
+const TRAILING_PUNCT = '.,;:!?\'"*';
+
+function balancedParens(text) {
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth++;
+    else if (ch === ')' && --depth < 0) return false;
+  }
+  return depth === 0;
+}
+
 function safeHref(raw) {
+  if (!ASCII_URL_RE.test(raw) || !balancedParens(raw) || TRAILING_PUNCT.includes(raw[raw.length - 1])) return null;
   let url;
   try { url = new URL(raw); }
   catch { return null; }
@@ -26,19 +42,23 @@ function safeHref(raw) {
   return url.href;
 }
 
-// A trailing ) is part of the URL only when the URL contains an opening (.
+// Trailing punctuation and an unmatched ) are not part of a bare URL.
 function trimBareUrl(raw) {
   let end = raw.length;
-  while (end > 0 && '.,;:!?'.includes(raw[end - 1])) end--;
-  if (end > 0 && raw[end - 1] === ')' && !raw.slice(0, end).includes('(')) end--;
+  for (;;) {
+    if (end > 0 && TRAILING_PUNCT.includes(raw[end - 1])) end--;
+    else if (end > 0 && raw[end - 1] === ')' && !balancedParens(raw.slice(0, end))) end--;
+    else break;
+  }
   return [raw.slice(0, end), raw.slice(end)];
 }
 
 const CODE_RE = /`([^`\n]+)`/;
-const LINK_RE = /\[([^\]\n]*)\]\(([^)\s\n]+)\)/;
+const LINK_RE = /\[([^\]\n]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/;
 const BOLD_RE = /\*\*(\S(?:.+?\S)?)\*\*/;
 const ITALIC_RE = /\*(\S(?:.+?\S)?)\*/;
-const BARE_URL_RE = /https?:\/\/[^\s<>()]+/;
+// ASCII only: CJK text and full-width punctuation right after a URL end the URL.
+const BARE_URL_RE = /https?:\/\/(?:(?![<>\"'`\[\]])[\x21-\x7e])+/;
 
 function earliestInline(text) {
   let best = null;

@@ -28,6 +28,14 @@ MODEL = os.environ.get("LLM_MODEL", "deepseek-v4.1-flash-1214")
 API_KEY = os.environ.get("LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
 
 MAX_TOOL_ROUNDS = 3
+# The chat renderer links URLs; prose glued to a URL used to end up inside the href.
+_LINK_FORMAT = (
+    "Link format: write every link as [short title](https://full-url) with the complete ASCII URL copied exactly "
+    "from the source, or as a bare https:// URL followed by a space or a line break. "
+    "Never put a space, Chinese text, full-width punctuation, a closing parenthesis, or any other punctuation "
+    "inside or directly after a URL, and never put a sentence in the link target. "
+    "Put the link title in the brackets, not the URL's surrounding sentence. "
+)
 _SYSTEM_PROMPT = (
     "You are a university campus assistant for schools in China and abroad. "
     "For campus questions, use campus_lookup to find official resources. "
@@ -35,6 +43,7 @@ _SYSTEM_PROMPT = (
     "is selected. If no school is known, ask the user to select one or name it in the question. "
     "Do not invent opening hours, dates, policies, or links. Refer to the official site for current details "
     "and say when no relevant campus resource is available. Use the matching tools for time and calculations. "
+    + _LINK_FORMAT +
     "Answer in the user's language."
 )
 _UNAVAILABLE = "unavailable"
