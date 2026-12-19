@@ -6,19 +6,6 @@ export const languages = Object.freeze({
 });
 const preferenceKey = 'campus-agent:language';
 
-// Accept common short and full language tags in URL overrides.
-const languageAliases = Object.freeze({
-  'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW',
-  'en': 'en', 'en-us': 'en', 'en-gb': 'en',
-  'ja': 'ja', 'ja-jp': 'ja', 'ko': 'ko', 'ko-kr': 'ko',
-  'es': 'es', 'es-es': 'es', 'fr': 'fr', 'fr-fr': 'fr',
-});
-
-function requestedLanguage(value) {
-  if (typeof value !== 'string') return undefined;
-  return languageAliases[value.trim().toLowerCase()];
-}
-
 // Map a browser language tag to one of the supported UI languages.
 const browserLanguages = {
   'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW',
@@ -38,16 +25,15 @@ function browserLanguage() {
 }
 
 function currentLanguage() {
-  const requested = requestedLanguage(globalThis.location && new URLSearchParams(location.search).get('lang'));
-  if (requested) {
-    try { localStorage.setItem(preferenceKey, requested); } catch {}
-    return requested;
-  }
   try {
     const saved = localStorage.getItem(preferenceKey);
     if (Object.hasOwn(languages, saved)) return saved;
-  } catch {}
-  return browserLanguage();
+  } catch {
+    // Storage can be disabled. A query parameter allows switching for this page.
+  }
+  const requested = globalThis.location && new URLSearchParams(location.search).get('lang');
+  // An explicit saved choice or ?lang= wins; otherwise follow the browser.
+  return Object.hasOwn(languages, requested) ? requested : browserLanguage();
 }
 
 export const language = currentLanguage();
@@ -84,9 +70,9 @@ export function installLanguagePicker(select) {
 }
 
 export function schoolName(school) {
-  if (language.startsWith('zh')) return school.name;
-  const localized = school[`name_${language.replace('-', '_')}`] || school[`name_${language}`];
-  return localized || school.english_name || school.name;
+  const localized = school.names?.[language] || school[`${language}_name`];
+  if (localized) return localized;
+  return language.startsWith('zh') ? (school.name || school.english_name) : (school.english_name || school.name);
 }
 
 const regions = {

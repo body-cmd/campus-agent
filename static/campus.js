@@ -1,4 +1,3 @@
-import {robustFetch} from './fetch-utils.js';
 import {language, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
@@ -73,7 +72,7 @@ function reportEntry(entry) {
     if ($('report-submit').disabled) return;
     $('report-submit').disabled = $('report-cancel').disabled = true;
     try {
-      const response = await robustFetch('/api/campus/' + scope + '/' + entry.id + '/report', {
+      const response = await fetch('/api/campus/' + scope + '/' + entry.id + '/report', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({username:author,reason:$('report-reason').value}),
       });
@@ -94,7 +93,7 @@ function reportEntry(entry) {
 async function reviewEntry(entry,action) {
   if (action === 'hidden' && !confirm(t('隐藏这条内容及其回复？可在已隐藏列表恢复。','Hide this content and replies? You can restore it later.'))) return;
   try {
-    const response = await robustFetch('/api/campus/' + school.id + '/' + entry.id + '/review', {
+    const response = await fetch('/api/campus/' + school.id + '/' + entry.id + '/review', {
       method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,action}),
     });
     if (!response.ok) throw new Error();
@@ -110,7 +109,7 @@ async function loadReviews() {
   $('review-filter').textContent = hiddenQueue ? t('返回待审核','Pending reports') : t('查看已隐藏','View hidden');
   list.textContent = t('加载中…','Loading…');
   try {
-    const response = await robustFetch('/api/campus/' + school.id + '/reviews?hidden=' + hiddenQueue,{cache:'no-store'});
+    const response = await fetch('/api/campus/' + school.id + '/reviews?hidden=' + hiddenQueue,{cache:'no-store'});
     if (!response.ok) throw new Error();
     const {items} = await response.json();
     if (request !== queueRequest) return;
@@ -318,7 +317,7 @@ function renderTopics() {
 async function changeStatus(entry) {
   const scope = school.id;
   try {
-    const response = await robustFetch('/api/campus/' + scope + '/' + entry.id + '/listing', {
+    const response = await fetch('/api/campus/' + scope + '/' + entry.id + '/listing', {
       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,closed:!entry.closed}),
     });
     if (!response.ok) throw new Error();
@@ -364,7 +363,7 @@ function removeButton(entry) {
     remove.disabled = true;
     const current = version;
     try {
-      const result = await robustFetch('/api/campus/' + school.id + '/' + entry.id + '/remove', {method:'POST'});
+      const result = await fetch('/api/campus/' + school.id + '/' + entry.id + '/remove', {method:'POST'});
       if (current !== version) return;
       if (!result.ok) throw new Error();
       await refresh();
@@ -455,7 +454,10 @@ async function refresh() {
   render();
   $('status').textContent = t('加载中…','Loading…');
   try {
-    const response = await robustFetch('/api/campus/' + school.id + '?month=' + localDateISO(selected).slice(0,7), {cache:'no-store'});
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const response = await fetch('/api/campus/' + school.id + '?month=' + localDateISO(selected).slice(0,7), {cache:'no-store', signal: controller.signal});
+    clearTimeout(timeout);
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (request !== version) return;
@@ -521,7 +523,7 @@ $('editor').onsubmit = async e => {
   $('submit').disabled = $('cancel').disabled = true;
   if (pending.day) pending.day = $('entry-date').value;
   try {
-    const response = await robustFetch('/api/campus/' + school.id, {
+    const response = await fetch('/api/campus/' + school.id, {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...pending,listing,body:area.value}),
     });
     if (!response.ok) {
@@ -619,7 +621,7 @@ $('school').onchange = () => {
   if (item) pick(item);
 };
 try {
-  const res = await robustFetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
+  const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
   schools = await res.json();
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));

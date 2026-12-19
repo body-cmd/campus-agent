@@ -55,6 +55,9 @@ article button:hover { background:var(--cb-paper-deep) }
 article button.remove { color:var(--cb-accent) }
 footer { justify-content:space-between; margin-top:1.5rem }
 #daily:empty,#warning:empty { display:none }
+.campus-photos { margin-top:1.1rem; background:linear-gradient(135deg,#fff9,#dceaf5); }
+.campus-photos h2 { font-family:LatinCalligraphy, system-ui, sans-serif; }
+@media(max-width:28rem) { .workspace { width:min(100% - 1rem,69rem) } .sections { grid-template-columns:repeat(2,minmax(0,1fr)) } footer { align-items:flex-start } }
 #report-preview { overflow-wrap:anywhere; max-height:8rem; overflow:auto; font-size:.92rem; color:var(--muted) }
 #review-items article small { margin:.5rem 0 }
 #report-reason { border-radius:12px }
