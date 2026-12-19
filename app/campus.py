@@ -72,8 +72,39 @@ def _load_schools() -> dict[str, School]:
     return schools
 
 
+def _load_school_names() -> dict[str, dict[str, str]]:
+    try:
+        data = json.loads(Path(__file__).with_name("school_names.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {
+        school_id: {k: v for k, v in names.items() if isinstance(k, str) and isinstance(v, str) and v.strip()}
+        for school_id, names in data.items()
+        if isinstance(school_id, str) and isinstance(names, dict)
+    }
+
+
 DEFAULT_SCHOOL = "gdut"
 SCHOOLS = _load_schools()
+_SCHOOL_NAMES = _load_school_names()
+
+
+def school_display_name(school: School, language: str | None) -> str:
+    """Return the verified localized name for a school, falling back to its native name."""
+    names = _SCHOOL_NAMES.get(school.id, {})
+    if language == "en":
+        return school.english_name or school.name
+    if language is None or language == "zh-CN":
+        return school.name or school.english_name
+    if language in names:
+        return names[language]
+    if "native" in names:
+        return names["native"]
+    if school.region.startswith("中国"):
+        return school.name
+    return school.english_name or school.name
 
 # Generic service labels used to localise result cards for non-Chinese UI
 # languages. The directory only stores Chinese titles/descriptions, so the
@@ -142,10 +173,11 @@ def localize_resource(school: School, topic: str, resource: CampusResource, lang
     label = labels.get(topic)
     if label is None:
         return resource
+    display = school_display_name(school, language)
     return CampusResource(
-        f"{school.english_name} — {label}",
+        f"{display} — {label}",
         resource.url,
-        template.format(label=label, school=school.english_name),
+        template.format(label=label, school=display),
     )
 _AREAS = {
     school_id: {key: area[key] for key in ("name", "en", "zone")}
@@ -175,6 +207,7 @@ def school_directory(language: str | None = None) -> list[dict]:
             "id": school.id,
             "name": school.name,
             "english_name": school.english_name,
+            "names": _SCHOOL_NAMES.get(school.id, {}),
             "region": school.region,
             "area": _AREAS.get(school.id),
             "aliases": school.aliases,
