@@ -52,3 +52,5 @@
 .studio-tutor [data-answer] p { margin: .4rem 0; }
 .studio-tutor [data-answer] code { background: #12857922; border-radius: .3rem; padding: .05rem .3rem; }
 .studio-tutor [data-answer] a { color: #09625e; text-decoration: underline; }
+.studio-tutor [data-answer] :is(ul, ol) { margin: .5rem 0; padding-inline-start: 1.5rem; }
+.studio-tutor [data-answer] :is(h1, h2, h3, h4, h5, h6) { font-size: 1.1em; margin: .75rem 0 .25rem; }

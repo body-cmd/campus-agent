@@ -49,5 +49,42 @@ test('studio mobile handoff, exports, persistence and school isolation', {skip:!
   assert.equal(await body.inputValue(),'');
   await page.goto(url+'#doc');
   assert.equal(await body.inputValue(),'雪 & study notes');
+  assert.equal(await page.locator('#locale option').count(), 7);
+  await page.selectOption('#locale', 'ja');
+  await page.waitForSelector('html[lang=ja] #studio-doc textarea');
+  assert.equal(await body.inputValue(), '雪 & study notes');
+  assert.equal(await page.title(), '学習スタジオ');
+  assert.equal(new URL(page.url()).searchParams.get('school'), 'mit');
+  assert.equal(new URL(page.url()).hash, '#doc');
   assert.deepEqual(errors,[]);
+});
+
+test('French tutor renders completed streaming replies in Studio', {skip:!chromium && 'Requires Playwright'}, async t => {
+  const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  let request;
+  await page.route('**/*', route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === '/health') return route.fulfill({json:{llm_configured:true}});
+    if (path === '/chat') {
+      request = route.request().postDataJSON();
+      const data = JSON.stringify({content:'## Étapes\n- Lire\n1. Calculer'});
+      return route.fulfill({contentType:'text/event-stream',body:`data: ${data}\n\ndata: [DONE]\n\n`});
+    }
+    if (path === '/studio' || /^\/static\/[\w.-]+$/.test(path)) {
+      const file = path === '/studio' ? '/static/studio.html' : path;
+      return route.fulfill({path:fileURLToPath(new URL('..'+file,import.meta.url))});
+    }
+    return route.abort();
+  });
+  await page.goto('https://studio.test/studio?lang=fr');
+  await page.fill('[name=question]', 'Une équation');
+  await page.click('[data-send]');
+  assert.equal(await page.textContent('[data-answer] h2'), 'Étapes');
+  assert.equal(await page.textContent('[data-answer] ul li'), 'Lire');
+  assert.equal(await page.textContent('[data-answer] ol li'), 'Calculer');
+  assert.equal(request.language, 'fr');
+  assert.match(request.message, /Expliquez/);
 });

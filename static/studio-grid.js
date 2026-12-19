@@ -256,7 +256,7 @@ export function sampleRows(t) {
 }
 
 export function mountGrid(root, api) {
-  const t = (en, zh) => api.en ? en : zh;
+  const t = api.t ?? ((en, zh) => api.en ? en : zh);
   const title = t('Spreadsheet', '电子表格');
   const saved = api.load();
   let cells = {};
@@ -268,7 +268,7 @@ export function mountGrid(root, api) {
   }
   const sheet = document.createElement('section');
   sheet.className = 'sg-sheet';
-  sheet.lang = api.en ? 'en' : 'zh-CN';
+  sheet.lang = api.language ?? (api.en ? 'en' : 'zh-CN');
   const columns = Array.from({ length: COLS }, (_, i) => letter(i));
   // Only fixed labels and generated addresses enter the markup.
   sheet.innerHTML = `<style>${styles}</style>

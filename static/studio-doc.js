@@ -39,7 +39,7 @@ export function documentHTML(title, text) {
 }
 
 export function mountDoc(root, api) {
-  const t = (en, zh) => api.en ? en : zh;
+  const t = api.t ?? ((en, zh) => api.en ? en : zh);
   const saved = api.load();
   root.innerHTML = '<div class="doc-bar"><input maxlength="120" dir="auto"><small></small></div>'+
     '<div class="doc-tools"></div><div class="doc-pages"><textarea dir="auto"></textarea>'+

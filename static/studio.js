@@ -1,4 +1,5 @@
-import { language } from './i18n.js';
+import { studioTranslator } from './studio-copy.js';
+import { installLanguagePicker, language as preferredLanguage } from './i18n.js';
 import { requestedSchool } from './school-choice.js';
 import { downloadFile } from './calendar.js';
 import { mountDoc } from './studio-doc.js';
@@ -8,9 +9,15 @@ import { mountTutor } from './studio-tutor.js';
 
 const el = id => document.getElementById(id);
 const school = requestedSchool();
-const params = new URLSearchParams(location.search);
-const en = params.has('ui') ? params.get('ui') === 'en' : !language.startsWith('zh');
-const t = (a,b) => en ? a : b;
+// Older Studio links used ?ui=en or ?ui=zh. Consume it once so the picker can take over.
+const url = new URL(location.href);
+const legacy = url.searchParams.get('ui');
+const language = legacy === 'en' ? 'en' : legacy === 'zh' ? 'zh-CN' : preferredLanguage;
+if (legacy) {
+  url.searchParams.delete('ui');
+  history.replaceState(null, '', url);
+}
+const t = studioTranslator(language);
 const demo = document.body.hasAttribute('data-demo');
 let offline = demo;
 if (!demo) {
@@ -19,14 +26,19 @@ if (!demo) {
     offline = !(await response.json()).llm_configured;
   } catch { offline = true; }
 }
-document.documentElement.lang = en ? 'en' : 'zh-CN';
+document.documentElement.lang = language;
 document.title = t('Campus Studio', '学习工坊');
-if (en) {
-  for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
-  el('locale').textContent = '简体中文';
+for (const item of document.querySelectorAll('[data-en]')) {
+  item.textContent = t(item.dataset.en, item.textContent);
 }
+const picker = el('locale');
+installLanguagePicker(picker);
+picker.value = language;
+picker.ariaLabel = t('Language', '语言');
+document.querySelector('.masthead nav').ariaLabel = t('Main', '主导航');
+document.querySelector('.tabs').ariaLabel = t('Studio', '学习工坊');
 el('scope').textContent = (school || t('Personal', '个人空间')) + ' · ' + t('Local drafts', '本地草稿');
-for (const link of document.querySelectorAll('.masthead a:not(#locale)')) {
+for (const link of document.querySelectorAll('.masthead a')) {
   const url = new URL(link.href);
   if (url.origin !== location.origin) continue;
   url.searchParams.set('school', school);
@@ -42,7 +54,7 @@ function open(id) {
   if (!opened.has(id)) {
     let last;
     const api = {
-      en, demo:offline, notify, download:downloadFile,
+      language, t, demo:offline, notify, download:downloadFile,
       load() {
         try {
           last = localStorage.getItem(key(id));
@@ -87,9 +99,6 @@ function show() {
     else a.removeAttribute('aria-current');
     el('studio-' + a.hash.slice(1)).hidden = !selected;
   }
-  const url = new URL(location.href);
-  url.searchParams.set('ui', en ? 'zh' : 'en');
-  el('locale').href = url.href;
   open(active);
 }
 el('erase').onclick = () => {

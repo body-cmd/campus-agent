@@ -124,7 +124,7 @@ function button(action, label, attrs = '') {
 }
 
 export function mountSlides(root, api) {
-  const t = (en, zh) => api.en ? en : zh;
+  const t = api.t ?? ((en, zh) => api.en ? en : zh);
   const deck = restore(api.load());
   const { slides } = deck;
   const untitled = t('Untitled', '未命名');
@@ -204,7 +204,7 @@ export function mountSlides(root, api) {
   }
 
   function download() {
-    const html = `<!doctype html><html lang="${t('en','zh-CN')}"><head><meta charset="utf-8">
+    const html = `<!doctype html><html lang="${api.language ?? t('en','zh-CN')}"><head><meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       <title>${escape(slides[0].title || untitled)}</title><style>body{margin:0}${styles}</style></head>
       <body><main class="ca-slides cs-player" tabindex="-1">${player(0, true)}</main>

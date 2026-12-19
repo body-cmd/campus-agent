@@ -19,7 +19,7 @@ h1{font-size:clamp(1.45rem,4vw,2rem);letter-spacing:-.035em;margin:0}
 .heading p,footer,.storage small,.doc-bar small{margin:0;color:#526982;overflow-wrap:anywhere}
 footer{padding:1rem 0 2rem;font-size:.84rem}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-bottom:.8rem}
-.tabs a{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.75rem .1rem;border:1px solid #ffffffd9;border-radius:18px;background:#ffffff91;color:#284366}
+.tabs a{overflow-wrap:anywhere;text-align:center;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.75rem .1rem;border:1px solid #ffffffd9;border-radius:18px;background:#ffffff91;color:#284366}
 .tabs a:hover,.tabs a[aria-current]{background:#fff;border-color:#4275cd;text-decoration:none;color:#133f87;box-shadow:0 3px 9px #2c507518}
 .tabs a:first-child b{background:#7241bf}
 .tabs a:nth-child(3) b{background:#097960}

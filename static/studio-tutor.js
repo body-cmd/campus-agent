@@ -1,10 +1,43 @@
 import { renderMarkdown } from './markdown.js';
 
+// Studio alone recognizes block markers. The shared renderer still escapes
+// every piece of model text and validates links, including inside list items.
+export function renderTutorMarkdown(raw) {
+  const blocks = [];
+  let tag = '', lines = [];
+  function flush() {
+    if (!lines.length) return;
+    if (!tag) blocks.push(renderMarkdown(lines.join('\n')));
+    else blocks.push(`<${tag}>${lines.join('')}</${tag}>`);
+    lines = [];
+    tag = '';
+  }
+  for (const line of raw.split(/\r\n?|\n/)) {
+    const heading = /^ {0,3}(#{1,6})\s+(.+)$/.exec(line);
+    const item = /^ {0,3}([-+*]|\d{1,9}[.)])\s+(.+)$/.exec(line);
+    const next = item ? (/^\d/.test(item[1]) ? 'ol' : 'ul') : '';
+    if (heading || next !== tag || !line.trim()) flush();
+    if (heading || item) {
+      // A single line always renders as one paragraph. Keep its inline HTML.
+      const html = renderMarkdown((heading || item)[2]).slice(3, -4);
+      if (heading) {
+        const level = heading[1].length;
+        blocks.push(`<h${level}>${html}</h${level}>`);
+      } else {
+        tag = next;
+        lines.push(`<li>${html}</li>`);
+      }
+    } else if (line.trim()) lines.push(line);
+  }
+  flush();
+  return blocks.join('');
+}
+
 // Each lesson pairs a concept with a problem, a first move, a solution and a check.
 function lessons(t) {
   return [
     {
-      match: /algebra|equation|\bx\b|\dx|代数|方程/i,
+      match: /algebra|equation|\bx\b|\dx|代数|代數|대수|방정식|álgebra|ecuaci|équation|方程/i,
       title: t('Algebra · Linear equations', '代数 · 一元一次方程'),
       idea: t('Equality is a balance. Applying the same reversible operation to both sides preserves the solutions.', '等式像天平。对两边做相同的可逆运算，方程的解保持不变。'),
       problem: t('Solve 3(x − 2) = 15.', '解方程 3(x − 2) = 15。'),
@@ -13,7 +46,7 @@ function lessons(t) {
       check: t('Substitute into the original equation. Does 3(7 − 2) equal 15?', '把解代回原式。3(7 − 2) 等于 15 吗？')
     },
     {
-      match: /probabil|statistics|coin|independent|概率|统计|硬币|独立事件/i,
+      match: /probabil|statistics|coin|independent|概率|確率|機率|統計|硬幣|확률|통계|동전|estadística|statistique|moneda|统计|硬币|独立事件/i,
       title: t('Statistics · Independent events', '统计 · 独立事件'),
       idea: t('Independent events leave each other’s probabilities unchanged. Multiply their probabilities to find the chance of both.', '独立事件互不影响对方发生的概率。两者同时发生的概率等于各自概率的乘积。'),
       problem: t('Two independent fair coin flips. What is the chance of at least one head?', '独立抛两次均匀硬币，至少出现一次正面的概率是多少？'),
@@ -22,7 +55,7 @@ function lessons(t) {
       check: t('List HH, HT, TH, TT. Count each outcome once, including HH.', '列出正正、正反、反正、反反。正正也只算一次。')
     },
     {
-      match: /physics|force|newton|accelerat|物理|牛顿|加速度|合力/i,
+      match: /physics|force|newton|accelerat|物理|牛頓|물리|가속도|física|fuerza|physique|accéléra|牛顿|加速度|合力/i,
       title: t('Physics · Net force', '物理 · 合力'),
       idea: t('For constant mass, acceleration points along the net force. Choose a positive direction before adding forces.', '质量不变时，加速度方向与合力方向相同。先选正方向，再将各力相加。'),
       problem: t('A 2 kg cart feels 10 N right and 4 N left. Find its acceleration.', '质量为 2 kg 的小车受到向右 10 N 和向左 4 N 的力，求加速度。'),
@@ -31,7 +64,7 @@ function lessons(t) {
       check: t('Multiply mass by acceleration to recover 6 N. The larger force points right.', '质量乘以加速度应得到 6 N。较大的力向右。')
     },
     {
-      match: /chemistry|molar|concentration|solution volume|化学|浓度|摩尔/i,
+      match: /chemistry|molar|concentration|solution volume|化学|化學|濃度|화학|농도|química|concentración|chimie|浓度|摩尔/i,
       title: t('Chemistry · Molarity', '化学 · 物质的量浓度'),
       idea: t('Molarity measures moles of solute per litre of final solution.', '物质的量浓度表示每升最终溶液中溶质的物质的量。'),
       problem: t('A 250 mL solution contains 0.05 mol of sugar. Find its molarity.', '250 mL 糖溶液含糖 0.05 mol，求其物质的量浓度。'),
@@ -40,7 +73,7 @@ function lessons(t) {
       check: t('Four equal portions make one litre and contain 4 × 0.05 = 0.20 mol.', '四份等量溶液合计一升，共含糖 4 × 0.05 = 0.20 mol。')
     },
     {
-      match: /python|code|loop|range\(|programming|编程|循环|代码/i,
+      match: /python|code|loop|range\(|programming|编程|程式|迴圈|ループ|プログラミング|반복문|코드|bucle|código|boucle|循环|代码/i,
       title: t('Programming · Loop tracing', '编程 · 循环追踪'),
       idea: t('range(start, stop) includes start and excludes stop. Trace each update in order.', 'range(start, stop) 包含起点，不包含终点。按顺序记录每次更新。'),
       problem: t('What does this print?', '输出是什么？') + '\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)',
@@ -49,7 +82,7 @@ function lessons(t) {
       check: t('The print line is outside the loop. Expect one output and no addition of 4.', 'print 在循环外，只输出一次，求和时不包含 4。')
     },
     {
-      match: /essay|evidence|writ|claim|argument|写作|论点|论据|论文/i,
+      match: /essay|evidence|writ|claim|argument|写作|論點|論文|作文|글쓰기|주장|redacción|ensayo|rédaction|dissertation|论点|论据|论文/i,
       title: t('Writing · Evidence and claims', '写作 · 论据与论点'),
       idea: t('A defensible claim matches the population and the outcome you measured. A preference survey alone cannot establish a causal effect.', '论点应与调查人群和测量指标相符。仅凭偏好调查无法证明因果关系。'),
       problem: t('18 of 30 classmates prefer recorded lectures. Can we claim recordings raise grades?', '30 名同学中有 18 人偏好录播课。能否据此断言录播能提高成绩？'),
@@ -104,7 +137,7 @@ const mounted = new WeakMap();
 
 export function mountTutor(root, api) {
   mounted.get(root)?.();
-  const t = (en, zh) => api.en ? en : zh;
+  const t = api.t ?? ((en, zh) => api.en ? en : zh);
   const cards = lessons(t);
   const modes = {
     explain: [t('Guided explanation', '分步讲解'), t('Explain the key concept, walk through the reasoning and finish with a practice question.', '说明核心概念，逐步解释推理，最后出一道练习题。')],
@@ -115,7 +148,7 @@ export function mountTutor(root, api) {
     workLabel = t('My work', '我的解题过程'),
     answerLabel = t('Tutor reply', '辅导回复');
   root.innerHTML = `
-    <div class="studio-tutor" lang="${t('en','zh-CN')}">
+    <div class="studio-tutor" lang="${api.language ?? t('en','zh-CN')}">
       <div class="tutor-draft">
         <label>${questionLabel}<textarea name="question" rows="4" maxlength="3600" dir="auto" spellcheck="false"></textarea></label>
         <label>${t('Help me with', '辅导方式')}<select name="mode">
@@ -158,7 +191,7 @@ export function mountTutor(root, api) {
   function paint() {
     if (!globalThis.document) return;
     const template = document.createElement('template');
-    template.innerHTML = renderMarkdown(raw);
+    template.innerHTML = renderTutorMarkdown(raw);
     answer.replaceChildren(template.content);
     answer.setAttribute('data-rendered', '');
   }
@@ -265,7 +298,7 @@ export function mountTutor(root, api) {
       const response = await fetch('/chat', {
         method:'POST', signal:controller.signal,
         headers:{'Content-Type':'application/json', Accept:'text/event-stream'},
-        body:JSON.stringify({message, language:t('en','zh-CN')})
+        body:JSON.stringify({message, language:api.language ?? t('en','zh-CN')})
       });
       if (active !== controller) return;
       await streamAnswer(response, chunk => {
