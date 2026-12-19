@@ -390,7 +390,7 @@ _CURRENT = "https://www.gdut.edu.cn/index/ggxw.htm"
 _QUESTION = "广东工业大学最近有什么新闻"
 
 
-def _live_service(monkeypatch, *, current_status=200, seen=None):
+def _live_service(monkeypatch, *, current_status=200, seen=None, plain_text=None):
     """A real SearchService over a mocked Tavily extract (date-less markdown of the ARCHIVE page, as live)
     and mocked page HTML: archive fixture at /23.htm, current fixture at /ggxw.htm."""
     import app.search as search_module
@@ -406,7 +406,10 @@ def _live_service(monkeypatch, *, current_status=200, seen=None):
         seen.append((request.method, request.url.path))
         if request.method == "POST":  # Tavily extract: links but no dates
             body = "\n".join(f"[第{i}条旧新闻标题](../../info/1709/{100 + i}.htm)" for i in range(8))
-            return httpx.Response(200, json={"results": [{"url": _ARCHIVE, "raw_content": body}]})
+            url = json.loads(request.content)["urls"][0]
+            return httpx.Response(200, json={"results": [
+                {"url": url, "raw_content": body if plain_text is None else plain_text},
+            ]})
         if request.url.path == "/index/mtgg.htm":
             return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"},
                                   content=(_FIXTURES / "gdut_mtgg.html").read_bytes())
@@ -509,3 +512,23 @@ def test_secondary_list_matches_its_own_headlines_and_keeps_unlinked_text(monkey
     assert "只有文字没有链接的新闻" in entry and '"title": "只有文字没有链接的新闻"' not in entry
     assert seen.count(("GET", "/index/mtgg.htm")) == 1
     assert sum(method == "POST" for method, _ in seen) == 1
+
+
+def test_plain_extract_does_not_disable_dated_html_sources(monkeypatch):
+    from app.search import SearchOutcome, SearchResult
+
+    media = "https://www.gdut.edu.cn/index/mtgg.htm"
+    news = "2026-12-16 学校举办“擎旗班”第一期党员骨干先锋赋能研修班"
+    other = "2026-12-17 【仪器信息网】探索不止，步履不停--对话赛默飞高校分析测试青年人才支撑计划入选人与平台导师"
+    for body in (news, ""):  # text without hrefs, then all extracts empty
+        service, seen = _live_service(monkeypatch, plain_text=body)
+        service.search.return_value = SearchOutcome(results=(
+            SearchResult("广工要闻", _CURRENT, news),
+            SearchResult("媒体广工", media, other),
+        ))
+        prompt = _ask([])
+        assert "https://www.gdut.edu.cn/info/1709/24116.htm" in prompt
+        assert "https://www.gdut.edu.cn/info/2045/24119.htm" in prompt
+        assert '"cite_url": "' not in prompt
+        assert seen.count(("GET", "/index/mtgg.htm")) == 1
+        assert seen.count(("GET", "/index/ggxw.htm")) == 1
