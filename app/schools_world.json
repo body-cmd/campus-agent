@@ -34,7 +34,8 @@
     "resources": [
       {"topic": "homepage", "title": "斯坦福大学官网", "url": "https://www.stanford.edu/", "description": "查看学校概况、学术项目、科研和校园生活信息。"},
       {"topic": "library", "title": "斯坦福大学图书馆", "url": "https://library.stanford.edu/", "description": "检索馆藏，查询图书馆地点与服务。"},
-      {"topic": "student_affairs", "title": "斯坦福大学学生服务", "url": "https://studentservices.stanford.edu/", "description": "查看学籍、选课、账单及学生服务咨询信息。"}
+      {"topic": "student_affairs", "title": "斯坦福大学学生服务", "url": "https://studentservices.stanford.edu/", "description": "查看学籍、选课、账单及学生服务咨询信息。"},
+      {"topic": "calendar", "title": "斯坦福大学校历", "url": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -81,7 +82,8 @@
     "resources": [
       {"topic": "homepage", "title": "多伦多大学官网", "url": "https://www.utoronto.ca/", "description": "查看学校概况、三个校区、学术项目和校园新闻。"},
       {"topic": "library", "title": "多伦多大学图书馆", "url": "https://library.utoronto.ca/", "description": "检索馆藏与电子资源，查看图书馆地点和服务。"},
-      {"topic": "student_affairs", "title": "多伦多大学在校生服务", "url": "https://www.utoronto.ca/current-students", "description": "查找各校区的学业、健康和学生生活资源。"}
+      {"topic": "student_affairs", "title": "多伦多大学在校生服务", "url": "https://www.utoronto.ca/current-students", "description": "查找各校区的学业、健康和学生生活资源。"},
+      {"topic": "calendar", "title": "多伦多大学研究生校历", "url": "https://sgs.calendar.utoronto.ca/sessional-dates", "description": "查看研究生的教学安排和重要日期。"}
     ]
   },
   {
@@ -164,7 +166,8 @@
     "aliases": ["索邦", "Sorbonne Université"],
     "resources": [
       {"topic": "homepage", "title": "索邦大学官网", "url": "https://www.sorbonne-universite.fr/en", "description": "查看大学概况、院系、教育与科研信息。"},
-      {"topic": "library", "title": "索邦大学图书馆与档案馆", "url": "https://www.sorbonne-universite.fr/bu", "description": "通过法语页面查找图书馆、档案与馆藏服务。"}
+      {"topic": "library", "title": "索邦大学图书馆与档案馆", "url": "https://www.sorbonne-universite.fr/bu", "description": "通过法语页面查找图书馆、档案与馆藏服务。"},
+      {"topic": "calendar", "title": "索邦大学理工学院校历", "url": "https://sciences.sorbonne-universite.fr/formation-sciences/organiser-sa-scolarite-0/calendrier-universitaire", "description": "查看理工学院的教学安排和重要日期。"}
     ]
   },
   {
@@ -224,7 +227,8 @@
     "aliases": ["印度理工学院孟买", "孟买印度理工学院", "IIT Bombay", "IITB"],
     "resources": [
       {"topic": "homepage", "title": "印度理工学院孟买分校官网", "url": "https://www.iitb.ac.in/", "description": "查看学院概况、学位项目、科研与校区信息。"},
-      {"topic": "library", "title": "印度理工学院孟买分校中央图书馆", "url": "https://www.library.iitb.ac.in/", "description": "检索馆藏与电子资源，查看图书馆服务。"}
+      {"topic": "library", "title": "印度理工学院孟买分校中央图书馆", "url": "https://www.library.iitb.ac.in/", "description": "检索馆藏与电子资源，查看图书馆服务。"},
+      {"topic": "calendar", "title": "印度理工学院孟买分校校历", "url": "https://acad.iitb.ac.in/academics/calendar-and-timetable", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -274,7 +278,8 @@
     "aliases": ["威特沃特斯兰德大学", "维特瓦特斯兰德大学", "Wits", "Wits University"],
     "resources": [
       {"topic": "homepage", "title": "金山大学官网", "url": "https://www.wits.ac.za/", "description": "查看学校概况、招生、研究与校园资讯。"},
-      {"topic": "library", "title": "金山大学图书馆", "url": "https://www.wits.ac.za/library/", "description": "检索图书和数字资源，查询图书馆服务。"}
+      {"topic": "library", "title": "金山大学图书馆", "url": "https://www.wits.ac.za/library/", "description": "检索图书和数字资源，查询图书馆服务。"},
+      {"topic": "calendar", "title": "金山大学校历", "url": "https://www.wits.ac.za/students/academic-matters/term-dates/", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -285,7 +290,8 @@
     "aliases": ["巴西圣保罗大学", "Universidade de São Paulo", "University of Sao Paulo", "USP"],
     "resources": [
       {"topic": "homepage", "title": "圣保罗大学官网", "url": "https://www5.usp.br/", "description": "通过葡语官网查看学校概况、教育、科研与校园新闻。"},
-      {"topic": "library", "title": "圣保罗大学图书馆与数字馆藏", "url": "https://www.abcd.usp.br/", "description": "通过图书馆与数字馆藏机构查找各馆和检索资源。"}
+      {"topic": "library", "title": "圣保罗大学图书馆与数字馆藏", "url": "https://www.abcd.usp.br/", "description": "通过图书馆与数字馆藏机构查找各馆和检索资源。"},
+      {"topic": "calendar", "title": "圣保罗大学本科生校历", "url": "https://uspdigital.usp.br/jupiterweb/jupArquivosPublicos.jsp?tiparq=9&anoprg=2027&codmnu=6863", "description": "查看本科生的教学安排和重要日期。"}
     ]
   },
   {
@@ -296,7 +302,8 @@
     "aliases": ["哥大", "Columbia"],
     "resources": [
       {"topic": "homepage", "title": "哥伦比亚大学官网", "url": "https://www.columbia.edu/", "description": "查看学校、院系及校园资讯。"},
-      {"topic": "library", "title": "哥伦比亚大学图书馆", "url": "https://library.columbia.edu/", "description": "检索馆藏，查找各馆和研究支持。"}
+      {"topic": "library", "title": "哥伦比亚大学图书馆", "url": "https://library.columbia.edu/", "description": "检索馆藏，查找各馆和研究支持。"},
+      {"topic": "calendar", "title": "哥伦比亚大学专业研究学院校历", "url": "https://sps.columbia.edu/academics/academic-calendars", "description": "查看专业研究学院的教学安排和重要日期。"}
     ]
   },
   {
@@ -307,7 +314,8 @@
     "aliases": ["宾大", "Penn", "UPenn"],
     "resources": [
       {"topic": "homepage", "title": "宾夕法尼亚大学官网", "url": "https://www.upenn.edu/", "description": "查看学校、院系及校园资讯。"},
-      {"topic": "library", "title": "宾夕法尼亚大学图书馆", "url": "https://www.library.upenn.edu/", "description": "查找馆藏、分馆及借阅服务。"}
+      {"topic": "library", "title": "宾夕法尼亚大学图书馆", "url": "https://www.library.upenn.edu/", "description": "查找馆藏、分馆及借阅服务。"},
+      {"topic": "calendar", "title": "宾夕法尼亚大学校历", "url": "https://almanac.upenn.edu/penn-academic-calendar", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -318,7 +326,8 @@
     "aliases": ["康乃尔大学", "Cornell"],
     "resources": [
       {"topic": "homepage", "title": "康奈尔大学官网", "url": "https://www.cornell.edu/", "description": "查看学校、院系及校园资讯。"},
-      {"topic": "library", "title": "康奈尔大学图书馆", "url": "https://www.library.cornell.edu/", "description": "检索馆藏、浏览各馆并查阅使用指南。"}
+      {"topic": "library", "title": "康奈尔大学图书馆", "url": "https://www.library.cornell.edu/", "description": "检索馆藏、浏览各馆并查阅使用指南。"},
+      {"topic": "calendar", "title": "康奈尔大学校历", "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -329,7 +338,8 @@
     "aliases": ["布朗"],
     "resources": [
       {"topic": "homepage", "title": "布朗大学官网", "url": "https://www.brown.edu/", "description": "查看学校、院系及校园资讯。"},
-      {"topic": "library", "title": "布朗大学图书馆", "url": "https://lib.brown.edu/", "description": "查看馆藏、图书馆空间和研究支持。"}
+      {"topic": "library", "title": "布朗大学图书馆", "url": "https://lib.brown.edu/", "description": "查看馆藏、图书馆空间和研究支持。"},
+      {"topic": "calendar", "title": "布朗大学校历", "url": "https://registrar.brown.edu/academic-calendar", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -340,7 +350,8 @@
     "aliases": ["达特茅斯", "Dartmouth"],
     "resources": [
       {"topic": "homepage", "title": "达特茅斯学院官网", "url": "https://home.dartmouth.edu/", "description": "查看学院概况、学术项目及校园资讯。"},
-      {"topic": "library", "title": "达特茅斯学院图书馆", "url": "https://www.library.dartmouth.edu/", "description": "检索馆藏、查看分馆和使用指南。"}
+      {"topic": "library", "title": "达特茅斯学院图书馆", "url": "https://www.library.dartmouth.edu/", "description": "检索馆藏、查看分馆和使用指南。"},
+      {"topic": "calendar", "title": "达特茅斯学院工程学院校历", "url": "https://engineering.dartmouth.edu/community/calendar", "description": "查看工程学院的教学安排和重要日期。"}
     ]
   },
   {
@@ -351,7 +362,8 @@
     "aliases": ["加州理工", "Caltech"],
     "resources": [
       {"topic": "homepage", "title": "加州理工学院官网", "url": "https://www.caltech.edu/", "description": "查看学院概况、科研及校园资讯。"},
-      {"topic": "library", "title": "加州理工学院图书馆", "url": "https://library.caltech.edu/library/home", "description": "查找馆藏、电子资源和图书馆支持。"}
+      {"topic": "library", "title": "加州理工学院图书馆", "url": "https://library.caltech.edu/library/home", "description": "查找馆藏、电子资源和图书馆支持。"},
+      {"topic": "calendar", "title": "加州理工学院校历", "url": "https://registrar.caltech.edu/acad-calendar", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -362,7 +374,8 @@
     "aliases": ["UCLA", "加州洛杉矶"],
     "resources": [
       {"topic": "homepage", "title": "加州大学洛杉矶分校官网", "url": "https://www.ucla.edu/", "description": "查看学校、院系及校园资讯。"},
-      {"topic": "library", "title": "加州大学洛杉矶分校图书馆", "url": "https://www.library.ucla.edu/", "description": "检索馆藏并查找分馆、数字资源和服务。"}
+      {"topic": "library", "title": "加州大学洛杉矶分校图书馆", "url": "https://www.library.ucla.edu/", "description": "检索馆藏并查找分馆、数字资源和服务。"},
+      {"topic": "calendar", "title": "加州大学洛杉矶分校研究生校历", "url": "https://grad.ucla.edu/academics/calendar/", "description": "查看研究生的教学安排和重要日期。"}
     ]
   },
   {
@@ -373,7 +386,8 @@
     "aliases": ["布大", "阿根廷布宜诺斯艾利斯大学", "Universidad de Buenos Aires", "UBA"],
     "resources": [
       {"topic": "homepage", "title": "布宜诺斯艾利斯大学官网", "url": "https://www.uba.ar/", "description": "通过西语官网查看院系、专业、科研与校园资讯。"},
-      {"topic": "library", "title": "布宜诺斯艾利斯大学图书馆系统", "url": "https://www.sisbi.uba.ar/", "description": "查找本校各图书馆、目录与学术信息服务。"}
+      {"topic": "library", "title": "布宜诺斯艾利斯大学图书馆系统", "url": "https://www.sisbi.uba.ar/", "description": "查找本校各图书馆、目录与学术信息服务。"},
+      {"topic": "calendar", "title": "布宜诺斯艾利斯大学哲学与文学学院校历", "url": "https://academica.filo.uba.ar/calendario-acad%C3%A9mico", "description": "查看哲学与文学学院的教学安排和重要日期。"}
     ]
   }
 ]

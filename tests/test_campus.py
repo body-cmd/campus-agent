@@ -132,3 +132,25 @@ def test_calculator_accepts_common_arithmetic_notation(expression, answer):
 @pytest.mark.parametrize("expression", ["True + 2", "(-4)**0.5", "1/0"])
 def test_calculator_reports_unsupported_or_undefined_arithmetic(expression):
     assert calculator(expression).startswith("could not parse expression:")
+
+
+def test_library_and_calendar_coverage_and_official_hosts():
+    # Some homepage URLs include a language or portal subdomain.
+    roots = {"dartmouth": "dartmouth.edu", "snu": "snu.ac.kr", "usp": "usp.br"}
+    missing_calendars = set()
+    for school in school_directory():
+        services = school["services"]
+        school_id = school["id"]
+        root = roots.get(school_id, urlsplit(services["homepage"]).hostname.removeprefix("www."))
+        assert "library" in services, school_id
+        if "calendar" not in services:
+            missing_calendars.add(school_id)
+        for topic in ("library", "calendar"):
+            if topic in services:
+                host = urlsplit(services[topic]).hostname
+                assert host == root or host.endswith("." + root), (school_id, topic, host)
+
+    # New verified calendars can close these gaps without changing the test.
+    assert missing_calendars <= {
+        "cau", "ecnu", "sdu", "jlu", "cqu", "lzu", "uonbi", "umacau", "princeton",
+    }

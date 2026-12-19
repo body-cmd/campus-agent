@@ -7,7 +7,8 @@
     "aliases": ["华工","华南理工","SCUT"],
     "resources": [
       {"topic":"homepage","title":"华南理工大学官网","url":"https://www.scut.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"华南理工大学图书馆","url":"https://www.lib.scut.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"华南理工大学图书馆","url":"https://www.lib.scut.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"华南理工大学2026-2027学年第一学期校历","url":"https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm","description":"查看本科教学排课通知，附件2为学校发布的学期校历（Excel）。"}
     ]
   },
   {
@@ -19,7 +20,8 @@
     "resources": [
       {"topic":"homepage","title":"深圳大学官网","url":"https://www.szu.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"深圳大学图书馆","url":"https://www.lib.szu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"深圳大学图书馆开放时间","url":"https://www.lib.szu.edu.cn/services/hours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"深圳大学图书馆开放时间","url":"https://www.lib.szu.edu.cn/services/hours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"深圳大学校历","url":"https://www.szu.edu.cn/xxgk/xl.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -31,7 +33,8 @@
     "resources": [
       {"topic":"homepage","title":"南方科技大学官网","url":"https://www.sustech.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"南方科技大学图书馆","url":"https://lib.sustech.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"南方科技大学图书馆开放时间","url":"https://lib.sustech.edu.cn/_s3/kgsj_77/list.psp","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"南方科技大学图书馆开放时间","url":"https://lib.sustech.edu.cn/_s3/kgsj_77/list.psp","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"南方科技大学校历","url":"https://www.sustech.edu.cn/zh/academic-calendar.html","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -42,7 +45,8 @@
     "aliases": ["暨大","JNU"],
     "resources": [
       {"topic":"homepage","title":"暨南大学官网","url":"https://www.jnu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"暨南大学图书馆","url":"https://lib.jnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"暨南大学图书馆","url":"https://lib.jnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"暨南大学校历","url":"https://jwc.jnu.edu.cn/jdxl/list.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -53,7 +57,8 @@
     "aliases": ["华南师大","SCNU"],
     "resources": [
       {"topic":"homepage","title":"华南师范大学官网","url":"https://www.scnu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"华南师范大学图书馆","url":"https://lib.scnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"华南师范大学图书馆","url":"https://lib.scnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"华南师范大学校历","url":"https://jw.scnu.edu.cn/xiaoli/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -64,7 +69,8 @@
     "aliases": ["SCAU"],
     "resources": [
       {"topic":"homepage","title":"华南农业大学官网","url":"https://www.scau.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"华南农业大学图书馆","url":"https://lib.scau.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"华南农业大学图书馆","url":"https://lib.scau.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"华南农业大学校历","url":"https://jwc.scau.edu.cn/xl/list.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -75,7 +81,8 @@
     "aliases": ["广外","GDUFS"],
     "resources": [
       {"topic":"homepage","title":"广东外语外贸大学官网","url":"https://www.gdufs.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"广东外语外贸大学图书馆","url":"https://lib.gdufs.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"广东外语外贸大学图书馆","url":"https://lib.gdufs.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"广东外语外贸大学校历","url":"https://www.gdufs.edu.cn/fwdh/xl.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -86,7 +93,8 @@
     "aliases": ["GZHU"],
     "resources": [
       {"topic":"homepage","title":"广州大学官网","url":"https://www.gzhu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"广州大学图书馆","url":"https://lib.gzhu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"广州大学图书馆","url":"https://lib.gzhu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"广州大学校历","url":"https://jwc.gzhu.edu.cn/info/1255/5695.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -97,7 +105,8 @@
     "aliases": ["北师大","BNU"],
     "resources": [
       {"topic":"homepage","title":"北京师范大学官网","url":"https://www.bnu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"北京师范大学图书馆","url":"https://www.lib.bnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"北京师范大学图书馆","url":"https://www.lib.bnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"北京师范大学校历","url":"https://www.bnu.edu.cn/xysh/syxx/xl/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -108,7 +117,8 @@
     "aliases": ["北航","BUAA","Beihang"],
     "resources": [
       {"topic":"homepage","title":"北京航空航天大学官网","url":"https://www.buaa.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"北京航空航天大学图书馆","url":"https://lib.buaa.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"北京航空航天大学图书馆","url":"https://lib.buaa.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"北京航空航天大学校历","url":"https://jiaowu.buaa.edu.cn/info/1175/9000.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -119,7 +129,8 @@
     "aliases": ["北理工","BIT Beijing"],
     "resources": [
       {"topic":"homepage","title":"北京理工大学官网","url":"https://www.bit.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"北京理工大学图书馆","url":"https://lib.bit.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"北京理工大学图书馆","url":"https://lib.bit.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"北京理工大学校历","url":"https://jwb.bit.edu.cn/jxrl/index.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -141,7 +152,8 @@
     "aliases": ["同济","Tongji"],
     "resources": [
       {"topic":"homepage","title":"同济大学官网","url":"https://www.tongji.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"同济大学图书馆","url":"https://www.lib.tongji.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"同济大学图书馆","url":"https://www.lib.tongji.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"同济大学校历","url":"https://xxgk.tongji.edu.cn/index.php?classid=3077","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -163,7 +175,8 @@
     "aliases": ["南开","Nankai","NKU"],
     "resources": [
       {"topic":"homepage","title":"南开大学官网","url":"https://www.nankai.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"南开大学图书馆","url":"https://lib.nankai.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"南开大学图书馆","url":"https://lib.nankai.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"南开大学校历","url":"https://jwc.nankai.edu.cn/jxxl/list.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -174,7 +187,8 @@
     "aliases": ["TJU"],
     "resources": [
       {"topic":"homepage","title":"天津大学官网","url":"https://www.tju.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"天津大学图书馆","url":"https://home.lib.tju.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"天津大学图书馆","url":"https://home.lib.tju.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"天津大学校历","url":"https://come.tju.edu.cn/tdjg/xl.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -186,7 +200,8 @@
     "resources": [
       {"topic":"homepage","title":"厦门大学官网","url":"https://www.xmu.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"厦门大学图书馆","url":"https://library.xmu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"厦门大学图书馆开放时间","url":"https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"厦门大学图书馆开放时间","url":"https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"厦门大学校历","url":"https://dblab.xmu.edu.cn/topic/share/school-calendar/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -220,7 +235,8 @@
     "aliases": ["大工","大连理工","DLUT"],
     "resources": [
       {"topic":"homepage","title":"大连理工大学官网","url":"https://www.dlut.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"大连理工大学图书馆","url":"https://lib.dlut.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"大连理工大学图书馆","url":"https://lib.dlut.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"大连理工大学校历","url":"https://www.dlut.edu.cn/ggfw/xqxl.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -242,7 +258,8 @@
     "aliases": ["成电","UESTC"],
     "resources": [
       {"topic":"homepage","title":"电子科技大学官网","url":"https://www.uestc.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"电子科技大学图书馆","url":"https://www.lib.uestc.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"电子科技大学图书馆","url":"https://www.lib.uestc.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"电子科技大学校历","url":"https://gr.uestc.edu.cn/xiazai/110/7903","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -253,7 +270,8 @@
     "aliases": ["西工大","NWPU"],
     "resources": [
       {"topic":"homepage","title":"西北工业大学官网","url":"https://www.nwpu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"西北工业大学图书馆","url":"https://tushuguan.nwpu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"西北工业大学图书馆","url":"https://tushuguan.nwpu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"西北工业大学校历","url":"https://jiaowu.nwpu.edu.cn/info/1164/6990.htm","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -276,7 +294,8 @@
     "resources": [
       {"topic":"homepage","title":"英属哥伦比亚大学官网","url":"https://www.ubc.ca/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"英属哥伦比亚大学图书馆","url":"https://www.library.ubc.ca/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"英属哥伦比亚大学图书馆开放时间","url":"https://libcal.library.ubc.ca/hours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"英属哥伦比亚大学图书馆开放时间","url":"https://libcal.library.ubc.ca/hours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"英属哥伦比亚大学温哥华校区校历","url":"https://vancouver.calendar.ubc.ca/academic-year-202627","description":"查看温哥华校区的教学安排和重要日期。"}
     ]
   },
   {
@@ -288,7 +307,8 @@
     "resources": [
       {"topic":"homepage","title":"麦吉尔大学官网","url":"https://www.mcgill.ca/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"麦吉尔大学图书馆","url":"https://www.mcgill.ca/libraries/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"麦吉尔大学图书馆开放时间","url":"https://www.mcgill.ca/libraries/using-libraries/hours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"麦吉尔大学图书馆开放时间","url":"https://www.mcgill.ca/libraries/using-libraries/hours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"麦吉尔大学校历","url":"https://www.mcgill.ca/importantdates/key-dates","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -300,7 +320,8 @@
     "resources": [
       {"topic":"homepage","title":"滑铁卢大学官网","url":"https://uwaterloo.ca/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"滑铁卢大学图书馆","url":"https://lib.uwaterloo.ca/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"滑铁卢大学图书馆开放时间","url":"https://libcal.uwaterloo.ca/hours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"滑铁卢大学图书馆开放时间","url":"https://libcal.uwaterloo.ca/hours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"滑铁卢大学本科生校历","url":"https://uwaterloo.ca/important-dates/undergraduate","description":"查看本科生的教学安排和重要日期。"}
     ]
   },
   {
@@ -312,7 +333,8 @@
     "resources": [
       {"topic":"homepage","title":"芝加哥大学官网","url":"https://www.uchicago.edu/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"芝加哥大学图书馆","url":"https://www.lib.uchicago.edu/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"芝加哥大学图书馆开放时间","url":"https://www.lib.uchicago.edu/libraries/libraries-hours/","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"芝加哥大学图书馆开放时间","url":"https://www.lib.uchicago.edu/libraries/libraries-hours/","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"芝加哥大学校历","url":"https://registrar.uchicago.edu/calendars/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -324,7 +346,8 @@
     "resources": [
       {"topic":"homepage","title":"密歇根大学安娜堡分校官网","url":"https://umich.edu/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"密歇根大学安娜堡分校图书馆","url":"https://www.lib.umich.edu/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"密歇根大学安娜堡分校图书馆开放时间","url":"https://www.lib.umich.edu/locations-and-hours/hours-view/","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"密歇根大学安娜堡分校图书馆开放时间","url":"https://www.lib.umich.edu/locations-and-hours/hours-view/","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"密歇根大学安娜堡分校罗斯商学院校历","url":"https://rossweb.bus.umich.edu/academics/studentresources/ross-academic-calendar/","description":"查看罗斯商学院的教学安排和重要日期。"}
     ]
   },
   {
@@ -336,7 +359,8 @@
     "resources": [
       {"topic":"homepage","title":"纽约大学官网","url":"https://www.nyu.edu/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"纽约大学图书馆","url":"https://library.nyu.edu/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"纽约大学图书馆开放时间","url":"https://library.nyu.edu/locations/","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"纽约大学图书馆开放时间","url":"https://library.nyu.edu/locations/","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"纽约大学上海校区校历","url":"https://shanghai.nyu.edu/page/academic-calendar","description":"查看上海校区的教学安排和重要日期。"}
     ]
   },
   {
@@ -347,7 +371,8 @@
     "aliases": ["Universidad Nacional Autónoma de México","UNAM"],
     "resources": [
       {"topic":"homepage","title":"墨西哥国立自治大学官网","url":"https://www.unam.mx/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"墨西哥国立自治大学图书馆","url":"https://www.unam.mx/comunidad/estudiantes/servicios-bibliotecarios/bibliotecas","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"墨西哥国立自治大学图书馆","url":"https://www.unam.mx/comunidad/estudiantes/servicios-bibliotecarios/bibliotecas","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"墨西哥国立自治大学校历","url":"https://case.unam.mx/estudiantes/calendarios","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -359,7 +384,8 @@
     "resources": [
       {"topic":"homepage","title":"爱丁堡大学官网","url":"https://www.ed.ac.uk/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"爱丁堡大学图书馆","url":"https://library.ed.ac.uk/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"爱丁堡大学图书馆开放时间","url":"https://library.ed.ac.uk/using-library/lib-locate","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"爱丁堡大学图书馆开放时间","url":"https://library.ed.ac.uk/using-library/lib-locate","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"爱丁堡大学校历","url":"https://semester-dates.ed.ac.uk/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -371,7 +397,8 @@
     "resources": [
       {"topic":"homepage","title":"伦敦国王学院官网","url":"https://www.kcl.ac.uk/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"伦敦国王学院图书馆","url":"https://www.kcl.ac.uk/library/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"伦敦国王学院图书馆开放时间","url":"https://libanswers.kcl.ac.uk/faq/247134","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"伦敦国王学院图书馆开放时间","url":"https://libanswers.kcl.ac.uk/faq/247134","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"伦敦国王学院校历","url":"https://self-service.kcl.ac.uk/article/KA-01913/en-us","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -382,7 +409,8 @@
     "aliases": ["LSE","伦敦政经"],
     "resources": [
       {"topic":"homepage","title":"伦敦政治经济学院官网","url":"https://www.lse.ac.uk/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"伦敦政治经济学院图书馆","url":"https://www.lse.ac.uk/library/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"伦敦政治经济学院图书馆","url":"https://www.lse.ac.uk/library/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"伦敦政治经济学院校历","url":"https://info.lse.ac.uk/current-students/term-dates","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -393,7 +421,8 @@
     "aliases": ["EPFL","École polytechnique fédérale de Lausanne"],
     "resources": [
       {"topic":"homepage","title":"洛桑联邦理工学院官网","url":"https://www.epfl.ch/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"洛桑联邦理工学院图书馆","url":"https://www.epfl.ch/campus/library/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"洛桑联邦理工学院图书馆","url":"https://www.epfl.ch/campus/library/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"洛桑联邦理工学院校历","url":"https://www.epfl.ch/education/studies/en/rules-and-procedures/academic-calendar/","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -404,7 +433,8 @@
     "aliases": ["TU Delft","Technische Universiteit Delft"],
     "resources": [
       {"topic":"homepage","title":"代尔夫特理工大学官网","url":"https://www.tudelft.nl/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"代尔夫特理工大学图书馆","url":"https://www.tudelft.nl/en/library/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"代尔夫特理工大学图书馆","url":"https://www.tudelft.nl/en/library/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"代尔夫特理工大学校历","url":"https://www.tudelft.nl/en/student/my-study-me/education/academic-calendar","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -415,7 +445,8 @@
     "aliases": ["Kyodai","京都大學"],
     "resources": [
       {"topic":"homepage","title":"京都大学官网","url":"https://www.kyoto-u.ac.jp/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"京都大学图书馆","url":"https://www.kulib.kyoto-u.ac.jp/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"京都大学图书馆","url":"https://www.kulib.kyoto-u.ac.jp/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"京都大学校历","url":"https://www.kyoto-u.ac.jp/en/education-campus/education-and-admissions/calendar","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -426,7 +457,8 @@
     "aliases": ["早稲田大学","Waseda"],
     "resources": [
       {"topic":"homepage","title":"早稻田大学官网","url":"https://www.waseda.jp/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"早稻田大学图书馆","url":"https://www.waseda.jp/library/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"早稻田大学图书馆","url":"https://www.waseda.jp/library/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"早稻田大学校历","url":"https://www.waseda.jp/top/en/about/work/organizations/academic-affairs-division/academic-calendar","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -437,7 +469,8 @@
     "aliases": ["慶應義塾大学","庆应大学","Keio"],
     "resources": [
       {"topic":"homepage","title":"庆应义塾大学官网","url":"https://www.keio.ac.jp/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"庆应义塾大学图书馆","url":"https://www.lib.keio.ac.jp/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"庆应义塾大学图书馆","url":"https://www.lib.keio.ac.jp/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"庆应义塾大学校历","url":"https://www.students.keio.ac.jp/en/com/class/schedule/academic-calendar.html","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -448,7 +481,8 @@
     "aliases": ["KAIST","한국과학기술원"],
     "resources": [
       {"topic":"homepage","title":"韩国科学技术院官网","url":"https://www.kaist.ac.kr/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"韩国科学技术院图书馆","url":"https://library.kaist.ac.kr/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"韩国科学技术院图书馆","url":"https://library.kaist.ac.kr/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"韩国科学技术院校历","url":"https://kaist.ac.kr/en/html/edu/03100101.html","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -460,7 +494,8 @@
     "resources": [
       {"topic":"homepage","title":"延世大学官网","url":"https://www.yonsei.ac.kr/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"延世大学图书馆","url":"https://library.yonsei.ac.kr/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"延世大学图书馆开放时间","url":"https://library.yonsei.ac.kr/local/html/openHours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"延世大学图书馆开放时间","url":"https://library.yonsei.ac.kr/local/html/openHours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"延世大学校历","url":"https://www.yonsei.ac.kr/sc/373/subview.do","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -471,7 +506,8 @@
     "aliases": ["University of Malaya","马大"],
     "resources": [
       {"topic":"homepage","title":"马来亚大学官网","url":"https://www.um.edu.my/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"马来亚大学图书馆","url":"https://umlib.um.edu.my/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"马来亚大学图书馆","url":"https://umlib.um.edu.my/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"马来亚大学校历","url":"https://aasd.um.edu.my/academic-calendar","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -482,7 +518,8 @@
     "aliases": ["悉大","USYD"],
     "resources": [
       {"topic":"homepage","title":"悉尼大学官网","url":"https://www.sydney.edu.au/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"悉尼大学图书馆","url":"https://www.library.sydney.edu.au/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"悉尼大学图书馆","url":"https://www.library.sydney.edu.au/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"悉尼大学校历","url":"https://www.sydney.edu.au/students/timetables/key-dates.html","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -494,7 +531,8 @@
     "resources": [
       {"topic":"homepage","title":"新南威尔士大学官网","url":"https://www.unsw.edu.au/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"新南威尔士大学图书馆","url":"https://www.library.unsw.edu.au/","description":"查询图书馆信息及馆藏服务。"},
-      {"topic":"library_hours","title":"新南威尔士大学图书馆开放时间","url":"https://www.library.unsw.edu.au/about-unsw-library/opening-hours","description":"查看分馆开放安排，注意节假日调整。"}
+      {"topic":"library_hours","title":"新南威尔士大学图书馆开放时间","url":"https://www.library.unsw.edu.au/about-unsw-library/opening-hours","description":"查看分馆开放安排，注意节假日调整。"},
+      {"topic":"calendar","title":"新南威尔士大学校历","url":"https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -505,7 +543,8 @@
     "aliases": ["Waipapa Taumata Rau","UoA NZ"],
     "resources": [
       {"topic":"homepage","title":"奥克兰大学官网","url":"https://www.auckland.ac.nz/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"奥克兰大学图书馆","url":"https://www.library.auckland.ac.nz/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"奥克兰大学图书馆","url":"https://www.library.auckland.ac.nz/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"奥克兰大学校历","url":"https://www.auckland.ac.nz/en/about-us/about-the-university/the-university/official-publications/university-calendar/current-calendar/key-university-dates/academic-dates.html","description":"查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -527,7 +566,8 @@
     "aliases": ["Universidad de Chile","UChile"],
     "resources": [
       {"topic":"homepage","title":"智利大学官网","url":"https://uchile.cl/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"智利大学图书馆","url":"https://uchile.cl/bibliotecas/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"智利大学图书馆","url":"https://uchile.cl/bibliotecas/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"智利大学法学院校历","url":"https://derecho.uchile.cl/pregrado/escuela-de-pregrado/Calendario-acad-mico-y-calendarios-de-evaluaciones","description":"查看法学院的教学安排和重要日期。"}
     ]
   }
 ]

@@ -63,7 +63,8 @@
     "aliases": ["浙大", "浙江大學", "ZJU"],
     "resources": [
       {"topic": "homepage", "title": "浙江大学官网", "url": "https://www.zju.edu.cn/", "description": "查看学校概况、校园资讯及学校导航。"},
-      {"topic": "library", "title": "浙江大学图书馆", "url": "https://libweb.zju.edu.cn/", "description": "查找馆藏、学术资源及校区图书馆服务。"}
+      {"topic": "library", "title": "浙江大学图书馆", "url": "https://libweb.zju.edu.cn/", "description": "查找馆藏、学术资源及校区图书馆服务。"},
+      {"topic": "calendar", "title": "浙江大学校历", "url": "https://ugrs.zju.edu.cn/1288/list.htm", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
@@ -173,7 +174,8 @@
     "resources": [
       {"topic": "homepage", "title": "哈尔滨工业大学官网", "url": "https://www.hit.edu.cn/", "description": "查看学校概况、校园资讯及各校区的官方入口。"},
       {"topic": "library", "title": "哈尔滨工业大学校本部图书馆入口", "url": "https://www.hit.edu.cn/11588/list.htm", "description": "在学校管理与服务机构目录中选择“图书馆”，校本部站点可能无法从部分网络直达。"},
-      {"topic": "library_weihai", "title": "哈尔滨工业大学威海校区图书馆", "url": "https://lib.hitwh.edu.cn/", "description": "查看威海校区图书馆的馆藏、公告和借阅服务。"}
+      {"topic": "library_weihai", "title": "哈尔滨工业大学威海校区图书馆", "url": "https://lib.hitwh.edu.cn/", "description": "查看威海校区图书馆的馆藏、公告和借阅服务。"},
+      {"topic": "calendar", "title": "哈尔滨工业大学校历", "url": "https://www.hit.edu.cn/xl_11600/list.htm", "description": "查看学校的教学安排和重要日期。"}
     ]
   },
   {
