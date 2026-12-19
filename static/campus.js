@@ -1,4 +1,4 @@
-import {language, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
+import {language, languages, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
 
@@ -38,7 +38,7 @@ $('topic-filter').ariaLabel = t('筛选帖子','Filter posts');
 $('topic-search').oninput = renderTopics;
 $('topic-filter').onchange = renderTopics;
 $('topic-filter').querySelector('[value=mine]').hidden = demo;
-$('language').textContent = t('English','简体中文');
+$('language').textContent = languages[language];
 $('language').onclick = () => {
   const next = new URL(location.href);
   const code = t('en','zh-CN');
