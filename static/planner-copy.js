@@ -73,3 +73,14 @@ export const plannerCopy = {
     offline: 'Impossible de charger l’annuaire. Votre emploi du temps et vos tâches personnels restent disponibles.',
   },
 };
+
+// Navigation labels are shared by the planner and student-facing shell.
+export const navText = Object.freeze({
+  'zh-CN': { chat: '校园问答', planner: '学生工作台', learn: '学习中心', life: '校园生活' },
+  'zh-TW': { chat: '校園問答', planner: '學生工作台', learn: '學習中心', life: '校園生活' },
+  en: { chat: 'Campus chat', planner: 'Student planner', learn: 'Learning', life: 'Campus life' },
+  ja: { chat: 'キャンパスチャット', planner: '学生プランナー', learn: '学習', life: 'キャンパス生活' },
+  ko: { chat: '캠퍼스 채팅', planner: '학생 플래너', learn: '학습', life: '캠퍼스 생활' },
+  es: { chat: 'Chat universitario', planner: 'Agenda estudiantil', learn: 'Aprendizaje', life: 'Vida universitaria' },
+  fr: { chat: 'Discussion campus', planner: 'Agenda étudiant', learn: 'Apprentissage', life: 'Vie du campus' },
+});
