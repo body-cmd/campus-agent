@@ -10,3 +10,9 @@ input[type=file]::file-selector-button { border:1px solid var(--vermilion); back
 .loading-skeleton span:nth-child(2){width:72%}.loading-skeleton span:nth-child(3){width:48%}
 @keyframes paper-shimmer { to { background-position:-200% 0; } }
 @media (prefers-reduced-motion:reduce){.loading-skeleton span{animation:none}}
+/* Keep native semantics while matching the paper-and-ink palette. */
+.planner-form input[type=date],.planner-form input[type=time],.planner-form input[type=file]{min-height:2.7rem;border:1px solid var(--line);border-radius:0;background:rgba(255,250,240,.92);color-scheme:light;accent-color:var(--vermilion)}
+.planner-form input[type=date]::-webkit-calendar-picker-indicator,.planner-form input[type=time]::-webkit-calendar-picker-indicator{opacity:.78;filter:sepia(.8) saturate(2)}
+.planner-form .import-file{display:grid;gap:.45rem}
+.planner-form input[type=file]{padding:.25rem}
+.planner-form input[type=file]::file-selector-button{border-radius:0}

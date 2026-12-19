@@ -223,6 +223,10 @@ async function loadSchools() {
 }
 
 loadSchools().then(account.initialize).then(() => {
+  // Reveal the workspace only after school data and account state are settled.
+  loading.hidden = true;
+  panels.hidden = false;
+  renderWorkspace();
   if (!panels.hidden) {
     try {
       restoreDraft(schoolPicker.value);
