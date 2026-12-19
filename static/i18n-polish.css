@@ -16,3 +16,4 @@ input[type=file]::file-selector-button { border:1px solid var(--vermilion); back
 .planner-form .import-file{display:grid;gap:.45rem}
 .planner-form input[type=file]{padding:.25rem}
 .planner-form input[type=file]::file-selector-button{border-radius:0}
+.planner-file-control{display:flex;align-items:center;gap:.7rem;margin-top:.35rem}.planner-file-control span{color:var(--ink-muted,#665f55);font-size:.9rem}input[data-enhanced]{width:100%}

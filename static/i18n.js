@@ -25,15 +25,16 @@ function browserLanguage() {
 }
 
 function currentLanguage() {
+  const requested = globalThis.location && new URLSearchParams(location.search).get('lang');
+  if (Object.hasOwn(languages, requested)) {
+    try { localStorage.setItem(preferenceKey, requested); } catch {}
+    return requested;
+  }
   try {
     const saved = localStorage.getItem(preferenceKey);
     if (Object.hasOwn(languages, saved)) return saved;
-  } catch {
-    // Storage can be disabled. A query parameter allows switching for this page.
-  }
-  const requested = globalThis.location && new URLSearchParams(location.search).get('lang');
-  // An explicit saved choice or ?lang= wins; otherwise follow the browser.
-  return Object.hasOwn(languages, requested) ? requested : browserLanguage();
+  } catch {}
+  return browserLanguage();
 }
 
 export const language = currentLanguage();

@@ -89,6 +89,7 @@ function renderPanel(id, mount) {
   old.replaceWith(next);
   try {
     const cleanup = mount(next, scopedStore(id));
+    enhancePlannerControls(next);
     if (cleanup) cleanupPanels.set(id, cleanup);
   } catch {
     next.textContent = t('readError');
@@ -164,6 +165,35 @@ function renderResources(focusHref) {
       resourceList.append(item);
     }
   }
+}
+
+
+function enhancePlannerControls(root) {
+  const zh = language.startsWith('zh');
+  root.querySelectorAll('input[type=file]').forEach(native => {
+    if (native.dataset.enhanced) return;
+    native.dataset.enhanced = '1';
+    native.hidden = true;
+    const wrap = document.createElement('div'); wrap.className = 'planner-file-control';
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary';
+    const name = document.createElement('span'); name.textContent = zh ? '未选择文件' : 'No file chosen';
+    button.textContent = zh ? '选择文件' : 'Choose file';
+    button.addEventListener('click', () => native.click());
+    native.addEventListener('change', () => { name.textContent = native.files[0]?.name || (zh ? '未选择文件' : 'No file chosen'); });
+    native.parentNode.insertBefore(wrap, native); wrap.append(button, name);
+  });
+  root.querySelectorAll('input[type=date], input[type=time]').forEach(native => {
+    if (native.dataset.enhanced) return;
+    native.dataset.enhanced = '1'; const name = native.name; const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = name; native.name = name + '-display'; native.type = 'text';
+    native.placeholder = name.toLowerCase().includes('date') ? (zh ? '年年年年/月月/日日' : 'YYYY/MM/DD') : (zh ? '时:分（24小时制）' : 'HH:MM');
+    native.addEventListener('input', () => {
+      const v = native.value.trim();
+      if (name.toLowerCase().includes('date')) { const m=v.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/); hidden.value=m ? `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : ''; }
+      else { const m=v.match(/^(\d{1,2}):(\d{2})$/); hidden.value=m ? `${m[1].padStart(2,'0')}:${m[2]}` : ''; }
+    });
+    native.parentNode.insertBefore(hidden, native);
+  });
 }
 
 function renderWorkspace() {
