@@ -1,3 +1,4 @@
+import {robustFetch} from './fetch-utils.js';
 import { translate } from './i18n.js';
 import { accountCopy } from './account-copy.js';
 import { createPlannerSync } from './planner-sync.js';
@@ -11,7 +12,7 @@ async function accountRequest(action, data) {
     options.headers = { 'Content-Type': 'application/json' };
     options.body = JSON.stringify(data);
   }
-  const response = await fetch(`/api/account${action ? `/${action}` : ''}`, options);
+  const response = await robustFetch(`/api/account${action ? `/${action}` : ''}`, options);
   const result = await response.json();
   if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : 'invalid_input');
   return result;

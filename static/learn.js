@@ -1,3 +1,4 @@
+import { robustFetch } from './fetch-utils.js';
 import { installLanguagePicker, language, schoolName } from './i18n.js';
 import { studentTranslator, localizePage } from './student-copy.js';
 import { streamAnswer } from './studio-tutor.js';
@@ -38,7 +39,7 @@ const search = el('search-notes');
 const book = () => notebook(localStorage, school);
 el('scope').textContent = school || text('个人工作区','Personal workspace');
 if (school) {
-  fetch(document.body.hasAttribute('data-demo') ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`).then(response => response.json()).then(entries => {
+  robustFetch(document.body.hasAttribute('data-demo') ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`).then(response => response.json()).then(entries => {
     const entry = entries.find(item => item.id === school);
     if (entry) el('scope').textContent = schoolName(entry);
   }).catch(() => {});

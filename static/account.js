@@ -1,3 +1,4 @@
+import {robustFetch} from './fetch-utils.js';
 const $ = id => document.getElementById(id);
 let lang = new URLSearchParams(location.search).get('lang');
 try { lang ||= localStorage.getItem('campus-agent:language'); } catch {}
@@ -19,7 +20,7 @@ const errors = {
 };
 let busy = false;
 async function request(action,body) {
-  const response = await fetch('/api/account/'+action,body ? {
+  const response = await robustFetch('/api/account/'+action,body ? {
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
   } : {cache:'no-store'});
   const data = await response.json();

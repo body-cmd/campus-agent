@@ -1,3 +1,4 @@
+import { robustFetch } from './fetch-utils.js';
 import { studioTranslator } from './studio-copy.js';
 import { installLanguagePicker, language as preferredLanguage, languages } from './i18n.js';
 import { requestedSchool } from './school-choice.js';
@@ -23,7 +24,7 @@ const demo = document.body.hasAttribute('data-demo');
 let offline = demo;
 if (!demo) {
   try {
-    const response = await fetch('/health', {signal: AbortSignal.timeout(3000)});
+    const response = await robustFetch('/health', {signal: AbortSignal.timeout(3000)});
     offline = !(await response.json()).llm_configured;
   } catch { offline = true; }
 }

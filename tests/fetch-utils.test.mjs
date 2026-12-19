@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {robustFetch} from '../static/fetch-utils.js';
+test('robustFetch retries timeout and then succeeds', async () => { let n=0; const old=globalThis.fetch; globalThis.fetch=async()=>{n++; if(n<3) throw new Error('timeout'); return new Response('{}',{status:200});}; try { const r=await robustFetch('/x',{},{timeoutMs:20,retries:2}); assert.equal(r.status,200); assert.equal(n,3); } finally {globalThis.fetch=old;} });
+test('robustFetch retries 429 and exposes final failure', async () => { let n=0; const old=globalThis.fetch; globalThis.fetch=async()=>{n++; return new Response('',{status:429});}; try { const response = await robustFetch('/x',{}, {retries:2}); assert.equal(response.status,429); assert.equal(n,3); } finally {globalThis.fetch=old;} });

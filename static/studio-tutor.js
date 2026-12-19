@@ -1,3 +1,4 @@
+import {robustFetch} from './fetch-utils.js';
 import { renderMarkdown } from './markdown.js';
 
 // Studio alone recognizes block markers. The shared renderer still escapes
@@ -295,7 +296,7 @@ export function mountTutor(root, api) {
     status.textContent = t('Waiting for tutor…', '正在等待回复…');
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      const response = await fetch('/chat', {
+      const response = await robustFetch('/chat', {
         method:'POST', signal:controller.signal,
         headers:{'Content-Type':'application/json', Accept:'text/event-stream'},
         body:JSON.stringify({message, language:api.language ?? t('en','zh-CN')})

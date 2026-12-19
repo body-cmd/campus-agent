@@ -1,3 +1,4 @@
+import {robustFetch} from './fetch-utils.js';
 import { mountTimetable } from './timetable.js';
 import { mountDeadlines } from './deadlines.js';
 import { installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
@@ -200,7 +201,7 @@ schoolPicker.addEventListener('change', () => {
 async function loadSchools() {
   const requested = requestedSchool();
   try {
-    const response = await fetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
+    const response = await robustFetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
     if (!response.ok) throw new Error('School directory unavailable');
     const groups = new Map();
     for (const school of await response.json()) {
