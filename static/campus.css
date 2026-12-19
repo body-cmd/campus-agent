@@ -96,3 +96,12 @@ article.closed .listing-detail { background:var(--cb-paper-deep); color:var(--mu
 #maps:empty { min-height: 17rem; display:grid; place-items:center; background:var(--cb-paper-deep); border:1px dashed var(--cb-line); border-radius:16px; }
 #maps:empty::after { content:'输入地点后加载地图预览'; color:var(--cb-muted); }
 #school-picker { max-height:12rem; }
+
+/* Campus empty states give the lower bulletin space a useful next step. */
+#journal:has(.empty),#forum:has(.empty) { min-height:12rem; }
+#journal .empty,#forum .empty { display:grid; gap:.5rem; align-content:center; min-height:7rem; padding:var(--cb-space-2); border:1px dashed var(--cb-line); border-radius:14px; background:rgba(230,220,203,.45); }
+#journal .empty::after { content:'记录今天的一件小事，校园会更像你的地方。'; color:var(--cb-accent-dark); font-size:.9rem; }
+#forum .empty::after { content:'登录后加入讨论，向同学发起一个问题。'; color:var(--cb-accent-dark); font-size:.9rem; }
+#school-picker { accent-color:var(--cb-accent); background:var(--cb-paper); color:var(--cb-ink); }
+#school-picker option:checked { background:var(--cb-accent) linear-gradient(0deg,var(--cb-accent),var(--cb-accent)); color:#fff; }
+@media(max-width:36rem){ #school-picker { max-height:10rem; } }

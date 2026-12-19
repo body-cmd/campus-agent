@@ -112,3 +112,11 @@ button:disabled { opacity: .55; cursor: default; }
 :root { --brand: var(--cb-accent); }
 button:disabled { opacity:.72; color:var(--cb-muted); background:var(--cb-paper-deep); border-color:var(--cb-line); }
 .planner-form input[type=time]::placeholder { color:var(--cb-muted); opacity:1; }
+
+/* Compact, varied empty states and progressive import guidance. */
+.empty { padding:.75rem; border:1px dashed var(--cb-line); border-radius:.65rem; background:rgba(230,220,203,.35); }
+.planner-panel .empty + .empty { margin-top:.5rem; }
+.import-help { max-width:42rem; }
+.import-help details { margin-top:.5rem; padding:.5rem .65rem; border:1px solid var(--cb-line); border-radius:.55rem; background:var(--cb-paper-deep); }
+.import-help details p { margin:.4rem 0 0; }
+@media(max-width:36rem){ .import-help details { font-size:.86rem; } }

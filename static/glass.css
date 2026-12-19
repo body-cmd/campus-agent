@@ -248,3 +248,16 @@ body::before { opacity:.12; background-image:repeating-linear-gradient(0deg,rgba
 .hero { background:var(--cb-paper-deep); }
 .message.user { background:var(--cb-accent); }
 @media(prefers-reduced-transparency:reduce){.card,.masthead,.planner-panel,dialog.study{background:var(--cb-paper);}}
+
+/* Shared 8pt manuscript rhythm and language-aware display type */
+:root { --cb-space-1:.5rem; --cb-space-2:1rem; --cb-space-3:1.5rem; --cb-space-4:2rem; --cb-space-5:2.5rem; }
+:lang(en) h1,:lang(en) h2,:lang(en) h3,:lang(en) h4,:lang(en) .brand h1 { font-family:'Cormorant Garamond','EB Garamond',serif; }
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(zh) h4,:lang(zh) .brand h1,
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) h4,:lang(ja) .brand h1,
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) h4,:lang(ko) .brand h1 { font-family:'Ma Shan Zheng','Noto Serif SC',serif; }
+.workspace { padding-block:var(--cb-space-4) var(--cb-space-5); }
+.card,.planner-panel { padding:var(--cb-space-3); }
+.panels,.board,.stack { gap:var(--cb-space-3); }
+.section-heading,.panel-heading { margin-bottom:var(--cb-space-2); }
+button,.button,nav a,.sections a { min-height:2.5rem; }
+@media (max-width:36rem) { .workspace { padding-block:var(--cb-space-3) var(--cb-space-4); } .card,.planner-panel { padding:var(--cb-space-2); } }
