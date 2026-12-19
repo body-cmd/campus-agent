@@ -51,7 +51,7 @@ $('language').onclick = () => {
   if (next.href === location.href) location.reload();
   else location.assign(next.href);
 };
-let schools = [], school, entries = [], user, pending, version = 0;
+let schools = [], school, schoolPhotos = {}, entries = [], user, pending, version = 0;
 let selected = new Date();
 const refreshPreference = schoolPreference($('remember-school'), () => school?.id, language);
 const types = { event:t('校园活动','Event'), journal:t('个人日志','Journal'), topic:t('发起讨论','New topic'), reply:t('回复','Reply') };
@@ -568,6 +568,15 @@ function campusTime() {
   $('campus-clock').textContent = t('学校当地时间 · ','Campus time · ') + clock.format(new Date());
 }
 setInterval(campusTime,30000);
+async function renderHero(item) {
+  const hero = $('campus-hero'), img = $('hero-photo'), credit = $('hero-attribution');
+  const photo = schoolPhotos[item.id] || item.photo;
+  if (!photo?.url) { hero.hidden = false; img.hidden = true; credit.textContent = ''; document.documentElement.style.removeProperty('--school-photo'); return; }
+  img.hidden = false; img.src = photo.url; img.alt = t(photo.alt_zh || item.name, photo.alt_en || item.english_name || item.name);
+  credit.textContent = `Photo: ${photo.author}, ${photo.licence || photo.license}, via Wikimedia Commons`; hero.hidden = false;
+  document.documentElement.style.setProperty('--school-photo', `url("${photo.url}")`);
+}
+
 function pick(item) {
   hiddenQueue = false;
   school = item;
@@ -577,6 +586,7 @@ function pick(item) {
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
   $('region').textContent = [...new Set([regionName(item.region),areaName(item)])].join(' · ');
   campusTime();
+  renderHero(item);
   for (const anchor of document.querySelectorAll('.masthead a,#login')) {
     const destination = new URL(anchor.href);
     if (destination.origin !== location.origin) continue;
@@ -626,6 +636,7 @@ $('school').onchange = () => {
 try {
   const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
   schools = await res.json();
+  try { const photos = await fetch('/static/data/school-photos.json'); if (photos.ok) schoolPhotos = await photos.json(); } catch {}
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
   updateAreas();
