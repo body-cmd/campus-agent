@@ -122,7 +122,7 @@ export function mountDeadlines(root, store) {
     <h2 class="panel-heading">${t("heading")}</h2>
     <form class="planner-form" novalidate>
       <label class="field">${t("title")}<input name="title" required></label>
-      <label class="field">${t("dueDateOptional")}<input name="dueDate" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <label class="field">${t("dueDateOptional")}<input name="dueDate" type="date" placeholder="YYYY-MM-DD" min="0001-01-01" max="9999-12-31"></label>
       <div class="quick-dates">
         ${[[0,todayLabel],[1,tomorrow],[7,later],["",unset]].map(([days,label]) =>
           `<button type="button" class="secondary" data-days="${days}">${label}</button>`).join("")}

@@ -25,6 +25,7 @@ const resourceStatus = document.getElementById('resource-status');
 const schools = new Map();
 const cleanupPanels = new Map();
 const panels = document.getElementById('planner-panels');
+const loading = document.getElementById('planner-loading');
 const sections = ['timetable', 'deadlines', 'bookmarks'];
 let formDefaults = [];
 

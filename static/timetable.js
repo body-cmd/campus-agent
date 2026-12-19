@@ -74,7 +74,7 @@ function mountTimetableImport(root, store, persist) {
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
     <p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p>
     <form class="planner-form" data-timetable-import aria-describedby="timetable-import-note" novalidate>
-      <label class="field import-file">${copy("importFile")} <input name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required></label>
+      <label class="field import-file">${copy("importFile")} <input name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required aria-label="${copy("importFile")}"></label>
       <div class="toolbar">
         <button type="submit" data-action="import-preview">${copy("previewAction")}</button>
         <button type="button" class="secondary" data-action="csv-template">${copy("downloadCsv")}</button>
@@ -269,8 +269,8 @@ export function mountTimetable(root, store) {
       <label class="field">${copy("weekday")} <select name="weekday">
         ${WEEKDAYS.map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}
       </select></label>
-      <label class="field">${copy("start")} <input name="start" type="time" required></label>
-      <label class="field">${copy("end")} <input name="end" type="time" required></label>
+      <label class="field">${copy("start")} <input name="start" type="time" required placeholder="--:--"></label>
+      <label class="field">${copy("end")} <input name="end" type="time" required placeholder="--:--"></label>
       <label class="field">${copy("location")} <input name="location" type="text"></label>
       <div class="toolbar">
         <button type="submit" data-action="save">${copy("add")}</button>
@@ -295,7 +295,7 @@ export function mountTimetable(root, store) {
     <h3>${copy("exportHeading")}</h3>
     <p class="section-note">${copy("exportNote")}</p>
     <form class="planner-form" data-timetable-export novalidate>
-      <label class="field">${copy("startDate")} <input name="date" type="date" min="0001-01-01" max="9999-12-31" required></label>
+      <label class="field">${copy("startDate")} <input name="date" type="date" placeholder="YYYY-MM-DD" min="0001-01-01" max="9999-12-31" required></label>
       <label class="field">${copy("weeks")} <input name="weeks" type="number" min="1" step="1" value="16" required></label>
       <div class="toolbar"><button type="submit" class="secondary" data-action="export">${copy("downloadIcs")}</button></div>
     </form>

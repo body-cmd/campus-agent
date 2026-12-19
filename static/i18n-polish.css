@@ -1,0 +1,12 @@
+/* Paper-and-ink polish layer. Kept separate for a clean visual-only rebase. */
+:root { --paper:#f5efdf; --paper-deep:#e9dfc9; --ink:#1d1a17; --vermilion:#b6402b; --line:rgba(29,26,23,.22); }
+body { background:var(--paper); color:var(--ink); }
+:is(input,select,textarea,button) { font:inherit; color:var(--ink); border-color:var(--line); background:#fffaf0; }
+:is(input,select,textarea):focus-visible,button:focus-visible { outline:2px solid var(--vermilion); outline-offset:2px; }
+input[type=file] { padding:.35rem; border:1px solid var(--line); }
+input[type=file]::file-selector-button { border:1px solid var(--vermilion); background:var(--vermilion); color:#fffaf0; padding:.45rem .7rem; margin-right:.6rem; font:inherit; cursor:pointer; }
+.loading-skeleton { display:grid; gap:.7rem; padding:1.2rem; border:1px solid var(--line); background:rgba(255,250,240,.7); }
+.loading-skeleton span { display:block; height:.8rem; background:linear-gradient(90deg,var(--paper-deep),#fffaf0,var(--paper-deep)); background-size:200% 100%; animation:paper-shimmer 1.4s ease-in-out infinite; }
+.loading-skeleton span:nth-child(2){width:72%}.loading-skeleton span:nth-child(3){width:48%}
+@keyframes paper-shimmer { to { background-position:-200% 0; } }
+@media (prefers-reduced-motion:reduce){.loading-skeleton span{animation:none}}
