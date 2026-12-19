@@ -530,6 +530,28 @@ class TavilySearchProvider:
         self._api_key = api_key
         self._client = client
 
+    async def _post(self, endpoint: str, body: dict, timeout: float) -> httpx.Response:
+        async def send(client):
+            return await client.post(
+                f"{self.base_url}/{endpoint}", json=body, timeout=timeout,
+                headers={"Authorization": f"Bearer {self._api_key}"},
+            )
+
+        for attempt in range(2):
+            try:
+                async with asyncio.timeout(timeout):
+                    if self._client is None:
+                        async with httpx.AsyncClient(trust_env=False) as client:
+                            response = await send(client)
+                    else:
+                        response = await send(self._client)
+                # On throttling, let the service switch providers immediately.
+                return response
+            except (httpx.HTTPError, TimeoutError, UnicodeError, httpx.InvalidURL):
+                if attempt:
+                    raise SearchError("tavily unavailable") from None
+            await asyncio.sleep(0.25)
+
     async def search(
         self, query: str, *, max_results: int = _DEFAULT_MAX_RESULTS,
         include_domains: Sequence[str] | None = None,
@@ -544,22 +566,7 @@ class TavilySearchProvider:
         }
         if include_domains:
             body["include_domains"] = list(include_domains)
-        try:
-            if self._client is not None:
-                response = await self._client.post(
-                    f"{self.base_url}/search",
-                    headers={"Authorization": f"Bearer {self._api_key}"},
-                    json=body, timeout=_DEFAULT_TIMEOUT_SECONDS,
-                )
-            else:
-                async with httpx.AsyncClient(trust_env=False, timeout=_DEFAULT_TIMEOUT_SECONDS) as client:
-                    response = await client.post(
-                        f"{self.base_url}/search",
-                        headers={"Authorization": f"Bearer {self._api_key}"},
-                        json=body,
-                    )
-        except httpx.HTTPError as exc:
-            raise SearchError(f"tavily request failed: {type(exc).__name__}") from exc
+        response = await self._post("search", body, _DEFAULT_TIMEOUT_SECONDS)
         if response.status_code == 401:
             raise SearchError("tavily authentication failed (401)")
         if response.status_code == 429:
@@ -568,7 +575,7 @@ class TavilySearchProvider:
             raise SearchError(f"tavily request failed ({response.status_code})")
         try:
             payload = response.json()
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:
             raise SearchError("tavily returned invalid JSON") from exc
         results = []
         for item in _parse_results(payload, provider="tavily"):
@@ -606,23 +613,12 @@ class TavilySearchProvider:
             raise SearchError("tavily extract refused a non-https url")
         url = clean_page_url(url)
         body = {"urls": [url], "extract_depth": "basic", "format": "markdown"}
-        headers = {"Authorization": f"Bearer {self._api_key}"}
-        try:
-            if self._client is not None:
-                response = await self._client.post(
-                    f"{self.base_url}/extract", headers=headers, json=body,
-                    timeout=_EXTRACT_TIMEOUT_SECONDS,
-                )
-            else:
-                async with httpx.AsyncClient(trust_env=False, timeout=_EXTRACT_TIMEOUT_SECONDS) as client:
-                    response = await client.post(f"{self.base_url}/extract", headers=headers, json=body)
-        except httpx.HTTPError as exc:
-            raise SearchError(f"tavily extract failed: {type(exc).__name__}") from exc
+        response = await self._post("extract", body, _EXTRACT_TIMEOUT_SECONDS)
         if response.status_code >= 400:
             raise SearchError(f"tavily extract failed ({response.status_code})")
         try:
             payload = response.json()
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:
             raise SearchError("tavily extract returned invalid JSON") from exc
         raw = payload.get("results") if isinstance(payload, dict) else None
         if not isinstance(raw, list):
@@ -714,7 +710,7 @@ class ExaSearchProvider:
             raise SearchError(f"exa request failed ({response.status_code})")
         try:
             payload = response.json()
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:
             raise SearchError("exa returned invalid JSON") from exc
         results = []
         for item in _parse_results(payload, provider="exa"):
@@ -818,7 +814,7 @@ class SearchService:
         try:
             page = await provider.extract_page(url)
         except SearchError as exc:
-            logger.info("extract degraded: provider=%s error=%s", provider.name, exc)
+            logger.info("extract degraded: provider=%s", provider.name)
             return ExtractedPage("", ())
         if not page.text:
             logger.info("extract degraded: provider=%s empty", provider.name)
@@ -903,7 +899,7 @@ class SearchService:
                 # with a different key is still useful, but do not retry the
                 # same provider and do not leak the response.
                 last_error = str(exc)
-                logger.info("search degraded: provider=%s error=%s", provider.name, last_error)
+                logger.info("search degraded: provider=%s", provider.name)
                 continue
             except ValueError as exc:
                 logger.info("search degraded: provider=%s invalid_query", provider.name)
@@ -916,7 +912,7 @@ class SearchService:
             self.cache.put(key, deduped, provider.name)
             return SearchOutcome(results=tuple(deduped), provider=provider.name)
         degraded = last_error or "all_search_providers_failed"
-        logger.info("search degraded: all providers failed, last=%s", degraded)
+        logger.info("search degraded: all providers failed")
         return SearchOutcome(degraded=degraded)
 
 

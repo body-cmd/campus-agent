@@ -6,6 +6,7 @@ Docs: http://127.0.0.1:8000/docs
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import time
@@ -34,7 +35,7 @@ from .campus import (  # noqa: E402
     school_choices, school_directory,
 )
 from .chat_language import ChatLanguage  # noqa: E402
-from .llm import API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
+from .llm import _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -154,6 +155,7 @@ def health() -> dict:
     return {
         "status": "ok",
         "chat_version": 5,
+        "search_configured": bool(_search.providers),
         "llm_configured": bool(API_KEY),
         "mode": "live" if API_KEY else "demo",
     }
@@ -192,7 +194,7 @@ def reset_chat_rate_limit() -> None:
 def _client_ip(request: Request) -> str:
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
-        return forwarded.split(",")[0].strip()
+        return forwarded.rsplit(",", 1)[-1].strip()
     return request.client.host if request.client else "unknown"
 
 
@@ -203,7 +205,7 @@ def _check_chat_rate_limit(request: Request) -> None:
     while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
         seen.popleft()
     if len(seen) >= CHAT_RATE_LIMIT_PER_MINUTE:
-        raise HTTPException(status_code=429, detail="请求太频繁了，请稍后再试。")
+        raise HTTPException(status_code=429, headers={"Retry-After": "60"}, detail="请求太频繁了，请稍后再试。")
     seen.append(now)
 
 
@@ -217,11 +219,13 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
         if API_KEY and not (mentions.ambiguous or mentions.unlisted):
             history = [turn.model_dump() for turn in req.history]
             try:
-                async with aclosing(chat_with_model(
+                async with asyncio.timeout(55), aclosing(chat_with_model(
                     req.message, app.state.http, history, school=school, language=req.language,
                 )) as events:
                     async for event in events:
                         yield _sse(event)
+            except TimeoutError:
+                yield _sse({"error": "服务响应超时，请稍后重试。 Request timed out. Please retry."})
             except LLMError as exc:
                 yield _sse({"error": exc.public_message(req.language)})
         else:

@@ -77,6 +77,8 @@ def demo_reply(message: str) -> str:
 
 def _gdut_hours(message: str, resources: Sequence[CampusResource]) -> str:
     """Transcribed from the first row of the official timetable image on 2026-12-19."""
+    if "gdut" not in SCHOOLS or "library_hours" not in SCHOOLS["gdut"].resources:
+        return ""
     url = SCHOOLS["gdut"].resources["library_hours"].url
     if not any(resource.url == url for resource in resources) or _LINK.search(message):
         return ""
@@ -326,9 +328,19 @@ async def _provider_chunks(http_client: httpx.AsyncClient, payload: dict) -> Asy
             BASE_URL.rstrip("/") + "/chat/completions",
             headers={"Authorization": "Bearer " + API_KEY, "Accept": "text/event-stream"},
             json=payload,
-            timeout=30.0,
+            timeout=httpx.Timeout(12, connect=4),
         )
-        response = await http_client.send(request, stream=True)
+        # Retry only before streaming begins. Never repeat a partial answer.
+        for attempt in range(2):
+            try:
+                response = await asyncio.wait_for(http_client.send(request, stream=True), 12)
+                if attempt or (response.status_code < 500 and response.status_code != 429):
+                    break
+                await response.aclose()
+            except (httpx.TransportError, TimeoutError):
+                if attempt:
+                    raise LLMError(_UNAVAILABLE) from None
+            await asyncio.sleep(0.25)
         try:
             response.raise_for_status()
             data_lines: list[str] = []
@@ -395,10 +407,10 @@ async def _search_context(
     query = f"{school.name} {school.english_name} {topic} {message}"
     if school.id == "gdut" and english_news:
         query = f"{school.name}最近有什么新闻 广工要闻 site:www.gdut.edu.cn {message}"
-    logger.info("search attempted: query=%r", query)
+    logger.info("search attempted")
     outcome = await _search.search(query)
     if not outcome.ok:
-        logger.info("search outcome: degraded reason=%s", outcome.degraded or "no results")
+        logger.info("search unavailable")
         return ""
     evidence = [{"url": r.url, "excerpt": r.snippet, "published": r.published_date}
                 for r in outcome.results if r.snippet]
@@ -505,7 +517,11 @@ async def chat_with_model(
         lookup_school = named[0].id if len(named) == 1 else None
     recent_questions = [item["content"] for item in reversed(history) if item["role"] == "user"]
     matches = find_resources(message, school, recent_questions=recent_questions, language=language)
-    evidence = await _search_context(message, SCHOOLS.get(lookup_school), matches)
+    try:
+        async with asyncio.timeout(15):
+            evidence = await _search_context(message, SCHOOLS.get(lookup_school), matches)
+    except (TimeoutError, ValueError, OverflowError, RecursionError):
+        evidence = ""
     if hours := _gdut_hours(message, matches):
         context += (
             " Official GDUT timetable follows. Cite its URL and verification date. "

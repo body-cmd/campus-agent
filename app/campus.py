@@ -7,6 +7,7 @@ import unicodedata
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -33,19 +34,40 @@ class SchoolMentions:
     unlisted: bool
 
 
+def _records(file):
+    try:
+        data = json.loads(Path(__file__).with_name(file).read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):
+        return []
+    return data if isinstance(data, list) else []
+
+
 def _load_schools() -> dict[str, School]:
     schools = {}
     for file in ("schools_gdut.json", "schools_china.json", "schools_world.json", "schools_extended.json"):
-        raw = json.loads(Path(__file__).with_name(file).read_text(encoding="utf-8"))
-        for entry in raw:
-            aliases = tuple(entry["aliases"])
-            resources = {
-                item["topic"]: CampusResource(item["title"], item["url"], item["description"])
-                for item in entry["resources"]
-            }
-            school = School(**(entry | {"aliases": aliases, "resources": resources}))
-            if school.id in schools or len(resources) != len(entry["resources"]):
-                raise ValueError(f"Duplicate school ID or resource topic in {file}: {school.id}")
+        for entry in _records(file):
+            try:
+                if not isinstance(entry["aliases"], list) or not isinstance(entry["resources"], list):
+                    continue
+                aliases = tuple(entry["aliases"])
+                fields = (entry["name"], entry["english_name"], entry["region"], *aliases)
+                if not all(isinstance(part, str) and part.strip() for part in fields):
+                    continue
+                if not re.fullmatch(r"[A-Za-z0-9_-]+", entry["id"]) or entry["id"] in schools:
+                    continue
+                resources = {}
+                for item in entry["resources"]:
+                    if not isinstance(item, dict) or not all(isinstance(item.get(k), str)
+                            for k in ("topic", "title", "url", "description")):
+                        continue
+                    url = urlsplit(item["url"])
+                    if url.scheme == "https" and url.hostname and not url.username and item["topic"]:
+                        resources[item["topic"]] = CampusResource(item["title"], item["url"], item["description"])
+                if not {"homepage", "library"} <= resources.keys():
+                    continue
+                school = School(**(entry | {"aliases": aliases, "resources": resources}))
+            except (TypeError, KeyError, ValueError, AttributeError):
+                continue
             schools[school.id] = school
     return schools
 
@@ -127,8 +149,10 @@ def localize_resource(school: School, topic: str, resource: CampusResource, lang
     )
 _AREAS = {
     school_id: {key: area[key] for key in ("name", "en", "zone")}
-    for area in json.loads(Path(__file__).with_name("school_areas.json").read_text(encoding="utf-8"))
-    for school_id in area["ids"]
+    for area in _records("school_areas.json")
+    if isinstance(area, dict) and isinstance(area.get("ids"), list)
+    and all(isinstance(area.get(k), str) for k in ("name", "en", "zone"))
+    for school_id in area["ids"] if isinstance(school_id, str)
 }
 
 # Regional display order anchored to THE World Reputation Rankings 2025.
