@@ -1,5 +1,5 @@
 import { calendarText, calendarTimestamp, downloadFile, localDateISO, parseCalendarDate, serializeCalendar } from "./calendar.js";
-import { language, translate } from "./i18n.js";
+import { formatDateInput, language, normalizeTimeInput, parseDateInput, translate } from "./i18n.js";
 import { timetableCopy } from "./timetable-copy.js";
 import { undoCopy } from "./planner-copy.js";
 import { deletionUndo, checkSnapshot } from "./planner-store.js";
@@ -74,7 +74,14 @@ function mountTimetableImport(root, store, persist) {
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
     <details class="timetable-import-help"><summary>${copy("importNote", IMPORT_LIMITS)}.</summary><p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p></details>
     <form class="planner-form" data-timetable-import aria-describedby="timetable-import-note" novalidate>
-      <label class="field import-file">${copy("importFile")} <input name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required aria-label="${copy("importFile")}"></label>
+      <div class="field import-file">
+        <label for="timetable-import-file">${copy("importFile")}</label>
+        <div class="planner-file-control">
+          <button type="button" class="secondary" data-action="choose-file">${copy("chooseFile")}</button>
+          <span data-file-name>${copy("noFileChosen")}</span>
+        </div>
+        <input id="timetable-import-file" name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required hidden tabindex="-1" aria-hidden="true">
+      </div>
       <div class="toolbar">
         <button type="submit" data-action="import-preview">${copy("previewAction")}</button>
         <button type="button" class="secondary" data-action="csv-template">${copy("downloadCsv")}</button>
@@ -95,6 +102,8 @@ function mountTimetableImport(root, store, persist) {
   const doc = root.ownerDocument;
   const form = root.querySelector("[data-timetable-import]");
   const fileField = form.elements.namedItem("file");
+  const chooseFile = form.querySelector('[data-action="choose-file"]');
+  const fileName = form.querySelector("[data-file-name]");
   const downloadTemplate = form.querySelector('[data-action="csv-template"]');
   const status = root.querySelector("[data-timetable-import-status]");
   const panel = root.querySelector("[data-timetable-import-preview]");
@@ -188,10 +197,15 @@ function mountTimetableImport(root, store, persist) {
     heading.focus();
   }
 
+  chooseFile.addEventListener("click", () => fileField.click());
   fileField.addEventListener("change", () => {
     request++;
     hidePreview();
     showStatus(status, "");
+    fileName.textContent = fileField.files[0]?.name || copy("noFileChosen");
+  });
+  form.addEventListener("reset", () => {
+    queueMicrotask(() => { fileName.textContent = copy("noFileChosen"); });
   });
 
   downloadTemplate.addEventListener("click", () => {
@@ -208,7 +222,7 @@ function mountTimetableImport(root, store, persist) {
     const file = fileField.files[0];
     if (!file) {
       reportError("fileRequired");
-      fileField.focus();
+      chooseFile.focus();
       return;
     }
     if (file.size > MAX_IMPORT_BYTES) {
@@ -237,7 +251,7 @@ function mountTimetableImport(root, store, persist) {
     hidePreview();
     form.reset();
     showStatus(status, "");
-    fileField.focus();
+    chooseFile.focus();
   });
   confirm.addEventListener("click", () => {
     const selected = new Set(Array.from(list.querySelectorAll("input:checked"), checkbox => Number(checkbox.value)));
@@ -254,7 +268,7 @@ function mountTimetableImport(root, store, persist) {
     hidePreview();
     form.reset();
     showStatus(status, copy("imported", { count: additions.length }));
-    fileField.focus();
+    chooseFile.focus();
   });
 }
 
@@ -269,8 +283,8 @@ export function mountTimetable(root, store) {
       <label class="field">${copy("weekday")} <select name="weekday">
         ${WEEKDAYS.map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}
       </select></label>
-      <label class="field">${copy("start")} <input name="start" type="time" required placeholder="--:--"></label>
-      <label class="field">${copy("end")} <input name="end" type="time" required placeholder="--:--"></label>
+      <label class="field">${copy("start")} <input name="start" type="text" inputmode="numeric" required placeholder="${copy("timePlaceholder")}" data-enhanced="time"></label>
+      <label class="field">${copy("end")} <input name="end" type="text" inputmode="numeric" required placeholder="${copy("timePlaceholder")}" data-enhanced="time"></label>
       <label class="field">${copy("location")} <input name="location" type="text"></label>
       <div class="toolbar">
         <button type="submit" data-action="save">${copy("add")}</button>
@@ -295,7 +309,7 @@ export function mountTimetable(root, store) {
     <h3>${copy("exportHeading")}</h3>
     <p class="section-note">${copy("exportNote")}</p>
     <form class="planner-form" data-timetable-export novalidate>
-      <label class="field">${copy("startDate")} <input name="date" type="date" placeholder="${new Intl.DateTimeFormat(language).format(new Date(2026,11,20))}" min="0001-01-01" max="9999-12-31" required></label>
+      <label class="field">${copy("startDate")} <input name="date" type="text" inputmode="numeric" placeholder="${copy("datePlaceholder")}" data-enhanced="date" required></label>
       <label class="field">${copy("weeks")} <input name="weeks" type="number" min="1" step="1" value="16" required></label>
       <div class="toolbar"><button type="submit" class="secondary" data-action="export">${copy("downloadIcs")}</button></div>
     </form>
@@ -330,7 +344,7 @@ export function mountTimetable(root, store) {
   const exportButton = exportForm.querySelector('[data-action="export"]');
   const exportStatus = root.querySelector("[data-timetable-export-status]");
   const doc = root.ownerDocument;
-  exportDate.value = localDateISO();
+  exportDate.value = formatDateInput(localDateISO(), language);
 
   function renderEntries() {
     const hasEntries = entries.length > 0;
@@ -406,8 +420,8 @@ export function mountTimetable(root, store) {
     event.preventDefault();
     const name = nameField.value.trim();
     const weekday = Number(weekdayField.value);
-    const start = startField.value;
-    const end = endField.value;
+    const start = normalizeTimeInput(startField.value);
+    const end = normalizeTimeInput(endField.value);
     const location = locationField.value.trim();
     if (!name) {
       showStatus(status, copy("nameRequired"), true);
@@ -484,7 +498,8 @@ export function mountTimetable(root, store) {
     event.preventDefault();
     let content;
     try {
-      content = calendarFile(entries, exportDate.value, exportWeeks.valueAsNumber);
+      const isoDate = parseDateInput(exportDate.value, language);
+      content = calendarFile(entries, isoDate ?? "", exportWeeks.valueAsNumber);
     } catch (error) {
       showStatus(exportStatus, error.message, true);
       return;

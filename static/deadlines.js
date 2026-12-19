@@ -3,7 +3,8 @@ import { deadlineCopy, taskTools } from "./deadline-copy.js";
 import { undoCopy } from "./planner-copy.js";
 import { deletionUndo, checkSnapshot } from "./planner-store.js";
 import { deadlineCalendar, DEFAULT_REMINDER_LEAD, reminderLead, reminderOverview, REMINDER_LEADS } from "./deadline-reminders.js";
-import { formatDate, language, translate } from "./i18n.js";
+import { formatDate, formatDateInput, language, parseDateInput, translate } from "./i18n.js";
+import { timetableCopy } from "./timetable-copy.js";
 
 const [searchLabel, rangeLabel, anyDate, todayLabel, tomorrow, week, noDate, reset, noMatch, later, unset] = taskTools[language];
 
@@ -122,7 +123,7 @@ export function mountDeadlines(root, store) {
     <h2 class="panel-heading">${t("heading")}</h2>
     <form class="planner-form" novalidate>
       <label class="field">${t("title")}<input name="title" required></label>
-      <label class="field">${t("dueDateOptional")}<input name="dueDate" type="date" placeholder="YYYY-MM-DD" min="0001-01-01" max="9999-12-31"></label>
+      <label class="field">${t("dueDateOptional")}<input name="dueDate" type="text" inputmode="numeric" placeholder="${translate(timetableCopy, "datePlaceholder")}" data-enhanced="date"></label>
       <div class="quick-dates">
         ${[[0,todayLabel],[1,tomorrow],[7,later],["",unset]].map(([days,label]) =>
           `<button type="button" class="secondary" data-days="${days}">${label}</button>`).join("")}
@@ -301,9 +302,13 @@ export function mountDeadlines(root, store) {
     return true;
   }
 
+  function readDueDate() {
+    return parseDateInput(dueDate.value, language);
+  }
+
   function syncDateInput() {
     dueDate.setCustomValidity("");
-    lead.disabled = !dueDate.value;
+    lead.disabled = !readDueDate();
   }
 
   function resetEditor() {
@@ -341,7 +346,7 @@ export function mountDeadlines(root, store) {
   for (const button of form.querySelectorAll("[data-days]")) {
     button.addEventListener("click", () => {
       const days = button.dataset.days;
-      dueDate.value = days === "" ? "" : offsetDate(localDateISO(), Number(days));
+      dueDate.value = days === "" ? "" : formatDateInput(offsetDate(localDateISO(), Number(days)), language);
       dueDate.dispatchEvent(new view.Event("input", { bubbles: true }));
     }, listeners);
   }
@@ -360,7 +365,8 @@ export function mountDeadlines(root, store) {
       title.reportValidity();
       return;
     }
-    if (dueDate.validity.badInput || (dueDate.value && !parseCalendarDate(dueDate.value))) {
+    const parsedDue = readDueDate();
+    if (parsedDue === null) {
       dueDate.setCustomValidity(t("dateInvalid"));
       dueDate.reportValidity();
       return;
@@ -368,7 +374,7 @@ export function mountDeadlines(root, store) {
 
     const fields = {
       title: name,
-      dueDate: dueDate.value,
+      dueDate: parsedDue,
       category: category.value,
       reminderLeadDays: lead.value === "off" ? null : Number(lead.value),
     };
@@ -425,7 +431,7 @@ export function mountDeadlines(root, store) {
         editingId = itemId;
         title.value = item.title;
         title.setCustomValidity("");
-        dueDate.value = item.dueDate;
+        dueDate.value = item.dueDate ? formatDateInput(item.dueDate, language) : "";
         syncDateInput();
         category.value = item.category;
         lead.value = leadValue(reminderLead(item));

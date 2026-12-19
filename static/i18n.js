@@ -61,6 +61,44 @@ export function formatDate(value) {
   return date ? new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' }).format(date) : value;
 }
 
+export function formatDateInput(iso, lang = language) {
+  const date = parseCalendarDate(iso);
+  if (!date) return iso ?? '';
+  const y = String(date.getUTCFullYear()).padStart(4, '0');
+  const m = date.getUTCMonth() + 1;
+  const d = date.getUTCDate();
+  const mm = String(m).padStart(2, '0');
+  const dd = String(d).padStart(2, '0');
+  if (lang === 'zh-CN' || lang === 'zh-TW') return `${y}年${m}月${d}日`;
+  if (lang === 'ja') return `${y}年${mm}月${dd}日`;
+  if (lang === 'ko') return `${y}.${mm}.${dd}`;
+  if (lang === 'es' || lang === 'fr') return `${dd}/${mm}/${y}`;
+  return `${y}/${mm}/${dd}`;
+}
+
+export function parseDateInput(value, lang = language) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  let match;
+  let iso = null;
+  if ((match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw))) {
+    iso = `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  } else if ((match = /^(\d{4})年(\d{1,2})月(\d{1,2})日?$/.exec(raw))) {
+    iso = `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  } else if ((lang === 'es' || lang === 'fr') && (match = /^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/.exec(raw))) {
+    iso = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+  } else if ((match = /^(\d{4})[/.](\d{1,2})[/.](\d{1,2})$/.exec(raw))) {
+    iso = `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  }
+  return iso && parseCalendarDate(iso) ? iso : null;
+}
+
+export function normalizeTimeInput(value) {
+  const raw = String(value ?? '').trim();
+  const match = /^(\d{1,2}):(\d{2})$/.exec(raw);
+  return match ? `${match[1].padStart(2, '0')}:${match[2]}` : raw;
+}
+
 export function installLanguagePicker(select) {
   for (const [code, name] of Object.entries(languages)) {
     const option = new Option(name, code);

@@ -35,6 +35,7 @@ export const chatCopy = {
     emptyResponse: '服务返回了空回答，请重试。', connectionLost: '连接中断，未收到完整回答。',
     networkError: '暂时无法连接校园助手，请重试。', answerStopped: '已停止生成，这条回答未完成。',
     conversationStarted: '已开启新对话。', scopeChanged: '已切换问答范围并开启新对话。',
+    campusPhotos: '校园照片', photoPlaceholderLabel: '水墨占位图', noVerifiedPhoto: '暂无经核实校园照片',
   },
   'zh-TW': {
     brand: '高校校園助手', subtitle: '國內外大專院校', planner: '學生工作台', language: '語言',
@@ -73,6 +74,7 @@ export const chatCopy = {
     emptyResponse: '服務傳回了空白回覆，請重試。', connectionLost: '連線中斷，未收到完整回覆。',
     networkError: '目前無法連線至校園助手，請重試。', answerStopped: '已停止回覆，這則回答未完成。',
     conversationStarted: '已開啟新對話。', scopeChanged: '已切換問答範圍並開啟新對話。',
+    campusPhotos: '校園照片', photoPlaceholderLabel: '水墨佔位圖', noVerifiedPhoto: '暫無經核實校園照片',
   },
   en: {
     brand: 'Campus Assistant', subtitle: 'Universities worldwide', planner: 'Student planner', language: 'Language',
@@ -112,6 +114,7 @@ export const chatCopy = {
     emptyResponse: 'The service returned an empty answer. Please try again.', connectionLost: 'The connection was interrupted before the complete answer arrived.',
     networkError: 'Could not connect to Campus Assistant. Please try again.', answerStopped: 'You stopped this answer before it finished.',
     conversationStarted: 'Started a new chat.', scopeChanged: 'Changed the chat scope and started a new chat.',
+    campusPhotos: 'Campus photos', photoPlaceholderLabel: 'Ink-wash placeholder', noVerifiedPhoto: 'No verified campus photo yet',
   },
   ja: {
     brand: 'キャンパスアシスタント', subtitle: '世界の大学', planner: '学生プランナー', language: '言語',
@@ -150,6 +153,7 @@ export const chatCopy = {
     emptyResponse: '空の回答を受信しました。もう一度お試しください。', connectionLost: '回答が完了する前に接続が切れました。',
     networkError: 'キャンパスアシスタントに接続できませんでした。もう一度お試しください。', answerStopped: '回答が完了する前に停止しました。',
     conversationStarted: '新しいチャットを開始しました。', scopeChanged: '質問の対象を変更し、新しいチャットを開始しました。',
+    campusPhotos: 'キャンパス写真', photoPlaceholderLabel: '水墨画プレースホルダー', noVerifiedPhoto: '確認済みのキャンパス写真はありません',
   },
   ko: {
     brand: '캠퍼스 도우미', subtitle: '전 세계 대학', planner: '학생 플래너', language: '언어',
@@ -188,6 +192,7 @@ export const chatCopy = {
     emptyResponse: '빈 답변을 받았습니다. 다시 시도해 주세요.', connectionLost: '답변을 모두 받기 전에 연결이 끊겼습니다.',
     networkError: '캠퍼스 도우미에 연결할 수 없습니다. 다시 시도해 주세요.', answerStopped: '답변이 끝나기 전에 중지했습니다.',
     conversationStarted: '새 대화를 시작했습니다.', scopeChanged: '질문 범위를 바꾸고 새 대화를 시작했습니다.',
+    campusPhotos: '캠퍼스 사진', photoPlaceholderLabel: '수묵화 자리표시자', noVerifiedPhoto: '확인된 캠퍼스 사진이 없습니다',
   },
   es: {
     brand: 'Asistente universitario', subtitle: 'Universidades de todo el mundo', planner: 'Agenda estudiantil', language: 'Idioma',
@@ -226,6 +231,7 @@ export const chatCopy = {
     emptyResponse: 'El servicio devolvió una respuesta vacía. Inténtalo de nuevo.', connectionLost: 'Se interrumpió la conexión antes de recibir la respuesta completa.',
     networkError: 'No se pudo conectar con el asistente universitario. Inténtalo de nuevo.', answerStopped: 'Se detuvo la respuesta antes de que terminara.',
     conversationStarted: 'Se inició una nueva conversación.', scopeChanged: 'Se cambió el ámbito y se inició una nueva conversación.',
+    campusPhotos: 'Fotos del campus', photoPlaceholderLabel: 'Marcador de tinta', noVerifiedPhoto: 'Aún no hay foto verificada del campus',
   },
   fr: {
     brand: 'Assistant universitaire', subtitle: 'Universités du monde entier', planner: 'Agenda étudiant', language: 'Langue',
@@ -264,5 +270,6 @@ export const chatCopy = {
     emptyResponse: 'Le service a renvoyé une réponse vide. Réessayez.', connectionLost: 'La connexion a été interrompue avant la réception de la réponse complète.',
     networkError: 'Impossible de joindre l’assistant universitaire. Réessayez.', answerStopped: 'La réponse a été interrompue avant la fin.',
     conversationStarted: 'Une nouvelle conversation a commencé.', scopeChanged: 'Le périmètre a été modifié et une nouvelle conversation a commencé.',
+    campusPhotos: 'Photos du campus', photoPlaceholderLabel: 'Image d’encre', noVerifiedPhoto: 'Aucune photo de campus vérifiée',
   },
 };

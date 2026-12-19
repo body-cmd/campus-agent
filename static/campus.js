@@ -1,11 +1,11 @@
 import {language, languages, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
-import {setSchoolBackground} from './school-background.js';
+import {setSchoolBackground, renderCampusHero} from './school-background.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
-const translations = {ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Studio','Agenda']};
+const translations = {ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Atelier','Agenda']};
 const t = (cn,en) => zh ? cn : (translations[language]?.[({Chat:0,Campus:1,Life:2,'Study room':3,Studio:4,Planner:5}[en])] ?? en);
 const input = id => $(id).querySelector('input');
 const dialog = document.querySelector('dialog');
@@ -134,7 +134,7 @@ $('review-filter').onclick = () => { hiddenQueue = !hiddenQueue; loadReviews(); 
 const encode = encodeURIComponent;
 if (!zh) {
   document.documentElement.lang = language;
-  const navLabels = {en:['Chat','Campus','Life','Study room','Studio','Planner'],ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Studio','Agenda']}[language] ?? ['Chat','Campus','Life','Study room','Studio','Planner'];
+  const navLabels = {en:['Chat','Campus','Life','Study room','Studio','Planner'],ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Atelier','Agenda']}[language] ?? ['Chat','Campus','Life','Study room','Studio','Planner'];
   const navPaths = ['/', '/campus', '/life', '/learn', '/studio', '/planner'];
   document.querySelectorAll('nav a').forEach((node,i) => { if (navPaths.includes(node.pathname)) node.textContent = navLabels[navPaths.indexOf(node.pathname)]; });
   for (const [field, label] of [[$('search'),'Search schools'],[input('lookup'),'Search the library site'],[input('locate'),'Campus or building']]) {
@@ -146,6 +146,9 @@ if (!zh) {
   $('next').ariaLabel = 'Next month';
   $('prev').ariaLabel = 'Previous month';
   area.ariaLabel = 'Content';
+} else if (language === 'zh-TW') {
+  const studioLink = document.querySelector('nav a[href="/studio"]');
+  if (studioLink) studioLink.textContent = '學習工坊';
 }
 function node(tag, value) {
   const item = document.createElement(tag);
@@ -573,10 +576,7 @@ setInterval(campusTime,30000);
 async function renderHero(item) {
   const hero = $('campus-hero'), img = $('hero-photo'), credit = $('hero-attribution');
   const photo = schoolPhotos[item.id] || item.photo;
-  if (!photo?.url) { hero.hidden = false; img.hidden = true; credit.textContent = t('暂无经核实校园照片','No verified campus photo yet'); document.documentElement.style.removeProperty('--school-photo'); return; }
-  img.hidden = false; img.src = photo.url; img.alt = t(photo.alt_zh || item.name, photo.alt_en || item.english_name || item.name);
-  credit.textContent = t('照片','Photo') + `: ${photo.author}, ${photo.licence || photo.license}, via Wikimedia Commons`; hero.hidden = false;
-  document.documentElement.style.setProperty('--school-photo', `url("${photo.url}")`);
+  renderCampusHero({ hero, img, credit, item, photo, language });
 }
 
 function pick(item) {
@@ -636,9 +636,12 @@ $('school').onchange = () => {
   if (item) pick(item);
 };
 try {
-  const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
+  const [res, photosRes] = await Promise.all([
+    fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`),
+    fetch('/static/data/school-photos.json').catch(() => null),
+  ]);
   schools = await res.json();
-  try { const photos = await fetch('/static/data/school-photos.json'); if (photos.ok) schoolPhotos = await photos.json(); } catch {}
+  try { if (photosRes?.ok) schoolPhotos = await photosRes.json(); } catch {}
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
   updateAreas();
