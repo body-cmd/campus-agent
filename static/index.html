@@ -44,8 +44,6 @@
     border-radius: .55rem; background: #fff; color: #284778;
   }
   .planner-link { color: #173e80; font-size: .87rem; font-weight: 650; text-underline-offset: .14em; }
-  @font-face { font-family: "LatinCalligraphy"; src: local("Cormorant Garamond"); unicode-range: U+0000-024F; }
-  h1, h2, h3, h4 { font-family: LatinCalligraphy, system-ui, sans-serif; }
   h1 { font-size: 1.15rem; line-height: 1.35; }
   .mode {
     display: inline-flex; align-items: center; gap: .45rem; flex-shrink: 0;
@@ -220,7 +218,8 @@
     .message { max-width: 96%; }
   }
 </style>
-<link rel="stylesheet" href="/static/glass.css">
+<link rel="stylesheet" href="/static/school-background.css">
+  <link rel="stylesheet" href="/static/glass.css">
 </head>
 <body>
 <header class="masthead">
@@ -330,6 +329,7 @@
 import { chatCopy } from '/static/chat-copy.js';
 import { renderMarkdown } from '/static/markdown.js';
 import { lifeReply } from '/static/life-tools.js';
+import { setSchoolBackground } from '/static/school-background.js';
 import { requestedSchool as getSchool, schoolPreference, pendingSchoolChoices } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
 import { parseDraft, previewDraft } from '/static/planner-draft.js';
@@ -565,6 +565,7 @@ async function loadDirectory() {
     directoryUrls = officialUrls;
     for (const region of regions) regionPicker.append(new Option(regionName(region), region));
     chatSchool = schools.get(requestedSchool) ?? null;
+    setSchoolBackground(chatSchool?.id || '');
     if (chatSchool) {
       renderScope();
       if (log.firstElementChild) startConversation(false, t('scopeChanged'));
@@ -910,6 +911,7 @@ regionPicker.addEventListener('change', () => filterSchools());
 schoolPicker.addEventListener('change', showSchoolPreview);
 applySchool.addEventListener('click', () => {
   chatSchool = schools.get(schoolPicker.value) ?? null;
+  setSchoolBackground(chatSchool?.id || '');
   const url = new URL(location.href);
   if (chatSchool) url.searchParams.set('school', chatSchool.id);
   else url.searchParams.set('school', '');

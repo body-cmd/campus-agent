@@ -1,6 +1,7 @@
 import {language, languages, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
+import {setSchoolBackground} from './school-background.js';
 
 const $ = id => document.getElementById(id);
 const zh = language.startsWith('zh');
@@ -569,6 +570,7 @@ setInterval(campusTime,30000);
 function pick(item) {
   hiddenQueue = false;
   school = item;
+  setSchoolBackground(item.id);
   refreshPreference();
   $('name').textContent = schoolName(item);
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
