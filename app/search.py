@@ -23,7 +23,7 @@ import time
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from typing import Protocol
 from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 
@@ -91,7 +91,10 @@ class ExtractedPage:
 
 _MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _MD_LINK = re.compile(r"\[([^\]\n]{1,200})\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
-_DATE = re.compile(r"(?<!\d)(20\d{2})\s*[-./年]\s*(\d{1,2})\s*[-./月]\s*(\d{1,2})\s*日?(?!\d)")
+# Full dates (2026-12-01, 2026.12.01, 2026年12月1日) and year-less ones (12-01, 12/01, 12.01, 12月1日), which
+# is how many Chinese university news lists print them. The guards keep versions, times and ranges out.
+_DATE = re.compile(
+    r"(?<![\d\-/.:])(?:(20\d{2})\s*[-./年]\s*)?(\d{1,2})\s*[-./月]\s*(\d{1,2})\s*日?(?![\d:]|[-/.]\d)")
 _SECOND_LEVELS = {"edu", "com", "gov", "org", "net", "ac"}
 
 
@@ -106,9 +109,21 @@ def _base_domain(host: str) -> str:
     return ".".join(labels[-keep:])
 
 
-def _iso_date(match: re.Match[str]) -> str | None:
+def _today_cst() -> date:
+    return datetime.now(timezone(timedelta(hours=8))).date()
+
+
+def _iso_date(match: re.Match[str], today: date | None = None) -> str | None:
+    """ISO date from a match. A missing year is the current year, or the previous one when that
+    would put the date more than a day in the future (a December list read in January)."""
+    today = today or _today_cst()
     try:
-        return date(int(match[1]), int(match[2]), int(match[3])).isoformat()
+        if match[1]:
+            return date(int(match[1]), int(match[2]), int(match[3])).isoformat()
+        found = date(today.year, int(match[2]), int(match[3]))
+        if found > today + timedelta(days=1):
+            found = date(today.year - 1, int(match[2]), int(match[3]))
+        return found.isoformat()
     except ValueError:
         return None
 
@@ -132,14 +147,16 @@ def _article_url(href: str, page_url: str) -> str | None:
     return absolute
 
 
-def extract_article_links(markdown: str, page_url: str, *, limit: int = _MAX_ARTICLE_LINKS) -> tuple[ArticleLink, ...]:
+def extract_article_links(
+    markdown: str, page_url: str, *, limit: int = _MAX_ARTICLE_LINKS, today: date | None = None,
+) -> tuple[ArticleLink, ...]:
     """Pair markdown links with the date printed beside them on a news-list page.
 
-    A link is kept only when a full date appears on its own line (nearest date wins), or when it is
+    A link is kept only when a date (with or without a year) appears on its own line (nearest date wins), or when it is
     alone on a line next to a date-only line. Nothing is guessed: undated links are dropped.
     """
     lines = markdown.splitlines()
-    date_only = [bool(_DATE.fullmatch(re.sub(r"[\s*_#>|\-\[\]()]+", " ", ln).strip())) for ln in lines]
+    date_only = [bool(_DATE.fullmatch(ln.strip(" \t*_#>|-[]()"))) for ln in lines]
     found: dict[str, ArticleLink] = {}
 
     def neighbour(index: int, step: int) -> str | None:
@@ -154,14 +171,17 @@ def extract_article_links(markdown: str, page_url: str, *, limit: int = _MAX_ART
                 k += 1
             if k < len(lines) and _MD_LINK.search(lines[k]):
                 return None
-        return _iso_date(_DATE.search(lines[j]))
+        return _iso_date(_DATE.search(lines[j]), today)
 
     for i, line in enumerate(lines):
         links = [m for m in _MD_LINK.finditer(_MD_IMAGE.sub("", line))]
         if not links:
             continue
         flat = _MD_IMAGE.sub("", line)
-        dates = [(m.start(), _iso_date(m)) for m in _DATE.finditer(flat)]
+        spans = [(m.start(), m.end()) for m in links]
+        # A year-less date inside a link's own label or target ("1.2版本") is not a publication date.
+        dates = [(m.start(), _iso_date(m, today)) for m in _DATE.finditer(flat)
+                 if m[1] or not any(a <= m.start() < b for a, b in spans)]
         dates = [(pos, d) for pos, d in dates if d]
         for link in links:
             title, href = " ".join(link[1].split()), link[2]
@@ -179,6 +199,26 @@ def extract_article_links(markdown: str, page_url: str, *, limit: int = _MAX_ART
             if len(found) >= limit:
                 return tuple(found.values())
     return tuple(found.values())
+
+
+def _log_articles(url: str, markdown: str, articles: Sequence[ArticleLink]) -> None:
+    """One line per parsed page so an empty "articles" list can be explained from the logs."""
+    page = urlsplit(url)
+    where = f"{page.hostname}{page.path}"
+    if articles:
+        logger.info("articles parsed: page=%s count=%d newest=%s",
+                    where, len(articles), max(a.date for a in articles))
+        return
+    links = len(_MD_LINK.findall(_MD_IMAGE.sub("", markdown)))
+    dates = len(_DATE.findall(markdown))
+    if not links:
+        reason = "no markdown links in the page"
+    elif not dates:
+        reason = "links found but no dates beside them"
+    else:
+        reason = "links and dates found but none paired, or links were off-site/homepage/non-ascii"
+    logger.info("articles parsed: page=%s count=0 reason=%s (links=%d dates=%d chars=%d)",
+                where, reason, links, dates, len(markdown))
 
 
 @dataclass(frozen=True)
@@ -374,7 +414,9 @@ class TavilySearchProvider:
                 content = item["raw_content"][:_EXTRACT_PARSE_CHARS]
                 text = _clean_text(_flatten_markdown(content), limit=max_chars)
                 if text:
-                    return ExtractedPage(text, extract_article_links(content, url))
+                    articles = extract_article_links(content, url)
+                    _log_articles(url, content, articles)
+                    return ExtractedPage(text, articles)
         return ExtractedPage("", ())
 
 

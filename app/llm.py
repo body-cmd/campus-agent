@@ -412,6 +412,9 @@ async def _search_context(
             entry["text"] = page.text[:_EXTRACT_EXCERPT_CHARS]
             if page.articles:  # real links parsed from the page, each beside its own date
                 entry["articles"] = [{"date": a.date, "title": a.title, "url": a.url} for a in page.articles]
+            logger.info("articles step: page=%s extracted_chars=%d article_links=%d%s", entry["url"],
+                        len(page.text), len(page.articles),
+                        "" if page.articles else " (none parsed; evidence carries the list page url only)")
             extracted_at = attempts
             break
     if extracted_at:

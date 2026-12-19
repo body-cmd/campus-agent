@@ -320,3 +320,41 @@ def test_no_articles_key_when_page_has_no_dated_links(monkeypatch):
 
     prompt = _run_news_question(monkeypatch, AsyncMock(return_value="FULLTEXT 2026-12-01"))
     assert "FULLTEXT" in prompt and '\"articles\": [' not in prompt and '"articles": [' not in prompt
+
+
+def test_articles_step_logs_its_outcome(monkeypatch, caplog):
+    import logging
+    from unittest.mock import AsyncMock
+    from app.search import ArticleLink, ExtractedPage
+
+    page = ExtractedPage("学校要闻", (ArticleLink("冬季运动会", "https://www.gdut.edu.cn/info/1/1.htm", "2026-12-18"),))
+    with caplog.at_level(logging.INFO, logger="app.llm"):
+        _run_news_question(monkeypatch, AsyncMock(return_value=""), page=page)
+        _run_news_question(monkeypatch, AsyncMock(return_value="FULLTEXT"))
+    lines = [r.getMessage() for r in caplog.records if "articles step" in r.getMessage()]
+    assert len(lines) == 2
+    assert "article_links=1" in lines[0] and "https://www.gdut.edu.cn/news/1" in lines[0]
+    assert "article_links=0 (none parsed" in lines[1]
+
+
+def test_failed_extract_then_markdown_extract_supplies_article_links(monkeypatch):
+    """Top result cannot be read (e.g. the homepage 404s): the next result's markdown extract is used."""
+    from unittest.mock import AsyncMock
+    from app.search import ArticleLink, ExtractedPage
+
+    article = "https://www.gdut.edu.cn/info/1001/20001.htm"
+    pages = [ExtractedPage(""), ExtractedPage("学校要闻 12-18", (ArticleLink("冬季运动会", article, "2026-12-18"),))]
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=None)
+    monkeypatch.setattr(llm._search, "extract_page", AsyncMock(side_effect=pages))
+    seen = []
+
+    async def handler(request):
+        seen.append(str(json.loads(request.content)["messages"]))
+        return stream({"content": "答复"}, "stop")
+
+    async def collect():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return [e async for e in llm.chat_with_model("广东工业大学最近有什么新闻", client)]
+
+    asyncio.run(collect())
+    assert article in seen[0] and "snippet-one" in seen[0]

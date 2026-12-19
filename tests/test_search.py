@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
+from datetime import date
 
 import httpx
 import pytest
@@ -309,3 +311,50 @@ def test_service_extract_page_caches_articles():
     first = asyncio.run(service.extract_page(NEWS_LIST))
     second = asyncio.run(service.extract_page(NEWS_LIST))
     assert len(calls) == 1 and first.articles and second == first
+
+
+# GDUT-style list pages print dates as MM-DD, no year.
+TODAY = date(2026, 12, 19)
+SHORT_DATE_MARKDOWN = """* [我校举办冬季运动会](/info/1001/20001.htm) 12-18
+* [学校召开教学工作会议](/info/1001/19990.htm)  11/28
+[研究生院召开招生宣讲会](/info/1002/19950.htm)
+12月05日
+
+2026-12-01
+[校园文化节开幕](/info/1002/19900.htm)
+
+[1.2版本发布说明](/info/1003/1.htm) 1.2.3
+[年初的新闻通知标题](/info/1003/2.htm) 01-05
+[无日期的新闻标题](/info/1001/19000.htm)
+"""
+
+
+def test_year_less_dates_are_parsed_with_the_current_year():
+    found = {a.url.rsplit("/", 1)[1]: a.date for a in extract_article_links(SHORT_DATE_MARKDOWN, NEWS_LIST, today=TODAY)}
+    assert found["20001.htm"] == "2026-12-18"
+    assert found["19990.htm"] == "2026-11-28"
+    assert found["19950.htm"] == "2026-12-05"  # date alone on the next line
+    assert found["2.htm"] == "2026-01-05"
+    assert "19000.htm" not in found and "1.htm" not in found  # undated / version number: never guessed
+    assert found["19900.htm"] == "2026-12-01"
+
+
+def test_year_less_date_in_the_future_belongs_to_the_previous_year():
+    links = extract_article_links("[新年联欢会通知](/info/1/1.htm) 12-30", NEWS_LIST, today=date(2027, 1, 3))
+    assert [a.date for a in links] == ["2026-12-30"]
+    assert extract_article_links("[不存在的日期标题](/info/1/1.htm) 02-30", NEWS_LIST, today=TODAY) == ()
+
+
+def test_extract_page_logs_why_no_articles_were_parsed(caplog):
+    def page_client(markdown):
+        return _mock_client(lambda r: httpx.Response(200, json={"results": [{"url": NEWS_LIST, "raw_content": markdown}]}))
+
+    with caplog.at_level(logging.INFO, logger="app.search"):
+        asyncio.run(TavilySearchProvider("tvly-test-key", page_client("[一条没有日期的新闻](/info/1/1.htm)")).extract_page(NEWS_LIST))
+        asyncio.run(TavilySearchProvider("tvly-test-key", page_client("只有文字 没有链接")).extract_page(NEWS_LIST))
+        asyncio.run(TavilySearchProvider("tvly-test-key", page_client("[一条有日期的新闻](/info/1/1.htm) 12-18")).extract_page(NEWS_LIST))
+    lines = [r.getMessage() for r in caplog.records if "articles parsed" in r.getMessage()]
+    assert "count=0 reason=links found but no dates beside them" in lines[0] and "links=1 dates=0" in lines[0]
+    assert "count=0 reason=no markdown links" in lines[1]
+    assert "count=1" in lines[2] and "www.gdut.edu.cn/xwzx/xyxw.htm" in lines[2]
+    assert "tvly" not in "".join(lines)
