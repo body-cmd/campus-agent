@@ -81,7 +81,7 @@ const COPY = {
     'Pending reports':'返回待審核','Loading…':'載入中…','No hidden posts.':'沒有已隱藏的內容。','No pending reports.':'暫無待處理檢舉。',
     ' reports':' 次檢舉','Restore':'恢復公開','Dismiss':'保留內容','Hide':'隱藏內容',
     'Unable to load reports. Refresh to retry.':'無法載入審核佇列，請重新整理。',
-    'Amap':'高德地圖','Baidu':'百度地圖','Hours':'開放時間',' search':'檢索',
+    'Amap':'高德地圖','Baidu':'百度地圖','Google Maps':'Google 地圖','Hours':'開放時間',' search':'檢索',
     'Official calendar':'官方行事曆','Find calendar':'官網查行事曆','University':'學校官網','News':'新聞中心','Find news':'檢索新聞',
     'From university news':'校方報導精選','APEC university leaders forum':'清華與港中大（深圳）聯合主辦 APEC 大學領導人論壇',
     'Geography and environment forum':'北大地理與環境講壇暨國際青年論壇','International communication and leadership forum':'復旦舉辦國際傳播與全球領導力論壇',
@@ -142,7 +142,7 @@ const COPY = {
     'The author will not see your report. Each account may report a post once.':'投稿者に報告は通知されません。1 アカウントにつき 1 回まで報告できます。',
     'Submit report':'報告を送信','Search schools':'大学を検索','Search the library site':'図書館サイトを検索（例：貸出規定）','Campus or building':'キャンパス・食堂・棟名',
     'School':'大学を選択','Region':'地域','Province or country':'省・市または国','Next month':'次の月','Previous month':'前の月','Content':'本文',
-    'Discussion':'雑談・交流','Q&A':'授業 Q&A','Concept or question':'知りたい内容','Course or subject':'科目・分野',
+    'Discussion':'雑談・交流','Q&A':'授業の質問','Concept or question':'知りたい内容','Course or subject':'科目・分野',
     'Describe your attempt and where you got stuck. No restricted exam content or requests for completed assignments.':'試したことや詰まった点を書いてください。試験問題の転載や課題の代行依頼は禁止です。',
     'Courses':'履修情報','Course name or code':'科目名・コード','Department and term':'学部・学期',
     'Share prerequisites, language of instruction, workload or registration tips.':'履修条件、使用言語、課題量、登録のコツなどを共有できます。',
@@ -171,7 +171,7 @@ const COPY = {
     'Pending reports':'審査待ちに戻る','Loading…':'読み込み中…','No hidden posts.':'非表示の投稿はありません。','No pending reports.':'審査待ちの報告はありません。',
     ' reports':' 件の報告','Restore':'公開に戻す','Dismiss':'却下','Hide':'非表示',
     'Unable to load reports. Refresh to retry.':'審査一覧を読み込めませんでした。更新してください。',
-    'Amap':'高徳地図','Baidu':'百度地図','Hours':'開館時間',' search':'検索',
+    'Amap':'高徳地図','Baidu':'百度地図','Google Maps':'Google マップ','Hours':'開館時間',' search':'検索',
     'Official calendar':'公式学年暦','Find calendar':'学年暦を検索','University':'公式サイト','News':'ニュース','Find news':'ニュースを検索',
     'From university news':'大学ニュースピックアップ','APEC university leaders forum':'清華・港中大（深圳）共催 APEC 大学長フォーラム',
     'Geography and environment forum':'北大 地理・環境フォーラムおよび国際若手フォーラム','International communication and leadership forum':'復旦 国際コミュニケーション・リーダーシップフォーラム',
@@ -210,7 +210,7 @@ const COPY = {
     'Residence to library':'寮から図書館まで','Walking':'徒歩','Is there a covered route on rainy days?':'雨の日に濡れずに行けるルートはありますか？',
     'Exchange orientation':'交換留学生オリエンテーション','New term':'新学期','Where can I pick up a student card?':'学生証はどこで受け取れますか？',
     'Campus photo walk':'キャンパス撮影散歩','Sun 10:00 campus time':'日曜 10:00 現地時間',
-    'Bring a phone camera. Meet at the library entrance.':'スマホで参加 OK。図書館入口集合です。',
+    'Bring a phone camera. Meet at the library entrance.':'スマホで参加できます。図書館入口集合です。',
     'Reading group · select the 15th to see this event':'読書会 · 15 日を選択するとイベントが表示されます',
     'How can I check weekend library hours?':'初めて図書館に行きますが、週末の開館時間はどこで確認できますか？',
     'Use the Hours link on the library card. Check branch and holiday notices.':'図書館カードの「開館時間」リンクを確認し、分館や祝日のお知らせにもご注意ください。',
@@ -261,7 +261,7 @@ const COPY = {
     'Pending reports':'대기 목록으로','Loading…':'불러오는 중…','No hidden posts.':'숨긴 글이 없습니다.','No pending reports.':'대기 중인 신고가 없습니다.',
     ' reports':'건 신고','Restore':'공개로 복원','Dismiss':'유지','Hide':'숨기기',
     'Unable to load reports. Refresh to retry.':'검토 목록을 불러오지 못했습니다. 새로고침하세요.',
-    'Amap':'고덕지도','Baidu':'바이두지도','Hours':'운영 시간',' search':' 검색',
+    'Amap':'고덕지도','Baidu':'바이두지도','Google Maps':'Google 지도','Hours':'운영 시간',' search':' 검색',
     'Official calendar':'공식 학사 일정','Find calendar':'학사 일정 찾기','University':'공식 웹사이트','News':'뉴스','Find news':'뉴스 검색',
     'From university news':'학교 소식','APEC university leaders forum':'칭화·홍콩중문대(선전) 공동 APEC 대학 총장 포럼',
     'Geography and environment forum':'베이징대 지리·환경 및 국제 청년 포럼','International communication and leadership forum':'푸단대 국제 커뮤니케이션·리더십 포럼',
@@ -347,7 +347,7 @@ const COPY = {
     ' schools · Select to switch':' universidades · Selecciona para cambiar','No matches':'Sin resultados','Choose school':'Elegir universidad',
     'Could not load schools. Reload this page.':'No se pudieron cargar las universidades. Recarga la página.',
     'Community unavailable. Try refreshing.':'Comunidad no disponible. Intenta actualizar.',
-    ' · Campus':' · Campus','Amap':'Amap','Baidu':'Baidu',
+    ' · Campus':' · Campus','Amap':'Amap','Baidu':'Baidu','Google Maps':'Google Maps',
     ' · Username and post will be public. Avoid personal details.':' · El usuario y la publicación serán públicos. Evita datos personales.',
     'Concept or question':'Concepto o pregunta','Course or subject':'Curso o asignatura',
     'Describe your attempt and where you got stuck. No restricted exam content or requests for completed assignments.':'Describe tu intento y dónde te atascaste. No subas exámenes ni pidas tareas resueltas.',
@@ -415,7 +415,7 @@ const COPY = {
     'Saved':'Enregistrées','Open':'Ouvertes','Closed':'Fermées','My posts':'Mes publications',
     'Up to 50 recent topics per category. Usernames are public. Affiliations are unverified.':'Jusqu’à 50 sujets récents par catégorie. Les pseudos sont publics ; l’affiliation n’est pas vérifiée.',
     'Clear filters':'Effacer les filtres','Saved post IDs are shared by everyone using this browser profile.':'Les identifiants enregistrés sont partagés dans ce profil de navigateur.',
-    'Regional order uses THE reputation data and editorial judgment.':'L’ordre régional repose sur THE et un choix éditorial.',
+    'Regional order uses THE reputation data and editorial judgment.':'L’ordre régional repose sur les données de réputation THE et un choix éditorial.',
     'Suggest a school or feature ↗':'Suggérer une université ↗','Category':'Catégorie','Cancel':'Annuler','Confirm':'Confirmer',
     'Report public content':'Signaler un contenu','Reason':'Motif',
     'The author will not see your report. Each account may report a post once.':'L’auteur ne verra pas votre signalement. Un signalement par compte.',
@@ -446,7 +446,7 @@ const COPY = {
     ' schools · Select to switch':' universités · Sélectionner pour changer','No matches':'Aucun résultat','Choose school':'Choisir une université',
     'Could not load schools. Reload this page.':'Impossible de charger les universités. Rechargez la page.',
     'Community unavailable. Try refreshing.':'Communauté indisponible. Essayez d’actualiser.',
-    ' · Campus':' · Campus','Amap':'Amap','Baidu':'Baidu',
+    ' · Campus':' · Campus','Amap':'Amap','Baidu':'Baidu','Google Maps':'Google Maps',
     ' · Username and post will be public. Avoid personal details.':' · Le pseudo et le message seront publics. Évitez les données personnelles.',
     'Concept or question':'Notion ou question','Course or subject':'Cours ou matière',
     'Describe your attempt and where you got stuck. No restricted exam content or requests for completed assignments.':'Décrivez votre essai et ce qui vous bloque. Pas de sujets d’examen ni de devoirs tout faits.',
@@ -653,6 +653,8 @@ if (!zhCN) {
   $('prev').ariaLabel = t('上月','Previous month');
   area.ariaLabel = t('内容','Content');
   $('entry-date').ariaLabel = t('日期','Date');
+  frame.title = t('Google 地图','Google Maps');
+  if ($('campus-loading')) $('campus-loading').setAttribute('aria-label', t('加载中…','Loading…'));
 }
 function node(tag, value) {
   const item = document.createElement(tag);
@@ -682,7 +684,7 @@ function updateMaps(show = false) {
   $('maps').replaceChildren(
     link(t('高德地图','Amap'), 'https://uri.amap.com/search?keyword=' + query + '&callnative=0'),
     link(t('百度地图','Baidu'), 'https://map.baidu.com/search/' + query),
-    link('Google', 'https://www.google.com/maps/search/?api=1&query=' + query)
+    link(t('Google 地图','Google Maps'), 'https://www.google.com/maps/search/?api=1&query=' + query)
   );
   frame.hidden = !show;
   if (show) frame.src = 'https://maps.google.com/maps?q=' + query + '&z=16&output=embed';
@@ -1152,9 +1154,11 @@ try {
   const requested = requestedSchool();
   school = schools.find(s => s.id === requested) || schools[0];
   filter();
+  if ($('campus-loading')) $('campus-loading').hidden = true;
   $('board').hidden = false;
   pick(school);
   if (['#calendar','#journal','#events','#forum','#library','#map'].includes(url.hash)) document.querySelector(url.hash).scrollIntoView();
 } catch {
+  if ($('campus-loading')) $('campus-loading').hidden = true;
   $('status').textContent = t('学校目录加载失败，请刷新页面。','Could not load schools. Reload this page.');
 }

@@ -32,17 +32,60 @@ export function requestedSchool(query = location.search) {
   return params.get('school') ?? (params.has('draft') ? '' : savedSchool());
 }
 
+const PREFERENCE_COPY = Object.freeze({
+  'zh-CN': {
+    selected: '★ 已设为我的学校 · 取消',
+    unselected: '☆ 设为我的学校',
+    title: '仅在此浏览器记住，下次打开时自动选择',
+    unavailable: '浏览器不允许保存偏好',
+  },
+  'zh-TW': {
+    selected: '★ 已設為我的學校 · 取消',
+    unselected: '☆ 設為我的學校',
+    title: '僅在此瀏覽器記住，下次開啟時自動選擇',
+    unavailable: '瀏覽器不允許儲存偏好',
+  },
+  en: {
+    selected: '★ My school · Remove',
+    unselected: '☆ Set as my school',
+    title: 'Remember in this browser only',
+    unavailable: 'Storage unavailable',
+  },
+  ja: {
+    selected: '★ マイスクール · 解除',
+    unselected: '☆ マイスクールに設定',
+    title: 'このブラウザにのみ保存されます（次回自動で選択）',
+    unavailable: 'ブラウザに保存できません',
+  },
+  ko: {
+    selected: '★ 내 학교 · 삭제',
+    unselected: '☆ 내 학교로 설정',
+    title: '이 브라우저에만 저장됩니다(다음 방문 시 자동 선택)',
+    unavailable: '브라우저에 저장할 수 없습니다',
+  },
+  es: {
+    selected: '★ Mi universidad · Quitar',
+    unselected: '☆ Establecer como mi universidad',
+    title: 'Recordar solo en este navegador',
+    unavailable: 'Almacenamiento no disponible',
+  },
+  fr: {
+    selected: '★ Mon établissement · Retirer',
+    unselected: '☆ Définir comme mon établissement',
+    title: 'Mémoriser uniquement dans ce navigateur',
+    unavailable: 'Stockage indisponible',
+  },
+});
+
 export function schoolPreference(button, current, language) {
-  const zh = language.startsWith('zh');
+  const copy = PREFERENCE_COPY[language] || PREFERENCE_COPY.en;
   function render() {
     const id = current();
     const selected = !!id && savedSchool() === id;
     button.hidden = !id;
     button.setAttribute('aria-pressed', String(selected));
-    button.textContent = selected
-      ? ({'zh-CN':'★ 已设为我的学校 · 取消','zh-TW':'★ 已設為我的學校 · 取消',en:'★ My school · Remove',ja:'★ マイスクール · 解除',ko:'★ 내 학교 · 삭제',es:'★ Mi universidad · Quitar',fr:'★ Mon établissement · Retirer'}[language] || '★ My school · Remove')
-      : (zh ? '☆ 设为我的学校' : '☆ Set as my school');
-    button.title = zh ? '仅在此浏览器记住，下次打开时自动选择' : 'Remember in this browser only';
+    button.textContent = selected ? copy.selected : copy.unselected;
+    button.title = copy.title;
   }
   button.onclick = () => {
     const id = current();
@@ -52,7 +95,7 @@ export function schoolPreference(button, current, language) {
       else localStorage.setItem(key,id);
       render();
     } catch {
-      button.textContent = zh ? '浏览器不允许保存偏好' : 'Storage unavailable';
+      button.textContent = copy.unavailable;
     }
   };
   window.addEventListener('storage', render);
