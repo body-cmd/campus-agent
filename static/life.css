@@ -1,39 +1,39 @@
 .workspace { max-width:66rem }
 #school { width:min(100%,17rem) }
 .tools,.toolbar,.desk li,form,#totals { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap }
-.tools { margin:1.5rem 0; padding:.35rem; background:#ffffff69; border-radius:22px; border:1px solid #ffffffc9; gap:.25rem }
-.tools a { text-align:center; flex:1; text-decoration:none; font-size:.92rem; font-weight:600; border-radius:17px; padding:.75rem .25rem; color:#37516f }
-.tools a[aria-current] { background:white; box-shadow:0 3px 9px #2c507518; color:#1263db }
+.tools { margin:1.5rem 0; padding:.35rem; background:var(--cb-paper-deep); border-radius:22px; border:1px solid var(--cb-paper-deep); gap:.25rem }
+.tools a { text-align:center; flex:1; text-decoration:none; font-size:.92rem; font-weight:600; border-radius:17px; padding:.75rem .25rem; color:var(--cb-ink) }
+.tools a[aria-current] { background:white; box-shadow:0 3px 9px var(--cb-ink); color:var(--cb-ink) }
 .desk { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(16rem,1fr); align-items:start; gap:1.25rem }
 .desk .planner-panel { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); padding:1.45rem; overflow-wrap:anywhere }
 .desk section { scroll-margin-top:7rem }
 #month,#filter { width:auto; max-width:100% }
-.balance { display:grid; padding:1.4rem; gap:.4rem; border-radius:19px; background:linear-gradient(110deg,#ffffff99,#d4f5f4c4); color:#125762 }
+.balance { display:grid; padding:1.4rem; gap:.4rem; border-radius:19px; background:linear-gradient(110deg,var(--cb-paper-deep),var(--cb-paper-deep)); color:var(--cb-ink) }
 .balance strong { font-size:2rem; line-height:1.2; font-variant-numeric:tabular-nums }
 .balance span { font-size:.88rem }
-progress { width:100%; height:10px; accent-color:#188a81 }
+progress { width:100%; height:10px; accent-color:var(--cb-ink) }
 form { align-items:end }
 #award .wide { flex-basis:100% }
 #award textarea { resize:vertical; width:100%; box-sizing:border-box }
 #awards label { font-size:.87rem }
 #award-list fieldset { min-width:0; flex-basis:100%; display:grid; gap:.45rem; border:0; margin:0; padding:0 }
 #award-list label { display:flex; gap:.5rem; align-items:center; padding:.3rem 0 }
-#awards input[type=checkbox] { width:1rem; height:1rem; flex:none; accent-color:#157767 }
+#awards input[type=checkbox] { width:1rem; height:1rem; flex:none; accent-color:var(--cb-ink) }
 #award-list input:checked + span { text-decoration:line-through; color:var(--muted) }
 form label { flex:1 1 9rem; min-width:0; display:grid; gap:.35rem; font-size:.86rem; font-weight:600 }
-input:not([type=checkbox]),select,textarea { background:#ffffffc2; padding:.6rem .7rem; border:1px solid #a4b7cb70; border-radius:12px; min-height:2.7rem }
+input:not([type=checkbox]),select,textarea { background:var(--cb-paper-deep); padding:.6rem .7rem; border:1px solid var(--cb-accent); border-radius:12px; min-height:2.7rem }
 button { border-radius:14px; padding:.55rem 1rem; min-height:2.7rem; font-size:.9rem }
 .desk h3 { font-size:1rem; margin:0 }
 .desk ul { list-style:none; display:grid; padding:0; margin:0; gap:.55rem }
-.desk li { font-size:.9rem; background:#ffffff94; border-radius:14px; padding:.8rem; min-width:0 }
+.desk li { font-size:.9rem; background:var(--cb-paper-deep); border-radius:14px; padding:.8rem; min-width:0 }
 .desk li div { flex:1 1 8rem; font-weight:600; min-width:0 }
 .desk li small { display:block; color:var(--muted); margin-top:.25rem; font-size:.82rem; font-weight:400 }
 .desk li button { font-size:.78rem; min-height:2rem; padding:.3rem .6rem }
 .desk li select,.desk li input[type=date] { width:auto; max-width:100%; font-size:.84rem; min-height:2.2rem }
-.desk li strong { color:#1558b1 }
-#totals span { padding:.4rem .7rem; font-size:.83rem; background:#ffffff9e; border-radius:2rem }
-output { white-space:pre-line; line-height:1.9; background:#ffffff98; padding:1rem; border-radius:16px }
-#notice:not(:empty) { color:#923309; padding:.7rem }
+.desk li strong { color:var(--cb-ink) }
+#totals span { padding:.4rem .7rem; font-size:.83rem; background:var(--cb-paper-deep); border-radius:2rem }
+output { white-space:pre-line; line-height:1.9; background:var(--cb-paper-deep); padding:1rem; border-radius:16px }
+#notice:not(:empty) { color:var(--cb-accent); padding:.7rem }
 output:empty,#totals:empty { display:none }
 @media(max-width:48rem) {
   .desk { grid-template-columns:minmax(0,1fr) }
@@ -42,4 +42,4 @@ output:empty,#totals:empty { display:none }
   .tools { gap:.1rem }
   nav a { font-size:.8rem; padding:.45rem }
 }
-#award-status:not(:empty) { color:#923309; padding:.2rem .4rem }
+#award-status:not(:empty) { color:var(--cb-accent); padding:.2rem .4rem }

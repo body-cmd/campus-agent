@@ -1,36 +1,36 @@
 .desk { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(20rem, 1fr); gap:1.25rem; margin-top:1.5rem; align-items:start }
 .desk .planner-panel { display:grid; gap:1rem; overflow-wrap:anywhere }
 .desk button { border-radius:14px; padding-inline:1rem }
-#notes { resize:vertical; min-height:9rem; border-radius:16px; padding:.9rem; line-height:1.7; background:#ffffffbe }
+#notes { resize:vertical; min-height:9rem; border-radius:16px; padding:.9rem; line-height:1.7; background:var(--cb-paper-deep) }
 #build { margin-inline-start:auto }
 #notice:empty { display:none }
 #save-status:empty { display:none }
 #library { grid-column:1/-1; order:4; scroll-margin-top:1rem }
-#library-link { background:#ffffffb5; border-radius:2rem; padding:.6rem 1rem; text-decoration:none }
-#note-name, #search-notes { border-radius:13px; background:#ffffffbc; padding:.6rem .85rem }
+#library-link { background:var(--cb-paper-deep); border-radius:2rem; padding:.6rem 1rem; text-decoration:none }
+#note-name, #search-notes { border-radius:13px; background:var(--cb-paper-deep); padding:.6rem .85rem }
 #shelf {
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
   gap:.75rem; list-style:none; margin:0; padding:0; color:var(--muted); font-size:.9rem;
 }
-#shelf li { display:flex; align-items:center; padding:.45rem; border-radius:17px; background:#ffffff91 }
-#shelf .open-note { flex:1; text-align:left; min-width:0; color:#183d76; background:transparent; overflow-wrap:anywhere }
-#shelf .open-note:hover { background:#e4f1ff }
+#shelf li { display:flex; align-items:center; padding:.45rem; border-radius:17px; background:var(--cb-paper-deep) }
+#shelf .open-note { flex:1; text-align:left; min-width:0; color:var(--cb-ink); background:transparent; overflow-wrap:anywhere }
+#shelf .open-note:hover { background:var(--cb-paper-deep) }
 #shelf small { display:block; margin-top:.25rem; font-weight:400; color:var(--muted) }
 #notice, #progress { font-size:.87rem; color:var(--brand) }
-.focus { text-align:center; justify-items:center; background:linear-gradient(150deg,#ffffffc9,#f1edff94) }
+.focus { text-align:center; justify-items:center; background:linear-gradient(150deg,var(--cb-paper-deep),var(--cb-paper-deep)) }
 .focus .toolbar { justify-content:center }
-.focus button[aria-pressed=true] { background:#d4e7ff; border-color:#89bcff }
+.focus button[aria-pressed=true] { background:var(--cb-paper-deep); border-color:var(--cb-ink) }
 #clock {
   width:12rem; aspect-ratio:1; border-radius:50%; display:grid; place-items:center;
   font-size:2.75rem; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.04em;
-  background:radial-gradient(circle,#f7faff 63%,transparent 64%),conic-gradient(#458afd var(--remaining,100%),#cad8f5 0);
-  box-shadow:0 10px 32px #4575ce25;
+  background:radial-gradient(circle,var(--cb-paper-deep) 63%,transparent 64%),conic-gradient(var(--cb-ink) var(--remaining,100%),var(--cb-paper-deep) 0);
+  box-shadow:0 10px 32px var(--cb-ink);
 }
 #outline { padding-left:1.6rem; margin:0; line-height:1.8 }
 #outline li + li { margin-top:.6rem }
 #outline li::marker { color:var(--brand); font-weight:600 }
-.flash { display:grid; align-content:center; text-align:center; min-height:12rem; padding:1.25rem; border-radius:18px; background:linear-gradient(125deg,#ffffffdf,#e9f4ffbd) }
-.flash p { margin-top:1rem; color:#284571 }
+.flash { display:grid; align-content:center; text-align:center; min-height:12rem; padding:1.25rem; border-radius:18px; background:linear-gradient(125deg,var(--cb-paper-deep),var(--cb-paper-deep)) }
+.flash p { margin-top:1rem; color:var(--cb-ink) }
 #quiz .toolbar { justify-content:center }
 @media(max-width:50rem) {
   .desk { grid-template-columns:minmax(0,1fr) }
@@ -46,7 +46,7 @@
 #quiz [hidden] { display:none }
 #quiz .toolbar { flex-wrap:wrap; gap:.65rem; margin-block:1rem }
 #quiz button { min-height:44px; height:auto; white-space:normal; overflow-wrap:anywhere }
-#quiz h3 { border-top:1px solid #abc4dd; padding-top:1rem }
+#quiz h3 { border-top:1px solid var(--cb-accent); padding-top:1rem }
 #choices { line-height:1.55; white-space:pre-wrap }
 #choices button { width:100%; text-align:start; padding:.75rem 1rem }
-#quiz button:focus-visible { outline:3px solid #2769a8; outline-offset:3px }
+#quiz button:focus-visible { outline:3px solid var(--cb-ink); outline-offset:3px }

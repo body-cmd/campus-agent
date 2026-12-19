@@ -19,7 +19,7 @@
   font-weight: 400;
   color: inherit;
   background: transparent;
-  border: 1px solid #819594;
+  border: 1px solid var(--cb-ink);
   border-radius: .65rem;
   box-sizing: border-box;
   min-height: 44px;
@@ -30,27 +30,27 @@
 .studio-tutor textarea { resize: vertical; }
 .studio-tutor :is(button, summary, select) { cursor: pointer; }
 .studio-tutor :disabled { cursor: wait; opacity: .65; }
-.studio-tutor :focus-visible { outline: 3px solid #148897; outline-offset: 3px; }
+.studio-tutor :focus-visible { outline: 3px solid var(--cb-ink); outline-offset: 3px; }
 .studio-tutor .tutor-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .85rem 0; }
 .studio-tutor button[data-send], .studio-tutor button:enabled:hover {
-  background: #09625e;
-  border-color: #09625e;
+  background: var(--cb-accent);
+  border-color: var(--cb-accent);
   color: white;
 }
 .studio-tutor .tutor-lessons {
-  background: #1285790d;
+  background: var(--cb-ink);
   padding: 1rem;
   border-radius: 1rem;
-  border: 1px solid #12857940;
+  border: 1px solid var(--cb-ink);
 }
 .studio-tutor :is([data-problem], [data-answer]) { white-space: pre-wrap; }
-.studio-tutor details { border-top: 1px solid #81959466; }
+.studio-tutor details { border-top: 1px solid var(--cb-ink); }
 .studio-tutor summary { padding: .7rem 0; font-weight: 600; }
 .studio-tutor p { margin: .35rem 0 1rem; }
 .studio-tutor [data-notes] { margin-top: .7rem; }
 .studio-tutor [data-answer][data-rendered] { white-space: normal; }
 .studio-tutor [data-answer] p { margin: .4rem 0; }
-.studio-tutor [data-answer] code { background: #12857922; border-radius: .3rem; padding: .05rem .3rem; }
-.studio-tutor [data-answer] a { color: #09625e; text-decoration: underline; }
+.studio-tutor [data-answer] code { background: var(--cb-ink); border-radius: .3rem; padding: .05rem .3rem; }
+.studio-tutor [data-answer] a { color: var(--cb-accent); text-decoration: underline; }
 .studio-tutor [data-answer] :is(ul, ol) { margin: .5rem 0; padding-inline-start: 1.5rem; }
 .studio-tutor [data-answer] :is(h1, h2, h3, h4, h5, h6) { font-size: 1.1em; margin: .75rem 0 .25rem; }
