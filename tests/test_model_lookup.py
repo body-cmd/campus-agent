@@ -433,17 +433,30 @@ def _live_service(monkeypatch, *, current_status=200, seen=None, plain_text=None
     return service, seen
 
 
-def _ask(prompt_sink):
+def _ask(prompt_sink, question=_QUESTION, language=None):
     async def handler(request):
         prompt_sink.append(str(json.loads(request.content)["messages"]))
         return stream({"content": "答复"}, "stop")
 
     async def collect():
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            return [e async for e in llm.chat_with_model(_QUESTION, client)]
+            return [e async for e in llm.chat_with_model(question, client, language=language)]
 
     asyncio.run(collect())
     return prompt_sink[0]
+
+
+@pytest.mark.parametrize("question", ["Any recent news at GDUT?", "GDUT news", "Latest GDUT news with a link"])
+def test_english_news_uses_official_list_and_preserves_article_links(monkeypatch, question):
+    service, seen = _live_service(monkeypatch)
+    prompt = _ask([], question, "en")
+    service.search.assert_awaited_once()
+    assert "广工要闻 site:www.gdut.edu.cn" in service.search.await_args.args[0]
+    assert question in prompt and "interface language is English" in prompt
+    assert ("GET", "/index/ggxw.htm") in seen
+    assert '"date": "2026-12-18"' in prompt
+    assert '"url": "https://www.gdut.edu.cn/info/1709/24122.htm"' in prompt
+    assert _ARCHIVE not in prompt
 
 
 def test_archive_hit_is_replaced_by_the_current_list_page_with_recent_article_urls(monkeypatch):

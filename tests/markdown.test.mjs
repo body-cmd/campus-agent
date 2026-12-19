@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderMarkdown } from '../static/markdown.js';
 
+test('pipe tables preserve surrounding prose and safely render inline markup', () => {
+  const html = renderMarkdown('News\n| Date | Story |\n| :--- | ---: |\n| **Today** | [Read](https://example.org/a) |\n| <img> | A\\|B |\nEnd');
+  assert.ok(html.startsWith('<p>News</p><div class="table-scroll"><table><thead><tr><th>Date</th><th>Story</th>'));
+  assert.ok(html.includes('<td><strong>Today</strong></td><td><a href="https://example.org/a"'));
+  assert.ok(html.includes('<td>&lt;img&gt;</td><td>A|B</td>'));
+  assert.ok(html.endsWith('</tbody></table></div><p>End</p>'));
+});
+
+test('tables allow omitted outer pipes but require a matching divider', () => {
+  assert.ok(renderMarkdown('A | B\n--- | ---\n1 | 2').includes('<td>1</td><td>2</td>'));
+  assert.equal(renderMarkdown('A | B\n---'), '<p>A | B<br>---</p>');
+});
+
 // The exact shape of @duc-34's feedback: bold text plus a bare URL.
 test('bold and a bare URL render as elements, not literal markdown', () => {
   const html = renderMarkdown('See **Bodleian Libraries** https://www.bodleian.ox.ac.uk/home for hours.');

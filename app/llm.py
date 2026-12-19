@@ -367,7 +367,7 @@ logger.info("search providers configured: count=%d names=%s",
 _FACT = re.compile(
     r"几点|幾點|开门|关门|开馆|闭馆|开放时间|今天|明天|本周|最新|最近|近日|近期|新闻|什么时候|何时|多少|哪天|截止|"
     r"费用|学费|电话|地址|排名|政策|申请条件|校长|成立时间|"
-    r"\b(?:hours|opens?|closes?|today|tomorrow|latest|when|how much|how many|"
+    r"\b(?:hours|opens?|closes?|today|tomorrow|latest|recent|news|when|how much|how many|"
     r"deadline|tuition|fees?|phone|address|ranking|policy|who|requirements)\b", re.I,
 )
 _EXTRACT_EXCERPT_CHARS = 3000
@@ -383,7 +383,8 @@ async def _search_context(
     if not _FACT.search(message) or _CURRENT_TIME.fullmatch(message):
         logger.info("search skipped: no fact pattern (school=%s)", school.name)
         return ""
-    if matches and _LINK.search(message):
+    english_news = re.search(r"\bnews\b", message, re.I)
+    if matches and _LINK.search(message) and not english_news:
         logger.info("search skipped: link-only request (school=%s)", school.name)
         return ""
     # Send only this question and its resolved campus/topic, never the chat history.
@@ -392,6 +393,8 @@ async def _search_context(
         if key.startswith("library") for match in matches
     ) else ""
     query = f"{school.name} {school.english_name} {topic} {message}"
+    if school.id == "gdut" and english_news:
+        query = f"{school.name}最近有什么新闻 广工要闻 site:www.gdut.edu.cn {message}"
     logger.info("search attempted: query=%r", query)
     outcome = await _search.search(query)
     if not outcome.ok:
@@ -467,6 +470,7 @@ _SEARCH_INSTRUCTIONS = (
     "and never substitute the university homepage or invent a link. "
     "For every dated item check all \"articles\" lists first and cite the article url whose date and title match "
     "the item you report, right next to that item. Take its date from the article list. "
+    "When translating headlines, keep the original article date and link. "
     "Only if there is no matching article, cite the url of the excerpt that supports it right next to that item. "
     "If that excerpt has a \"cite_url\", use that exact link for unmatched facts, not the homepage. "
     "Check dates and campus before stating hours. Use general knowledge only for stable facts. "

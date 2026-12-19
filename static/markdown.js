@@ -9,7 +9,7 @@
 // Supported on purpose: paragraphs, single line breaks, `inline code`,
 // **bold**, *italic*, [text](url) links and bare https:// URLs (opened in
 // a new tab). Deliberately NOT supported: headings, lists, blockquotes,
-// tables, images, raw HTML (shown as escaped text) and `_italic_` (an
+// images, raw HTML (shown as escaped text) and `_italic_` (an
 // underscore pair would mangle snake_case words like some_variable_name).
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -104,10 +104,50 @@ function renderInline(text) {
   return out;
 }
 
+function cells(line) {
+  return line.trim().replace(/^\||(?<!\\)\|$/g, '').split(/(?<!\\)\|/)
+    .map((cell) => cell.trim().replaceAll('\\|', '|'));
+}
+
+function row(values, tag) {
+  return `<tr>${values.map((value) => `<${tag}>${renderInline(value)}</${tag}>`).join('')}</tr>`;
+}
+
+function renderBlock(block) {
+  const lines = block.split('\n');
+  const parts = [];
+  const paragraph = [];
+  function flush() {
+    if (paragraph.length) parts.push(`<p>${paragraph.map(renderInline).join('<br>')}</p>`);
+    paragraph.length = 0;
+  }
+  let index = 0;
+  while (index < lines.length) {
+    const header = cells(lines[index]);
+    const divider = cells(lines[index + 1] || '');
+    if (header.length < 2 || header.length !== divider.length || !divider.every((cell) => /^:?-{3,}:?$/.test(cell))) {
+      paragraph.push(lines[index++]);
+      continue;
+    }
+    flush();
+    parts.push(`<div class="table-scroll"><table><thead>${row(header, 'th')}</thead><tbody>`);
+    index += 2;
+    while (index < lines.length) {
+      const values = cells(lines[index]);
+      if (values.length !== header.length) break;
+      parts.push(row(values, 'td'));
+      index++;
+    }
+    parts.push('</tbody></table></div>');
+  }
+  flush();
+  return parts.join('');
+}
+
 export function renderMarkdown(text) {
-  return text.split(/\n{2,}/)
+  return text.replaceAll('\r\n', '\n').split(/\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean)
-    .map((block) => `<p>${block.split('\n').map((line) => renderInline(line)).join('<br>')}</p>`)
+    .map(renderBlock)
     .join('');
 }
