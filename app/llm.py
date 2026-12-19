@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from collections import defaultdict
@@ -16,6 +17,8 @@ from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resour
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
 from .search import build_search_service
 from .tools import TOOLS, calculator, get_time
+
+logger = logging.getLogger(__name__)
 
 BASE_URL = os.environ.get("LLM_BASE_URL", "https://maas-api.antdigital.com/v1")
 MODEL = os.environ.get("LLM_MODEL", "deepseek-v4.1-flash-1214")
@@ -329,6 +332,8 @@ async def _provider_chunks(http_client: httpx.AsyncClient, payload: dict) -> Asy
 
 # A directory link answers a navigation request, but cannot establish today's hours.
 _search = build_search_service()
+logger.info("search providers configured: count=%d names=%s",
+            len(_search.providers), ",".join(p.name for p in _search.providers) or "none")
 _FACT = re.compile(
     r"几点|幾點|开门|关门|闭馆|开放时间|今天|明天|本周|最新|什么时候|何时|多少|哪天|截止|"
     r"费用|学费|电话|地址|排名|政策|申请条件|校长|成立时间|"
@@ -341,22 +346,32 @@ _LINK = re.compile(r"链接|网址|入口|网页|網站|网站|\b(?:link|url|web
 async def _search_context(
     message: str, school: School | None, matches: Sequence[CampusResource],
 ) -> str:
-    if not school or not _FACT.search(message) or _CURRENT_TIME.fullmatch(message):
+    if not school:
+        logger.info("search skipped: no school resolved")
+        return ""
+    if not _FACT.search(message) or _CURRENT_TIME.fullmatch(message):
+        logger.info("search skipped: no fact pattern (school=%s)", school.name)
         return ""
     if matches and _LINK.search(message):
+        logger.info("search skipped: link-only request (school=%s)", school.name)
         return ""
     # Send only this question and its resolved campus/topic, never the chat history.
     topic = "图书馆 library" if any(
         entry.url == match.url for key, entry in school.resources.items()
         if key.startswith("library") for match in matches
     ) else ""
-    outcome = await _search.search(f"{school.name} {school.english_name} {topic} {message}")
+    query = f"{school.name} {school.english_name} {topic} {message}"
+    logger.info("search attempted: query=%r", query)
+    outcome = await _search.search(query)
     if not outcome.ok:
+        logger.info("search outcome: degraded reason=%s", outcome.degraded or "no results")
         return ""
     evidence = [{"url": r.url, "excerpt": r.snippet, "published": r.published_date}
                 for r in outcome.results if r.snippet]
     if not evidence:
+        logger.info("search outcome: degraded reason=results without snippets")
         return ""
+    logger.info("search outcome: ok provider=%s results=%d", outcome.provider, len(evidence))
     return json.dumps(evidence, ensure_ascii=False)
 
 

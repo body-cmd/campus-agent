@@ -16,6 +16,7 @@ Rules for this module:
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 import time
@@ -26,6 +27,8 @@ from typing import Protocol
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 __all__ = [
     "SearchError",
@@ -356,8 +359,10 @@ class SearchService:
         include_domains: Sequence[str] | None = None,
     ) -> SearchOutcome:
         if not query.strip():
+            logger.info("search degraded: empty_query")
             return SearchOutcome(degraded="empty_query")
         if not self.providers:
+            logger.info("search degraded: no_search_provider_configured")
             return SearchOutcome(degraded="no_search_provider_configured")
         names = [provider.name for provider in self.providers]
         key = self.cache.key(query, max_results, include_domains, names)
@@ -373,16 +378,21 @@ class SearchService:
                 # with a different key is still useful, but do not retry the
                 # same provider and do not leak the response.
                 last_error = str(exc)
+                logger.info("search degraded: provider=%s error=%s", provider.name, last_error)
                 continue
             except ValueError as exc:
+                logger.info("search degraded: provider=%s invalid_query", provider.name)
                 return SearchOutcome(degraded=f"invalid_query: {exc}")
             if not results:
                 last_error = f"{provider.name} returned no results"
+                logger.info("search degraded: %s", last_error)
                 continue
             deduped = dedupe_results(results)
             self.cache.put(key, deduped, provider.name)
             return SearchOutcome(results=tuple(deduped), provider=provider.name)
-        return SearchOutcome(degraded=last_error or "all_search_providers_failed")
+        degraded = last_error or "all_search_providers_failed"
+        logger.info("search degraded: all providers failed, last=%s", degraded)
+        return SearchOutcome(degraded=degraded)
 
 
 def build_search_service(
