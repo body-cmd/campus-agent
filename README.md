@@ -2,9 +2,96 @@
 
 [![CI](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/body-cmd/campus-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A campus assistant and directory for universities in China and abroad, built with FastAPI and an OpenAI-compatible LLM API. The demo answers directory questions with official university links and works without an API key.
+campus-agent is a campus assistant and university directory for students in China and abroad. It combines a curated directory of official links for 100 universities with a streaming chat assistant, a student planner, a community board and an in-browser document, spreadsheet and slide editor (Campus Studio). The backend is FastAPI with an OpenAI-compatible model API. The front end is plain HTML and JavaScript with no build step.
+
+**Live demo:** https://campus-agent-6z5d.onrender.com (Render free plan; it sleeps when idle, so the first request can take about a minute). Health check: https://campus-agent-6z5d.onrender.com/health
+
+A static, fictional-data preview is also published on GitHub Pages: [校园广场](https://body-cmd.github.io/campus-agent/) · [学习中心](https://body-cmd.github.io/campus-agent/learn.html).
 
 > 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。未选择学校时，即使没有配置模型，也可以先问“MIT 官网”，再问“那图书馆呢？”。助手会从最近六轮用户提问中查找校名。若最近一次提及多所学校、校名有歧义或未收录，助手会停止沿用之前的学校。
+
+## Features
+
+- **100-school directory.** 39 universities in mainland China, six in Hong Kong, Macao and Taiwan, and 55 in 20 other countries. Every entry has an official homepage and library link. 19 have a direct library-hours page and 91 have an academic calendar link. Search by Chinese or English name or alias, for example `深大`, `早稲田大学` or `EPFL`. Available through the hub at `/campus` and `GET /campus/schools`.
+- **Chat with live search.** `/` streams answers over SSE. The directory is consulted first. In live mode, fact questions such as hours, deadlines and fees also trigger a web search (Tavily, then Exa) and page extraction, and the excerpts are given to the model as untrusted evidence. Without a model key, chat still answers directory, time and arithmetic questions. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **Campus Studio** at `/studio`: a tutor with worked examples and step hints, a document editor (DOCX, HTML, Markdown export), a 100 × 26 spreadsheet (CSV import, XLSX export) and slides (PPTX or offline HTML export). Drafts stay in the browser.
+- **Seven languages.** Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish and French in chat, the planner and Studio. Directory descriptions keep their published Chinese wording.
+- **Student planner, life tools and community.** Timetable and deadline planner with account sync (`/planner`), expense and exam tools (`/life`), a study room (`/learn`) and a school forum with moderation (`/campus#forum`).
+
+## How the pieces fit
+
+```
+Browser (static/*.html, *.js)
+   │  POST /chat (SSE), GET /campus/schools, account and community APIs
+   ▼
+FastAPI  app/main.py ──► directory   app/campus.py + app/schools_*.json
+   │                 ├─► tools       app/tools.py (campus_lookup, get_time, calculator)
+   │                 ├─► model       app/llm.py ──► OpenAI-compatible API (LLM_BASE_URL)
+   │                 │      └─ search gate ──► app/search.py ──► Tavily / Exa
+   │                 └─► SQLite      app/accounts.py, app/community.py (CAMPUS_DB_PATH)
+```
+
+The optional Rust crate in `src/` builds the static preview in `_site/` and runs a local account and planner service. The Render deployment runs the FastAPI app only. The request flow, data sources and known limitations are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Run locally
+
+Requires Python 3.12 or newer (CI uses 3.13).
+
+```bash
+git clone https://github.com/body-cmd/campus-agent.git
+cd campus-agent
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000/ for chat, `/campus` for the hub, `/studio` for Campus Studio, or http://127.0.0.1:8000/docs for the API. No key is required. Try `清华大学和 MIT 的图书馆入口`.
+
+## Environment variables
+
+Copy `.env.example` to `.env` for local use. Names only; set values yourself and never commit them.
+
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `LLM_API_KEY` | No | Key for the OpenAI-compatible model API. Without it the app runs in demo mode (`/health` reports `"mode": "demo"`). `DEEPSEEK_API_KEY` is accepted as a legacy alias. |
+| `LLM_BASE_URL` | No | Model API base URL. Defaults to Ant Digital MaaS in `app/llm.py`. |
+| `LLM_MODEL` | No | Model name. Must support streaming chat completions and function calling. |
+| `TAVILY_API_KEY` | No | Enables live web search and page extraction (tried first). |
+| `EXA_API_KEY` | No | Enables Exa search as the second provider. It has no page extraction. |
+| `CAMPUS_DB_PATH` | No | SQLite file for accounts, planner and community data. Default `.data/campus.sqlite3`. Use durable storage when hosting. |
+| `CHAT_RATE_LIMIT_PER_MINUTE` | No | Per-IP limit for `POST /chat`. Default 20. |
+| `CAMPUS_RUST_BIN` | No | Only for cross-service tests. Path to the compiled Rust binary. |
+
+Search needs a model key to have any effect, because search evidence is only used in live mode. With no search key, live mode answers from the directory and the model's own knowledge.
+
+## Deploy
+
+The repository includes a Render Blueprint, [render.yaml](render.yaml). In the Render dashboard choose New, Blueprint, connect the GitHub repository and select that file. It creates a free Python web service (Singapore region) with:
+
+- build `pip install -r requirements.txt`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`;
+- health check path `/health`;
+- `PYTHON_VERSION=3.12` and `CAMPUS_DB_PATH=/tmp/campus.sqlite3`.
+
+The Blueprint sets no model or search key. Add `LLM_API_KEY` (and optionally `TAVILY_API_KEY`, `EXA_API_KEY`) as environment variables in the Render dashboard for live mode. The free plan's filesystem is ephemeral, so accounts and forum posts are lost on restart. Use a persistent disk or another host with durable storage if you need them kept. See also the HTTPS section below for other hosts. `modal_app.py` and `modal-first-run.md` describe a throwaway Modal demo in demo mode.
+
+Check a deployment with `curl https://<your-host>/health`. It returns `{"status": "ok", "chat_version": 5, "llm_configured": ..., "mode": "demo" | "live"}`.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+node --test --test-concurrency=1 "tests/*.test.mjs"  # Node.js 24
+cargo test --locked                                    # Rust
+```
+
+Setting `CAMPUS_RUST_BIN` after `cargo build --locked` enables the cross-service Python and Rust tests. CI (`.github/workflows/ci.yml`) runs all of these, builds the static preview and publishes it to GitHub Pages from `main`.
+
+---
+
+# Detailed notes
 
 ### 学习工坊与校园互助
 
@@ -22,7 +109,7 @@ A campus assistant and directory for universities in China and abroad, built wit
 
 每个学校的每种工坊工具在当前浏览器保留一份草稿。它们不按登录账号隔离，也不会随账号同步。共用设备请先导出，再清除草稿。原生 Office 文件仅支持导出，未接入 Microsoft 账号或 Office 在线服务。
 
-Campus Studio supports Chinese and English. Open `/studio?ui=en` for English. Try a worked example, append it to a local document and export a DOCX. Spreadsheets and presentations export to XLSX and PPTX. On shared devices, export and clear your drafts before leaving.
+Campus Studio supports seven languages. Choose one in the language picker (the old `?ui=en` and `?ui=zh` links still work once). Try a worked example, append it to a local document and export a DOCX. Spreadsheets and presentations export to XLSX and PPTX. On shared devices, export and clear your drafts before leaving.
 
 ### 校园广场预览
 
@@ -65,15 +152,11 @@ cargo run --locked -- serve 8777
 
 运行 `cargo build --locked` 后，将环境变量 `CAMPUS_RUST_BIN` 指向编译出的 campus-agent 可执行文件，再运行 `python -m pytest -q` 可执行跨服务测试。测试使用独立的临时数据库。
 
-## Features
-
-- **Campus hub** at `/campus` combines official library and academic calendar links, campus map search, public events, private journal entries and student/alumni conversations. [Desktop preview](docs/campus-desktop.png) · [Mobile preview](docs/campus-mobile.png) · [Student feedback](https://github.com/body-cmd/campus-agent/issues/1)
-
-### Campus hub
+## Campus hub
 
 The directory covers 100 universities. There are 39 in 17 mainland provinces and municipalities, six across Hong Kong, Macao and Taiwan, and 55 across 20 other countries. Switch between English and Chinese in the hub. Filter by region and location, or search by a name or alias such as `深大`, `早稲田大学`, `연세대학교` or `EPFL`. The clock shows the main campus time zone. Personal planner dates still use the device's local time.
 
-All entries include a university homepage and a library resource. There are 19 direct library-hours links and 35 direct academic calendar links. The hub labels search fallbacks separately. For example, see [Shenzhen University hours](https://www.lib.szu.edu.cn/services/hours), [Xiamen University hours](https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm), [McGill hours](https://www.mcgill.ca/libraries/using-libraries/hours) and [UNSW hours](https://www.library.unsw.edu.au/about-unsw-library/opening-hours). Availability can vary by network and campus.
+All entries include a university homepage and a library resource. There are 19 direct library-hours links and 91 academic calendar links. The hub labels search fallbacks separately. For example, see [Shenzhen University hours](https://www.lib.szu.edu.cn/services/hours), [Xiamen University hours](https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm), [McGill hours](https://www.mcgill.ca/libraries/using-libraries/hours) and [UNSW hours](https://www.library.unsw.edu.au/about-unsw-library/opening-hours). Availability can vary by network and campus.
 
 Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database.
 
@@ -113,23 +196,11 @@ Regional display order draws on [THE World Reputation Rankings 2025](https://www
 - **Web UI** at `/` with prompt shortcuts, clickable sources, follow-up history and a stop button. No frontend build step.
 - **Student planner** at `/planner` with weekly classes, CSV and timed iCalendar import, calendar export, deadline reminders and university bookmarks. Guest records stay in the current browser. Signed-in records sync across devices through your account.
 - **Language setting** shared by chat and planner. Choose Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish or French. Directory descriptions keep their published wording.
-- **Health check** at `GET /health` with the active mode and model name.
+- **Health check** at `GET /health` with the status, chat version and active mode (`demo` or `live`). It does not report the model name.
 
-## Quick start
+### Chat shortcuts
 
-```bash
-git clone https://github.com/body-cmd/campus-agent.git
-cd campus-agent
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS / Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-Open http://127.0.0.1:8000/ for the chat UI or http://127.0.0.1:8000/docs to try `POST /chat` directly. No key is required. Try `清华大学和 MIT 的图书馆入口` or select a school and ask `校历在哪里？`.
-
-The home page links to the selected school's timetable and deadlines. Two browser tools also work without a model. Try these commands in the web chat.
+Select a school and ask `校历在哪里？`, or ask `清华大学和 MIT 的图书馆入口`. The home page links to the selected school's timetable and deadlines. Two browser tools also work without a model. Try these commands in the web chat.
 
 - `复习计划 高数 7天 每天60分钟` allocates study days and daily recall time. The default is 60 minutes per day.
 - `加权均分 90 3，85 2` calculates the credit-weighted mean of percentage scores. This example returns 88.00 across five credits.
@@ -144,10 +215,10 @@ Open `/learn` to paste notes or import a UTF-8 TXT or Markdown file up to 200 KB
 
 Save a note locally to find it by title or body, resume a quiz and track completed focus sessions. Edits to the title or body require a manual update before progress can autosave again. The library uses browser storage grouped by school and is shared across logins in that browser profile. It does not sync to the planner account. Unsaved notes disappear on refresh. Clearing browser data removes local notes.
 
-## Connect a real model
+### Connect a real model
 
 1. Copy `.env.example` to `.env`.
-2. Set your key and endpoint, for example:
+2. Set your key and endpoint, for example (add `TAVILY_API_KEY` or `EXA_API_KEY` for live search):
 
 ```bash
 LLM_API_KEY=<your-key>
@@ -200,7 +271,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 \
 
 If account requests return `403` behind your HTTPS proxy, check that Uvicorn trusts the proxy and sees the original scheme and host. Account writes check that this origin matches the browser's `Origin` header.
 
-Set `CAMPUS_DB_PATH` to a writable file on durable storage and back it up. The default is `.data/campus.sqlite3` in the project directory. Run SQLite on a single host with persistent storage. The temporary Modal demo is intended for throwaway data.
+Set `CAMPUS_DB_PATH` to a writable file on durable storage and back it up. The default is `.data/campus.sqlite3` in the project directory. Run SQLite on a single host with persistent storage. The Render free plan and the temporary Modal demo use throwaway storage.
 
 ## Chat API
 
@@ -219,38 +290,6 @@ Try “MIT 图书馆” → “几点开门？” → “广工呢？”. The as
 The optional `language` field controls local replies and errors and provides the model's default reply language. Accepted codes are `zh-CN`, `zh-TW`, `en`, `ja`, `ko`, `es`, and `fr`.
 
 SSE frames carry JSON in `data:`. A content frame has `content` (a text fragment). A sources frame has `sources` (a list of objects with `title`, `url` and `description`). An error frame has `error` (a user-facing message). `data: [DONE]` marks the end of the stream.
-
-## Project structure
-
-```
-app/
-  main.py     FastAPI entry point, request validation and SSE responses
-  campus.py   University name resolution and resource matching
-  schools_*.json  Official university and student service links
-  tools.py    Model-facing campus lookup, time and calculator tools
-  llm.py      Provider streaming, tool calls and no-key demo replies
-static/
-  index.html  Chinese chat interface
-  planner.html  Student planner and campus bookmarks
-```
-
-## Roadmap
-
-- [x] Streaming `/chat` with tool calling and demo mode
-- [x] Model-driven tool selection (OpenAI function calling, multi-round)
-- [x] Web UI and automated tests for demo mode and streamed provider responses (no API key needed)
-- [x] Incremental provider streaming and public campus resource lookup
-- [ ] RAG over campus documents (course schedules, campus FAQ)
-- [x] Weekly timetable, deadline tracker and saved campus links
-- [ ] Public deployment
-
-## Tests
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
-node --test "tests/*.test.mjs"  # Node.js 24
-```
 
 ## Status
 
