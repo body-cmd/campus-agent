@@ -153,6 +153,7 @@ def health() -> dict:
     # missing `model` field — it just hides the model note.)
     return {
         "status": "ok",
+        "chat_version": 5,
         "llm_configured": bool(API_KEY),
         "mode": "live" if API_KEY else "demo",
     }

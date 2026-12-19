@@ -316,7 +316,8 @@ def chat_school(
     if mentions.named or mentions.ambiguous or mentions.unlisted:
         return selected
     hours = _hours_follow_up(_normalize(message))
-    if selected and not hours:
+    library_follow_up = re.fullmatch(r"那(?:么)?(?:图书馆|圖書館)呢[?。!]*", _normalize(message))
+    if selected and not hours and not library_follow_up:
         return selected
     for query in _resolved_history(recent_questions):
         previous = _mentions(query)

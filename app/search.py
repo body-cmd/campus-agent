@@ -1,4 +1,4 @@
-"""Live web-search layer for campus-agent (Week 2 RAG, skeleton).
+"""Live web-search layer for campus-agent.
 
 Design: ~/workspace/goals/ai-6/files/campus-agent-rag-design.md
 
@@ -12,9 +12,7 @@ Rules for this module:
 - No provider configured, or every provider failing, is *not* an error
   for the caller: ``SearchService.search()`` returns an empty result
   with a ``degraded`` reason, and the caller falls back to the local
-  directory (``campus_lookup``) exactly as v3 did.
-- Nothing in this module is wired into ``app/main.py`` / ``app/llm.py``
-  yet. Importing it changes no shipped behaviour.
+  directory (``campus_lookup``) exactly as v4 did.
 """
 from __future__ import annotations
 

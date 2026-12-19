@@ -87,3 +87,33 @@ def test_live_sources_are_localised_for_english_interface(monkeypatch):
     events = asyncio.run(collect())
     assert [entry["title"] for entry in results] == ["University of Oxford — Library"]
     assert events[-1] == {"sources": results}
+
+
+@pytest.mark.parametrize(("question", "expected_calls"), [
+    ("广工图书馆今天几点开门", 1),
+    ("广工图书馆开放时间链接", 0),
+    ("广工官网", 0),
+    ("你好", 0),
+])
+def test_directory_before_search(monkeypatch, question, expected_calls):
+    from unittest.mock import AsyncMock
+    from app.search import SearchOutcome, SearchResult
+
+    result = SearchResult("hours", "https://library.gdut.edu.cn/", "mock hours 08:30")
+    search = AsyncMock(return_value=SearchOutcome(results=(result,)))
+    monkeypatch.setattr(llm._search, "search", search)
+
+    async def handler(request):
+        messages = json.loads(request.content)["messages"]
+        assert ("mock hours 08:30" in str(messages)) == bool(expected_calls)
+        return stream({"content": "答复"}, "stop")
+
+    async def collect():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return [event async for event in llm.chat_with_model(question, client, school="mit")]
+
+    events = asyncio.run(collect())
+    assert search.await_count == expected_calls
+    if expected_calls:
+        assert "广东工业大学" in search.await_args.args[0]
+        assert "gdut.edu.cn" in events[-1]["sources"][0]["url"]

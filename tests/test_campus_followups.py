@@ -75,6 +75,12 @@ class LibraryFollowUps(TestCase):
                          find_resources("南京大学图书馆开放时间"))
         self.assertEqual(find_resources("清华呢？", recent_questions=history), find_resources("清华图书馆"))
 
+    def test_library_follow_up_uses_latest_explicit_school(self):
+        question = "那图书馆呢？"
+        school = chat_school(question, "gdut", resolve_school_mentions(question), ["MIT library hours", "清华大学"])
+        self.assertEqual(school, "mit")
+        self.assertEqual(find_resources(question, school), find_resources("MIT library"))
+
     def test_selected_school_and_conversation(self):
         for selected, history, question, expected in [
             ("gdut", ["MIT 图书馆"], "几点开门？", "mit"),
