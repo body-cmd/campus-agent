@@ -30,3 +30,6 @@ markdown.js
 i18n-polish.css
 photos.css
 school-photos.js
+
+school-background.css
+school-background.js
