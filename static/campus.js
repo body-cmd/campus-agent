@@ -573,9 +573,9 @@ setInterval(campusTime,30000);
 async function renderHero(item) {
   const hero = $('campus-hero'), img = $('hero-photo'), credit = $('hero-attribution');
   const photo = schoolPhotos[item.id] || item.photo;
-  if (!photo?.url) { hero.hidden = false; img.hidden = true; credit.textContent = ''; document.documentElement.style.removeProperty('--school-photo'); return; }
+  if (!photo?.url) { hero.hidden = false; img.hidden = true; credit.textContent = t('暂无经核实校园照片','No verified campus photo yet'); document.documentElement.style.removeProperty('--school-photo'); return; }
   img.hidden = false; img.src = photo.url; img.alt = t(photo.alt_zh || item.name, photo.alt_en || item.english_name || item.name);
-  credit.textContent = `Photo: ${photo.author}, ${photo.licence || photo.license}, via Wikimedia Commons`; hero.hidden = false;
+  credit.textContent = t('照片','Photo') + `: ${photo.author}, ${photo.licence || photo.license}, via Wikimedia Commons`; hero.hidden = false;
   document.documentElement.style.setProperty('--school-photo', `url("${photo.url}")`);
 }
 
