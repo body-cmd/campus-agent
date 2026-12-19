@@ -224,7 +224,8 @@
     "aliases": ["吉大","JLU"],
     "resources": [
       {"topic":"homepage","title":"吉林大学官网","url":"https://www.jlu.edu.cn/","description":"学校主页、公告及校园服务。"},
-      {"topic":"library","title":"吉林大学图书馆","url":"https://lib.jlu.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
+      {"topic":"library","title":"吉林大学图书馆","url":"https://lib.jlu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"calendar","title":"吉林大学教学日历","url":"https://jwc.jlu.edu.cn/jxrl.htm","description":"查看本科生院发布的各学年教学日历。"}
     ]
   },
   {

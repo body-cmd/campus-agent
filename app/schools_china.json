@@ -251,7 +251,8 @@
     "aliases": ["澳大", "澳門大學", "University of Macao", "UMacau"],
     "resources": [
       {"topic": "homepage", "title": "澳门大学官网", "url": "https://www.um.edu.mo/", "description": "查看学校概况、院系和资讯。"},
-      {"topic": "library", "title": "澳门大学图书馆", "url": "https://library.um.edu.mo/lib_homepage_en", "description": "查阅馆藏、电子资源和图书馆服务。"}
+      {"topic": "library", "title": "澳门大学图书馆", "url": "https://library.um.edu.mo/lib_homepage_en", "description": "查阅馆藏、电子资源和图书馆服务。"},
+      {"topic": "calendar", "title": "澳门大学校历", "url": "https://reg.um.edu.mo/university-almanac/", "description": "查看注册处发布的各学年校历及重要日期。"}
     ]
   },
   {
@@ -265,7 +266,7 @@
       {"topic": "library", "title": "台湾大学图书馆", "url": "https://www.lib.ntu.edu.tw/", "description": "查找馆藏、数据库和图书馆服务。"},
       {"topic": "teaching", "title": "台湾大学教务处", "url": "https://www.aca.ntu.edu.tw/w/aca/index", "description": "查看注册、课程、学籍及教务服务信息。"},
       {"topic": "calendar", "title": "台湾大学校历", "url": "https://www.ntu.edu.tw/NTUcalendar.html", "description": "查看学校发布的各学年行事历。"},
-      {"topic": "portal", "title": "台湾大学 myNTU 门户", "url": "https://my.ntu.edu.tw/", "description": "学校官网链接的 myNTU 校园服务入口。"}
+      {"topic": "portal", "title": "台湾大学 myNTU 门户指南", "url": "https://www.cc.ntu.edu.tw/chinese/services/serv_e05.asp", "description": "查看计算机及资讯网络中心提供的 myNTU 登录入口和服务联系方式。"}
     ]
   }
 ]

@@ -9,7 +9,7 @@
       {"topic": "homepage", "title": "哈佛大学官网", "url": "https://www.harvard.edu/", "description": "查看学校概况、院系、学术动态和校园新闻。"},
       {"topic": "library", "title": "哈佛大学图书馆", "url": "https://library.harvard.edu/", "description": "检索馆藏，查看图书馆服务与研究指南。"},
       {"topic": "library_hours", "title": "哈佛大学图书馆开放时间", "url": "https://library.harvard.edu/libraries", "description": "按分馆查看开放时间与地点。"},
-      {"topic": "calendar", "title": "哈佛大学文理学院校历", "url": "https://registrar.fas.harvard.edu/calendars", "description": "查看哈佛学院、文理研究生院和学费资助项目的学期日期与截止时间。"}
+      {"topic": "calendar", "title": "哈佛学院校历", "url": "https://events.college.harvard.edu/academic_calendar/", "description": "查看哈佛学院本科教学日程、假期和重要截止日期。"}
     ]
   },
   {
@@ -350,7 +350,7 @@
     "aliases": ["达特茅斯", "Dartmouth"],
     "resources": [
       {"topic": "homepage", "title": "达特茅斯学院官网", "url": "https://home.dartmouth.edu/", "description": "查看学院概况、学术项目及校园资讯。"},
-      {"topic": "library", "title": "达特茅斯学院图书馆", "url": "https://www.library.dartmouth.edu/", "description": "检索馆藏、查看分馆和使用指南。"},
+      {"topic": "library", "title": "达特茅斯学院图书馆研究指南", "url": "https://researchguides.dartmouth.edu/", "description": "浏览学科指南，访问馆藏检索、数据库和图书馆服务。"},
       {"topic": "calendar", "title": "达特茅斯学院工程学院校历", "url": "https://engineering.dartmouth.edu/community/calendar", "description": "查看工程学院的教学安排和重要日期。"}
     ]
   },
