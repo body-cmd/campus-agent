@@ -23,8 +23,9 @@ import time
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Protocol
-from urllib.parse import parse_qsl, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 
 import httpx
 
@@ -40,6 +41,9 @@ __all__ = [
     "TavilySearchProvider",
     "ExaSearchProvider",
     "build_search_service",
+    "ArticleLink",
+    "ExtractedPage",
+    "extract_article_links",
     "dedupe_results",
     "normalize_query",
     "normalize_url",
@@ -51,6 +55,8 @@ _DEFAULT_TIMEOUT_SECONDS = 10.0
 _EXTRACT_TIMEOUT_SECONDS = 6.0  # one extract call per question; shorter than search so latency stays bounded
 _EXTRACT_MAX_ATTEMPTS = 3  # top results tried per question; each attempt has its own short timeout
 _EXTRACT_MAX_CHARS = 3000  # excerpt cap, applied before caching and before reaching the model
+_EXTRACT_PARSE_CHARS = 200_000  # markdown scanned for links; the model only ever sees the bounded excerpt
+_MAX_ARTICLE_LINKS = 15
 _CACHE_TTL_SECONDS = 3600
 _CACHE_MAX_ENTRIES = 200
 _TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
@@ -68,6 +74,111 @@ class SearchResult:
     score: float = 0.0
     provider: str = ""
     published_date: str | None = None
+
+
+@dataclass(frozen=True)
+class ArticleLink:
+    title: str
+    url: str
+    date: str  # ISO YYYY-MM-DD, taken from the same page as the link
+
+
+@dataclass(frozen=True)
+class ExtractedPage:
+    text: str
+    articles: tuple[ArticleLink, ...] = ()
+
+
+_MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_MD_LINK = re.compile(r"\[([^\]\n]{1,200})\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+_DATE = re.compile(r"(?<!\d)(20\d{2})\s*[-./年]\s*(\d{1,2})\s*[-./月]\s*(\d{1,2})\s*日?(?!\d)")
+_SECOND_LEVELS = {"edu", "com", "gov", "org", "net", "ac"}
+
+
+def _flatten_markdown(content: str) -> str:
+    """Markdown to plain text: images dropped, links reduced to their label."""
+    return _MD_LINK.sub(r"\1", _MD_IMAGE.sub("", content))
+
+
+def _base_domain(host: str) -> str:
+    labels = host.lower().split(".")
+    keep = 3 if len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _SECOND_LEVELS else 2
+    return ".".join(labels[-keep:])
+
+
+def _iso_date(match: re.Match[str]) -> str | None:
+    try:
+        return date(int(match[1]), int(match[2]), int(match[3])).isoformat()
+    except ValueError:
+        return None
+
+
+def _article_url(href: str, page_url: str) -> str | None:
+    """Resolve href against the page; accept only a clean https URL on the page's own site."""
+    try:
+        absolute = urljoin(page_url, href.strip())
+        parts = urlsplit(absolute)
+        page = urlsplit(page_url)
+    except ValueError:
+        return None
+    if not absolute.isascii() or not _is_safe_url(absolute) or any(c.isspace() for c in absolute):
+        return None
+    if _base_domain(parts.hostname or "") != _base_domain(page.hostname or ""):
+        return None
+    if parts.path in ("", "/") and not parts.query:  # a homepage is never an article
+        return None
+    if normalize_url(absolute) == normalize_url(page_url):
+        return None
+    return absolute
+
+
+def extract_article_links(markdown: str, page_url: str, *, limit: int = _MAX_ARTICLE_LINKS) -> tuple[ArticleLink, ...]:
+    """Pair markdown links with the date printed beside them on a news-list page.
+
+    A link is kept only when a full date appears on its own line (nearest date wins), or when it is
+    alone on a line next to a date-only line. Nothing is guessed: undated links are dropped.
+    """
+    lines = markdown.splitlines()
+    date_only = [bool(_DATE.fullmatch(re.sub(r"[\s*_#>|\-\[\]()]+", " ", ln).strip())) for ln in lines]
+    found: dict[str, ArticleLink] = {}
+
+    def neighbour(index: int, step: int) -> str | None:
+        j = index + step
+        while 0 <= j < len(lines) and not lines[j].strip():
+            j += step
+        if not (0 <= j < len(lines) and date_only[j]):
+            return None
+        if step > 0:  # a date below belongs to the link below it, if there is one
+            k = j + 1
+            while k < len(lines) and not lines[k].strip():
+                k += 1
+            if k < len(lines) and _MD_LINK.search(lines[k]):
+                return None
+        return _iso_date(_DATE.search(lines[j]))
+
+    for i, line in enumerate(lines):
+        links = [m for m in _MD_LINK.finditer(_MD_IMAGE.sub("", line))]
+        if not links:
+            continue
+        flat = _MD_IMAGE.sub("", line)
+        dates = [(m.start(), _iso_date(m)) for m in _DATE.finditer(flat)]
+        dates = [(pos, d) for pos, d in dates if d]
+        for link in links:
+            title, href = " ".join(link[1].split()), link[2]
+            if len(title) < 4 or _DATE.fullmatch(title):
+                continue
+            if dates:
+                iso = min(dates, key=lambda d: abs(d[0] - link.start()))[1]
+            elif len(links) == 1:
+                iso = neighbour(i, -1) or neighbour(i, 1)
+            else:
+                iso = None
+            url = _article_url(href, page_url) if iso else None
+            if url and url not in found:
+                found[url] = ArticleLink(title[:120], url, iso)
+            if len(found) >= limit:
+                return tuple(found.values())
+    return tuple(found.values())
 
 
 @dataclass(frozen=True)
@@ -226,9 +337,17 @@ class TavilySearchProvider:
 
     async def extract(self, url: str, *, max_chars: int = _EXTRACT_MAX_CHARS) -> str:
         """POST /extract for one URL; returns a bounded plain-text excerpt or raises SearchError."""
+        return (await self.extract_page(url, max_chars=max_chars)).text
+
+    async def extract_page(self, url: str, *, max_chars: int = _EXTRACT_MAX_CHARS) -> ExtractedPage:
+        """Like extract, but also returns dated article links parsed from the markdown content.
+
+        "text" format drops link targets, so the request asks for "markdown"; the links are parsed
+        once from the full content, then the markdown is flattened to the same bounded plain text.
+        """
         if not _is_safe_url(url):
             raise SearchError("tavily extract refused a non-https url")
-        body = {"urls": [url], "extract_depth": "basic", "format": "text"}
+        body = {"urls": [url], "extract_depth": "basic", "format": "markdown"}
         headers = {"Authorization": f"Bearer {self._api_key}"}
         try:
             if self._client is not None:
@@ -251,11 +370,12 @@ class TavilySearchProvider:
         if not isinstance(raw, list):
             raise SearchError("tavily extract returned an unexpected response")
         for item in raw:
-            if isinstance(item, dict):
-                text = _clean_text(item.get("raw_content"), limit=max_chars)
+            if isinstance(item, dict) and isinstance(item.get("raw_content"), str):
+                content = item["raw_content"][:_EXTRACT_PARSE_CHARS]
+                text = _clean_text(_flatten_markdown(content), limit=max_chars)
                 if text:
-                    return text
-        return ""
+                    return ExtractedPage(text, extract_article_links(content, url))
+        return ExtractedPage("", ())
 
 
 class ExaSearchProvider:
@@ -395,23 +515,31 @@ class SearchService:
 
     async def extract(self, url: str) -> str:
         """Best-effort full-text excerpt for one URL. Any failure returns "" (callers keep snippets)."""
-        provider = next((p for p in self.providers if hasattr(p, "extract")), None)
+        return (await self.extract_page(url)).text
+
+    async def extract_page(self, url: str) -> ExtractedPage:
+        """Best-effort excerpt plus dated article links. Any failure returns an empty page."""
+        provider = next((p for p in self.providers if hasattr(p, "extract_page")), None)
         if provider is None or not _is_safe_url(url):
-            return ""
+            return ExtractedPage("", ())
         key = (normalize_url(url),)
         cached = self._extract_cache.get(key)
-        if cached:
-            return cached[0].snippet
+        if cached:  # first entry is the excerpt; the rest are (title, url, date) article links
+            return ExtractedPage(cached[0].snippet, tuple(
+                ArticleLink(r.title, r.url, r.snippet) for r in cached[1:]))
         try:
-            text = await provider.extract(url)
+            page = await provider.extract_page(url)
         except SearchError as exc:
             logger.info("extract degraded: provider=%s error=%s", provider.name, exc)
-            return ""
-        if not text:
+            return ExtractedPage("", ())
+        if not page.text:
             logger.info("extract degraded: provider=%s empty", provider.name)
-            return ""
-        self._extract_cache.put(key, [SearchResult("", url, text)], provider.name)
-        return text
+            return ExtractedPage("", ())
+        self._extract_cache.put(key, [
+            SearchResult("", url, page.text),
+            *(SearchResult(a.title, a.url, a.date) for a in page.articles),
+        ], provider.name)
+        return page
 
     async def search(
         self, query: str, *, max_results: int = _DEFAULT_MAX_RESULTS,

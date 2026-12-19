@@ -17,6 +17,7 @@ from app.search import (
     SearchService,
     TavilySearchProvider,
     build_search_service,
+    extract_article_links,
     dedupe_results,
     SearchResult,
 )
@@ -238,3 +239,73 @@ def test_service_extract_without_provider_makes_no_call():
     assert asyncio.run(SearchService([]).extract("https://www.gdut.edu.cn/")) == ""
     exa = ExaSearchProvider("exa-test", _mock_client(lambda r: pytest.fail("exa has no extract")))
     assert asyncio.run(SearchService([exa]).extract("https://www.gdut.edu.cn/")) == ""
+
+
+# Mock of Tavily /extract with format "markdown": same envelope as "text", raw_content is markdown.
+NEWS_LIST = "https://www.gdut.edu.cn/xwzx/xyxw.htm"
+NEWS_MARKDOWN = """# 学校要闻
+
+![banner](/images/banner.png)
+
+* [我校举办2026年冬季运动会](/info/1001/20001.htm) 2026-12-01
+* [2026.11.28 学校召开教学工作会议](https://www.gdut.edu.cn/info/1001/19990.htm)
+* [我校与企业签署合作协议](https://news.gdut.edu.cn/a/777.html)
+
+2026年11月20日
+[研究生院召开招生宣讲会](info/1002/19950.htm)
+
+[更多](/xwzx.htm) 2026-12-02
+[无日期的新闻标题](/info/1001/19000.htm)
+[外站新闻标题日期](https://evil.example.com/x.html) 2026-12-03
+[首页入口](/) 2026-12-04
+[中文链接新闻标题](/info/中文.htm) 2026-12-05
+"""
+
+
+def _markdown_client(seen=None):
+    async def handler(request):
+        if seen is not None:
+            seen["body"] = json.loads(request.content)
+        return httpx.Response(200, json={"results": [{"url": NEWS_LIST, "raw_content": NEWS_MARKDOWN}],
+                                         "failed_results": []})
+    return _mock_client(handler)
+
+
+def test_extract_requests_markdown_and_parses_dated_article_links():
+    seen = {}
+    page = asyncio.run(TavilySearchProvider("tvly-test-key", _markdown_client(seen)).extract_page(NEWS_LIST))
+    assert seen["body"]["format"] == "markdown"
+    assert [(a.date, a.title, a.url) for a in page.articles] == [
+        ("2026-12-01", "我校举办2026年冬季运动会", "https://www.gdut.edu.cn/info/1001/20001.htm"),
+        ("2026-11-28", "2026.11.28 学校召开教学工作会议", "https://www.gdut.edu.cn/info/1001/19990.htm"),
+        ("2026-11-20", "研究生院召开招生宣讲会", "https://www.gdut.edu.cn/xwzx/info/1002/19950.htm"),
+    ]
+    urls = {a.url for a in page.articles}
+    assert "https://news.gdut.edu.cn/a/777.html" not in urls  # no date beside it: never guessed
+    assert not any("evil.example.com" in u or "19000" in u or "xwzx.htm" in u for u in urls)
+    assert not any(not u.isascii() for u in urls) and "https://www.gdut.edu.cn/" not in urls
+    # The flattened text keeps labels but no link targets or image markup.
+    assert "我校举办2026年冬季运动会" in page.text and "](" not in page.text and "banner" not in page.text
+
+
+def test_extract_text_still_works_for_plain_content_without_links():
+    page = asyncio.run(TavilySearchProvider("tvly-test-key", _mock_client(
+        lambda r: httpx.Response(200, json=EXTRACT_BODY))).extract_page("https://www.gdut.edu.cn/news/1"))
+    assert page.text.startswith("正文 第一段 第二段") and page.articles == ()
+
+
+def test_article_links_never_invented_from_plain_text_dates():
+    assert extract_article_links("2026-12-01 我校举办冬季运动会\n无链接", NEWS_LIST) == ()
+
+
+def test_service_extract_page_caches_articles():
+    calls = []
+
+    async def handler(request):
+        calls.append(1)
+        return httpx.Response(200, json={"results": [{"url": NEWS_LIST, "raw_content": NEWS_MARKDOWN}]})
+
+    service = SearchService([TavilySearchProvider("tvly-test-key", _mock_client(handler))])
+    first = asyncio.run(service.extract_page(NEWS_LIST))
+    second = asyncio.run(service.extract_page(NEWS_LIST))
+    assert len(calls) == 1 and first.articles and second == first

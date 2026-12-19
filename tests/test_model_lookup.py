@@ -8,11 +8,22 @@ import pytest
 from app import llm
 
 
+def _patch_extract(monkeypatch, extract):
+    """Mock the plain-text extract; llm reads pages through extract_page, which wraps it."""
+    from app.search import ExtractedPage
+    monkeypatch.setattr(llm._search, "extract", extract)
+
+    async def extract_page(url):
+        return ExtractedPage(await extract(url))
+
+    monkeypatch.setattr(llm._search, "extract_page", extract_page)
+
+
 @pytest.fixture(autouse=True)
 def no_live_extract(monkeypatch):
     """Keep every test off the network even if a developer has TAVILY_API_KEY set."""
     from unittest.mock import AsyncMock
-    monkeypatch.setattr(llm._search, "extract", AsyncMock(return_value=""))
+    _patch_extract(monkeypatch, AsyncMock(return_value=""))
 
 
 def stream(delta, reason):
@@ -110,7 +121,7 @@ def test_directory_before_search(monkeypatch, question, expected_calls):
     search = AsyncMock(return_value=SearchOutcome(results=(result,)))
     monkeypatch.setattr(llm._search, "search", search)
 
-    monkeypatch.setattr(llm._search, "extract", AsyncMock(return_value="开放时间（图片）"))
+    _patch_extract(monkeypatch, AsyncMock(return_value="开放时间（图片）"))
 
     async def handler(request):
         messages = json.loads(request.content)["messages"]
@@ -162,7 +173,7 @@ def test_recency_words_pass_search_gate(monkeypatch, question):
     assert "广东工业大学" in search.await_args.args[0]
 
 
-def _run_news_question(monkeypatch, extract, extra=0):
+def _run_news_question(monkeypatch, extract, extra=0, page=None):
     from unittest.mock import AsyncMock
     from app.search import SearchOutcome, SearchResult
 
@@ -172,7 +183,9 @@ def _run_news_question(monkeypatch, extract, extra=0):
                  for i in range(extra))
     monkeypatch.setattr(llm._search, "search",
                         AsyncMock(return_value=SearchOutcome(results=(top, other, *more))))
-    monkeypatch.setattr(llm._search, "extract", extract)
+    _patch_extract(monkeypatch, extract)
+    if page is not None:
+        monkeypatch.setattr(llm._search, "extract_page", AsyncMock(return_value=page))
     seen = []
 
     async def handler(request):
@@ -289,3 +302,21 @@ def test_gdut_regular_hours_in_beijing(monkeypatch, day, hours):
     assert "临时调整以馆方公告为准" in reply
     assert "https://library.gdut.edu.cn/bggk/kfsj.htm" in reply
     assert "番禺" not in llm.demo_reply("清华图书馆今天几点开门")
+
+
+def test_article_urls_attached_to_extracted_evidence_and_prompt_says_to_cite_them(monkeypatch):
+    from unittest.mock import AsyncMock
+    from app.search import ArticleLink, ExtractedPage
+
+    article = "https://www.gdut.edu.cn/info/1001/20001.htm"
+    page = ExtractedPage("学校要闻 2026-12-01 冬季运动会", (ArticleLink("冬季运动会", article, "2026-12-01"),))
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value=""), page=page)
+    assert '"articles": [{"date": "2026-12-01", "title": "冬季运动会", "url": "%s"}]' % article in prompt
+    assert "cite the article url whose date and title match" in prompt
+
+
+def test_no_articles_key_when_page_has_no_dated_links(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    prompt = _run_news_question(monkeypatch, AsyncMock(return_value="FULLTEXT 2026-12-01"))
+    assert "FULLTEXT" in prompt and '\"articles\": [' not in prompt and '"articles": [' not in prompt
