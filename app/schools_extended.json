@@ -141,6 +141,7 @@
     "aliases": ["中农大","CAU"],
     "resources": [
       {"topic":"homepage","title":"中国农业大学官网","url":"https://www.cau.edu.cn/","description":"学校主页、公告及校园服务。"},
+      {"topic":"calendar","title":"中国农业大学校历查询","url":"https://jwc.cau.edu.cn/col/col41137/index.html","description":"在本科生院查询服务中选择“校历查询”，需统一身份认证。"},
       {"topic":"library","title":"中国农业大学图书馆","url":"https://lib.cau.edu.cn/","description":"查询图书馆信息及馆藏服务。"}
     ]
   },

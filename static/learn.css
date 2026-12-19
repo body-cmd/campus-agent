@@ -42,3 +42,11 @@
 #choices button { display:block; margin:.5rem 0; white-space:normal; overflow-wrap:anywhere; max-width:100%; height:auto }
 #choices, .flash { overflow-wrap:anywhere }
 #online input { width:auto }
+#quiz { min-width:0 }
+#quiz [hidden] { display:none }
+#quiz .toolbar { flex-wrap:wrap; gap:.65rem; margin-block:1rem }
+#quiz button { min-height:44px; height:auto; white-space:normal; overflow-wrap:anywhere }
+#quiz h3 { border-top:1px solid #abc4dd; padding-top:1rem }
+#choices { line-height:1.55; white-space:pre-wrap }
+#choices button { width:100%; text-align:start; padding:.75rem 1rem }
+#quiz button:focus-visible { outline:3px solid #2769a8; outline-offset:3px }

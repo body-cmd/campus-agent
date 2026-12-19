@@ -148,7 +148,7 @@
       {"topic": "library", "title": "四川大学图书馆", "url": "https://lib.scu.edu.cn/", "description": "查找馆藏、电子资源和各分馆服务。"},
       {"topic": "teaching", "title": "四川大学教务处", "url": "https://jwc.scu.edu.cn/", "description": "查看本科教学和教务服务通知。"},
       {"topic": "calendar", "title": "四川大学校历", "url": "https://jwc.scu.edu.cn/cdxl.htm", "description": "查看教务处发布的学期和学年安排。"},
-      {"topic": "portal", "title": "四川大学网上办事大厅", "url": "https://ehall.scu.edu.cn/", "description": "网上办事入口，访问时跳转至学校统一身份认证。"}
+      {"topic": "portal", "title": "云上川大·服务大厅", "url": "https://my.scu.edu.cn/", "description": "四川大学网上办事入口。"}
     ]
   },
   {

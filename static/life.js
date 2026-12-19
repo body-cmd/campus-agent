@@ -3,17 +3,16 @@ import {requestedSchool} from './school-choice.js';
 import {localDateISO, downloadFile, parseCalendarDate} from './calendar.js';
 import {cents, decimal, splitBill, daysUntil, budgetFor, datesCalendar, finalScore, lifeKey, pendingAwards,exampleAwards} from './life-tools.js';
 
+import { studentTranslator, localizePage } from './student-copy.js';
+
 const $ = id => document.getElementById(id);
-const zh = language.startsWith('zh');
-const t = (cn,en) => zh ? cn : en;
+const t = studentTranslator(language);
 const school = requestedSchool();
 const key = lifeKey(school);
 let today = localDateISO();
-const categories = zh ? ['餐饮','交通','学习','住宿','购物','娱乐','其他'] :
-  ['Meals','Travel','Study','Housing','Shopping','Fun','Other'];
-const stages = zh ? ['待投递','已投递','笔试','面试','已录用','已结束'] :
-  ['Planned','Applied','Test','Interview','Offer','Closed'];
-const awardStages = zh ? ['准备中','已提交','已获奖','已结束'] : ['Preparing','Submitted','Awarded','Closed'];
+const categories = t('餐饮|交通|学习|住宿|购物|娱乐|其他','Meals|Travel|Study|Housing|Shopping|Fun|Other').split('|');
+const stages = t('待投递|已投递|笔试|面试|已录用|已结束','Planned|Applied|Test|Interview|Offer|Closed').split('|');
+const awardStages = t('准备中|已提交|已获奖|已结束','Preparing|Submitted|Awarded|Closed').split('|');
 function node(tag,value) {
   const item = document.createElement(tag);
   item.textContent = value;
@@ -22,17 +21,14 @@ function node(tag,value) {
 function fill(select,labels) {
   labels.forEach((label,index)=>select.add(new Option(label,String(index))));
 }
-if (!zh) {
-  document.documentElement.lang = 'en';
-  document.title = 'Student life';
-  for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
-  $('school').ariaLabel = 'School';
-  $('month').ariaLabel = 'Month';
-  $('award').elements.documents.placeholder = 'Transcript\nReference letter\nPersonal statement';
-  $('filter').ariaLabel = 'Filter applications';
-  $('bill').elements.people.placeholder = 'Alex 80\nJo 20\nSam 0';
-  $('bill').elements.people.ariaLabel = 'Names and payments';
-}
+localizePage(t);
+document.title = t('生活工具','Student life');
+$('school').ariaLabel = t('学校','School');
+$('month').ariaLabel = t('月份','Month');
+$('award').elements.documents.placeholder = [t('成绩单','Transcript'),t('推荐信','Reference letter'),t('个人陈述','Personal statement')].join('\n');
+$('filter').ariaLabel = t('筛选进度','Filter applications');
+$('bill').elements.people.placeholder = t('小林 80\n小杨 20\n小周 0','Alex 80\nJo 20\nSam 0');
+$('bill').elements.people.ariaLabel = t('昵称和垫付金额','Names and payments');
 installLanguagePicker($('planner-language'));
 $('planner-language').ariaLabel = t('语言','Language');
 for (const link of document.querySelectorAll('.masthead a')) {
@@ -115,7 +111,7 @@ function commit(change) {
 function remaining(day) {
   const n = daysUntil(day,today);
   if (!n) return t('今天','Today');
-  return n>0 ? t('还有 '+n+' 天',n+' days left') : t('已过 '+(-n)+' 天',(-n)+' days ago');
+  return new Intl.RelativeTimeFormat(language).format(n,'day');
 }
 function dates() {
   return [...pendingAwards(data.awards,today).map(row=>({...row,title:t('奖学金截止 · ','Scholarship deadline · ')+row.title})),
@@ -333,7 +329,7 @@ $('grade').onsubmit = event => {
   const fields = $('grade').elements;
   const score = finalScore(+fields.current.value,+fields.weight.value,+fields.target.value);
   $('required').textContent = score>100 ? t('即使期末满分，也达不到该目标。','Even 100 would fall short.') :
-    t('期末至少需要 '+score+' 分（向上取整）。','Minimum final exam score: '+score+' (rounded up).');
+    t('期末最低分（向上取整）','Minimum final score (rounded up)') + ': ' + score;
 };
 load();
 render();

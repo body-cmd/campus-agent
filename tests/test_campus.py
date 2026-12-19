@@ -152,8 +152,14 @@ def test_library_and_calendar_coverage_and_official_hosts():
 
     # New verified calendars can close these gaps without changing the test.
     assert missing_calendars <= {
-        "cau", "ecnu", "sdu", "cqu", "lzu", "uonbi", "princeton",
+        "ecnu", "sdu", "cqu", "lzu", "uonbi", "princeton",
     }
+
+
+def test_verified_calendar_directory_and_service_hall():
+    services = {school["id"]: school["services"] for school in school_directory()}
+    assert services["cau"]["calendar"] == "https://jwc.cau.edu.cn/col/col41137/index.html"
+    assert services["scu"]["portal"] == "https://my.scu.edu.cn/"
 
 
 @pytest.mark.parametrize(("school_id", "topic", "url"), [

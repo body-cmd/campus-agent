@@ -1,5 +1,5 @@
 import { studioTranslator } from './studio-copy.js';
-import { installLanguagePicker, language as preferredLanguage } from './i18n.js';
+import { installLanguagePicker, language as preferredLanguage, languages } from './i18n.js';
 import { requestedSchool } from './school-choice.js';
 import { downloadFile } from './calendar.js';
 import { mountDoc } from './studio-doc.js';
@@ -12,7 +12,8 @@ const school = requestedSchool();
 // Older Studio links used ?ui=en or ?ui=zh. Consume it once so the picker can take over.
 const url = new URL(location.href);
 const legacy = url.searchParams.get('ui');
-const language = legacy === 'en' ? 'en' : legacy === 'zh' ? 'zh-CN' : preferredLanguage;
+const language = url.searchParams.has('lang') ? preferredLanguage :
+  legacy === 'zh' ? 'zh-CN' : Object.hasOwn(languages, legacy) ? legacy : preferredLanguage;
 if (legacy) {
   url.searchParams.delete('ui');
   history.replaceState(null, '', url);

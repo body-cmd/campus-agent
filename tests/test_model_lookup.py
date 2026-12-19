@@ -453,6 +453,9 @@ def test_english_news_uses_official_list_and_preserves_article_links(monkeypatch
     service.search.assert_awaited_once()
     assert "广工要闻 site:www.gdut.edu.cn" in service.search.await_args.args[0]
     assert question in prompt and "interface language is English" in prompt
+    assert "translate every Chinese headline into English" in prompt
+    assert "(original Chinese title)" in prompt
+    assert "广东工业大学与香港都会大学签署创新创业人才培养框架合作协议" in prompt
     assert ("GET", "/index/ggxw.htm") in seen
     assert '"date": "2026-12-18"' in prompt
     assert '"url": "https://www.gdut.edu.cn/info/1709/24122.htm"' in prompt
