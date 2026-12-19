@@ -133,8 +133,10 @@ async function loadReviews() {
 $('review-filter').onclick = () => { hiddenQueue = !hiddenQueue; loadReviews(); };
 const encode = encodeURIComponent;
 if (!zh) {
-  document.documentElement.lang = 'en';
-  for (const node of document.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+  document.documentElement.lang = language;
+  const navLabels = {en:['Chat','Campus','Life','Study room','Studio','Planner'],ja:['チャット','キャンパス','生活','学習室','スタジオ','プランナー'],ko:['채팅','캠퍼스','생활','학습실','스튜디오','플래너'],es:['Chat','Campus','Vida','Sala de estudio','Estudio','Agenda'],fr:['Discussion','Campus','Vie','Espace d’étude','Studio','Agenda']}[language] ?? ['Chat','Campus','Life','Study room','Studio','Planner'];
+  const navPaths = ['/', '/campus', '/life', '/learn', '/studio', '/planner'];
+  document.querySelectorAll('nav a').forEach((node,i) => { if (navPaths.includes(node.pathname)) node.textContent = navLabels[navPaths.indexOf(node.pathname)]; });
   for (const [field, label] of [[$('search'),'Search schools'],[input('lookup'),'Search the library site'],[input('locate'),'Campus or building']]) {
     field.placeholder = field.ariaLabel = label;
   }

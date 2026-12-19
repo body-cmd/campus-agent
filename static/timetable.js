@@ -72,7 +72,7 @@ function showStatus(node, message, isError = false) {
 function mountTimetableImport(root, store, persist) {
   root.innerHTML = `
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
-    <details class="timetable-import-help"><summary>${copy("importNote", IMPORT_LIMITS).split(".")[0]}.</summary><p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p></details>
+    <details class="timetable-import-help"><summary>${copy("importNote", IMPORT_LIMITS)}.</summary><p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p></details>
     <form class="planner-form" data-timetable-import aria-describedby="timetable-import-note" novalidate>
       <label class="field import-file">${copy("importFile")} <input name="file" type="file" accept=".csv,.ics,text/csv,text/calendar" required aria-label="${copy("importFile")}"></label>
       <div class="toolbar">
@@ -295,7 +295,7 @@ export function mountTimetable(root, store) {
     <h3>${copy("exportHeading")}</h3>
     <p class="section-note">${copy("exportNote")}</p>
     <form class="planner-form" data-timetable-export novalidate>
-      <label class="field">${copy("startDate")} <input name="date" type="date" placeholder="YYYY-MM-DD" min="0001-01-01" max="9999-12-31" required></label>
+      <label class="field">${copy("startDate")} <input name="date" type="date" placeholder="${new Intl.DateTimeFormat(language).format(new Date(2026,11,20))}" min="0001-01-01" max="9999-12-31" required></label>
       <label class="field">${copy("weeks")} <input name="weeks" type="number" min="1" step="1" value="16" required></label>
       <div class="toolbar"><button type="submit" class="secondary" data-action="export">${copy("downloadIcs")}</button></div>
     </form>
