@@ -70,5 +70,45 @@
     "author": "Eike.Binternagel",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Sichuan_University_Jiangan_Library.jpg"
+  },
+  "scut": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/South_China_University_of_Technology_South_Campus.jpg",
+    "author": "LPS.1",
+    "license": "CC0"
+  },
+  "szu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Building_of_Humanities_Yuehai_Campus%2C_Shenzhen_University.jpg",
+    "author": "Iuliusnanus",
+    "license": "CC BY-SA 2.0"
+  },
+  "sustech": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sunset_of_Shenzhen_Southern_University_of_Science_and_Technology_Campus.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0"
+  },
+  "harvard": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Harvard_University_aerial_20250415.jpg",
+    "author": "Nickknack00",
+    "license": "CC BY-SA 4.0"
+  },
+  "mit": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg",
+    "author": "Faolin42",
+    "license": "CC BY 3.0"
+  },
+  "stanford": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Stanford_University_Main_Quad_May_2011_005.jpg",
+    "author": "King of Hearts",
+    "license": "CC BY-SA 3.0"
+  },
+  "oxford": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/1_oxford_aerial_panorama_2016.jpg",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0"
+  },
+  "cambridge": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Exterior_of_Cambridge_University_Library.jpg",
+    "author": "JLukz",
+    "license": "CC0"
   }
 }
