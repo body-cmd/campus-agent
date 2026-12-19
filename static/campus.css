@@ -87,3 +87,12 @@ article.closed .listing-detail { background:var(--cb-paper-deep); color:var(--mu
   .switch { width:100% }
   nav a { padding:.5rem; font-size:.8rem }
 }
+/* Campus Bulletin accent alignment */
+#map { --tint: var(--cb-accent); }
+#events, #calendar { --tint: var(--cb-accent); }
+#days button[aria-current] { border-color: var(--cb-accent); }
+#days button[aria-pressed=true] { background: var(--cb-accent); }
+#categories button[aria-pressed=true] { background: var(--cb-accent); }
+#maps:empty { min-height: 17rem; display:grid; place-items:center; background:var(--cb-paper-deep); border:1px dashed var(--cb-line); border-radius:16px; }
+#maps:empty::after { content:'输入地点后加载地图预览'; color:var(--cb-muted); }
+#school-picker { max-height:12rem; }

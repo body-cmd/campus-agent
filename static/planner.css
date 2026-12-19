@@ -109,3 +109,6 @@ button:disabled { opacity: .55; cursor: default; }
   .planner-panel { padding: .95rem; }
   .planner-form { padding: .65rem; }
 }
+:root { --brand: var(--cb-accent); }
+button:disabled { opacity:.72; color:var(--cb-muted); background:var(--cb-paper-deep); border-color:var(--cb-line); }
+.planner-form input[type=time]::placeholder { color:var(--cb-muted); opacity:1; }
