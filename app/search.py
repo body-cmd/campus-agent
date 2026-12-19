@@ -49,6 +49,7 @@ _MAX_QUERY_CHARS = 400  # Tavily's documented query limit; Exa accepts longer.
 _DEFAULT_MAX_RESULTS = 5
 _DEFAULT_TIMEOUT_SECONDS = 10.0
 _EXTRACT_TIMEOUT_SECONDS = 6.0  # one extract call per question; shorter than search so latency stays bounded
+_EXTRACT_MAX_ATTEMPTS = 3  # top results tried per question; each attempt has its own short timeout
 _EXTRACT_MAX_CHARS = 3000  # excerpt cap, applied before caching and before reaching the model
 _CACHE_TTL_SECONDS = 3600
 _CACHE_MAX_ENTRIES = 200

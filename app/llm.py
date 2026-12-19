@@ -16,7 +16,7 @@ from anyio import CancelScope
 
 from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, resolve_school_mentions
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
-from .search import build_search_service
+from .search import _EXTRACT_MAX_ATTEMPTS, build_search_service
 from .tools import TOOLS, calculator, get_time
 
 logger = logging.getLogger(__name__)
@@ -392,14 +392,23 @@ async def _search_context(
     if not evidence:
         logger.info("search outcome: degraded reason=results without snippets")
         return ""
-    # One extract call, for the top result only; failure keeps the snippets.
-    top = next((r for r in outcome.results if r.snippet), None)
-    if top is not None:
-        text = await _search.extract(top.url)
+    # Try the top results in order (at most _EXTRACT_MAX_ATTEMPTS, each with its own short
+    # timeout); the first success becomes full-text evidence. Failures keep the snippets.
+    attempts = 0
+    extracted_at = 0
+    for entry in evidence[:_EXTRACT_MAX_ATTEMPTS]:
+        attempts += 1
+        text = await _search.extract(entry["url"])
         if text:
-            evidence[0]["text"] = text[:_EXTRACT_EXCERPT_CHARS]
+            entry["text"] = text[:_EXTRACT_EXCERPT_CHARS]
+            extracted_at = attempts
+            break
+    if extracted_at:
+        logger.info("extract outcome: succeeded on attempt %d of %d", extracted_at, attempts)
+    else:
+        logger.info("extract outcome: all %d attempts failed, using snippets only", attempts)
     logger.info("search outcome: ok provider=%s results=%d extracted=%s",
-                outcome.provider, len(evidence), "text" in evidence[0])
+                outcome.provider, len(evidence), bool(extracted_at))
     return json.dumps(evidence, ensure_ascii=False)
 
 

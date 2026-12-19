@@ -162,13 +162,16 @@ def test_recency_words_pass_search_gate(monkeypatch, question):
     assert "广东工业大学" in search.await_args.args[0]
 
 
-def _run_news_question(monkeypatch, extract):
+def _run_news_question(monkeypatch, extract, extra=0):
     from unittest.mock import AsyncMock
     from app.search import SearchOutcome, SearchResult
 
     top = SearchResult("news", "https://www.gdut.edu.cn/news/1", "snippet-one", 0.9)
     other = SearchResult("other", "https://www.gdut.edu.cn/news/2", "snippet-two", 0.5)
-    monkeypatch.setattr(llm._search, "search", AsyncMock(return_value=SearchOutcome(results=(top, other))))
+    more = tuple(SearchResult(f"n{i}", f"https://www.gdut.edu.cn/news/{i + 3}", f"snippet-{i + 3}", 0.1)
+                 for i in range(extra))
+    monkeypatch.setattr(llm._search, "search",
+                        AsyncMock(return_value=SearchOutcome(results=(top, other, *more))))
     monkeypatch.setattr(llm._search, "extract", extract)
     seen = []
 
@@ -209,6 +212,37 @@ def test_extract_failure_falls_back_to_snippets(monkeypatch, extract_result):
     prompt = _run_news_question(monkeypatch, extract)
     assert "snippet-one" in prompt and "snippet-two" in prompt
     assert '"text"' not in prompt
+
+
+def test_extract_top_failure_falls_through_to_second_result(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    extract = AsyncMock(side_effect=["", "SECOND-FULLTEXT"])
+    prompt = _run_news_question(monkeypatch, extract)
+    assert [c.args[0] for c in extract.await_args_list] == [
+        "https://www.gdut.edu.cn/news/1", "https://www.gdut.edu.cn/news/2"]
+    assert "SECOND-FULLTEXT" in prompt and "snippet-one" in prompt and "snippet-two" in prompt
+
+
+def test_extract_all_failures_fall_back_to_snippets(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    extract = AsyncMock(return_value="")
+    prompt = _run_news_question(monkeypatch, extract)
+    assert extract.await_count == 2  # only two results exist
+    assert "snippet-one" in prompt and "snippet-two" in prompt and '"text"' not in prompt
+
+
+def test_extract_attempts_bounded_at_three(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    extract = AsyncMock(return_value="")
+    prompt = _run_news_question(monkeypatch, extract, extra=4)  # six results with snippets
+    assert extract.await_count == 3 == llm._EXTRACT_MAX_ATTEMPTS
+    assert '"text"' not in prompt and "snippet-3" in prompt
+    extract = AsyncMock(side_effect=["", "", "THIRD-FULLTEXT", "never"])
+    prompt = _run_news_question(monkeypatch, extract, extra=4)
+    assert extract.await_count == 3 and "THIRD-FULLTEXT" in prompt
 
 
 @pytest.mark.parametrize(("day", "hours"), [(18, "08:30–22:30"), (19, "09:30–21:00")])
