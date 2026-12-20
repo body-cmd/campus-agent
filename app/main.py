@@ -23,7 +23,7 @@ import httpx
 from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.types import Receive, Scope, Send
@@ -206,6 +206,11 @@ def degree() -> FileResponse:
 @app.get("/books", include_in_schema=False)
 def books() -> FileResponse:
     return FileResponse(STATIC_DIR / "books.html")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    return Response(status_code=204)
 
 
 @app.get("/health")
