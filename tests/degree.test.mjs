@@ -9,7 +9,7 @@ import {
   parseCredits,
   parseTargetCredits,
 } from '../static/degree-store.js';
-import { canonicalSemesterKey, degreeCopy, formatSemester } from '../static/degree-copy.js';
+import { canonicalSemesterKey, degreeCopy, formatDegreeSummary, formatSemester } from '../static/degree-copy.js';
 import { hubCopy, hubTopicLabel } from '../static/campus-hub-copy.js';
 import { plannerCopy } from '../static/planner-copy.js';
 import { languages } from '../static/i18n.js';
@@ -181,4 +181,33 @@ test('live mode badge uses paper-and-ink vermilion instead of mint green', async
     assert.ok(!glassCss.toLowerCase().includes(hex), `glass.css still contains ${hex}`);
   }
   assert.match(glassCss, /\.mode\[data-mode="live"\]\s*\{[^}]*var\(--cb-accent/);
+});
+
+test('degree summary copy reflects empty vs stored course counts in all 7 languages', async () => {
+  for (const lang of Object.keys(languages)) {
+    const empty = formatDegreeSummary(0, '0', lang);
+    assert.equal(empty, degreeCopy[lang].summary, `${lang} empty summary`);
+    assert.ok(degreeCopy[lang]?.summaryStored?.includes('{count}'), `${lang} summaryStored missing {count}`);
+    assert.ok(degreeCopy[lang]?.summaryStored?.includes('{credits}'), `${lang} summaryStored missing {credits}`);
+
+    const one = formatDegreeSummary(1, '4', lang);
+    assert.notEqual(one, empty, `${lang} stored(1) must differ from empty summary`);
+    assert.match(one, /1/, `${lang} stored(1) must show count 1`);
+    assert.match(one, /4/, `${lang} stored(1) must show credits 4`);
+
+    const two = formatDegreeSummary(2, '7', lang);
+    assert.notEqual(two, empty, `${lang} stored(2) must differ from empty summary`);
+    assert.match(two, /2/, `${lang} stored(2) must show count 2`);
+    assert.match(two, /7/, `${lang} stored(2) must show credits 7`);
+  }
+  assert.match(formatDegreeSummary(0, '0', 'en'), /no prefilled courses/i);
+  assert.doesNotMatch(formatDegreeSummary(2, '7', 'en'), /no prefilled courses/i);
+  assert.match(formatDegreeSummary(1, '4', 'en'), /1 course\b/);
+  assert.match(formatDegreeSummary(2, '7', 'en'), /2 courses\b/);
+  assert.doesNotMatch(formatDegreeSummary(2, '7', 'zh-CN'), /无预设课程/);
+
+  const degreeHtml = await read('static/degree.html');
+  const degreeJs = await read('static/degree.js');
+  assert.match(degreeHtml, /id="degree-summary"/);
+  assert.match(degreeJs, /formatDegreeSummary\(/);
 });

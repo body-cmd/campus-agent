@@ -1,4 +1,4 @@
-import { canonicalSemesterKey, degreeCopy, formatSemester, parseSemesterSeason } from './degree-copy.js';
+import { canonicalSemesterKey, degreeCopy, formatDegreeSummary, formatSemester, parseSemesterSeason } from './degree-copy.js';
 import {
   computeCreditSummary,
   degreeStore,
@@ -149,6 +149,14 @@ function displaySemesters(semesters) {
 function render() {
   const summary = computeCreditSummary(state.courses, state.targetCredits);
   const unit = t('creditsUnit');
+  const summaryEl = $('degree-summary');
+  if (summaryEl) {
+    summaryEl.textContent = formatDegreeSummary(
+      summary.courseCount,
+      formatCredits(summary.totalCredits),
+      language,
+    );
+  }
 
   $('metric-total').textContent = formatCredits(summary.totalCredits);
   $('metric-count').textContent = `${summary.courseCount} · ${unit}`;

@@ -3,6 +3,7 @@ export const degreeCopy = Object.freeze({
     title: '学分与毕业进度 · 校园助手',
     heading: '学分与毕业进度',
     summary: '记录已修、在修与计划课程，按学期查看学分进度。所有数据仅保存在当前浏览器，无预设课程。',
+    summaryStored: '记录已修、在修与计划课程，按学期查看学分进度。当前浏览器已保存 {count} 门课程（共 {credits} 学分）。',
     privacy: '课程与目标学分保存在当前浏览器本地存储中，不会上传到服务器。清除网站数据会删除这些记录。',
     degreeNav: '学分追踪',
     workspace: '工作区',
@@ -72,6 +73,7 @@ export const degreeCopy = Object.freeze({
     title: '學分與畢業進度 · 校園助手',
     heading: '學分與畢業進度',
     summary: '記錄已修、修習中與計畫課程，按學期檢視學分進度。所有資料僅儲存在目前瀏覽器，無預設課程。',
+    summaryStored: '記錄已修、修習中與計畫課程，按學期檢視學分進度。目前瀏覽器已儲存 {count} 門課程（共 {credits} 學分）。',
     privacy: '課程與目標學分儲存在目前瀏覽器本機空間，不會上傳至伺服器。清除網站資料會刪除這些紀錄。',
     degreeNav: '學分追蹤',
     workspace: '工作區',
@@ -141,6 +143,8 @@ export const degreeCopy = Object.freeze({
     title: 'Degree & credit tracker · Campus Assistant',
     heading: 'Degree & credit tracker',
     summary: 'Track earned, in-progress, and planned courses with per-semester progress bars. Stored locally in your browser with no prefilled courses.',
+    summaryStoredOne: 'Track earned, in-progress, and planned courses with per-semester progress bars. Showing 1 course saved in this browser ({credits} credits).',
+    summaryStored: 'Track earned, in-progress, and planned courses with per-semester progress bars. Showing {count} courses saved in this browser ({credits} credits).',
     privacy: 'Courses and your optional credit target stay in this browser’s local storage and are never uploaded. Clearing site data removes them.',
     degreeNav: 'Credits',
     workspace: 'Workspace',
@@ -210,6 +214,7 @@ export const degreeCopy = Object.freeze({
     title: '単位・卒業進捗 · キャンパスアシスタント',
     heading: '単位・卒業進捗',
     summary: '修得済み・履修中・予定の科目を記録し、学期ごとの単位進捗を確認できます。すべてブラウザーに保存され、初期データはありません。',
+    summaryStored: '修得済み・履修中・予定の科目を記録し、学期ごとの単位進捗を確認できます。このブラウザーに {count} 科目（計 {credits} 単位）が保存されています。',
     privacy: '科目と目標単位はこのブラウザーのローカルストレージにのみ保存されます。サイトデータを消去すると削除されます。',
     degreeNav: '単位管理',
     workspace: '作業スペース',
@@ -279,6 +284,7 @@ export const degreeCopy = Object.freeze({
     title: '학점 및 졸업 진행 · 캠퍼스 도우미',
     heading: '학점 및 졸업 진행',
     summary: '이수·수강 중·계획 과목을 기록하고 학기별 학점 진행률을 확인하세요. 모든 데이터는 브라우저에만 저장되며 기본 예시 데이터는 없습니다.',
+    summaryStored: '이수·수강 중·계획 과목을 기록하고 학기별 학점 진행률을 확인하세요. 이 브라우저에 저장된 {count}개 과목(총 {credits}학점)을 표시하고 있습니다.',
     privacy: '과목과 목표 학점은 현재 브라우저의 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.',
     degreeNav: '학점 관리',
     workspace: '작업 공간',
@@ -348,6 +354,8 @@ export const degreeCopy = Object.freeze({
     title: 'Créditos y progreso de grado · Asistente universitario',
     heading: 'Créditos y progreso de grado',
     summary: 'Registra asignaturas cursadas, en curso y planificadas con barras de progreso por semestre. Todo se guarda localmente sin datos inventados.',
+    summaryStoredOne: 'Registra asignaturas cursadas, en curso y planificadas con barras de progreso por semestre. Mostrando 1 asignatura guardada en este navegador ({credits} créditos).',
+    summaryStored: 'Registra asignaturas cursadas, en curso y planificadas con barras de progreso por semestre. Mostrando {count} asignaturas guardadas en este navegador ({credits} créditos).',
     privacy: 'Las asignaturas y tu objetivo de créditos se guardan únicamente en este navegador.',
     degreeNav: 'Créditos',
     workspace: 'Espacio de trabajo',
@@ -417,6 +425,8 @@ export const degreeCopy = Object.freeze({
     title: 'Crédits et suivi du diplôme · Assistant campus',
     heading: 'Crédits et suivi du diplôme',
     summary: 'Suivez vos cours validés, en cours et prévus avec des barres de progression par semestre. Tout est stocké localement sans donnée préremplie.',
+    summaryStoredOne: 'Suivez vos cours validés, en cours et prévus avec des barres de progression par semestre. 1 cours enregistré dans ce navigateur ({credits} crédits).',
+    summaryStored: 'Suivez vos cours validés, en cours et prévus avec des barres de progression par semestre. {count} cours enregistrés dans ce navigateur ({credits} crédits).',
     privacy: 'Vos cours et votre objectif de crédits restent uniquement dans le stockage local de ce navigateur.',
     degreeNav: 'Crédits',
     workspace: 'Espace de travail',
@@ -552,6 +562,17 @@ export function parseSemesterSeason(raw) {
 export function canonicalSemesterKey(raw) {
   const parsed = parseSemesterSeason(raw);
   return parsed ? `${parsed.year}-${parsed.season}` : String(raw ?? '').trim();
+}
+
+export function formatDegreeSummary(courseCount, totalCredits, lang = 'zh-CN') {
+  const table = degreeCopy[lang] ?? degreeCopy['zh-CN'];
+  if (!courseCount) return table.summary;
+  const template = courseCount === 1 && table.summaryStoredOne
+    ? table.summaryStoredOne
+    : table.summaryStored;
+  return template
+    .replaceAll('{count}', String(courseCount))
+    .replaceAll('{credits}', String(totalCredits));
 }
 
 export function formatSemester(raw, lang = 'zh-CN') {

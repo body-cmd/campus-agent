@@ -1,15 +1,19 @@
+import {accountCopy} from './account-copy.js';
 import {robustFetch} from './fetch-utils.js';
+import {language, translate} from './i18n.js';
 const $ = id => document.getElementById(id);
-let lang = new URLSearchParams(location.search).get('lang');
-try { lang ||= localStorage.getItem('campus-agent:language'); } catch {}
-const en = lang && !lang.startsWith('zh');
+const en = !language.startsWith('zh');
 const t = (zh,english) => en ? english : zh;
 if (en) {
-  document.documentElement.lang = 'en';
   document.title = 'Sign-in management · Campus Assistant';
   for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
+  const nav = document.querySelector('header nav');
+  if (nav) nav.setAttribute('aria-label', 'Navigation');
   $('language').textContent = '中文';
   $('language').href = '?lang=zh-CN';
+}
+for (const item of document.querySelectorAll('[data-account-copy]')) {
+  item.textContent = translate(accountCopy, item.dataset.accountCopy);
 }
 const errors = {
   invalid_input:t('请检查用户名和密码格式。','Check your username and password format.'),

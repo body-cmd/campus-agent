@@ -39,3 +39,24 @@ test('account link text is localised in every language, not bilingual', async ()
   for (const [code, copy] of Object.entries(accountCopy)) assert.ok(copy.manage, code);
   assert.equal(accountCopy.en.manage, 'Manage sessions');
 });
+
+test('account page includes the feedback link localized in all 7 languages', async () => {
+  const accountHtml = await read('account.html');
+  const accountJs = await read('account.js');
+  assert.match(accountHtml, /class="feedback-link"/);
+  assert.match(accountHtml, /href="https:\/\/github\.com\/body-cmd\/campus-agent\/issues\/new"/);
+  assert.match(accountHtml, /data-account-copy="feedback"/);
+  assert.match(accountJs, /accountCopy/);
+
+  const {accountCopy} = await import('../static/account-copy.js');
+  const {languages} = await import('../static/i18n.js');
+  for (const code of Object.keys(languages)) {
+    assert.ok(accountCopy[code]?.feedback?.trim(), `accountCopy.${code}.feedback`);
+    if (code !== 'en') {
+      assert.notEqual(accountCopy[code].feedback, 'Feedback', `accountCopy.${code}.feedback remained English`);
+    }
+    if (!code.startsWith('zh')) {
+      assert.notEqual(accountCopy[code].feedback, '反馈', `accountCopy.${code}.feedback remained Chinese`);
+    }
+  }
+});

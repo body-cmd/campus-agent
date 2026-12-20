@@ -283,3 +283,13 @@ button,.button,nav a,.sections a { min-height:2.5rem; }
 /* Feedback entry uses the existing Campus Bulletin navigation tokens. */
 .feedback-link { color: var(--ink-muted, #6b6258); text-decoration: none; }
 .feedback-link:hover, .feedback-link:focus-visible { color: var(--vermillion, #b33a2b); text-decoration: underline; }
+
+/* Keep chat card chrome flush so inner padding never clips prompts or privacy note. */
+.card.chat { padding: 0; height: clamp(36rem, calc(100dvh - 10.5rem), 53rem); }
+.card.chat .hero { padding: clamp(.95rem, 1.8vw, 1.35rem) 4%; }
+.card.chat .suggestions { margin-top: .9rem; }
+.card.chat .timeline { padding: .85rem 1.25rem 1.25rem; }
+@media (max-width: 37rem) {
+  .card.chat { padding: 0; height: clamp(32rem, calc(100svh - 11.5rem), 48rem); }
+  .card.chat .timeline { padding: .75rem .75rem 1.5rem; }
+}

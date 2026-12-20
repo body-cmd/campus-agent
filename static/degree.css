@@ -1,4 +1,14 @@
 /* Paper-and-ink degree & credit tracker styles */
+.overview .scope {
+  flex: 0 1 auto;
+  min-width: min(100%, 18rem);
+  max-width: 100%;
+}
+.overview #degree-school {
+  width: auto;
+  min-width: min(100%, 18rem);
+  max-width: 100%;
+}
 .degree-summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
