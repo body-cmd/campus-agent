@@ -220,6 +220,7 @@
 </style>
 <link rel="stylesheet" href="/static/school-background.css">
   <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/nudges.css">
 </head>
 <body>
 <header class="masthead">
@@ -243,6 +244,7 @@
   </div>
 </header>
 <main class="workspace">
+  <section class="card coming-up" id="coming-up" hidden></section>
   <section class="card chat" id="chat" aria-labelledby="chat-title">
     <header class="panel-head">
       <div><h2 id="chat-title" data-copy="chat">校园问答</h2><p class="panel-scope" id="chat-scope">问答范围：所有学校</p></div>
@@ -315,6 +317,7 @@
       <header class="rail-head">
         <h2 id="resources-title" data-copy="officialLinks">官方入口</h2>
         <p id="resources-context"></p>
+        <a class="coming-up-link" id="open-school-hub" href="/campus" hidden>学校主页 ↗</a>
       </header>
       <ul class="source-list" id="resources-list" role="list"></ul>
     </section>
@@ -334,6 +337,9 @@ import { setSchoolBackground } from '/static/school-background.js';
 import { requestedSchool as getSchool, schoolPreference, pendingSchoolChoices } from '/static/school-choice.js';
 import { installStudyTools, studyReply } from '/static/study-tools.js';
 import { parseDraft, previewDraft } from '/static/planner-draft.js';
+import { computeNudges, readAllPlannerDeadlines, renderNudgeStrip } from '/static/nudges.js';
+import { hubCopy } from '/static/campus-hub-copy.js';
+import { localDateISO } from '/static/calendar.js';
 import { installLanguagePicker, language, regionName, schoolName, translate, normalizeSchoolQuery, schoolKeywords } from '/static/i18n.js';
 
 const t = (key, vars) => translate(chatCopy, key, vars);
@@ -509,8 +515,16 @@ function showSchoolPreview() {
   if (preview) {
     byId('resources-context').textContent = schoolContext(preview);
     appendLinks(resources, preview.resources, seen);
+    const hubLink = byId('open-school-hub');
+    if (hubLink) {
+      hubLink.href = '/campus/' + encodeURIComponent(preview.id);
+      hubLink.textContent = `${translate(hubCopy, 'hubLink')} ↗`;
+      hubLink.hidden = false;
+    }
   } else {
     byId('resources-context').textContent = t('resourceHint');
+    const hubLink = byId('open-school-hub');
+    if (hubLink) hubLink.hidden = true;
     for (const { id } of EXAMPLES) {
       const firstLink = schools.get(id)?.resources[0];
       if (firstLink) appendLinks(resources, [firstLink], seen);
@@ -558,6 +572,22 @@ function filterSchools(selected = schoolPicker.value) {
   showSchoolPreview();
 }
 
+function refreshComingUp() {
+  const strip = byId('coming-up');
+  if (!strip) return;
+  try {
+    const items = readAllPlannerDeadlines(localStorage);
+    const nudges = computeNudges(items, localDateISO());
+    renderNudgeStrip(strip, nudges, {
+      lang: language,
+      preferredSchool: chatSchool?.id || '',
+      schoolLabel: id => schools.has(id) ? schoolName(schools.get(id)) : '',
+    });
+  } catch {
+    strip.hidden = true;
+  }
+}
+
 async function loadDirectory() {
   if (document.activeElement === reloadDirectory) byId('directory').focus();
   reloadDirectory.hidden = true;
@@ -590,6 +620,7 @@ async function loadDirectory() {
       if (log.firstElementChild) startConversation(false, t('scopeChanged'));
     }
     filterSchools(chatSchool?.id ?? '');
+    refreshComingUp();
     schoolChoices.flush(schools);
     byId('directory-controls').hidden = false;
     directoryStatus.textContent = '';
@@ -936,13 +967,21 @@ applySchool.addEventListener('click', () => {
   else url.searchParams.set('school', '');
   window.history.replaceState(null, '', url);
   renderScope();
+  refreshComingUp();
   startConversation(false, t('scopeChanged'));
   applySchool.hidden = true;
 });
 reloadDirectory.addEventListener('click', () => { directoryLoad = loadDirectory(); });
+window.addEventListener('storage', (event) => {
+  if (!event.key || event.key.startsWith('campus-agent:planner:')) refreshComingUp();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshComingUp();
+});
 localizePage();
 renderScope();
 updateControls();
+refreshComingUp();
 directoryLoad = loadDirectory();
 loadMode();
 </script>

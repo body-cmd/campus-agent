@@ -6,6 +6,7 @@
   <title>学生工作台 · 校园助手</title>
   <link rel="stylesheet" href="/static/planner.css">
   <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/nudges.css">
   <script type="module" src="/static/planner.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="/static/i18n-polish.css">
 </head>
@@ -21,6 +22,7 @@
           <a href="/learn" id="open-learn">学习中心</a>
           <a href="/studio" id="open-studio" data-en="Studio">学习工坊</a>
           <a href="/planner" aria-current="page" data-copy="planner">学生工作台</a>
+          <a href="/degree" id="open-degree" data-copy="degree">学分追踪</a>
         </nav>
         <select id="planner-language" aria-label="语言" data-label="language"></select>
       </div>
@@ -76,13 +78,17 @@
     </section>
     <div class="loading-skeleton" id="planner-loading" role="status" aria-live="polite"><span></span><span></span><span></span></div>
     <div class="panels" id="planner-panels" hidden>
+      <section class="planner-panel due-soon-panel" id="due-soon" aria-labelledby="due-soon-heading"></section>
       <section class="planner-panel" id="agenda"></section>
       <section class="planner-panel" id="timetable"></section>
       <section class="planner-panel" id="deadlines"></section>
       <section class="planner-panel resource-panel" id="campus-links" aria-labelledby="resource-heading">
         <header class="panel-heading">
           <h2 id="resource-heading" data-copy="official">学校官方入口</h2>
-          <a href="/#directory" class="text-link" data-copy="directory">查看学校目录</a>
+          <div class="toolbar">
+            <a href="/campus" class="text-link" id="open-school-hub" hidden>学校主页 ↗</a>
+            <a href="/#directory" class="text-link" data-copy="directory">查看学校目录</a>
+          </div>
         </header>
         <p id="resource-status" class="section-note"></p>
         <ul id="resource-list" class="item-list" role="list"></ul>

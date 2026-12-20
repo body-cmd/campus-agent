@@ -10,7 +10,7 @@ export const undoCopy = {
 
 export const plannerCopy = {
   'zh-CN': {
-    title: '学生工作台 · 校园助手', brand: '高校校园助手', nav: '主导航', campus: '校园广场', life: '生活工具', learn: '学习中心', studio: '学习工坊', chat: '校园问答', planner: '学生工作台',
+    title: '学生工作台 · 校园助手', brand: '高校校园助手', nav: '主导航', campus: '校园广场', life: '生活工具', learn: '学习中心', studio: '学习工坊', chat: '校园问答', planner: '学生工作台', degree: '学分追踪',
     language: '语言', summary: '安排每周课程、跟进截止日期，并收藏常用的学校入口。', workspace: '工作区', personal: '个人工作区',
     privacy: '课表、待办和收藏保存在当前浏览器。清除网站数据会删除这些记录。', official: '学校官方入口', directory: '查看学校目录',
     choose: '选择一所学校后，可查看并收藏学校官方入口。', favorites: '{school} · 已收藏的入口排在前面', readFavorites: '{school} · 当前无法读取收藏',
@@ -19,7 +19,7 @@ export const plannerCopy = {
     offline: '暂时无法加载学校目录。个人课表和待办仍可使用。',
   },
   'zh-TW': {
-    title: '學生工作台 · 校園助手', brand: '高校校園助手', nav: '主導覽', campus: '校園廣場', life: '生活工具', learn: '學習中心', studio: '學習工坊', chat: '校園問答', planner: '學生工作台',
+    title: '學生工作台 · 校園助手', brand: '高校校園助手', nav: '主導覽', campus: '校園廣場', life: '生活工具', learn: '學習中心', studio: '學習工坊', chat: '校園問答', planner: '學生工作台', degree: '學分追蹤',
     language: '語言', summary: '安排每週課程、追蹤截止日期，並收藏常用的學校入口。', workspace: '工作區', personal: '個人工作區',
     privacy: '課表、待辦和收藏儲存在目前的瀏覽器。清除網站資料會刪除這些紀錄。', official: '學校官方入口', directory: '查看學校目錄',
     choose: '選擇一所學校後，即可查看和收藏官方入口。', favorites: '{school} · 已收藏的入口排在前面', readFavorites: '{school} · 目前無法讀取收藏',
@@ -28,7 +28,7 @@ export const plannerCopy = {
     offline: '暫時無法載入學校目錄。個人課表和待辦仍可使用。',
   },
   en: {
-    title: 'Student planner · Campus Assistant', brand: 'Campus Assistant', nav: 'Main navigation', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', chat: 'Campus chat', planner: 'Student planner',
+    title: 'Student planner · Campus Assistant', brand: 'Campus Assistant', nav: 'Main navigation', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', chat: 'Campus chat', planner: 'Student planner', degree: 'Credits',
     language: 'Language', summary: 'Plan your weekly classes, track deadlines, and bookmark university services.', workspace: 'Workspace', personal: 'Personal workspace',
     privacy: 'Classes, tasks, and bookmarks are stored in this browser. Clearing site data deletes these records.', official: 'Official university links', directory: 'Browse university directory',
     choose: 'Select a university to browse and bookmark its official links.', favorites: '{school} · Bookmarks appear first', readFavorites: '{school} · Bookmarks could not be loaded',
@@ -37,7 +37,7 @@ export const plannerCopy = {
     offline: 'The university directory could not be loaded. Your personal classes and tasks are still available.',
   },
   ja: {
-    title: '学生プランナー · キャンパスアシスタント', brand: 'キャンパスアシスタント', nav: 'メインナビゲーション', campus: 'キャンパス', life: '生活ツール', learn: '学習室', studio: 'スタジオ', chat: 'チャット', planner: 'プランナー',
+    title: '学生プランナー · キャンパスアシスタント', brand: 'キャンパスアシスタント', nav: 'メインナビゲーション', campus: 'キャンパス', life: '生活ツール', learn: '学習室', studio: 'スタジオ', chat: 'チャット', planner: 'プランナー', degree: '単位管理',
     language: '言語', summary: '週間時間割や締め切りを管理し、よく使う大学のリンクを保存できます。', workspace: '作業スペース', personal: '個人用スペース',
     privacy: '時間割、タスク、ブックマークはこのブラウザーに保存されます。サイトデータを消去すると削除されます。', official: '大学公式リンク', directory: '大学一覧を見る',
     choose: '大学を選択すると公式リンクを閲覧・保存できます。', favorites: '{school} · ブックマークを優先表示', readFavorites: '{school} · ブックマークを読み込めませんでした',
@@ -46,7 +46,7 @@ export const plannerCopy = {
     offline: '大学一覧を読み込めませんでした。個人の時間割とタスクは利用できます。',
   },
   ko: {
-    title: '학생 플래너 · 캠퍼스 도우미', brand: '캠퍼스 도우미', nav: '주 메뉴', campus: '캠퍼스', life: '생활 도구', learn: '학습실', studio: '스튜디오', chat: '채팅', planner: '플래너',
+    title: '학생 플래너 · 캠퍼스 도우미', brand: '캠퍼스 도우미', nav: '주 메뉴', campus: '캠퍼스', life: '생활 도구', learn: '학습실', studio: '스튜디오', chat: '채팅', planner: '플래너', degree: '학점 관리',
     language: '언어', summary: '주간 시간표와 마감일을 관리하고 자주 쓰는 학교 링크를 저장할 수 있습니다.', workspace: '작업 공간', personal: '개인 작업 공간',
     privacy: '시간표, 할 일, 즐겨찾기는 이 브라우저에 저장됩니다. 사이트 데이터를 지우면 삭제됩니다.', official: '학교 공식 링크', directory: '학교 목록 보기',
     choose: '학교를 선택하면 공식 링크를 보고 즐겨찾기에 추가할 수 있습니다.', favorites: '{school} · 즐겨찾기 우선 표시', readFavorites: '{school} · 즐겨찾기를 불러오지 못했습니다',
@@ -55,7 +55,7 @@ export const plannerCopy = {
     offline: '학교 목록을 불러오지 못했습니다. 개인 시간표와 할 일은 계속 사용할 수 있습니다.',
   },
   es: {
-    title: 'Planificador estudiantil · Asistente universitario', brand: 'Asistente universitario', nav: 'Menú principal', campus: 'Plaza estudiantil', life: 'Vida diaria', learn: 'Sala de estudio', studio: 'Taller', chat: 'Consultas', planner: 'Planificador',
+    title: 'Planificador estudiantil · Asistente universitario', brand: 'Asistente universitario', nav: 'Menú principal', campus: 'Plaza estudiantil', life: 'Vida diaria', learn: 'Sala de estudio', studio: 'Taller', chat: 'Consultas', planner: 'Planificador', degree: 'Créditos',
     language: 'Idioma', summary: 'Organiza tus clases semanales, controla los plazos y guarda enlaces de tu universidad.', workspace: 'Espacio de trabajo', personal: 'Espacio personal',
     privacy: 'Las clases, tareas y enlaces se guardan en este navegador. Si borras los datos del sitio, se eliminarán.', official: 'Enlaces oficiales de la universidad', directory: 'Consultar el directorio',
     choose: 'Selecciona una universidad para consultar y guardar sus enlaces oficiales.', favorites: '{school} · Los favoritos aparecen primero', readFavorites: '{school} · No se pudieron cargar los favoritos',
@@ -64,7 +64,7 @@ export const plannerCopy = {
     offline: 'No se pudo cargar el directorio. Tu horario y tus tareas personales siguen disponibles.',
   },
   fr: {
-    title: 'Planificateur étudiant · Assistant campus', brand: 'Assistant campus', nav: 'Navigation principale', campus: 'Place étudiante', life: 'Vie pratique', learn: 'Espace d’étude', studio: 'Atelier', chat: 'Échanges', planner: 'Planificateur',
+    title: 'Planificateur étudiant · Assistant campus', brand: 'Assistant campus', nav: 'Navigation principale', campus: 'Place étudiante', life: 'Vie pratique', learn: 'Espace d’étude', studio: 'Atelier', chat: 'Échanges', planner: 'Planificateur', degree: 'Crédits',
     language: 'Langue', summary: 'Organisez vos cours, suivez vos échéances et ajoutez les liens de votre université aux favoris.', workspace: 'Espace de travail', personal: 'Espace personnel',
     privacy: 'Vos cours, tâches et favoris sont enregistrés dans ce navigateur. Effacer les données du site les supprimera.', official: 'Liens officiels de l’université', directory: 'Consulter l’annuaire',
     choose: 'Sélectionnez une université pour consulter ses liens officiels et les ajouter aux favoris.', favorites: '{school} · Les favoris apparaissent en premier', readFavorites: '{school} · Impossible de charger les favoris',

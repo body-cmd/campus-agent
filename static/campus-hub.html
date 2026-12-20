@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学校主页 · 校园助手</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/i18n-polish.css">
+  <link rel="stylesheet" href="/static/campus-hub.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/static/campus-hub.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span data-copy="brand">高校校园助手</span></a>
+      <div class="masthead-tools">
+        <nav aria-label="主导航" data-label="nav">
+          <a href="/" data-copy="chat">校园问答</a>
+          <a href="/campus" id="open-campus" data-copy="campus">校园广场</a>
+          <a href="/life" id="open-life" data-copy="life">生活工具</a>
+          <a href="/learn" id="open-learn" data-copy="learn">学习中心</a>
+          <a href="/studio" id="open-studio" data-copy="studio">学习工坊</a>
+          <a href="/planner" id="open-planner" data-copy="planner">学生工作台</a>
+          <a href="/degree" id="open-degree" data-copy="degree">学分追踪</a>
+        </nav>
+        <select id="planner-language" aria-label="语言" data-label="language"></select>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <p id="hub-status" class="status" role="status"></p>
+    <div class="loading-skeleton" id="hub-loading" role="status" aria-live="polite"><span></span><span></span><span></span></div>
+    <article id="hub-content" hidden>
+      <header class="hub-header">
+        <div>
+          <span class="hub-eyebrow" data-hub="hubLabel">学校信息汇总</span>
+          <h1 id="hub-name"></h1>
+          <p class="hub-subtitle" id="hub-subtitle"></p>
+          <p class="hub-aliases" id="hub-aliases" hidden></p>
+        </div>
+        <div class="hub-actions" id="hub-actions"></div>
+      </header>
+      <p class="hub-note" data-hub="verifiedNote">本页仅聚合目录中已核实的公开链接与校方信息，不虚构开放时间、校历或新闻。</p>
+      <div class="hub-grid">
+        <section class="planner-panel" id="hub-hours-card" aria-labelledby="hub-hours-heading">
+          <h2 id="hub-hours-heading" data-hub="libraryHours">图书馆开放时间</h2>
+          <div id="hub-hours-body"></div>
+        </section>
+        <section class="planner-panel" id="hub-calendar-card" aria-labelledby="hub-calendar-heading">
+          <h2 id="hub-calendar-heading" data-hub="calendar">校历 / 教学日历</h2>
+          <div id="hub-calendar-body"></div>
+        </section>
+        <section class="planner-panel hub-card-wide" id="hub-news-card" aria-labelledby="hub-news-heading">
+          <h2 id="hub-news-heading" data-hub="news">近期校方动态</h2>
+          <div id="hub-news-body"></div>
+        </section>
+        <section class="planner-panel hub-card-wide" id="hub-links-card" aria-labelledby="hub-links-heading">
+          <h2 id="hub-links-heading" data-hub="officialLinks">全部已核实官方入口</h2>
+          <ul class="hub-links-list" id="hub-links-list" role="list"></ul>
+        </section>
+      </div>
+    </article>
+    <p id="hub-back-wrap" hidden><a href="/#directory" class="text-link" data-hub="backDirectory">返回学校目录</a></p>
+  </main>
+</body>
+</html>

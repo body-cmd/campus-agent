@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学分与毕业进度 · 校园助手</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/i18n-polish.css">
+  <link rel="stylesheet" href="/static/degree.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/static/degree.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span data-copy="brand">高校校园助手</span></a>
+      <div class="masthead-tools">
+        <nav aria-label="主导航" data-label="nav">
+          <a href="/" data-copy="chat">校园问答</a>
+          <a href="/campus" id="open-campus" data-copy="campus">校园广场</a>
+          <a href="/life" id="open-life" data-copy="life">生活工具</a>
+          <a href="/learn" id="open-learn" data-copy="learn">学习中心</a>
+          <a href="/studio" id="open-studio" data-copy="studio">学习工坊</a>
+          <a href="/planner" id="open-planner" data-copy="planner">学生工作台</a>
+          <a href="/degree" aria-current="page" data-degree="degreeNav">学分追踪</a>
+        </nav>
+        <select id="planner-language" aria-label="语言" data-label="language"></select>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <header class="overview">
+      <div>
+        <h1 data-degree="heading">学分与毕业进度</h1>
+        <p data-degree="summary">记录已修、在修与计划课程，按学期查看学分进度。所有数据仅保存在当前浏览器，无预设课程。</p>
+      </div>
+      <div class="scope">
+        <label class="field" for="degree-school" data-degree="workspace">工作区</label>
+        <select id="degree-school">
+          <option value="" data-degree="personal">个人工作区</option>
+        </select>
+      </div>
+    </header>
+    <p class="privacy" data-degree="privacy">课程与目标学分保存在当前浏览器本地存储中，不会上传到服务器。清除网站数据会删除这些记录。</p>
+
+    <section class="degree-summary" aria-label="学分汇总">
+      <article class="metric-card">
+        <span class="metric-label" data-degree="totalCredits">已录入总学分</span>
+        <strong class="metric-value" id="metric-total">0</strong>
+        <span class="metric-note" id="metric-count"></span>
+      </article>
+      <article class="metric-card metric-card--earned">
+        <span class="metric-label" data-degree="earnedCredits">已修学分</span>
+        <strong class="metric-value" id="metric-earned">0</strong>
+        <span class="metric-note" id="metric-earned-pct"></span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label" data-degree="plannedCredits">待修 / 计划学分</span>
+        <strong class="metric-value" id="metric-planned">0</strong>
+        <span class="metric-note" id="metric-planned-split"></span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label" data-degree="targetLabel">目标学分（可选）</span>
+        <form class="target-form" id="target-form" novalidate>
+          <input id="target-input" type="text" inputmode="decimal" aria-label="目标学分">
+          <button type="submit" class="secondary" data-degree="targetSave">保存目标</button>
+        </form>
+        <span class="metric-note" id="metric-target-note"></span>
+      </article>
+    </section>
+
+    <section class="planner-panel progress-panel" aria-labelledby="overall-progress-heading">
+      <div class="panel-heading">
+        <h2 id="overall-progress-heading" data-degree="overallProgress">总体学分进度</h2>
+        <span class="section-note" id="overall-progress-text"></span>
+      </div>
+      <div class="progress-track" id="overall-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="progress-fill progress-fill--earned" id="bar-earned"></span>
+        <span class="progress-fill progress-fill--in_progress" id="bar-in-progress"></span>
+        <span class="progress-fill progress-fill--planned" id="bar-planned"></span>
+      </div>
+      <div class="progress-legend">
+        <span><i class="legend-swatch legend-swatch--earned" aria-hidden="true"></i><span id="legend-earned"></span></span>
+        <span><i class="legend-swatch legend-swatch--in_progress" aria-hidden="true"></i><span id="legend-in-progress"></span></span>
+        <span><i class="legend-swatch legend-swatch--planned" aria-hidden="true"></i><span id="legend-planned"></span></span>
+      </div>
+    </section>
+
+    <div class="degree-grid">
+      <section class="planner-panel" aria-labelledby="course-form-heading">
+        <h2 id="course-form-heading" data-degree="formHeading">添加或编辑课程</h2>
+        <form class="planner-form degree-form-grid" id="course-form" novalidate>
+          <label class="field">
+            <span data-degree="courseName">课程名称</span>
+            <input name="name" id="course-name" required maxlength="100">
+          </label>
+          <label class="field">
+            <span data-degree="courseCode">课程代码（可选）</span>
+            <input name="code" id="course-code" maxlength="32">
+          </label>
+          <label class="field">
+            <span data-degree="credits">学分</span>
+            <input name="credits" id="course-credits" type="text" inputmode="decimal" required>
+          </label>
+          <label class="field">
+            <span data-degree="semester">学期（可选）</span>
+            <input name="semester" id="course-semester" maxlength="40" list="semester-suggestions">
+            <datalist id="semester-suggestions"></datalist>
+          </label>
+          <label class="field">
+            <span data-degree="status">状态</span>
+            <select name="status" id="course-status">
+              <option value="planned" data-degree="status_planned">计划</option>
+              <option value="in_progress" data-degree="status_in_progress">在修</option>
+              <option value="earned" data-degree="status_earned">已修</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-degree="grade">成绩（可选）</span>
+            <input name="grade" id="course-grade" maxlength="20">
+          </label>
+          <div class="toolbar">
+            <button type="submit" id="course-submit" data-degree="addCourse">添加课程</button>
+            <button type="button" class="secondary" id="course-cancel" data-degree="cancelEdit" hidden>取消编辑</button>
+          </div>
+        </form>
+        <p class="status" id="degree-status" role="status"></p>
+        <button type="button" class="secondary" id="degree-undo" data-degree="undo" hidden>撤销删除</button>
+      </section>
+
+      <section class="planner-panel" aria-labelledby="semesters-heading">
+        <div class="panel-heading">
+          <h2 id="semesters-heading" data-degree="semestersHeading">按学期明细</h2>
+          <div class="semester-tools">
+            <label class="field" for="status-filter" data-degree="filterStatus">按状态筛选</label>
+            <select id="status-filter">
+              <option value="all" data-degree="filterAll">全部状态</option>
+              <option value="earned" data-degree="status_earned">已修</option>
+              <option value="in_progress" data-degree="status_in_progress">在修</option>
+              <option value="planned" data-degree="status_planned">计划</option>
+            </select>
+          </div>
+        </div>
+        <div id="semester-list"></div>
+      </section>
+    </div>
+    <noscript><p class="status">请启用 JavaScript 后使用学分追踪。</p></noscript>
+  </main>
+</body>
+</html>

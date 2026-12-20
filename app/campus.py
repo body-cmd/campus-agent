@@ -201,6 +201,108 @@ def resources_for(school: str, language: str | None = None) -> tuple[CampusResou
     )
 
 
+# Verified news center URLs and highlights already curated in static/campus.js.
+# Do NOT add unverified news URLs or fabricate items.
+_VERIFIED_NEWS: dict[str, dict] = {
+    "tsinghua": {
+        "center_url": "https://www.tsinghua.edu.cn/news.htm",
+        "highlights": (
+            {
+                "url": "https://www.tsinghua.edu.cn/info/1177/129390.htm",
+                "titles": {
+                    "zh-CN": "清华与港中大（深圳）联合主办 APEC 大学领导人论坛",
+                    "zh-TW": "清華與港中大（深圳）聯合主辦 APEC 大學領導人論壇",
+                    "en": "APEC university leaders forum",
+                    "ja": "清華・港中大（深圳）共催 APEC 大学長フォーラム",
+                    "ko": "칭화·홍콩중문대(선전) 공동 APEC 대학 총장 포럼",
+                    "es": "Foro APEC de rectores universitarios",
+                    "fr": "Forum APEC des présidents d’université",
+                },
+            },
+        ),
+    },
+    "pku": {
+        "center_url": "https://news.pku.edu.cn/",
+        "highlights": (
+            {
+                "url": "https://news.pku.edu.cn/info/7921/3347501.htm",
+                "titles": {
+                    "zh-CN": "北大地理与环境讲坛暨国际青年论坛",
+                    "zh-TW": "北大地理與環境講壇暨國際青年論壇",
+                    "en": "Geography and environment forum",
+                    "ja": "北大 地理・環境フォーラムおよび国際若手フォーラム",
+                    "ko": "베이징대 지리·환경 및 국제 청년 포럼",
+                    "es": "Foro de geografía, medio ambiente y jóvenes",
+                    "fr": "Forum de géographie, environnement et jeunesse",
+                },
+            },
+        ),
+    },
+    "fudan": {
+        "center_url": "https://news.fudan.edu.cn/",
+        "highlights": (
+            {
+                "url": "https://news.fudan.edu.cn/2026/1130/c1268a151319/page.htm",
+                "titles": {
+                    "zh-CN": "复旦举办国际传播与全球领导力论坛",
+                    "zh-TW": "復旦舉辦國際傳播與全球領導力論壇",
+                    "en": "International communication and leadership forum",
+                    "ja": "復旦 国際コミュニケーション・リーダーシップフォーラム",
+                    "ko": "푸단대 국제 커뮤니케이션·리더십 포럼",
+                    "es": "Foro de comunicación internacional y liderazgo",
+                    "fr": "Forum international de communication et leadership",
+                },
+            },
+        ),
+    },
+}
+
+
+def school_hub(school_id: str, language: str | None = None) -> dict:
+    """Aggregate already-verified directory data for one school's hub page."""
+    school = SCHOOLS[school_id]
+    lang = language or "zh-CN"
+
+    def localized(topic: str) -> dict[str, str] | None:
+        resource = school.resources.get(topic)
+        if resource is None:
+            return None
+        return {"topic": topic, **asdict(localize_resource(school, topic, resource, language))}
+
+    raw_news = _VERIFIED_NEWS.get(school.id)
+    news = None
+    if raw_news is not None:
+        highlights = [
+            {
+                "title": item["titles"].get(lang) or item["titles"]["en"] or item["titles"]["zh-CN"],
+                "url": item["url"],
+            }
+            for item in raw_news["highlights"]
+        ]
+        news = {
+            "center_url": raw_news["center_url"],
+            "highlights": highlights,
+        }
+
+    return {
+        "id": school.id,
+        "name": school.name,
+        "english_name": school.english_name,
+        "display_name": school_display_name(school, language),
+        "names": _SCHOOL_NAMES.get(school.id, {}),
+        "region": school.region,
+        "area": _AREAS.get(school.id),
+        "aliases": list(school.aliases),
+        "library_hours": localized("library_hours"),
+        "calendar": localized("calendar"),
+        "official_links": [
+            {"topic": topic, **asdict(localize_resource(school, topic, res, language))}
+            for topic, res in school.resources.items()
+        ],
+        "news": news,
+    }
+
+
 def school_directory(language: str | None = None) -> list[dict]:
     return [
         {

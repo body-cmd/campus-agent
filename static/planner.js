@@ -5,6 +5,9 @@ import { plannerCopy } from './planner-copy.js';
 import { plannerStore } from './planner-store.js';
 import { mountAccount } from './planner-account.js';
 import { renderAgenda } from './agenda.js';
+import { renderDueSoonSection } from './nudges.js';
+import { hubCopy } from './campus-hub-copy.js';
+import { localDateISO } from './calendar.js';
 import { restoreDraft } from './planner-draft.js';
 import { requestedSchool } from './school-choice.js';
 
@@ -51,8 +54,11 @@ function selectAgendaDate(date) {
 function refreshAgenda() {
   if (panels.hidden) return;
   const root = document.getElementById('agenda');
+  const dueSoon = document.getElementById('due-soon');
   try {
-    renderAgenda(root, scopedStore('timetable').read(), scopedStore('deadlines').read(), agendaDate, selectAgendaDate);
+    const deadlines = scopedStore('deadlines').read();
+    renderAgenda(root, scopedStore('timetable').read(), deadlines, agendaDate, selectAgendaDate);
+    if (dueSoon) renderDueSoonSection(dueSoon, deadlines, localDateISO(), { lang: language });
   } catch {
     root.textContent = t('readError');
   }
@@ -109,6 +115,16 @@ function officialLink(value) {
 function renderResources(focusHref) {
   resourceList.replaceChildren();
   const school = schools.get(schoolPicker.value);
+  const hubLink = document.getElementById('open-school-hub');
+  if (hubLink) {
+    if (school) {
+      hubLink.href = '/campus/' + encodeURIComponent(school.id);
+      hubLink.textContent = `${translate(hubCopy, 'hubLink')} ↗`;
+      hubLink.hidden = false;
+    } else {
+      hubLink.hidden = true;
+    }
+  }
   if (!school) {
     resourceStatus.textContent = t('choose');
     return;
@@ -170,7 +186,7 @@ function renderResources(focusHref) {
 function renderWorkspace() {
   refreshAgenda();
   document.querySelectorAll('a[href^="/"]').forEach(link => {
-    if (!['/', '/learn', '/campus', '/life', '/studio'].includes(link.pathname)) return;
+    if (!['/', '/learn', '/campus', '/life', '/studio', '/degree'].includes(link.pathname)) return;
     if (link.pathname === '/studio') link.textContent = nav[3];
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
@@ -234,7 +250,7 @@ loadSchools().then(account.initialize).then(() => {
       return;
     }
   }
-  if (['#timetable', '#deadlines'].includes(location.hash)) {
-    document.querySelector(location.hash).scrollIntoView();
+  if (['#due-soon', '#timetable', '#deadlines'].includes(location.hash)) {
+    document.querySelector(location.hash)?.scrollIntoView();
   }
 });

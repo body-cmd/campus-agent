@@ -32,7 +32,7 @@ from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
     DEFAULT_SCHOOL, SCHOOLS, chat_school, find_resources, resolve_school_mentions, resources_for,
-    school_choices, school_directory,
+    school_choices, school_directory, school_hub,
 )
 from .chat_language import ChatLanguage  # noqa: E402
 from .llm import _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
@@ -147,6 +147,11 @@ def studio() -> FileResponse:
     return FileResponse(STATIC_DIR / "studio.html")
 
 
+@app.get("/degree", include_in_schema=False)
+def degree() -> FileResponse:
+    return FileResponse(STATIC_DIR / "degree.html")
+
+
 @app.get("/health")
 def health() -> dict:
     # Deliberately no model name: /health is public, and the backend model
@@ -171,6 +176,20 @@ def campus_resources(school: str = DEFAULT_SCHOOL, lang: ChatLanguage | None = N
     if school not in SCHOOLS:
         raise HTTPException(status_code=404, detail="学校未收录。")
     return [asdict(resource) for resource in resources_for(school, lang)]
+
+
+@app.get("/campus/hub/{school_id}")
+def campus_hub_data(school_id: str, lang: ChatLanguage | None = None) -> dict:
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return school_hub(school_id, lang)
+
+
+@app.get("/campus/{school_id}", include_in_schema=False)
+def campus_hub_page(school_id: str) -> FileResponse:
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return FileResponse(STATIC_DIR / "campus-hub.html")
 
 
 def _sse(event: dict) -> str:

@@ -1,0 +1,179 @@
+import { hubCopy } from './campus-hub-copy.js';
+import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
+import { plannerCopy } from './planner-copy.js';
+
+const t = (key, vars) => translate(hubCopy, key, vars);
+const tp = (key, vars) => translate(plannerCopy, key, vars);
+const $ = id => document.getElementById(id);
+
+for (const node of document.querySelectorAll('[data-copy]')) node.textContent = tp(node.dataset.copy);
+for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', tp(node.dataset.label));
+for (const node of document.querySelectorAll('[data-hub]')) node.textContent = t(node.dataset.hub);
+installLanguagePicker($('planner-language'));
+
+const statusEl = $('hub-status');
+const loadingEl = $('hub-loading');
+const contentEl = $('hub-content');
+const backWrap = $('hub-back-wrap');
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function externalLink(href, label, className) {
+  const a = makeEl('a', className, label);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function schoolIdFromPath(pathname) {
+  const match = /^\/campus\/([A-Za-z0-9_-]+)\/?$/.exec(pathname);
+  return match ? match[1] : null;
+}
+
+function renderHub(data) {
+  const display = schoolName(data) || data.display_name || data.name || data.id;
+  document.title = `${display} · ${t('titleSuffix')}`;
+  $('hub-name').textContent = display;
+
+  const metaParts = [regionName(data.region)];
+  if (data.area) {
+    const areaLabel = areaName(data);
+    if (areaLabel && areaLabel !== metaParts[0]) metaParts.push(areaLabel);
+  }
+  if (data.english_name && data.english_name !== display) metaParts.push(data.english_name);
+  $('hub-subtitle').textContent = metaParts.join(' · ');
+
+  if (Array.isArray(data.aliases) && data.aliases.length) {
+    $('hub-aliases').textContent = `${t('aliasesLabel')}: ${data.aliases.join(' / ')}`;
+    $('hub-aliases').hidden = false;
+  }
+
+  const encoded = encodeURIComponent(data.id);
+  const actions = $('hub-actions');
+  const campusLink = makeEl('a', 'primary', t('openCampus'));
+  campusLink.href = `/campus?school=${encoded}`;
+  const plannerLink = makeEl('a', '', t('openPlanner'));
+  plannerLink.href = `/planner?school=${encoded}`;
+  const degreeLink = makeEl('a', '', t('openDegree'));
+  degreeLink.href = `/degree?school=${encoded}`;
+  const chatLink = makeEl('a', '', t('openChat'));
+  chatLink.href = `/?school=${encoded}`;
+  actions.replaceChildren(campusLink, plannerLink, degreeLink, chatLink);
+
+  // Sync top nav links to preserve the school scope
+  for (const link of document.querySelectorAll('header nav a')) {
+    if (['/campus', '/planner', '/degree', '/life', '/learn', '/studio', '/'].includes(link.pathname)) {
+      link.href = `${link.pathname}?school=${encoded}`;
+    }
+  }
+
+  // Library hours (verified only)
+  const hoursBody = $('hub-hours-body');
+  const hoursUrl = data.library_hours && safeHttpsUrl(data.library_hours.url);
+  if (hoursUrl) {
+    const desc = makeEl('p', 'section-note', data.library_hours.description || '');
+    const cta = externalLink(hoursUrl, `${t('openHoursLink')} ↗`, 'hub-card-cta');
+    hoursBody.replaceChildren(desc, cta);
+  } else {
+    hoursBody.replaceChildren(makeEl('p', 'empty', t('hoursUnverified')));
+  }
+
+  // Calendar (verified only)
+  const calendarBody = $('hub-calendar-body');
+  const calendarUrl = data.calendar && safeHttpsUrl(data.calendar.url);
+  if (calendarUrl) {
+    const desc = makeEl('p', 'section-note', data.calendar.description || '');
+    const cta = externalLink(calendarUrl, `${t('openCalendarLink')} ↗`, 'hub-card-cta');
+    calendarBody.replaceChildren(desc, cta);
+  } else {
+    calendarBody.replaceChildren(makeEl('p', 'empty', t('calendarUnverified')));
+  }
+
+  // Recent news (verified only)
+  const newsBody = $('hub-news-body');
+  const newsParts = [];
+  if (data.news && Array.isArray(data.news.highlights) && data.news.highlights.length) {
+    const ul = makeEl('ul', 'hub-news-list');
+    for (const item of data.news.highlights) {
+      const url = safeHttpsUrl(item.url);
+      if (!url) continue;
+      const li = makeEl('li', 'hub-news-item');
+      li.append(externalLink(url, `${item.title} ↗`));
+      ul.append(li);
+    }
+    if (ul.childElementCount) newsParts.push(ul);
+  }
+  const newsCenterUrl = data.news && safeHttpsUrl(data.news.center_url);
+  if (newsCenterUrl) {
+    newsParts.push(externalLink(newsCenterUrl, `${t('newsCenter')} ↗`, 'hub-card-cta'));
+  }
+  if (newsParts.length) newsBody.replaceChildren(...newsParts);
+  else newsBody.replaceChildren(makeEl('p', 'empty', t('newsUnverified')));
+
+  // Official links list
+  const linksList = $('hub-links-list');
+  const linksFrag = document.createDocumentFragment();
+  for (const link of Array.isArray(data.official_links) ? data.official_links : []) {
+    const href = safeHttpsUrl(link.url);
+    if (!href) continue;
+    const li = makeEl('li');
+    const a = externalLink(href, undefined, 'hub-link-card');
+    const tag = makeEl('span', 'hub-topic-tag', link.topic);
+    const title = makeEl('span', 'hub-link-title', `${link.title} ↗`);
+    const desc = makeEl('span', 'hub-link-desc', link.description || '');
+    a.append(tag, title, desc);
+    li.append(a);
+    linksFrag.append(li);
+  }
+  linksList.replaceChildren(linksFrag);
+
+  loadingEl.hidden = true;
+  contentEl.hidden = false;
+  backWrap.hidden = false;
+}
+
+async function init() {
+  const id = schoolIdFromPath(location.pathname);
+  if (!id) {
+    loadingEl.hidden = true;
+    statusEl.textContent = t('notFound');
+    backWrap.hidden = false;
+    return;
+  }
+  statusEl.textContent = t('loading');
+  try {
+    const response = await fetch(`/campus/hub/${encodeURIComponent(id)}?lang=${encodeURIComponent(language)}`);
+    if (response.status === 404) {
+      loadingEl.hidden = true;
+      statusEl.textContent = t('notFound');
+      backWrap.hidden = false;
+      return;
+    }
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    statusEl.textContent = '';
+    renderHub(data);
+  } catch {
+    loadingEl.hidden = true;
+    statusEl.setAttribute('data-error', '');
+    statusEl.textContent = t('loadError');
+    backWrap.hidden = false;
+  }
+}
+
+init();
