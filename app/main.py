@@ -267,6 +267,9 @@ def reset_chat_rate_limit() -> None:
 
 
 def _client_ip(request: Request) -> str:
+    cloudflare = request.headers.get("cf-connecting-ip", "").strip()
+    if cloudflare:
+        return cloudflare
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
         return forwarded.rsplit(",", 1)[-1].strip()
