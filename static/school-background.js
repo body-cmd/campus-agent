@@ -13,6 +13,8 @@ export const heroCopy = Object.freeze({
   fr: { noVerifiedPhoto: 'Aucune photo de campus vérifiée', photo: 'Photo', viaCommons: 'via Wikimedia Commons' },
 });
 
+const HERO_THUMB_WIDTHS = Object.freeze({ tsinghua: 500 });
+
 export function commonsThumbUrl(url, width = 1280) {
   if (typeof url !== 'string') return url;
   const match = COMMONS_RE.exec(url);
@@ -41,7 +43,7 @@ export function renderCampusHero({ hero, img, credit, item, photo, language = 'z
     return { mode: 'placeholder', text: copy.noVerifiedPhoto };
   }
   const fullUrl = photo.url;
-  const heroUrl = commonsThumbUrl(fullUrl, 1280);
+  const heroUrl = commonsThumbUrl(fullUrl, HERO_THUMB_WIDTHS[item?.id] ?? 1280);
   const pageUrl = commonsPageUrl(photo);
   const license = photo.licence || photo.license || '';
   const author = photo.author || '';
@@ -94,7 +96,7 @@ export async function setSchoolBackground(schoolId, preloaded = null) {
   const value = Array.isArray(data) ? data.find(x => x.id === schoolId || x.schoolId === schoolId) : data[schoolId];
   const url = photoUrl(value);
   if (!url) { document.body.removeAttribute('data-school-background'); document.body.style.removeProperty('--school-background-image'); return; }
-  const bgUrl = commonsThumbUrl(url, 1280);
+  const bgUrl = commonsThumbUrl(url, HERO_THUMB_WIDTHS[schoolId] ?? 1280);
   document.body.style.setProperty('--school-background-image', `url(${JSON.stringify(bgUrl)})`);
   document.body.setAttribute('data-school-background', schoolId);
 }

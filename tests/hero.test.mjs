@@ -47,7 +47,7 @@ function fakeHeroElements() {
   return { hero, img, credit };
 }
 
-test('hero renders 1280px Wikimedia thumbnail and linked Commons attribution for photo school', () => {
+test('hero renders 500px Wikimedia thumbnail and linked Commons attribution for photo school', () => {
   const doc = fakeDoc();
   const els = fakeHeroElements();
   const photo = {
@@ -56,7 +56,7 @@ test('hero renders 1280px Wikimedia thumbnail and linked Commons attribution for
     license: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Streetview_of_Tsinghua_University.jpg',
   };
-  const expectedThumb = 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Streetview_of_Tsinghua_University.jpg/1280px-Streetview_of_Tsinghua_University.jpg';
+  const expectedThumb = 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Streetview_of_Tsinghua_University.jpg/500px-Streetview_of_Tsinghua_University.jpg';
 
   const result = renderCampusHero({
     ...els,

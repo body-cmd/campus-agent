@@ -61,6 +61,7 @@ body {
 }
 .shortcuts > * {
   display:flex; align-items:center; justify-content:center; gap:.55rem;
+  min-width:0; overflow-wrap:break-word;
   padding:.85rem .3rem; font-size:.88rem; font-weight:600; text-decoration:none;
 }
 .shortcuts svg {
@@ -149,8 +150,8 @@ dialog.study { background:#fbf8f2 }
   .masthead-actions .mode { position:absolute; inset-block-start:.75rem; inset-inline-end:.85rem }
   .hero { padding:1.2rem .85rem; background-size:57% auto,cover }
   .hero p { font-size:.76rem; max-width:57% }
-  .shortcuts { gap:.3rem; margin-top:.6rem }
-  .shortcuts > * { padding:.6rem .12rem; font-size:.74rem; gap:.35rem }
+  .shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; margin-top:.75rem }
+  .shortcuts > * { padding:.65rem .4rem; font-size:.8rem; gap:.35rem }
   .prompt { font-size:.78rem; padding:.4rem .6rem }
   .panel-actions { gap:.15rem }
   .chat { height:clamp(35rem,calc(100svh - 8rem),48rem) }

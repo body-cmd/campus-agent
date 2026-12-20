@@ -56,6 +56,9 @@ def _school_photos() -> dict:
     return _SCHOOL_PHOTOS_CACHE
 
 
+_HERO_THUMB_WIDTHS: dict[str, int] = {"tsinghua": 500}
+
+
 def _commons_thumb_url(url: str, width: int = 1280) -> str:
     match = _COMMONS_RE.match(url)
     if not match:
@@ -176,7 +179,7 @@ def campus_page(school: str | None = None):
     photo_url = photo.get("url") if isinstance(photo, dict) else None
     preload_tag = ""
     if isinstance(photo_url, str) and photo_url.startswith("https://"):
-        thumb_url = _commons_thumb_url(photo_url, 1280)
+        thumb_url = _commons_thumb_url(photo_url, _HERO_THUMB_WIDTHS.get(school, 1280))
         preload_tag = f'<link rel="preload" as="image" href="{html.escape(thumb_url, quote=True)}" fetchpriority="high">\n'
     initial_json = _safe_script_json({
         "id": school,
