@@ -80,7 +80,7 @@ function saveState(next, { trackUndo = false } = {}) {
 function syncNavLinks() {
   const school = schoolPicker.value;
   for (const link of document.querySelectorAll('header nav a')) {
-    if (!['/', '/campus', '/life', '/learn', '/studio', '/planner', '/degree'].includes(link.pathname)) continue;
+    if (!['/', '/campus', '/life', '/learn', '/studio', '/planner', '/degree', '/books'].includes(link.pathname)) continue;
     const url = new URL(link.href);
     if (school) url.searchParams.set('school', school);
     else url.searchParams.delete('school');

@@ -186,7 +186,7 @@ function renderResources(focusHref) {
 function renderWorkspace() {
   refreshAgenda();
   document.querySelectorAll('a[href^="/"]').forEach(link => {
-    if (!['/', '/learn', '/campus', '/life', '/studio', '/degree'].includes(link.pathname)) return;
+    if (!['/', '/learn', '/campus', '/life', '/studio', '/degree', '/books'].includes(link.pathname)) return;
     if (link.pathname === '/studio') link.textContent = nav[3];
     const url = new URL(link.href);
     if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);

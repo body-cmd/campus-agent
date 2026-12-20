@@ -29,6 +29,7 @@ def build(output: Path):
         html = html.replace('<a href="./index.html" data-en="Chat">校园问答</a>', '')
         html = html.replace('<a href="/planner" data-en="Planner">学生工作台</a>',
                             f'<a href="{FEEDBACK}" target="_blank" rel="noopener" data-en="Feedback ↗">意见反馈 ↗</a>')
+        html = html.replace('<a href="/books" data-en="Books">找书</a>', '')
         html = html.replace('<main class="workspace">', '''<main class="workspace">
           <p class="demo-info" data-en="Preview · Sample events and discussions only. Notes stay in your browser.">公开体验版 · 活动与讨论为虚构示例。学习笔记仅保存在本机，请勿录入敏感信息。</p>''')
         (output / target).write_text(html, encoding="utf-8")

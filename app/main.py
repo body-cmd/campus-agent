@@ -203,6 +203,11 @@ def degree() -> FileResponse:
     return FileResponse(STATIC_DIR / "degree.html")
 
 
+@app.get("/books", include_in_schema=False)
+def books() -> FileResponse:
+    return FileResponse(STATIC_DIR / "books.html")
+
+
 @app.get("/health")
 def health() -> dict:
     # Deliberately no model name: /health is public, and the backend model

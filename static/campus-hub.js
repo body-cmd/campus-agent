@@ -77,7 +77,7 @@ function renderHub(data) {
 
   // Sync top nav links to preserve the school scope
   for (const link of document.querySelectorAll('header nav a')) {
-    if (['/campus', '/planner', '/degree', '/life', '/learn', '/studio', '/'].includes(link.pathname)) {
+    if (['/campus', '/planner', '/degree', '/books', '/life', '/learn', '/studio', '/'].includes(link.pathname)) {
       link.href = `${link.pathname}?school=${encoded}`;
     }
   }

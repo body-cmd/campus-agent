@@ -163,6 +163,14 @@
 
   .rail { display: grid; gap: .9rem; }
   .rail-panel { padding: 1rem 1.1rem; scroll-margin-top: 1rem; }
+  .books-home-card p { margin-top: .35rem; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+  .books-home-link {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    margin-top: .75rem; padding: .6rem .7rem; border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--blue); border-radius: .55rem;
+    color: var(--blue); font-size: .9rem; font-weight: 750; text-decoration: none;
+  }
+  .books-home-link:hover { background: var(--pale); border-color: #211d18; }
   .rail-head { padding: .1rem .15rem .6rem; }
   .rail-head p { margin-top: .23rem; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
   .directory-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
@@ -236,6 +244,7 @@
       <a class="planner-link" id="open-learn" data-nav-key="study" href="/learn">学习中心</a>
       <a class="planner-link" id="open-studio" data-nav-key="studio" href="/studio">学习工坊</a>
       <a class="planner-link" id="open-planner" href="/planner" data-copy="planner">学生工作台</a>
+      <a class="planner-link" id="open-books" href="/books">找书</a>
       <div class="language-control" hidden>
         <label for="language-picker" data-copy="language">语言</label>
         <select id="language-picker"></select>
@@ -287,6 +296,11 @@
     </form>
   </section>
   <aside class="rail" id="rail" aria-label="高校目录和校园服务">
+    <section class="card rail-panel books-home-card" aria-labelledby="books-home-title">
+      <h2 id="books-home-title" data-copy="booksHomeTitle">找书</h2>
+      <p data-copy="booksHomeText">按书名、作者、ISBN 或主题搜索，并从 Open Library、Internet Archive 与 Project Gutenberg 合法阅读。</p>
+      <a class="books-home-link" href="/books"><span data-copy="booksHomeAction">打开找书</span><span aria-hidden="true">→</span></a>
+    </section>
     <section class="card rail-panel campus-photos-home" aria-labelledby="campus-photos-title"><h2 id="campus-photos-title" data-copy="campusPhotos">校园照片</h2><div class="photo-placeholder" role="img" aria-label="暂无经核实校园照片">水墨占位图<br>暂无经核实校园照片</div></section>
     <section class="card rail-panel" id="directory" aria-labelledby="directory-title" tabindex="-1">
       <header class="rail-head">
@@ -391,15 +405,15 @@ let scrollFrame = 0;
 class ChatProblem extends Error {}
 
 const navWords = {
-  'zh-CN':['校园广场','生活工具','学习中心','学习工坊','学生工作台'],
-  'zh-TW':['校園廣場','生活工具','學習中心','學習工坊','學生工作台'],
-  en:['Campus','Life','Study room','Studio','Planner'],
-  ja:['キャンパス','生活ツール','学習室','スタジオ','プランナー'],
-  ko:['캠퍼스','생활 도구','학습실','스튜디오','플래너'],
-  es:['Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador'],
-  fr:['Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur'],
-}[language] || ['Campus','Life','Study room','Studio','Planner'];
-const navText = (key) => ({ Campus: navWords[0], Life: navWords[1], 'Study room': navWords[2], Studio: navWords[3], Planner: navWords[4] }[key] ?? key);
+  'zh-CN':['校园广场','生活工具','学习中心','学习工坊','学生工作台','找书'],
+  'zh-TW':['校園廣場','生活工具','學習中心','學習工坊','學生工作台','找書'],
+  en:['Campus','Life','Study room','Studio','Planner','Books'],
+  ja:['キャンパス','生活ツール','学習室','スタジオ','プランナー','本を探す'],
+  ko:['캠퍼스','생활 도구','학습실','스튜디오','플래너','책 찾기'],
+  es:['Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador','Libros'],
+  fr:['Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur','Livres'],
+}[language] || ['Campus','Life','Study room','Studio','Planner','Books'];
+const navText = (key) => ({ Campus: navWords[0], Life: navWords[1], 'Study room': navWords[2], Studio: navWords[3], Planner: navWords[4], Books: navWords[5] }[key] ?? key);
 
 function localizePage() {
   document.title = `${t('brand')} · campus-agent`;
@@ -411,6 +425,7 @@ function localizePage() {
   byId('open-learn').textContent = navText('Study room');
   byId('open-studio').textContent = navText('Studio');
   byId('open-planner').textContent = navText('Planner');
+  byId('open-books').textContent = navText('Books');
   const photoPlaceholder = document.querySelector('.campus-photos-home .photo-placeholder');
   if (photoPlaceholder) {
     photoPlaceholder.setAttribute('aria-label', t('noVerifiedPhoto'));
@@ -540,6 +555,7 @@ function showSchoolPreview() {
   byId('open-studio').href = '/studio' + byId('open-planner').search;
   byId('open-campus').href = '/campus' + byId('open-planner').search;
   byId('open-life').href = '/life' + byId('open-planner').search;
+  byId('open-books').href = '/books' + byId('open-planner').search;
   for (const link of document.querySelectorAll('.shortcuts a')) {
     link.href = byId('open-planner').href + link.hash;
   }

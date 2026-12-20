@@ -32,12 +32,12 @@ test('campus.js translates Campus placeholder title so non-zh pages never flash 
 });
 
 test('top-nav labels contain no English nav words in any non-en language across all pages', async () => {
-  const enNav = ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner'];
+  const enNav = ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner', 'Books'];
   const enExtra = new Set(['Discussion', 'Agenda', 'Life']);
   const nonEn = Object.keys(languages).filter(l => l !== 'en');
 
   // studio-copy.js (drives studio, learn, life)
-  const zhNav = { Chat: '校园问答', Campus: '校园广场', Life: '生活工具', 'Study room': '学习中心', Studio: '学习工坊', Planner: '学生工作台' };
+  const zhNav = { Chat: '校园问答', Campus: '校园广场', Life: '生活工具', 'Study room': '学习中心', Studio: '学习工坊', Planner: '学生工作台', Books: '找书' };
   for (const lang of nonEn) {
     for (const key of enNav) {
       const val = studioTranslator(lang)(key, zhNav[key]);
@@ -49,7 +49,7 @@ test('top-nav labels contain no English nav words in any non-en language across 
 
   // planner-copy.js
   for (const lang of nonEn) {
-    for (const [k, enVal] of Object.entries({ chat: 'Chat', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', planner: 'Planner' })) {
+    for (const [k, enVal] of Object.entries({ chat: 'Chat', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', planner: 'Planner', books: 'Books' })) {
       const val = plannerCopy[lang][k];
       assert.ok(val && val.trim(), `plannerCopy ${lang}.${k}`);
       assert.notEqual(val, enVal, `plannerCopy ${lang}.${k} remained English`);
@@ -73,7 +73,7 @@ test('top-nav labels contain no English nav words in any non-en language across 
     const jsRow = campusJs.match(new RegExp(`'?${lang}'?:\\s*\\[([^\\]]+)\\]`));
     assert.ok(jsRow, `campus.js missing NAV_I18N for ${lang}`);
     const jsLabels = [...jsRow[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
-    assert.equal(jsLabels.length, 6, `campus.js ${lang} must have 6 nav labels`);
+    assert.equal(jsLabels.length, 7, `campus.js ${lang} must have 7 nav labels`);
     jsLabels.forEach((label, i) => {
       assert.notEqual(label, enNav[i], `campus.js ${lang} nav[${i}] remained English`);
       assert.ok(!enExtra.has(label), `campus.js ${lang} nav[${i}] used English-identical label ${label}`);

@@ -266,6 +266,13 @@ def test_planner_serves_page_and_browser_module(client):
     assert script.status_code == 200 and "javascript" in script.headers["content-type"]
 
 
+def test_books_serves_page_and_browser_module(client):
+    page = client.get("/books")
+    script = client.get("/static/books.js")
+    assert page.status_code == 200 and 'src="/static/books.js"' in page.text
+    assert script.status_code == 200 and "javascript" in script.headers["content-type"]
+
+
 @pytest.mark.parametrize(("language", "question", "demo_text"), [
     ("zh-CN", "MIT 图书馆", "演示模式"),
     ("zh-TW", "MIT 圖書館", "示範模式"),

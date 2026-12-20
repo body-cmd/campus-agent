@@ -43,7 +43,7 @@ test('index.html inline styles contain no legacy blue hex values', async () => {
 });
 
 test('pages set document.documentElement.lang and title before first paint', async () => {
-  for (const page of ['index.html', 'campus.html', 'learn.html', 'planner.html', 'degree.html', 'campus-hub.html']) {
+  for (const page of ['index.html', 'campus.html', 'learn.html', 'planner.html', 'degree.html', 'campus-hub.html', 'books.html']) {
     const html = await read(`static/${page}`);
     assert.match(html, /campus-agent:language/, `${page} missing prepaint language lookup`);
     assert.match(html, /document\.documentElement\.lang\s*=\s*/, `${page} missing prepaint html lang`);

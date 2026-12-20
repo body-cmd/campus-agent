@@ -154,6 +154,7 @@ const messages = {
   "Study room": ["學習中心", "学習室", "학습실", "Sala de estudio", "Espace d’étude"],
   "Studio": ["學習工坊", "スタジオ", "스튜디오", "Taller", "Atelier"],
   "Planner": ["學生工作台", "プランナー", "플래너", "Planificador", "Planificateur"],
+  "Books": ["找書", "本を探す", "책 찾기", "Libros", "Livres"],
   "Clear this draft": ["清除當前草稿", "この下書きを削除", "이 초안 삭제", "Borrar este borrador", "Effacer ce brouillon"],
   "Tutor": ["作業輔導", "学習相談", "학습 도우미", "Tutor", "Tuteur"],
   "Document": ["文件", "文書", "문서", "Documento", "Document"],

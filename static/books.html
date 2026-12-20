@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找书与在线阅读 · 校园助手</title>
+  <script>(function(){var k='campus-agent:language',a={zh:'zh-CN','zh-cn':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW',en:'en','en-us':'en','en-gb':'en',ja:'ja','ja-jp':'ja',ko:'ko','ko-kr':'ko',es:'es','es-es':'es',fr:'fr','fr-fr':'fr'},s={'zh-CN':1,'zh-TW':1,en:1,ja:1,ko:1,es:1,fr:1},t={'zh-CN':'找书与在线阅读 · 校园助手','zh-TW':'找書與線上閱讀 · 校園助手',en:'Find and read books · Campus Assistant',ja:'本を探して読む · キャンパスアシスタント',ko:'책 찾기와 읽기 · 캠퍼스 도우미',es:'Buscar y leer libros · Asistente del campus',fr:'Trouver et lire des livres · Assistant du campus'},l='';try{var q=new URLSearchParams(location.search).get('lang');if(q&&a[q.trim().toLowerCase()])l=a[q.trim().toLowerCase()];}catch(e){}if(!l){try{var v=localStorage.getItem(k);if(v&&s[v])l=v;}catch(e){}}if(!l){var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){if(typeof n[i]!=='string')continue;var x=n[i].toLowerCase();if(x==='zh-tw'||x==='zh-hk'||x==='zh-mo'){l='zh-TW';break;}var b=x.split('-')[0];if(a[b]){l=a[b];break;}}}l=l||'zh-CN';document.documentElement.lang=l;if(t[l])document.title=t[l];})();</script>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/i18n-polish.css">
+  <link rel="stylesheet" href="/static/books.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/static/books.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span data-copy="brand">高校校园助手</span></a>
+      <div class="masthead-tools">
+        <nav aria-label="主导航" data-label="nav">
+          <a href="/" data-copy="chat">校园问答</a>
+          <a href="/campus" id="open-campus" data-copy="campus">校园广场</a>
+          <a href="/life" id="open-life" data-copy="life">生活工具</a>
+          <a href="/learn" id="open-learn" data-copy="learn">学习中心</a>
+          <a href="/studio" id="open-studio" data-copy="studio">学习工坊</a>
+          <a href="/planner" id="open-planner" data-copy="planner">学生工作台</a>
+          <a href="/degree" id="open-degree" data-copy="degree">学分追踪</a>
+          <a href="/books" aria-current="page" data-copy="books">找书</a>
+        </nav>
+        <select id="planner-language" aria-label="语言" data-label="language"></select>
+      </div>
+    </div>
+  </header>
+  <main class="workspace books-workspace">
+    <header class="overview books-overview">
+      <div>
+        <h1 data-books="heading">找书</h1>
+        <p data-books="summary">搜索书名、作者、ISBN 或主题，在合法来源中借阅、在线阅读或查看预览。</p>
+      </div>
+      <aside class="books-local-note" aria-labelledby="books-local-title">
+        <span class="books-seal" aria-hidden="true">藏</span>
+        <strong id="books-local-title" data-books="shelfHeading">我的书架</strong>
+        <p data-books="privacy">搜索历史、搜索缓存、书籍详情和“我的书架”只保存在当前浏览器；本站服务器不保存你的找书记录。</p>
+      </aside>
+    </header>
+
+    <section class="planner-panel book-search-panel" aria-labelledby="book-search-heading">
+      <div class="panel-heading">
+        <h2 id="book-search-heading" data-books="searchHeading">搜索书籍</h2>
+        <span class="section-note" data-books="sourceNote">来源：Open Library、Internet Archive、Project Gutenberg 与 Google Books 预览链接。</span>
+      </div>
+      <form class="book-search-form" id="book-search-form" autocomplete="off">
+        <label class="field" for="book-search">
+          <span data-books="searchLabel">书名、作者、ISBN 或主题</span>
+          <input id="book-search" name="q" type="search" maxlength="160" required>
+        </label>
+        <button type="submit" data-books="searchButton">找书</button>
+      </form>
+      <p class="status" id="book-status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <div class="books-layout">
+      <section class="planner-panel results-panel" aria-labelledby="results-heading">
+        <div class="panel-heading">
+          <h2 id="results-heading" data-books="resultsHeading">搜索结果</h2>
+          <span class="section-note" id="result-count" role="status"></span>
+        </div>
+        <div id="book-results">
+          <p class="empty" data-books="emptyPrompt">输入书名、作者、ISBN 或主题开始找书。</p>
+        </div>
+      </section>
+
+      <div class="reading-column">
+        <section class="planner-panel detail-panel" aria-labelledby="detail-heading">
+          <div class="panel-heading">
+            <h2 id="detail-heading" data-books="detailHeading">书籍详情</h2>
+          </div>
+          <div id="book-detail">
+            <p class="empty" data-books="detailEmpty">选择一本搜索结果后，这里会显示简介、版本和可阅读来源。</p>
+          </div>
+        </section>
+
+        <section class="planner-panel shelf-panel" aria-labelledby="shelf-heading">
+          <div class="panel-heading">
+            <h2 id="shelf-heading" data-books="shelfHeading">我的书架</h2>
+          </div>
+          <div class="shelf-list" id="shelf-list"></div>
+          <p class="status" id="shelf-status" role="status" aria-atomic="true"></p>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="status">请启用 JavaScript 后使用找书与在线阅读。</p></noscript>
+  </main>
+</body>
+</html>

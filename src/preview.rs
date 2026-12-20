@@ -16,6 +16,7 @@ fn page(source: &str) -> String {
         .replace(r#"<a href="./index.html" data-en="Chat">校园问答</a>"#, "")
         .replace(r#"<a href="/planner" data-en="Planner">学生工作台</a>"#,
             r#"<a href="https://github.com/body-cmd/campus-agent/issues/1" target="_blank" rel="noopener" data-en="Feedback ↗">意见反馈 ↗</a>"#)
+        .replace(r#"<a href="/books" data-en="Books">找书</a>"#, "")
         .replace(r#"<main class="workspace">"#, r#"<main class="workspace">
           <p class="demo-info" data-en="Preview · Sample events and discussions only. Notes stay in your browser.">公开体验版 · 活动与讨论为虚构示例。学习笔记仅保存在本机，请勿录入敏感信息。</p>"#)
 }
@@ -43,7 +44,10 @@ pub fn collect(schools: &[School]) -> Result<Files, Box<dyn std::error::Error>> 
         ("studio", "studio"),
     ] {
         let data = page(&fs::read_to_string(format!("static/{source}.html"))?);
-        if !data.contains("<body data-demo>") || data.contains("href=\"/planner\"") {
+        if !data.contains("<body data-demo>")
+            || data.contains("href=\"/planner\"")
+            || data.contains("href=\"/books\"")
+        {
             return Err(format!("Check demo markup: {source}").into());
         }
         files.insert(

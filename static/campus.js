@@ -7,13 +7,13 @@ const $ = id => document.getElementById(id);
 const zhCN = language === 'zh-CN';
 const zh = language.startsWith('zh');
 const NAV_I18N = {
-  'zh-CN': ['校园问答','校园广场','生活工具','学习中心','学习工坊','学生工作台'],
-  'zh-TW': ['校園問答','校園廣場','生活工具','學習中心','學習工坊','學生工作台'],
-  en: ['Chat','Campus','Life','Study room','Studio','Planner'],
-  ja: ['チャット','キャンパス','生活ツール','学習室','スタジオ','プランナー'],
-  ko: ['채팅','캠퍼스','생활 도구','학습실','스튜디오','플래너'],
-  es: ['Consultas','Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador'],
-  fr: ['Échanges','Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur'],
+  'zh-CN': ['校园问答','校园广场','生活工具','学习中心','学习工坊','学生工作台','找书'],
+  'zh-TW': ['校園問答','校園廣場','生活工具','學習中心','學習工坊','學生工作台','找書'],
+  en: ['Chat','Campus','Life','Study room','Studio','Planner','Books'],
+  ja: ['チャット','キャンパス','生活ツール','学習室','スタジオ','プランナー','本を探す'],
+  ko: ['채팅','캠퍼스','생활 도구','학습실','스튜디오','플래너','책 찾기'],
+  es: ['Consultas','Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador','Libros'],
+  fr: ['Échanges','Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur','Livres'],
 };
 const WEEKDAYS_I18N = {
   'zh-CN': ['一','二','三','四','五','六','日'],
@@ -37,7 +37,7 @@ const PLACES_I18N = {
 const COPY = {
   'zh-TW': {
     'Campus Assistant':'高校校園助手',
-    'Campus':'校園廣場','All regions':'全部地區','Library':'圖書館','Map':'微縮地圖','Calendar':'校行事曆','Events':'校大事','My journal':'校日誌','Community':'互助與討論',
+    'Campus':'校園廣場','Books':'找書','All regions':'全部地區','Library':'圖書館','Map':'微縮地圖','Calendar':'校行事曆','Events':'校大事','My journal':'校日誌','Community':'互助與討論',
     'Search':'站內檢索','Campus map':'微縮地圖','Show map':'載入地圖',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'載入時會將學校和地點傳送至 Google 地圖，請核對校區。無法載入時可用上方地圖連結。',
     'Today':'今天','Account':'帳號管理','Refresh':'重新整理','School moderation':'本校內容審核','View hidden':'查看已隱藏',
@@ -128,7 +128,7 @@ const COPY = {
   },
   ja: {
     'Campus Assistant':'キャンパスアシスタント',
-    'Campus':'キャンパス','All regions':'すべての地域','Library':'図書館','Map':'ミニマップ','Calendar':'学事カレンダー','Events':'キャンパス行事','My journal':'マイ日記','Community':'交流・掲示板',
+    'Campus':'キャンパス','Books':'本を探す','All regions':'すべての地域','Library':'図書館','Map':'ミニマップ','Calendar':'学事カレンダー','Events':'キャンパス行事','My journal':'マイ日記','Community':'交流・掲示板',
     'Search':'サイト内検索','Campus map':'ミニマップ','Show map':'地図を表示',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'地図を読み込むと学校名と場所が Google マップに送信されます。表示できない場合は上のリンクをご利用ください。',
     'Today':'今日','Account':'アカウント','Refresh':'更新','School moderation':'学内モデレーション','View hidden':'非表示を表示',
@@ -219,7 +219,7 @@ const COPY = {
   },
   ko: {
     'Campus Assistant':'캠퍼스 도우미',
-    'Campus':'캠퍼스','All regions':'모든 지역','Library':'도서관','Map':'미니 지도','Calendar':'학사 달력','Events':'캠퍼스 행사','My journal':'내 일지','Community':'커뮤니티',
+    'Campus':'캠퍼스','Books':'책 찾기','All regions':'모든 지역','Library':'도서관','Map':'미니 지도','Calendar':'학사 달력','Events':'캠퍼스 행사','My journal':'내 일지','Community':'커뮤니티',
     'Search':'사이트 검색','Campus map':'미니 지도','Show map':'지도 보기',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'지도를 불러오면 학교와 위치가 Google 지도로 전송됩니다. 캠퍼스를 확인하고, 열리지 않으면 위 링크를 이용하세요.',
     'Today':'오늘','Account':'계정','Refresh':'새로고침','School moderation':'학교 콘텐츠 검토','View hidden':'숨긴 글 보기',
@@ -310,7 +310,7 @@ const COPY = {
   },
   es: {
     'Campus Assistant':'Asistente del campus',
-    'Campus':'Plaza estudiantil','All regions':'Todas las regiones','Library':'Biblioteca','Map':'Mapa','Calendar':'Calendario','Events':'Eventos','My journal':'Mi diario','Community':'Comunidad',
+    'Campus':'Plaza estudiantil','Books':'Libros','All regions':'Todas las regiones','Library':'Biblioteca','Map':'Mapa','Calendar':'Calendario','Events':'Eventos','My journal':'Mi diario','Community':'Comunidad',
     'Search':'Buscar','Campus map':'Mapa del campus','Show map':'Mostrar mapa',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'Al cargar se envía la universidad y el lugar a Google Maps. Comprueba el campus o usa los enlaces de arriba.',
     'Today':'Hoy','Account':'Cuenta','Refresh':'Actualizar','School moderation':'Moderación','View hidden':'Ver ocultos',
@@ -410,7 +410,7 @@ const COPY = {
   },
   fr: {
     'Campus Assistant':'Assistant du campus',
-    'Campus':'Place étudiante','All regions':'Toutes les régions','Library':'Bibliothèque','Map':'Plan','Calendar':'Calendrier','Events':'Événements','My journal':'Mon journal','Community':'Communauté',
+    'Campus':'Place étudiante','Books':'Livres','All regions':'Toutes les régions','Library':'Bibliothèque','Map':'Plan','Calendar':'Calendrier','Events':'Événements','My journal':'Mon journal','Community':'Communauté',
     'Search':'Rechercher','Campus map':'Plan du campus','Show map':'Afficher la carte',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'Le chargement envoie l’université et le lieu à Google Maps. Vérifiez le campus ou utilisez les liens ci-dessus.',
     'Today':'Aujourd’hui','Account':'Compte','Refresh':'Actualiser','School moderation':'Modération','View hidden':'Voir masqués',
@@ -638,7 +638,7 @@ const encode = encodeURIComponent;
 if (!zhCN) {
   document.documentElement.lang = language;
   const navLabels = NAV_I18N[language] ?? NAV_I18N.en;
-  const navPaths = ['/', '/campus', '/life', '/learn', '/studio', '/planner'];
+  const navPaths = ['/', '/campus', '/life', '/learn', '/studio', '/planner', '/books'];
   document.querySelectorAll('nav a').forEach((node) => { if (navPaths.includes(node.pathname)) node.textContent = navLabels[navPaths.indexOf(node.pathname)]; });
   for (const el of document.querySelectorAll('[data-en]')) {
     if (el.closest('nav')) continue;

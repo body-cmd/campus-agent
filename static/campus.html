@@ -17,13 +17,13 @@
       ko: '한국어', es: 'Español', fr: 'Français'
     };
     var navMap = {
-      'zh-CN': ['校园问答', '校园广场', '生活工具', '学习中心', '学习工坊', '学生工作台'],
-      'zh-TW': ['校園問答', '校園廣場', '生活工具', '學習中心', '學習工坊', '學生工作台'],
-      en: ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner'],
-      ja: ['チャット', 'キャンパス', '生活ツール', '学習室', 'スタジオ', 'プランナー'],
-      ko: ['채팅', '캠퍼스', '생활 도구', '학습실', '스튜디오', '플래너'],
-      es: ['Consultas', 'Plaza estudiantil', 'Vida diaria', 'Sala de estudio', 'Taller', 'Planificador'],
-      fr: ['Échanges', 'Place étudiante', 'Vie pratique', 'Espace d’étude', 'Atelier', 'Planificateur']
+      'zh-CN': ['校园问答', '校园广场', '生活工具', '学习中心', '学习工坊', '学生工作台', '找书'],
+      'zh-TW': ['校園問答', '校園廣場', '生活工具', '學習中心', '學習工坊', '學生工作台', '找書'],
+      en: ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner', 'Books'],
+      ja: ['チャット', 'キャンパス', '生活ツール', '学習室', 'スタジオ', 'プランナー', '本を探す'],
+      ko: ['채팅', '캠퍼스', '생활 도구', '학습실', '스튜디오', '플래너', '책 찾기'],
+      es: ['Consultas', 'Plaza estudiantil', 'Vida diaria', 'Sala de estudio', 'Taller', 'Planificador', 'Libros'],
+      fr: ['Échanges', 'Place étudiante', 'Vie pratique', 'Espace d’étude', 'Atelier', 'Planificateur', 'Livres']
     };
     var sectionMap = {
       'zh-CN': ['图书馆', '微缩地图', '校日历', '校大事', '校日志', '互助与讨论'],
@@ -106,10 +106,11 @@
     <a href="/learn" data-en="Study room">学习中心</a>
     <a href="/studio" data-en="Studio">学习工坊</a>
     <a href="/planner" data-en="Planner">学生工作台</a>
+    <a href="/books" data-en="Books">找书</a>
     <button id="language" type="button" class="secondary">English</button>
   </nav>
 </div></header>
-<script>(function(){var p=window.__campusPrepaint;if(!p)return;var br=document.querySelector('header .brand span[data-en]');if(br&&p.brand)br.textContent=p.brand;var paths=['/','/campus','/life','/learn','/studio','/planner'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
+<script>(function(){var p=window.__campusPrepaint;if(!p)return;var br=document.querySelector('header .brand span[data-en]');if(br&&p.brand)br.textContent=p.brand;var paths=['/','/campus','/life','/learn','/studio','/planner','/books'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
 <main class="workspace">
   <div class="overview">
     <div><h1 id="name" data-en="Campus">校园广场</h1><script>(function(){var p=window.__campusPrepaint,el=document.getElementById('name');if(!p||!el)return;if(p.schoolTitle){el.textContent=p.schoolTitle;}else{el.textContent='';el.classList.add('name-loading');el.setAttribute('aria-busy','true');}})();</script><p id="region"></p><p id="campus-clock"></p></div>
