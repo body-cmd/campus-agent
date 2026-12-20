@@ -383,18 +383,27 @@ let scrollFrame = 0;
 
 class ChatProblem extends Error {}
 
-const navWords = { 'zh-CN':['学习中心','学习工坊'], 'zh-TW':['學習中心','學習工坊'], en:['Study room','Studio'], ja:['学習室','スタジオ'], ko:['학습실','스튜디오'], es:['Sala de estudio','Estudio'], fr:['Espace d’étude','Atelier'] }[language] || ['Study room','Studio'];
-const navText = (key) => ({ 'Study room': navWords[0], Studio: navWords[1] }[key] ?? key);
+const navWords = {
+  'zh-CN':['校园广场','生活工具','学习中心','学习工坊','学生工作台'],
+  'zh-TW':['校園廣場','生活工具','學習中心','學習工坊','學生工作台'],
+  en:['Campus','Life','Study room','Studio','Planner'],
+  ja:['キャンパス','生活ツール','学習室','スタジオ','プランナー'],
+  ko:['캠퍼스','생활 도구','학습실','스튜디오','플래너'],
+  es:['Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador'],
+  fr:['Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur'],
+}[language] || ['Campus','Life','Study room','Studio','Planner'];
+const navText = (key) => ({ Campus: navWords[0], Life: navWords[1], 'Study room': navWords[2], Studio: navWords[3], Planner: navWords[4] }[key] ?? key);
 
 function localizePage() {
-  byId('open-campus').textContent = language.startsWith('zh') ? '校园广场' : 'Campus';
-  byId('open-life').textContent = language.startsWith('zh') ? '生活工具' : 'Life';
-  byId('open-learn').textContent = navText('Study room');
-  byId('open-studio').textContent = navText('Studio');
   document.title = `${t('brand')} · campus-agent`;
   for (const node of document.querySelectorAll('[data-copy]')) {
     node.textContent = t(node.dataset.copy, questionLimit);
   }
+  byId('open-campus').textContent = navText('Campus');
+  byId('open-life').textContent = navText('Life');
+  byId('open-learn').textContent = navText('Study room');
+  byId('open-studio').textContent = navText('Studio');
+  byId('open-planner').textContent = navText('Planner');
   const photoPlaceholder = document.querySelector('.campus-photos-home .photo-placeholder');
   if (photoPlaceholder) {
     photoPlaceholder.setAttribute('aria-label', t('noVerifiedPhoto'));
@@ -812,9 +821,9 @@ async function ask(message) {
   addMessage('user', t('you'), message);
   const reply = addMessage('assistant', t('assistant'), '');
   const draft = parseDraft(message);
-  const local = lifeReply(message,chatSchool?.id) ?? studyReply(message);
+  const local = lifeReply(message,chatSchool?.id) ?? studyReply(message, language);
   if (draft || local) {
-    if (draft) previewDraft(draft, reply, chatSchool?.id ?? '', chatSchool ? schoolName(chatSchool) : '个人工作区');
+    if (draft) previewDraft(draft, reply, chatSchool?.id ?? '', chatSchool ? schoolName(chatSchool) : t('personalWorkspace'));
     else reply.content.data = local;
     status.textContent = '';
     updateControls();

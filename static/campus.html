@@ -4,6 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>校园广场</title>
+  <script>
+  (function () {
+    var prefKey = 'campus-agent:language';
+    var aliases = {
+      'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW',
+      'en': 'en', 'en-us': 'en', 'en-gb': 'en', 'ja': 'ja', 'ja-jp': 'ja',
+      'ko': 'ko', 'ko-kr': 'ko', 'es': 'es', 'es-es': 'es', 'fr': 'fr', 'fr-fr': 'fr'
+    };
+    var supported = {
+      'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語',
+      ko: '한국어', es: 'Español', fr: 'Français'
+    };
+    var navMap = {
+      'zh-CN': ['校园问答', '校园广场', '生活工具', '学习中心', '学习工坊', '学生工作台'],
+      'zh-TW': ['校園問答', '校園廣場', '生活工具', '學習中心', '學習工坊', '學生工作台'],
+      en: ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner'],
+      ja: ['チャット', 'キャンパス', '生活ツール', '学習室', 'スタジオ', 'プランナー'],
+      ko: ['채팅', '캠퍼스', '생활 도구', '학습실', '스튜디오', '플래너'],
+      es: ['Consultas', 'Plaza estudiantil', 'Vida diaria', 'Sala de estudio', 'Taller', 'Planificador'],
+      fr: ['Échanges', 'Place étudiante', 'Vie pratique', 'Espace d’étude', 'Atelier', 'Planificateur']
+    };
+    var sectionMap = {
+      'zh-CN': ['图书馆', '微缩地图', '校日历', '校大事', '校日志', '互助与讨论'],
+      'zh-TW': ['圖書館', '微縮地圖', '校行事曆', '校大事', '校日誌', '互助與討論'],
+      en: ['Library', 'Map', 'Calendar', 'Events', 'My journal', 'Community'],
+      ja: ['図書館', 'ミニマップ', '学事カレンダー', 'キャンパス行事', 'マイ日記', '交流・掲示板'],
+      ko: ['도서관', '미니 지도', '학사 달력', '캠퍼스 행사', '내 일지', '커뮤니티'],
+      es: ['Biblioteca', 'Mapa', 'Calendario', 'Eventos', 'Mi diario', 'Comunidad'],
+      fr: ['Bibliothèque', 'Plan', 'Calendrier', 'Événements', 'Mon journal', 'Communauté']
+    };
+    var loadingMap = {
+      'zh-CN': '加载中…', 'zh-TW': '載入中…', en: 'Loading…',
+      ja: '読み込み中…', ko: '불러오는 중…', es: 'Cargando…', fr: 'Chargement…'
+    };
+    var lang = '';
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && aliases[q.trim().toLowerCase()]) lang = aliases[q.trim().toLowerCase()];
+    } catch (e) {}
+    if (!lang) {
+      try {
+        var saved = localStorage.getItem(prefKey);
+        if (saved && Object.prototype.hasOwnProperty.call(supported, saved)) lang = saved;
+      } catch (e) {}
+    }
+    if (!lang) {
+      var tags = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
+      for (var i = 0; i < tags.length; i++) {
+        var tag = tags[i];
+        if (typeof tag !== 'string') continue;
+        var lower = tag.toLowerCase();
+        if (lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo') { lang = 'zh-TW'; break; }
+        var base = lower.split('-')[0];
+        if (aliases[base]) { lang = aliases[base]; break; }
+      }
+    }
+    if (!lang) lang = 'zh-CN';
+    var nav = navMap[lang] || navMap.en;
+    document.documentElement.lang = lang;
+    document.title = nav[1];
+    window.__campusPrepaint = {
+      lang: lang,
+      title: nav[1],
+      langLabel: supported[lang] || supported['zh-CN'],
+      nav: nav,
+      sections: sectionMap[lang] || sectionMap.en,
+      loading: loadingMap[lang] || loadingMap.en
+    };
+  })();
+  </script>
   <link rel="stylesheet" href="/static/school-background.css">
   <link rel="stylesheet" href="/static/planner.css">
   <link rel="stylesheet" href="/static/glass.css">
@@ -23,9 +93,10 @@
     <button id="language" type="button" class="secondary">English</button>
   </nav>
 </div></header>
+<script>(function(){var p=window.__campusPrepaint;if(!p)return;var paths=['/','/campus','/life','/learn','/studio','/planner'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
 <main class="workspace">
   <div class="overview">
-    <div><h1 id="name" data-en="Campus">校园广场</h1><p id="region"></p><p id="campus-clock"></p></div>
+    <div><h1 id="name" data-en="Campus">校园广场</h1><script>(function(){var p=window.__campusPrepaint,el=document.getElementById('name');if(p&&el)el.textContent=p.title;})();</script><p id="region"></p><p id="campus-clock"></p></div>
     <div class="switch">
       <select id="continent" aria-label="地区"><option value="" data-en="All regions">全部地区</option></select>
       <select id="area" aria-label="省市或国家"></select>
@@ -42,6 +113,7 @@
   </div>
   <section id="campus-hero" class="campus-hero" hidden aria-live="polite"><div class="hero-photo-frame"><img id="hero-photo" alt=""><p id="hero-attribution"></p></div></section>
   <div class="loading-skeleton" id="campus-loading" role="status" aria-live="polite" aria-label="加载中…"><span></span><span></span><span></span></div>
+  <script>(function(){var p=window.__campusPrepaint;if(!p)return;var links=document.querySelectorAll('.sections a');for(var i=0;i<links.length&&i<p.sections.length;i++)links[i].textContent=p.sections[i];var ld=document.getElementById('campus-loading');if(ld)ld.setAttribute('aria-label',p.loading);})();</script>
   <p id="status" role="status"></p>
   <div class="board" id="board" hidden>
     <div class="stack">
