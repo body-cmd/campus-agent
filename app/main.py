@@ -7,8 +7,10 @@ Docs: http://127.0.0.1:8000/docs
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import os
+import re
 import time
 from collections import deque
 from collections.abc import AsyncGenerator
@@ -21,7 +23,7 @@ import httpx
 from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.types import Receive, Scope, Send
@@ -32,12 +34,41 @@ from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
     DEFAULT_SCHOOL, SCHOOLS, chat_school, find_resources, resolve_school_mentions, resources_for,
-    school_choices, school_directory, school_hub,
+    school_choices, school_directory, school_display_name, school_hub,
 )
-from .chat_language import ChatLanguage  # noqa: E402
+from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
 from .llm import _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+_COMMONS_RE = re.compile(r"^https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f]/[0-9a-f]{2})/([^/?#]+)$")
+_SCHOOL_PHOTOS_CACHE: dict | None = None
+
+
+def _school_photos() -> dict:
+    global _SCHOOL_PHOTOS_CACHE
+    if _SCHOOL_PHOTOS_CACHE is None:
+        try:
+            data = json.loads((STATIC_DIR / "data" / "school-photos.json").read_text(encoding="utf-8"))
+            _SCHOOL_PHOTOS_CACHE = data if isinstance(data, dict) else {}
+        except (OSError, ValueError):
+            _SCHOOL_PHOTOS_CACHE = {}
+    return _SCHOOL_PHOTOS_CACHE
+
+
+def _commons_thumb_url(url: str, width: int = 1280) -> str:
+    match = _COMMONS_RE.match(url)
+    if not match:
+        return url
+    return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{match.group(1)}/{match.group(2)}/{width}px-{match.group(2)}"
+
+
+def _safe_script_json(payload: dict) -> str:
+    return (
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
 
 
 class HistoryMessage(BaseModel):
@@ -118,8 +149,28 @@ def index() -> FileResponse:
 
 
 @app.get("/campus", include_in_schema=False)
-def campus_page() -> FileResponse:
-    return FileResponse(STATIC_DIR / "campus.html")
+def campus_page(school: str | None = None):
+    campus_file = STATIC_DIR / "campus.html"
+    if not school or school not in SCHOOLS:
+        return FileResponse(campus_file)
+    entry = SCHOOLS[school]
+    names = {lang: school_display_name(entry, lang) for lang in LANGUAGE_NAMES}
+    photo = _school_photos().get(school)
+    photo_url = photo.get("url") if isinstance(photo, dict) else None
+    preload_tag = ""
+    if isinstance(photo_url, str) and photo_url.startswith("https://"):
+        thumb_url = _commons_thumb_url(photo_url, 1280)
+        preload_tag = f'<link rel="preload" as="image" href="{html.escape(thumb_url, quote=True)}" fetchpriority="high">\n'
+    initial_json = _safe_script_json({"id": school, "names": names, "photo": photo if isinstance(photo, dict) else None})
+    page_html = campus_file.read_text(encoding="utf-8")
+    page_html = page_html.replace(
+        "<title>校园广场</title>",
+        f"<script>window.__campusInitial={initial_json};</script>\n  <title>校园广场</title>",
+        1,
+    )
+    if preload_tag:
+        page_html = page_html.replace("</head>", f"  {preload_tag}</head>", 1)
+    return HTMLResponse(page_html)
 
 
 @app.get("/account", include_in_schema=False)

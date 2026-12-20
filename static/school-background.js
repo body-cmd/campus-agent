@@ -84,12 +84,12 @@ export function renderCampusHero({ hero, img, credit, item, photo, language = 'z
 }
 
 async function photos() {
-  if (!photosPromise) photosPromise = fetch('/static/data/school-photos.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  if (!photosPromise) photosPromise = fetch('/static/data/school-photos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   return photosPromise;
 }
-export async function setSchoolBackground(schoolId) {
+export async function setSchoolBackground(schoolId, preloaded = null) {
   const token = (setSchoolBackground.token = (setSchoolBackground.token || 0) + 1);
-  const data = await photos();
+  const data = preloaded && typeof preloaded === 'object' ? preloaded : await photos();
   if (token !== setSchoolBackground.token) return;
   const value = Array.isArray(data) ? data.find(x => x.id === schoolId || x.schoolId === schoolId) : data[schoolId];
   const url = photoUrl(value);

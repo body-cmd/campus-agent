@@ -34,6 +34,10 @@
       es: ['Biblioteca', 'Mapa', 'Calendario', 'Eventos', 'Mi diario', 'Comunidad'],
       fr: ['Bibliothèque', 'Plan', 'Calendrier', 'Événements', 'Mon journal', 'Communauté']
     };
+    var brandMap = {
+      'zh-CN': '高校校园助手', 'zh-TW': '高校校園助手', en: 'Campus Assistant',
+      ja: 'キャンパスアシスタント', ko: '캠퍼스 도우미', es: 'Asistente del campus', fr: 'Assistant du campus'
+    };
     var loadingMap = {
       'zh-CN': '加载中…', 'zh-TW': '載入中…', en: 'Loading…',
       ja: '読み込み中…', ko: '불러오는 중…', es: 'Cargando…', fr: 'Chargement…'
@@ -62,11 +66,22 @@
     }
     if (!lang) lang = 'zh-CN';
     var nav = navMap[lang] || navMap.en;
+    var init = window.__campusInitial;
+    var schoolTitle = '';
+    try {
+      var reqSchool = new URLSearchParams(location.search).get('school');
+      if (init && init.names && (!reqSchool || reqSchool === init.id)) {
+        schoolTitle = init.names[lang] || init.names.en || init.names['zh-CN'] || '';
+      }
+    } catch (e) {}
     document.documentElement.lang = lang;
     document.title = nav[1];
+    if (schoolTitle) document.title = schoolTitle + ' · ' + nav[1];
     window.__campusPrepaint = {
       lang: lang,
       title: nav[1],
+      schoolTitle: schoolTitle,
+      brand: brandMap[lang] || brandMap.en,
       langLabel: supported[lang] || supported['zh-CN'],
       nav: nav,
       sections: sectionMap[lang] || sectionMap.en,
@@ -74,6 +89,7 @@
     };
   })();
   </script>
+  <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="/static/school-background.css">
   <link rel="stylesheet" href="/static/planner.css">
   <link rel="stylesheet" href="/static/glass.css">
@@ -93,10 +109,10 @@
     <button id="language" type="button" class="secondary">English</button>
   </nav>
 </div></header>
-<script>(function(){var p=window.__campusPrepaint;if(!p)return;var paths=['/','/campus','/life','/learn','/studio','/planner'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
+<script>(function(){var p=window.__campusPrepaint;if(!p)return;var br=document.querySelector('header .brand span[data-en]');if(br&&p.brand)br.textContent=p.brand;var paths=['/','/campus','/life','/learn','/studio','/planner'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
 <main class="workspace">
   <div class="overview">
-    <div><h1 id="name" data-en="Campus">校园广场</h1><script>(function(){var p=window.__campusPrepaint,el=document.getElementById('name');if(p&&el)el.textContent=p.title;})();</script><p id="region"></p><p id="campus-clock"></p></div>
+    <div><h1 id="name" data-en="Campus">校园广场</h1><script>(function(){var p=window.__campusPrepaint,el=document.getElementById('name');if(!p||!el)return;if(p.schoolTitle){el.textContent=p.schoolTitle;}else{el.textContent='';el.classList.add('name-loading');el.setAttribute('aria-busy','true');}})();</script><p id="region"></p><p id="campus-clock"></p></div>
     <div class="switch">
       <select id="continent" aria-label="地区"><option value="" data-en="All regions">全部地区</option></select>
       <select id="area" aria-label="省市或国家"></select>

@@ -1,5 +1,6 @@
 import { robustFetch } from './fetch-utils.js';
-import { installLanguagePicker, language, schoolName } from './i18n.js';
+import { installLanguagePicker, language, schoolName, translate } from './i18n.js';
+import { plannerCopy } from './planner-copy.js';
 import { studentTranslator, localizePage } from './student-copy.js';
 import { streamAnswer } from './studio-tutor.js';
 import { noteTitle, makeDeck, quizItems, quizScore } from './learning.js';
@@ -24,6 +25,8 @@ localizePage(text);
 notes.placeholder = text(notes.placeholder,'Term: definition');
 el('note-name').ariaLabel = el('note-name').placeholder = text('笔记标题（可选）','Note title (optional)');
 el('search-notes').ariaLabel = el('search-notes').placeholder = text('搜索标题或正文','Search titles or text');
+const navEl = document.querySelector('header nav');
+if (navEl) navEl.setAttribute('aria-label', translate(plannerCopy, 'nav'));
 document.title = text('学习中心','Study room');
 const picker = el('planner-language');
 installLanguagePicker(picker);

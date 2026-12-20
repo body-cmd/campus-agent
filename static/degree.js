@@ -18,6 +18,7 @@ document.title = t('title');
 for (const node of document.querySelectorAll('[data-copy]')) node.textContent = tp(node.dataset.copy);
 for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', tp(node.dataset.label));
 for (const node of document.querySelectorAll('[data-degree]')) node.textContent = t(node.dataset.degree);
+for (const node of document.querySelectorAll('[data-degree-label]')) node.setAttribute('aria-label', t(node.dataset.degreeLabel));
 
 $('course-name').placeholder = t('courseNamePlaceholder');
 $('course-code').placeholder = t('courseCodePlaceholder');

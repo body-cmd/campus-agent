@@ -66,6 +66,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: '请输入大于 0 且不超过 100 的有效学分。',
     writeError: '保存失败，请检查浏览器存储设置。',
     readError: '读取本地学分数据失败，请检查浏览器存储设置。',
+    summaryAria: '学分汇总',
   },
   'zh-TW': {
     title: '學分與畢業進度 · 校園助手',
@@ -134,6 +135,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: '請輸入大於 0 且不超過 100 的有效學分。',
     writeError: '儲存失敗，請檢查瀏覽器儲存設定。',
     readError: '讀取本機學分資料失敗，請檢查瀏覽器儲存設定。',
+    summaryAria: '學分彙總',
   },
   en: {
     title: 'Degree & credit tracker · Campus Assistant',
@@ -147,7 +149,7 @@ export const degreeCopy = Object.freeze({
     earnedCredits: 'Earned credits',
     plannedCredits: 'Planned / remaining',
     targetLabel: 'Credit target (optional)',
-    targetPlaceholder: 'Enter your own goal, e.g. 120',
+    targetPlaceholder: 'e.g. 120',
     targetSave: 'Save target',
     targetSaved: 'Credit target updated.',
     targetCleared: 'Credit target cleared.',
@@ -202,6 +204,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: 'Enter a credit value greater than 0 and at most 100.',
     writeError: 'Could not save. Check your browser storage settings.',
     readError: 'Could not read local credit data. Check your browser storage settings.',
+    summaryAria: 'Credit summary',
   },
   ja: {
     title: '単位・卒業進捗 · キャンパスアシスタント',
@@ -270,6 +273,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: '0より大きく100以下の単位数を入力してください。',
     writeError: '保存できませんでした。ブラウザーの設定を確認してください。',
     readError: '単位データを読み込めませんでした。',
+    summaryAria: '単位の集計',
   },
   ko: {
     title: '학점 및 졸업 진행 · 캠퍼스 도우미',
@@ -338,6 +342,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: '0 초과 100 이하의 학점을 입력하세요.',
     writeError: '저장하지 못했습니다. 브라우저 저장 설정을 확인하세요.',
     readError: '로컬 학점 데이터를 읽지 못했습니다.',
+    summaryAria: '학점 요약',
   },
   es: {
     title: 'Créditos y progreso de grado · Asistente universitario',
@@ -406,6 +411,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: 'Introduce un valor mayor que 0 y hasta 100.',
     writeError: 'No se pudo guardar. Comprueba el almacenamiento del navegador.',
     readError: 'No se pudieron leer los datos locales.',
+    summaryAria: 'Resumen de créditos',
   },
   fr: {
     title: 'Crédits et suivi du diplôme · Assistant campus',
@@ -474,6 +480,7 @@ export const degreeCopy = Object.freeze({
     creditsInvalid: 'Saisissez un nombre de crédits supérieur à 0 et au plus 100.',
     writeError: 'Impossible d’enregistrer. Vérifiez le stockage du navigateur.',
     readError: 'Impossible de lire les données locales.',
+    summaryAria: 'Résumé des crédits',
   },
 });
 

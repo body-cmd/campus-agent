@@ -36,6 +36,7 @@ const PLACES_I18N = {
 // Keyed by the English string (`en`). zh-CN uses `cn`, en uses `en`.
 const COPY = {
   'zh-TW': {
+    'Campus Assistant':'高校校園助手',
     'Campus':'校園廣場','All regions':'全部地區','Library':'圖書館','Map':'微縮地圖','Calendar':'校行事曆','Events':'校大事','My journal':'校日誌','Community':'互助與討論',
     'Search':'站內檢索','Campus map':'微縮地圖','Show map':'載入地圖',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'載入時會將學校和地點傳送至 Google 地圖，請核對校區。無法載入時可用上方地圖連結。',
@@ -126,6 +127,7 @@ const COPY = {
     'Use the Hours link on the library card. Check branch and holiday notices.':'在圖書館卡片點開放時間，留意分館和假期公告。',
   },
   ja: {
+    'Campus Assistant':'キャンパスアシスタント',
     'Campus':'キャンパス','All regions':'すべての地域','Library':'図書館','Map':'ミニマップ','Calendar':'学事カレンダー','Events':'キャンパス行事','My journal':'マイ日記','Community':'交流・掲示板',
     'Search':'サイト内検索','Campus map':'ミニマップ','Show map':'地図を表示',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'地図を読み込むと学校名と場所が Google マップに送信されます。表示できない場合は上のリンクをご利用ください。',
@@ -216,6 +218,7 @@ const COPY = {
     'Use the Hours link on the library card. Check branch and holiday notices.':'図書館カードの「開館時間」リンクを確認し、分館や祝日のお知らせにもご注意ください。',
   },
   ko: {
+    'Campus Assistant':'캠퍼스 도우미',
     'Campus':'캠퍼스','All regions':'모든 지역','Library':'도서관','Map':'미니 지도','Calendar':'학사 달력','Events':'캠퍼스 행사','My journal':'내 일지','Community':'커뮤니티',
     'Search':'사이트 검색','Campus map':'미니 지도','Show map':'지도 보기',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'지도를 불러오면 학교와 위치가 Google 지도로 전송됩니다. 캠퍼스를 확인하고, 열리지 않으면 위 링크를 이용하세요.',
@@ -306,6 +309,7 @@ const COPY = {
     'Use the Hours link on the library card. Check branch and holiday notices.':'도서관 카드의 운영 시간 링크를 확인하고 분관 및 휴일 공지를 확인하세요.',
   },
   es: {
+    'Campus Assistant':'Asistente del campus',
     'Campus':'Plaza estudiantil','All regions':'Todas las regiones','Library':'Biblioteca','Map':'Mapa','Calendar':'Calendario','Events':'Eventos','My journal':'Mi diario','Community':'Comunidad',
     'Search':'Buscar','Campus map':'Mapa del campus','Show map':'Mostrar mapa',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'Al cargar se envía la universidad y el lugar a Google Maps. Comprueba el campus o usa los enlaces de arriba.',
@@ -405,6 +409,7 @@ const COPY = {
     'International communication and leadership forum':'Foro de comunicación internacional y liderazgo',
   },
   fr: {
+    'Campus Assistant':'Assistant du campus',
     'Campus':'Place étudiante','All regions':'Toutes les régions','Library':'Bibliothèque','Map':'Plan','Calendar':'Calendrier','Events':'Événements','My journal':'Mon journal','Community':'Communauté',
     'Search':'Rechercher','Campus map':'Plan du campus','Show map':'Afficher la carte',
     'Loading sends the school and location to Google Maps. Check the campus. If unavailable, use a map link.':'Le chargement envoie l’université et le lieu à Google Maps. Vérifiez le campus ou utilisez les liens ci-dessus.',
@@ -636,7 +641,8 @@ if (!zhCN) {
   const navPaths = ['/', '/campus', '/life', '/learn', '/studio', '/planner'];
   document.querySelectorAll('nav a').forEach((node) => { if (navPaths.includes(node.pathname)) node.textContent = navLabels[navPaths.indexOf(node.pathname)]; });
   for (const el of document.querySelectorAll('[data-en]')) {
-    if (el.closest('.brand') || el.closest('nav')) continue;
+    if (el.closest('nav')) continue;
+    if (el.id === 'name' && (el.classList.contains('name-loading') || window.__campusPrepaint?.schoolTitle)) continue;
     el.textContent = t(el.textContent, el.dataset.en);
   }
   for (const [field, label] of [
@@ -1081,15 +1087,18 @@ function campusTime() {
 setInterval(campusTime,30000);
 async function renderHero(item) {
   const hero = $('campus-hero'), img = $('hero-photo'), credit = $('hero-attribution');
-  const photo = schoolPhotos[item.id] || item.photo;
+  const photo = schoolPhotos[item.id] || (window.__campusInitial?.id === item.id ? window.__campusInitial.photo : null) || item.photo;
   renderCampusHero({ hero, img, credit, item, photo, language });
 }
 
 function pick(item) {
   hiddenQueue = false;
   school = item;
-  setSchoolBackground(item.id);
+  const bgPhotos = Object.keys(schoolPhotos).length ? schoolPhotos : (window.__campusInitial?.id === item.id && window.__campusInitial.photo ? { [item.id]: window.__campusInitial.photo } : null);
+  setSchoolBackground(item.id, bgPhotos);
   refreshPreference();
+  $('name').classList.remove('name-loading');
+  $('name').removeAttribute('aria-busy');
   $('name').textContent = schoolName(item);
   document.title = schoolName(item) + t(' · 校园广场',' · Campus');
   $('region').textContent = [...new Set([regionName(item.region),areaName(item)])].join(' · ');
@@ -1142,12 +1151,25 @@ $('school').onchange = () => {
   if (item) pick(item);
 };
 try {
-  const [res, photosRes] = await Promise.all([
-    fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`),
-    fetch('/static/data/school-photos.json').catch(() => null),
-  ]);
+  const initialPhotos = window.__campusInitial?.id && window.__campusInitial?.photo
+    ? { [window.__campusInitial.id]: window.__campusInitial.photo }
+    : {};
+  const photosPromise = fetch('/static/data/school-photos.json')
+    .then(r => (r.ok ? r.json() : {}))
+    .then(data => {
+      if (data && typeof data === 'object') {
+        schoolPhotos = data;
+        if (school) {
+          setSchoolBackground(school.id, schoolPhotos);
+          if (!initialPhotos[school.id]) renderHero(school);
+        }
+      }
+    })
+    .catch(() => {});
+  if (Object.keys(initialPhotos).length) schoolPhotos = initialPhotos;
+  const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
   schools = await res.json();
-  try { if (photosRes?.ok) schoolPhotos = await photosRes.json(); } catch {}
+  if (!Object.keys(initialPhotos).length) await photosPromise;
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
   updateAreas();
@@ -1160,5 +1182,10 @@ try {
   if (['#calendar','#journal','#events','#forum','#library','#map'].includes(url.hash)) document.querySelector(url.hash).scrollIntoView();
 } catch {
   if ($('campus-loading')) $('campus-loading').hidden = true;
+  if ($('name').classList.contains('name-loading')) {
+    $('name').classList.remove('name-loading');
+    $('name').removeAttribute('aria-busy');
+    $('name').textContent = t('校园广场','Campus');
+  }
   $('status').textContent = t('学校目录加载失败，请刷新页面。','Could not load schools. Reload this page.');
 }
