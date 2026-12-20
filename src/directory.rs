@@ -29,6 +29,8 @@ pub struct School {
     pub id: String,
     name: String,
     english_name: String,
+    #[serde(skip_deserializing)]
+    names: BTreeMap<String, String>,
     region: String,
     aliases: Vec<String>,
     pub resources: Vec<Resource>,
@@ -61,6 +63,8 @@ pub fn load() -> Result<Vec<School>, Box<dyn std::error::Error>> {
             }
         }
     }
+    let mut names: HashMap<String, BTreeMap<String, String>> =
+        serde_json::from_str(include_str!("../app/school_names.json"))?;
     let mut schools = HashMap::new();
     for source in [
         include_str!("../app/schools_gdut.json"),
@@ -70,6 +74,8 @@ pub fn load() -> Result<Vec<School>, Box<dyn std::error::Error>> {
     ] {
         for mut school in serde_json::from_str::<Vec<School>>(source)? {
             let id = school.id.clone();
+            school.names = names.remove(&id).unwrap_or_default();
+            school.names.retain(|_, name| !name.trim().is_empty());
             school.area = Some(
                 areas
                     .remove(&id)
@@ -119,4 +125,5 @@ fn directory_contract() {
     assert!(serde_json::to_value(&schools[0]).unwrap()["resources"][0]
         .get("topic")
         .is_none());
+    assert_eq!(serde_json::to_value(&schools[0]).unwrap()["names"]["ja"], "清華大学");
 }

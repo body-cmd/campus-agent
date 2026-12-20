@@ -9,10 +9,16 @@
   <link rel="stylesheet" href="/static/glass.css">
   <link rel="stylesheet" href="/static/i18n-polish.css">
   <link rel="stylesheet" href="/static/books.css">
+  <link rel="preconnect" href="https://covers.openlibrary.org">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
   <script type="module" src="/static/books.js"></script>
+  <link rel="modulepreload" href="/static/i18n.js">
+  <link rel="modulepreload" href="/static/calendar.js">
+  <link rel="modulepreload" href="/static/planner-copy.js">
+  <link rel="modulepreload" href="/static/books-copy.js">
+  <script>document.documentElement.setAttribute('data-books-boot', '');setTimeout(function(){document.documentElement.removeAttribute('data-books-boot');}, 3000);</script>
 </head>
 <body>
   <header class="masthead">
@@ -49,9 +55,9 @@
     <section class="planner-panel book-search-panel" aria-labelledby="book-search-heading">
       <div class="panel-heading">
         <h2 id="book-search-heading" data-books="searchHeading">搜索书籍</h2>
-        <span class="section-note" data-books="sourceNote">来源：Open Library、Internet Archive、Project Gutenberg 与 Google Books 预览链接。</span>
+        <span class="section-note" data-books="sourceNote">来源：Open&nbsp;Library、Internet&nbsp;Archive、Project&nbsp;Gutenberg 与 Google&nbsp;Books 预览链接。</span>
       </div>
-      <form class="book-search-form" id="book-search-form" autocomplete="off">
+      <form class="book-search-form" id="book-search-form" autocomplete="off" novalidate>
         <label class="field" for="book-search">
           <span data-books="searchLabel">书名、作者、ISBN 或主题</span>
           <input id="book-search" name="q" type="search" maxlength="160" required>

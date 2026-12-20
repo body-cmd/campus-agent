@@ -9,6 +9,10 @@ export const BOOKS_CACHE_STORE = 'entries';
 export const BOOKS_CACHE_VERSION = 1;
 export const BOOKS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 export const BOOKS_SHELF_KEY = 'campus-agent:books:shelf:v1';
+export const OPEN_LIBRARY_TIMEOUT_MS = 10000;
+export const GUTENDEX_TIMEOUTS_MS = Object.freeze([8000, 16000]);
+export const GUTENDEX_RETRY_DELAY_MS = 1200;
+export const COVER_THUMB_MAX_LENGTH = 16000;
 
 const t = (key, vars) => translate(booksCopy, key, vars);
 const tp = (key, vars) => translate(plannerCopy, key, vars);
@@ -51,6 +55,22 @@ export function coverUrl(coverId, size = 'M') {
   const id = Number(coverId);
   if (!Number.isInteger(id) || id <= 0 || !['S', 'M', 'L'].includes(size)) return '';
   return `https://covers.openlibrary.org/b/id/${id}-${size}.jpg`;
+}
+
+export function isCoverThumb(value) {
+  return typeof value === 'string' && value.length <= COVER_THUMB_MAX_LENGTH
+    && /^data:image\/(?:jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+
+const SLIP_CJK_RUN = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3005\u30fc]+/u;
+const SLIP_LEADING_ARTICLE = /^(?:(?:the|an?|les?|la|el|los|las|une?|der|die|das)\s+|l['’]\s*)/i;
+
+export function coverSlipText(title, maxCjk = 4) {
+  const text = String(title ?? '').normalize('NFKC').replace(/^[\s\p{P}\p{S}]+/u, '').trim();
+  const cjk = SLIP_CJK_RUN.exec(text);
+  if (cjk) return [...cjk[0]].slice(0, maxCjk).join('');
+  const word = /[\p{L}\p{N}][\p{L}\p{N}\p{M}'’-]*/u.exec(text.replace(SLIP_LEADING_ARTICLE, ''));
+  return word ? [...word[0]].slice(0, 14).join('') : '·';
 }
 
 function stringArray(value) {
@@ -228,6 +248,14 @@ export function buildGutendexSearchUrl(title, authors = []) {
   return url.toString();
 }
 
+export function buildGutenbergSearchUrl(title, authors = []) {
+  const query = normalizeBookQuery([title, authors[0] ?? ''].join(' '));
+  if (!query) return null;
+  const url = new URL('https://www.gutenberg.org/ebooks/search/');
+  url.searchParams.set('query', query);
+  return url.toString();
+}
+
 export function normalizeTitleForMatch(value) {
   return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
@@ -300,6 +328,19 @@ export function searchCacheKey(query, limit = OPEN_LIBRARY_SEARCH_LIMIT) {
 export function workCacheKey(key) {
   const olid = workOlid(key);
   return olid ? `work:v1:${olid}` : '';
+}
+
+export function gutenbergCacheKey(key) {
+  const olid = workOlid(key);
+  return olid ? `gutenberg:v1:${olid}` : '';
+}
+
+export function sanitizeGutenbergLinks(value) {
+  const link = href => {
+    const valid = typeof href === 'string' ? httpsLink(href) : null;
+    return valid && /(^|\.)gutenberg\.org$/i.test(new URL(valid).hostname) ? valid : null;
+  };
+  return { text: link(value?.text), epub: link(value?.epub), page: link(value?.page) };
 }
 
 export function cacheRecord(value, now = Date.now(), ttlMs = BOOKS_CACHE_TTL_MS) {
@@ -377,6 +418,7 @@ function shelfBook(value) {
     isbns: Array.isArray(value.isbns) ? value.isbns.map(normalizeIsbn).filter(Boolean).slice(0, 8) : [],
     coverId,
     coverUrl: coverId === null ? '' : coverUrl(coverId),
+    coverThumb: coverId !== null && isCoverThumb(value.coverThumb) ? value.coverThumb : '',
   };
 }
 
@@ -481,19 +523,74 @@ export function createSerialRateLimiter({
   };
 }
 
-async function fetchJson(url, timeoutMs = 10000) {
+export class HttpError extends Error {
+  constructor(status) {
+    super(`HTTP ${status}`);
+    this.name = 'HttpError';
+    this.status = status;
+  }
+}
+
+export function isRetryableError(error) {
+  return !(error instanceof HttpError) || error.status === 429 || error.status >= 500;
+}
+
+export async function fetchJson(url, { timeoutMs = OPEN_LIBRARY_TIMEOUT_MS, fetchImpl = globalThis.fetch } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, {
+    const response = await fetchImpl(url, {
       signal: controller.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new HttpError(response.status);
     return await response.json();
   } finally {
     clearTimeout(timer);
+  }
+}
+
+export async function withRetries(task, {
+  timeouts = GUTENDEX_TIMEOUTS_MS,
+  retryDelayMs = GUTENDEX_RETRY_DELAY_MS,
+  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  shouldRetry = isRetryableError,
+  onRetry = () => {},
+} = {}) {
+  let lastError = new Error('No attempts');
+  for (let attempt = 0; attempt < timeouts.length; attempt += 1) {
+    if (attempt) {
+      onRetry(attempt, lastError);
+      await sleep(retryDelayMs);
+    }
+    try {
+      return await task(timeouts[attempt], attempt);
+    } catch (error) {
+      lastError = error;
+      if (!shouldRetry(error)) break;
+    }
+  }
+  throw lastError;
+}
+
+export async function createCoverThumb(url, { width = 72, height = 108, fetchImpl = globalThis.fetch } = {}) {
+  const response = await fetchImpl(url, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!response.ok) throw new HttpError(response.status);
+  const bitmap = await createImageBitmap(await response.blob());
+  try {
+    if (bitmap.width < 8 || bitmap.height < 8) return '';
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const scale = Math.max(width / bitmap.width, height / bitmap.height);
+    const drawWidth = bitmap.width * scale;
+    const drawHeight = bitmap.height * scale;
+    canvas.getContext('2d').drawImage(bitmap, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+    const data = canvas.toDataURL('image/jpeg', 0.72);
+    return isCoverThumb(data) ? data : '';
+  } finally {
+    bitmap.close?.();
   }
 }
 
@@ -571,25 +668,60 @@ function bootBooksPage() {
     return element('p', 'empty', message);
   }
 
+  function errorNotice(message, onRetry) {
+    const notice = element('div', 'books-notice');
+    notice.setAttribute('role', 'alert');
+    notice.append(element('p', '', message));
+    if (onRetry) {
+      const retry = element('button', 'secondary', t('retry'));
+      retry.type = 'button';
+      retry.addEventListener('click', onRetry);
+      notice.append(retry);
+    }
+    return notice;
+  }
+
+  function coverKey(book) {
+    return `${book.key}|${book.coverUrl || coverUrl(book.coverId)}`;
+  }
+
   function coverNode(book, large = false) {
     const cover = element('span', large ? 'book-cover book-cover--large' : 'book-cover');
-    const url = book.coverUrl || (book.coverId ? coverUrl(book.coverId) : '');
-    if (url) {
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = t('coverAlt', { title: book.title });
-      img.loading = large ? 'eager' : 'lazy';
-      img.referrerPolicy = 'no-referrer';
-      img.onerror = () => {
-        img.remove();
-        cover.classList.add('book-cover--empty');
-        cover.textContent = book.title.trim().slice(0, 1) || '·';
-      };
-      cover.append(img);
-    } else {
+    const url = book.coverUrl || coverUrl(book.coverId);
+    cover.dataset.coverKey = coverKey(book);
+    const slip = element('span', 'book-slip');
+    slip.setAttribute('aria-hidden', 'true');
+    slip.append(element('span', 'book-slip-text', coverSlipText(book.title)));
+    cover.append(slip);
+    if (!url) {
       cover.classList.add('book-cover--empty');
-      cover.textContent = book.title.trim().slice(0, 1) || '·';
+      return cover;
     }
+    if (isCoverThumb(book.coverThumb)) {
+      const thumb = document.createElement('img');
+      thumb.className = 'book-cover-thumb';
+      thumb.alt = '';
+      thumb.decoding = 'sync';
+      thumb.src = book.coverThumb;
+      cover.append(thumb);
+    }
+    const img = document.createElement('img');
+    img.className = 'book-cover-image';
+    img.alt = t('coverAlt', { title: book.title });
+    img.loading = large ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    const fail = () => {
+      img.remove();
+      cover.querySelector('.book-cover-thumb')?.remove();
+      cover.classList.remove('is-loaded');
+      cover.classList.add('book-cover--empty');
+    };
+    img.addEventListener('load', () => (img.naturalWidth < 8 ? fail() : cover.classList.add('is-loaded')), { once: true });
+    img.addEventListener('error', fail, { once: true });
+    img.src = url;
+    cover.append(img);
+    if (img.complete && img.naturalWidth >= 8) cover.classList.add('is-loaded');
     return cover;
   }
 
@@ -611,10 +743,11 @@ function bootBooksPage() {
       button.type = 'button';
       button.addEventListener('click', () => openDetails(book));
       const body = element('span', 'book-hit-body');
-      body.append(
-        element('span', 'book-title', book.title),
-        element('span', 'book-author', book.authors.join(', ') || t('unknownAuthor')),
-      );
+      const title = element('span', 'book-title', book.title);
+      const author = element('span', 'book-author', book.authors.join(', ') || t('unknownAuthor'));
+      title.title = title.textContent;
+      author.title = author.textContent;
+      body.append(title, author);
       const meta = [];
       if (book.firstPublishYear) meta.push(t('firstPublished', { year: book.firstPublishYear }));
       if (book.editionCount) meta.push(t('editionCount', { count: book.editionCount }));
@@ -645,6 +778,8 @@ function bootBooksPage() {
   }
 
   function renderShelf() {
+    const previousCovers = new Map([...shelfList.querySelectorAll('.book-cover[data-cover-key]')]
+      .map(node => [node.dataset.coverKey, node]));
     shelfList.replaceChildren();
     if (!shelfReadable) {
       shelfReport(t('shelfError'), true);
@@ -658,7 +793,11 @@ function bootBooksPage() {
       const item = element('div', 'shelf-item');
       const open = element('button', 'shelf-open');
       open.type = 'button';
-      open.append(coverNode(book), element('span', 'shelf-title', book.title), element('span', 'shelf-author', book.authors.join(', ') || t('unknownAuthor')));
+      const title = element('span', 'shelf-title', book.title);
+      const author = element('span', 'shelf-author', book.authors.join(', ') || t('unknownAuthor'));
+      title.title = title.textContent;
+      author.title = author.textContent;
+      open.append(previousCovers.get(coverKey(book)) ?? coverNode(book), title, author);
       open.addEventListener('click', () => openDetails(book));
       const remove = element('button', 'secondary shelf-remove', t('removeShelf'));
       remove.type = 'button';
@@ -678,9 +817,27 @@ function bootBooksPage() {
       renderShelf();
       shelfReport(exists ? t('shelfRemoved') : t('shelfSaved'));
       if (button) updateShelfButton(button, book.key);
+      if (!exists) storeCoverThumb(book);
     } catch {
       shelfReport(t('shelfError'), true);
     }
+  }
+
+  async function storeCoverThumb(book) {
+    const url = book.coverUrl || coverUrl(book.coverId);
+    if (!url || isCoverThumb(book.coverThumb) || typeof createImageBitmap !== 'function') return;
+    try {
+      const thumb = await createCoverThumb(url);
+      if (!thumb) return;
+      const current = readBookShelf(localStorage);
+      if (!current.some(item => item.key === book.key && !item.coverThumb)) return;
+      shelfBooks = writeBookShelf(localStorage, current.map(item => (item.key === book.key ? { ...item, coverThumb: thumb } : item)));
+    } catch {}
+  }
+
+  function backfillShelfThumbs() {
+    shelfBooks.filter(book => book.coverUrl && !book.coverThumb).slice(0, 24)
+      .reduce((chain, book) => chain.then(() => storeCoverThumb(book)), Promise.resolve());
   }
 
   function appendSubjects(parent, subjects) {
@@ -731,10 +888,9 @@ function bootBooksPage() {
     const article = element('article', 'work-detail');
     const head = element('header', 'work-head');
     const text = element('div', 'work-heading');
-    text.append(
-      element('h2', 'work-title', detail.title),
-      element('p', 'work-author', detail.authors.join(', ') || t('unknownAuthor')),
-    );
+    const title = element('h2', 'work-title', detail.title);
+    title.classList.toggle('work-title--long', [...detail.title].length > 80);
+    text.append(title, element('p', 'work-author', detail.authors.join(', ') || t('unknownAuthor')));
     const meta = [];
     if (detail.firstPublishYear) meta.push(t('firstPublished', { year: detail.firstPublishYear }));
     if (detail.editionCount) meta.push(t('editionCount', { count: detail.editionCount }));
@@ -796,24 +952,57 @@ function bootBooksPage() {
   }
 
   async function loadGutenberg(detail, token) {
-    const state = detailEl.querySelector('.gutenberg-section .section-note');
-    const links = detailEl.querySelector('.gutenberg-section .source-actions');
+    const section = detailEl.querySelector('.gutenberg-section');
+    const state = section?.querySelector('.section-note');
+    const links = section?.querySelector('.source-actions');
     if (!state || !links) return;
-    try {
-      const url = buildGutendexSearchUrl(detail.title, detail.authors);
-      if (!url) throw new Error('missing query');
-      const payload = await fetchJson(url);
-      if (token !== detailToken || activeDetailKey !== detail.key) return;
-      const match = selectGutenbergBook(payload, detail.title, detail.authors);
-      const formats = gutenbergLinks(match);
+    const current = () => token === detailToken && activeDetailKey === detail.key;
+    const searchUrl = buildGutenbergSearchUrl(detail.title, detail.authors);
+    const searchLink = () => (searchUrl ? [externalLink(searchUrl, t('gutenbergSearch'))] : []);
+    const show = formats => {
       links.replaceChildren();
       if (formats.text) links.append(externalLink(formats.text, t('gutenbergText')));
       if (formats.epub) links.append(externalLink(formats.epub, t('gutenbergEpub')));
       state.textContent = links.childElementCount ? '' : t('gutenbergNone');
+    };
+    const cacheKey = gutenbergCacheKey(detail.key);
+    try {
+      const cache = await cachePromise;
+      const cached = await cache?.read(cacheKey);
+      if (cached && typeof cached === 'object') {
+        if (current()) show(sanitizeGutenbergLinks(cached));
+        return;
+      }
+    } catch {}
+    if (!current()) return;
+    section.setAttribute('aria-busy', 'true');
+    state.textContent = t('gutenbergChecking');
+    links.replaceChildren();
+    try {
+      const url = buildGutendexSearchUrl(detail.title, detail.authors);
+      if (!url) throw new HttpError(400);
+      const payload = await withRetries(timeoutMs => fetchJson(url, { timeoutMs }), {
+        onRetry: () => {
+          if (!current()) return;
+          state.textContent = t('gutenbergRetrying');
+          links.replaceChildren(...searchLink());
+        },
+      });
+      const formats = sanitizeGutenbergLinks(gutenbergLinks(selectGutenbergBook(payload, detail.title, detail.authors)));
+      try {
+        const cache = await cachePromise;
+        await cache?.write(cacheKey, formats);
+      } catch {}
+      if (current()) show(formats);
     } catch {
-      if (token !== detailToken || activeDetailKey !== detail.key) return;
-      links.replaceChildren();
+      if (!current()) return;
+      const retry = element('button', 'secondary', t('retry'));
+      retry.type = 'button';
+      retry.addEventListener('click', () => loadGutenberg(detail, token));
       state.textContent = t('gutenbergError');
+      links.replaceChildren(...searchLink(), retry);
+    } finally {
+      if (current()) section.removeAttribute('aria-busy');
     }
   }
 
@@ -852,7 +1041,9 @@ function bootBooksPage() {
       renderDetail(detail);
       loadGutenberg(detail, token);
     } catch {
-      if (token === detailToken && activeDetailKey === key) detailEl.replaceChildren(emptyNote(t('detailError')));
+      if (token === detailToken && activeDetailKey === key) {
+        detailEl.replaceChildren(errorNotice(t('detailError'), () => openDetails(result)));
+      }
     }
   }
 
@@ -878,7 +1069,7 @@ function bootBooksPage() {
       const url = buildOpenLibrarySearchUrl(normalized);
       payload = await openLibraryQueue(() => fetchJson(url));
     } catch {
-      if (token === searchToken) report(t('searchError'), true);
+      if (token === searchToken) showSearchError(normalized);
       return;
     }
     const results = parseOpenLibraryDocs(payload);
@@ -889,13 +1080,21 @@ function bootBooksPage() {
     if (token === searchToken) renderResults(results);
   }
 
+  function showSearchError(query) {
+    resultMap.clear();
+    resultCountEl.textContent = '';
+    report('');
+    resultsEl.replaceChildren(errorNotice(t('searchError'), () => scheduleSearch(query)));
+  }
+
   const scheduleSearch = createDebouncedThrottled(query => performSearch(query), {
     debounceMs: 350,
     minIntervalMs: 1100,
-    onError: () => report(t('searchError'), true),
+    onError: () => showSearchError(normalizeBookQuery(input.value)),
   });
 
   input.addEventListener('input', () => {
+    input.removeAttribute('aria-invalid');
     const query = normalizeBookQuery(input.value);
     if (query.length < 2) {
       scheduleSearch.cancel();
@@ -908,7 +1107,17 @@ function bootBooksPage() {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const query = normalizeBookQuery(input.value);
-    if (query) scheduleSearch(query);
+    if (!query) {
+      scheduleSearch.cancel();
+      searchToken += 1;
+      clearResults();
+      input.setAttribute('aria-invalid', 'true');
+      report(t('emptyQuery'), true);
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    scheduleSearch(query);
   });
   window.addEventListener('storage', event => {
     if (event.key !== BOOKS_SHELF_KEY) return;
@@ -924,7 +1133,14 @@ function bootBooksPage() {
 
   clearResults();
   renderShelf();
+  backfillShelfThumbs();
   detailEl.replaceChildren(emptyNote(t('detailEmpty')));
 }
 
-if (globalThis.document) bootBooksPage();
+if (globalThis.document) {
+  try {
+    bootBooksPage();
+  } finally {
+    document.documentElement.removeAttribute('data-books-boot');
+  }
+}
