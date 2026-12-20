@@ -279,3 +279,7 @@ button,.button,nav a,.sections a { min-height:2.5rem; }
 #library { background:linear-gradient(110deg,rgba(243,237,225,.92),rgba(230,220,203,.76)),url(campus.svg) right bottom/auto 100% no-repeat; }
 #map,#journal,#events,#calendar,#forum { --tint:var(--cb-accent); }
 @media (max-width:36rem) { .workspace { padding-block:var(--cb-space-3) var(--cb-space-4); } .card,.planner-panel { padding:var(--cb-space-2); } }
+
+/* Feedback entry uses the existing Campus Bulletin navigation tokens. */
+.feedback-link { color: var(--ink-muted, #6b6258); text-decoration: none; }
+.feedback-link:hover, .feedback-link:focus-visible { color: var(--vermillion, #b33a2b); text-decoration: underline; }
