@@ -56,7 +56,7 @@ def _school_photos() -> dict:
     return _SCHOOL_PHOTOS_CACHE
 
 
-_HERO_THUMB_WIDTHS: dict[str, int] = {"tsinghua": 500}
+_HERO_THUMB_WIDTHS: dict[str, int] = {"tsinghua": 500, "harvard": 500}
 
 
 def _commons_thumb_url(url: str, width: int = 1280) -> str:

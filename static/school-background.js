@@ -13,7 +13,7 @@ export const heroCopy = Object.freeze({
   fr: { noVerifiedPhoto: 'Aucune photo de campus vérifiée', photo: 'Photo', viaCommons: 'via Wikimedia Commons' },
 });
 
-const HERO_THUMB_WIDTHS = Object.freeze({ tsinghua: 500 });
+const HERO_THUMB_WIDTHS = Object.freeze({ tsinghua: 500, harvard: 500 });
 
 export function commonsThumbUrl(url, width = 1280) {
   if (typeof url !== 'string') return url;

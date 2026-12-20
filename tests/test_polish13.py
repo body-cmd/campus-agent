@@ -46,6 +46,21 @@ def test_campus_page_preloads_tsinghua_500px_hero_thumbnail():
         assert f'<link rel="preload" as="image" href="{expected}" fetchpriority="high">' in resp.text
 
 
+def test_campus_page_preloads_harvard_500px_hero_thumbnail():
+    with TestClient(main.app) as client:
+        resp = client.get("/campus", params={"school": "harvard"})
+        assert resp.status_code == 200
+        init = _extract_initial(resp.text)
+        assert init["id"] == "harvard"
+        assert init["photo"] and "Harvard_University_aerial_20250415.jpg" in init["photo"]["url"]
+        expected = (
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/"
+            "Harvard_University_aerial_20250415.jpg/500px-Harvard_University_aerial_20250415.jpg"
+        )
+        assert f'<link rel="preload" as="image" href="{expected}" fetchpriority="high">' in resp.text
+        assert "imagesrcset" not in resp.text.lower()
+
+
 def test_campus_page_omits_injection_without_valid_school():
     with TestClient(main.app) as client:
         for params in ({}, {"school": "does-not-exist"}):

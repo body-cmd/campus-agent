@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { commonsThumbUrl, commonsPageUrl, heroCopy, renderCampusHero } from '../static/school-background.js';
+import { commonsThumbUrl, commonsPageUrl, heroCopy, renderCampusHero, setSchoolBackground } from '../static/school-background.js';
 import { chatCopy } from '../static/chat-copy.js';
 import { timetableCopy } from '../static/timetable-copy.js';
 import { formatDateInput, languages, normalizeTimeInput, parseDateInput } from '../static/i18n.js';
@@ -92,6 +92,66 @@ test('hero renders 500px Wikimedia thumbnail and linked Commons attribution for 
   assert.equal(els.img.hidden, true);
   assert.equal(doc.props.has('--school-photo'), false);
   assert.equal(els.credit.textContent, heroCopy.en.noVerifiedPhoto);
+});
+
+test('harvard hero and background use 500px Wikimedia thumbnail while other schools stay 1280px', async () => {
+  const harvardPhoto = {
+    url: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Harvard_University_aerial_20250415.jpg',
+    author: 'Nickknack00',
+    license: 'CC BY-SA 4.0',
+  };
+  const expectedHarvard500 = 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Harvard_University_aerial_20250415.jpg/500px-Harvard_University_aerial_20250415.jpg';
+
+  const doc = fakeDoc();
+  const els = fakeHeroElements();
+  const result = renderCampusHero({
+    ...els,
+    item: { id: 'harvard', name: '哈佛大学', english_name: 'Harvard University' },
+    photo: harvardPhoto,
+    language: 'en',
+    doc,
+  });
+  assert.equal(result.mode, 'photo');
+  assert.equal(els.img.src, expectedHarvard500);
+  assert.equal(doc.props.get('--school-photo'), `url("${expectedHarvard500}")`);
+  assert.equal('srcset' in els.img, false);
+
+  const mitPhoto = {
+    url: 'https://upload.wikimedia.org/wikipedia/commons/0/05/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg',
+    author: 'Faolin42',
+    license: 'CC BY 3.0',
+  };
+  const expectedMit1280 = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg/1280px-MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg';
+  const mitDoc = fakeDoc();
+  const mitEls = fakeHeroElements();
+  renderCampusHero({
+    ...mitEls,
+    item: { id: 'mit', name: '麻省理工学院', english_name: 'MIT' },
+    photo: mitPhoto,
+    language: 'en',
+    doc: mitDoc,
+  });
+  assert.equal(mitEls.img.src, expectedMit1280);
+  assert.equal(mitDoc.props.get('--school-photo'), `url("${expectedMit1280}")`);
+
+  const bodyProps = new Map();
+  const bodyAttrs = new Map();
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    body: {
+      style: { setProperty: (k, v) => bodyProps.set(k, v), removeProperty: k => bodyProps.delete(k) },
+      setAttribute: (k, v) => bodyAttrs.set(k, v),
+      removeAttribute: k => bodyAttrs.delete(k),
+    },
+  };
+  try {
+    await setSchoolBackground('harvard', { harvard: harvardPhoto, mit: mitPhoto });
+    assert.equal(bodyProps.get('--school-background-image'), `url("${expectedHarvard500}")`);
+    await setSchoolBackground('mit', { harvard: harvardPhoto, mit: mitPhoto });
+    assert.equal(bodyProps.get('--school-background-image'), `url("${expectedMit1280}")`);
+  } finally {
+    globalThis.document = prevDoc;
+  }
 });
 
 test('commonsPageUrl derives Wikimedia Commons file page when photo.page is omitted', () => {
