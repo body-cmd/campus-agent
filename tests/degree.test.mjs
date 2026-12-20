@@ -9,8 +9,8 @@ import {
   parseCredits,
   parseTargetCredits,
 } from '../static/degree-store.js';
-import { degreeCopy } from '../static/degree-copy.js';
-import { hubCopy } from '../static/campus-hub-copy.js';
+import { canonicalSemesterKey, degreeCopy, formatSemester } from '../static/degree-copy.js';
+import { hubCopy, hubTopicLabel } from '../static/campus-hub-copy.js';
 import { plannerCopy } from '../static/planner-copy.js';
 import { languages } from '../static/i18n.js';
 
@@ -119,4 +119,66 @@ test('degree, hub, and planner degree nav copy are complete in all 7 languages',
   }
   const plannerHtml = await read('static/planner.html');
   assert.match(plannerHtml, /href="\/degree"/);
+});
+
+test('campus hub topic tags are localized in all 7 languages without raw English keys', async () => {
+  const topics = [
+    'homepage', 'teaching', 'calendar', 'library', 'library_hours',
+    'library_weihai', 'card', 'student_affairs', 'portal', 'careers',
+  ];
+  for (const lang of Object.keys(languages)) {
+    for (const topic of topics) {
+      const label = hubTopicLabel(topic, lang);
+      assert.ok(label && label.trim(), `missing hubTopicLabel(${topic}, ${lang})`);
+      assert.notEqual(label, topic, `raw topic key leaked for ${topic} in ${lang}`);
+    }
+  }
+  assert.equal(hubTopicLabel('homepage', 'zh-CN'), '首页');
+  assert.equal(hubTopicLabel('teaching', 'zh-CN'), '教学');
+  assert.equal(hubTopicLabel('calendar', 'zh-CN'), '日历');
+  assert.equal(hubTopicLabel('library', 'zh-CN'), '图书馆');
+  assert.equal(hubTopicLabel('library_hours', 'zh-CN'), '图书馆开放时间');
+  assert.equal(hubTopicLabel('card', 'zh-CN'), '校园卡');
+  assert.equal(hubTopicLabel('student_affairs', 'zh-CN'), '学生事务');
+  assert.equal(hubTopicLabel('portal', 'zh-CN'), '门户');
+  assert.equal(hubTopicLabel('careers', 'zh-CN'), '就业');
+
+  const hubJs = await read('static/campus-hub.js');
+  assert.match(hubJs, /hubTopicLabel\(link\.topic/);
+  assert.doesNotMatch(hubJs, /'hub-topic-tag',\s*link\.topic\)/);
+});
+
+test('degree semester names localize across all 7 languages and keep custom labels intact', async () => {
+  assert.equal(formatSemester('2026 Fall', 'zh-CN'), '2026 秋');
+  assert.equal(formatSemester('2027 Spring', 'zh-CN'), '2027 春');
+  assert.equal(formatSemester('2026 Fall', 'zh-TW'), '2026 秋');
+  assert.equal(formatSemester('2027 Spring', 'zh-TW'), '2027 春');
+  assert.equal(formatSemester('2026 Fall', 'en'), '2026 Fall');
+  assert.equal(formatSemester('2027 Spring', 'en'), '2027 Spring');
+  assert.equal(formatSemester('2026 Fall', 'ja'), '2026 秋');
+  assert.equal(formatSemester('2027 Spring', 'ja'), '2027 春');
+  assert.equal(formatSemester('2026 Fall', 'ko'), '2026 가을');
+  assert.equal(formatSemester('2027 Spring', 'ko'), '2027 봄');
+  assert.equal(formatSemester('2026 Fall', 'es'), '2026 Otoño');
+  assert.equal(formatSemester('2027 Spring', 'es'), '2027 Primavera');
+  assert.equal(formatSemester('2026 Fall', 'fr'), '2026 Automne');
+  assert.equal(formatSemester('2027 Spring', 'fr'), '2027 Printemps');
+  assert.equal(formatSemester('Fall 2026', 'zh-CN'), '2026 秋');
+  assert.equal(formatSemester('2026-1', 'zh-CN'), '2026-1');
+  assert.equal(formatSemester('', 'zh-CN'), '');
+  assert.equal(canonicalSemesterKey('2026 Fall'), canonicalSemesterKey('2026 秋'));
+  assert.equal(canonicalSemesterKey('2027 Spring'), canonicalSemesterKey('2027 春'));
+
+  const degreeJs = await read('static/degree.js');
+  assert.match(degreeJs, /formatSemester\(/);
+});
+
+test('live mode badge uses paper-and-ink vermilion instead of mint green', async () => {
+  const indexHtml = await read('static/index.html');
+  const glassCss = await read('static/glass.css');
+  for (const hex of ['#e9f7ee', '#1f6742', '#cce9d7']) {
+    assert.ok(!indexHtml.toLowerCase().includes(hex), `index.html still contains ${hex}`);
+    assert.ok(!glassCss.toLowerCase().includes(hex), `glass.css still contains ${hex}`);
+  }
+  assert.match(glassCss, /\.mode\[data-mode="live"\]\s*\{[^}]*var\(--cb-accent/);
 });

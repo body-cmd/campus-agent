@@ -1,4 +1,4 @@
-import { degreeCopy } from './degree-copy.js';
+import { canonicalSemesterKey, degreeCopy, formatSemester, parseSemesterSeason } from './degree-copy.js';
 import {
   computeCreditSummary,
   degreeStore,
@@ -94,6 +94,57 @@ function makeEl(tag, className, text) {
   return el;
 }
 
+function displaySemesters(semesters) {
+  const merged = new Map();
+  for (const sem of semesters) {
+    const key = sem.semester ? canonicalSemesterKey(sem.semester) : '';
+    const label = sem.semester ? formatSemester(sem.semester, language) : '';
+    if (!merged.has(key)) {
+      merged.set(key, {
+        key,
+        label,
+        raw: sem.semester,
+        parsed: parseSemesterSeason(sem.semester),
+        courses: [],
+        earnedHundredths: 0,
+        inProgressHundredths: 0,
+        plannedHundredths: 0,
+      });
+    }
+    const bucket = merged.get(key);
+    for (const course of sem.courses) {
+      bucket.courses.push(course);
+      const units = Math.round(course.credits * 100);
+      if (course.status === 'earned') bucket.earnedHundredths += units;
+      else if (course.status === 'in_progress') bucket.inProgressHundredths += units;
+      else bucket.plannedHundredths += units;
+    }
+  }
+  return [...merged.values()]
+    .sort((left, right) => {
+      if (!left.raw && right.raw) return 1;
+      if (left.raw && !right.raw) return -1;
+      if (left.parsed && right.parsed) {
+        return (left.parsed.year - right.parsed.year) || (left.parsed.order - right.parsed.order);
+      }
+      return left.label.localeCompare(right.label, undefined, { numeric: true, sensitivity: 'base' });
+    })
+    .map(bucket => {
+      const earnedCredits = bucket.earnedHundredths / 100;
+      const inProgressCredits = bucket.inProgressHundredths / 100;
+      const totalCredits = (bucket.earnedHundredths + bucket.inProgressHundredths + bucket.plannedHundredths) / 100;
+      return {
+        semester: bucket.label,
+        courses: bucket.courses,
+        earnedCredits,
+        inProgressCredits,
+        totalCredits,
+        earnedRatio: totalCredits > 0 ? earnedCredits / totalCredits : 0,
+        inProgressRatio: totalCredits > 0 ? inProgressCredits / totalCredits : 0,
+      };
+    });
+}
+
 function render() {
   const summary = computeCreditSummary(state.courses, state.targetCredits);
   const unit = t('creditsUnit');
@@ -129,10 +180,14 @@ function render() {
   $('legend-in-progress').textContent = `${t('inProgressShort')} ${formatCredits(summary.inProgressCredits)}`;
   $('legend-planned').textContent = `${t('plannedShort')} ${formatCredits(summary.plannedCredits)}`;
 
-  // Populate semester suggestions from user's own entries
+  const semesters = displaySemesters(summary.semesters);
+
+  // Populate localized semester suggestions from user's own entries
   const suggestions = document.createDocumentFragment();
-  for (const sem of summary.semesters) {
-    if (!sem.semester) continue;
+  const seenSuggestions = new Set();
+  for (const sem of semesters) {
+    if (!sem.semester || seenSuggestions.has(sem.semester)) continue;
+    seenSuggestions.add(sem.semester);
     const option = document.createElement('option');
     option.value = sem.semester;
     suggestions.append(option);
@@ -140,14 +195,14 @@ function render() {
   datalist.replaceChildren(suggestions);
 
   const selectedFilter = filterSelect.value;
-  if (!summary.semesters.length) {
+  if (!semesters.length) {
     semesterList.replaceChildren(makeEl('p', 'empty', t('empty')));
     return;
   }
 
   const fragment = document.createDocumentFragment();
   let visibleCount = 0;
-  for (const sem of summary.semesters) {
+  for (const sem of semesters) {
     const visibleCourses = selectedFilter === 'all'
       ? sem.courses
       : sem.courses.filter(course => course.status === selectedFilter);
@@ -333,7 +388,7 @@ semesterList.addEventListener('click', event => {
       $('course-name').value = course.name;
       $('course-code').value = course.code;
       $('course-credits').value = formatCredits(course.credits);
-      $('course-semester').value = course.semester;
+      $('course-semester').value = formatSemester(course.semester, language);
       $('course-status').value = course.status;
       $('course-grade').value = course.grade;
       submitBtn.textContent = t('saveCourse');

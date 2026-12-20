@@ -205,6 +205,9 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity
 .message.assistant { background:#fffdf9; border:1px solid var(--cb-line); }
 .demo-info, .draft-example { background:var(--cb-paper-deep); color:var(--cb-ink); border-radius:var(--cb-radius); }
 .school-star[aria-pressed=true] { background:#f5dfd8; color:var(--cb-accent-dark); border-color:var(--cb-accent); }
+.mode { background:var(--cb-paper-deep); color:var(--cb-muted); border-color:var(--cb-line); }
+.mode[data-mode="demo"] { background:#f5ebd8; color:#6e4b1f; border-color:#d6c3a1; }
+.mode[data-mode="live"] { background:#f6e4df; color:var(--cb-accent-dark); border-color:var(--cb-accent); }
 @media(max-width:37rem) { .masthead-inner,.workspace { width:min(100% - 1.25rem,74rem); } .card { border-radius:4px; } .hero { padding:1.1rem .85rem; } }
 
 /* Campus Bulletin alignment for page-specific legacy rules */

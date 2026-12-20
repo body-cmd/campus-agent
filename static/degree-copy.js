@@ -33,6 +33,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: '例如：3 或 1.5',
     semester: '学期（可选）',
     semesterPlaceholder: '例如：2026 秋',
+    season_spring: '春',
+    season_summer: '夏',
+    season_fall: '秋',
+    season_winter: '冬',
     status: '状态',
     status_earned: '已修',
     status_in_progress: '在修',
@@ -97,6 +101,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: '例如：3 或 1.5',
     semester: '學期（選填）',
     semesterPlaceholder: '例如：2026 秋',
+    season_spring: '春',
+    season_summer: '夏',
+    season_fall: '秋',
+    season_winter: '冬',
     status: '狀態',
     status_earned: '已修',
     status_in_progress: '修習中',
@@ -161,6 +169,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: 'e.g. 3 or 1.5',
     semester: 'Semester (optional)',
     semesterPlaceholder: 'e.g. 2026 Fall',
+    season_spring: 'Spring',
+    season_summer: 'Summer',
+    season_fall: 'Fall',
+    season_winter: 'Winter',
     status: 'Status',
     status_earned: 'Earned',
     status_in_progress: 'In progress',
@@ -225,6 +237,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: '例：2 または 1.5',
     semester: '学期（任意）',
     semesterPlaceholder: '例：2026 秋',
+    season_spring: '春',
+    season_summer: '夏',
+    season_fall: '秋',
+    season_winter: '冬',
     status: '状態',
     status_earned: '修得済み',
     status_in_progress: '履修中',
@@ -288,7 +304,11 @@ export const degreeCopy = Object.freeze({
     credits: '학점',
     creditsPlaceholder: '예: 3 또는 1.5',
     semester: '학기 (선택)',
-    semesterPlaceholder: '예: 2026-2',
+    semesterPlaceholder: '예: 2026 가을',
+    season_spring: '봄',
+    season_summer: '여름',
+    season_fall: '가을',
+    season_winter: '겨울',
     status: '상태',
     status_earned: '이수',
     status_in_progress: '수강 중',
@@ -353,6 +373,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: 'p. ej. 6 o 1.5',
     semester: 'Semestre (opcional)',
     semesterPlaceholder: 'p. ej. 2026 Otoño',
+    season_spring: 'Primavera',
+    season_summer: 'Verano',
+    season_fall: 'Otoño',
+    season_winter: 'Invierno',
     status: 'Estado',
     status_earned: 'Superada',
     status_in_progress: 'En curso',
@@ -417,6 +441,10 @@ export const degreeCopy = Object.freeze({
     creditsPlaceholder: 'ex. 3 ou 1.5',
     semester: 'Semestre (facultatif)',
     semesterPlaceholder: 'ex. 2026 Automne',
+    season_spring: 'Printemps',
+    season_summer: 'Été',
+    season_fall: 'Automne',
+    season_winter: 'Hiver',
     status: 'Statut',
     status_earned: 'Validé',
     status_in_progress: 'En cours',
@@ -448,3 +476,83 @@ export const degreeCopy = Object.freeze({
     readError: 'Impossible de lire les données locales.',
   },
 });
+
+const SEASON_ALIASES = Object.freeze({
+  spring: 'spring',
+  '春': 'spring',
+  '春季': 'spring',
+  '春学期': 'spring',
+  '春學期': 'spring',
+  '봄': 'spring',
+  '봄학기': 'spring',
+  primavera: 'spring',
+  printemps: 'spring',
+  summer: 'summer',
+  '夏': 'summer',
+  '夏季': 'summer',
+  '夏学期': 'summer',
+  '夏學期': 'summer',
+  '여름': 'summer',
+  '여름학기': 'summer',
+  verano: 'summer',
+  'été': 'summer',
+  ete: 'summer',
+  fall: 'fall',
+  autumn: 'fall',
+  '秋': 'fall',
+  '秋季': 'fall',
+  '秋学期': 'fall',
+  '秋學期': 'fall',
+  '가을': 'fall',
+  '가을학기': 'fall',
+  'otoño': 'fall',
+  otono: 'fall',
+  automne: 'fall',
+  winter: 'winter',
+  '冬': 'winter',
+  '冬季': 'winter',
+  '冬学期': 'winter',
+  '冬學期': 'winter',
+  '겨울': 'winter',
+  '겨울학기': 'winter',
+  invierno: 'winter',
+  hiver: 'winter',
+});
+
+const SEASON_ORDER = Object.freeze({ spring: 1, summer: 2, fall: 3, winter: 4 });
+
+export function parseSemesterSeason(raw) {
+  const text = String(raw ?? '').trim().replace(/\s+/g, ' ');
+  if (!text) return null;
+  let match = /^(\d{4})\s*([^\d\s].*?)$/.exec(text);
+  let year;
+  let token;
+  if (match) {
+    year = match[1];
+    token = match[2];
+  } else if ((match = /^(.+?)\s+(\d{4})$/.exec(text))) {
+    year = match[2];
+    token = match[1];
+  } else {
+    return null;
+  }
+  const normalized = token.trim().replace(/\s+/g, '').toLowerCase();
+  const season = SEASON_ALIASES[normalized];
+  if (!season) return null;
+  return { year: Number(year), season, order: SEASON_ORDER[season] };
+}
+
+export function canonicalSemesterKey(raw) {
+  const parsed = parseSemesterSeason(raw);
+  return parsed ? `${parsed.year}-${parsed.season}` : String(raw ?? '').trim();
+}
+
+export function formatSemester(raw, lang = 'zh-CN') {
+  const text = String(raw ?? '').trim();
+  if (!text) return '';
+  const parsed = parseSemesterSeason(text);
+  if (!parsed) return text;
+  const table = degreeCopy[lang] ?? degreeCopy['zh-CN'];
+  const seasonWord = table[`season_${parsed.season}`] ?? degreeCopy['zh-CN'][`season_${parsed.season}`];
+  return `${parsed.year} ${seasonWord}`;
+}

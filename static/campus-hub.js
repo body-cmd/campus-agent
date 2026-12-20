@@ -1,4 +1,4 @@
-import { hubCopy } from './campus-hub-copy.js';
+import { hubCopy, hubTopicLabel } from './campus-hub-copy.js';
 import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
 import { plannerCopy } from './planner-copy.js';
 
@@ -133,7 +133,7 @@ function renderHub(data) {
     if (!href) continue;
     const li = makeEl('li');
     const a = externalLink(href, undefined, 'hub-link-card');
-    const tag = makeEl('span', 'hub-topic-tag', link.topic);
+    const tag = makeEl('span', 'hub-topic-tag', hubTopicLabel(link.topic, language));
     const title = makeEl('span', 'hub-link-title', `${link.title} ↗`);
     const desc = makeEl('span', 'hub-link-desc', link.description || '');
     a.append(tag, title, desc);
