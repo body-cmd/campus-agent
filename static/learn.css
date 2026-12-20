@@ -41,7 +41,8 @@
 }
 #choices button { display:block; margin:.5rem 0; white-space:normal; overflow-wrap:anywhere; max-width:100%; height:auto }
 #choices, .flash { overflow-wrap:anywhere }
-#online input { width:auto }
+#online { display:flex; align-items:flex-start; gap:.45rem }
+#online input { width:auto; margin-block-start:.2em }
 #quiz { min-width:0 }
 #quiz [hidden] { display:none }
 #quiz .toolbar { flex-wrap:wrap; gap:.65rem; margin-block:1rem }

@@ -39,10 +39,16 @@
 }
 .studio-tutor .tutor-lessons {
   background: var(--cb-ink);
+  color: var(--cb-paper);
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid var(--cb-ink);
 }
+.studio-tutor .tutor-lessons :is(select, textarea, button) {
+  color: var(--cb-paper);
+  border-color: var(--cb-line);
+}
+.studio-tutor .tutor-lessons details { border-top-color: var(--cb-line); }
 .studio-tutor :is([data-problem], [data-answer]) { white-space: pre-wrap; }
 .studio-tutor details { border-top: 1px solid var(--cb-ink); }
 .studio-tutor summary { padding: .7rem 0; font-weight: 600; }
@@ -50,7 +56,7 @@
 .studio-tutor [data-notes] { margin-top: .7rem; }
 .studio-tutor [data-answer][data-rendered] { white-space: normal; }
 .studio-tutor [data-answer] p { margin: .4rem 0; }
-.studio-tutor [data-answer] code { background: var(--cb-ink); border-radius: .3rem; padding: .05rem .3rem; }
+.studio-tutor [data-answer] code { background: var(--cb-paper-deep); border-radius: .3rem; padding: .05rem .3rem; }
 .studio-tutor [data-answer] a { color: var(--cb-accent); text-decoration: underline; }
 .studio-tutor [data-answer] :is(ul, ol) { margin: .5rem 0; padding-inline-start: 1.5rem; }
 .studio-tutor [data-answer] :is(h1, h2, h3, h4, h5, h6) { font-size: 1.1em; margin: .75rem 0 .25rem; }

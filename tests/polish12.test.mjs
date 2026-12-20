@@ -16,6 +16,10 @@ test('campus.html resolves language, document.title, nav, and #name before first
   assert.match(html, /id="name"[^>]*>校园广场<\/h1><script>/);
   assert.match(html, /id="campus-loading"[\s\S]*?<script>/);
   assert.doesNotMatch(html, /id="campus-loading"[^>]*\bhidden\b/);
+  assert.match(html, /init\.subtitles/);
+  assert.match(html, /new Option\(p\.schoolTitle,p\.schoolId\)/);
+  assert.match(html, /remember\.hidden=false/);
+  assert.match(html, /areaSelect\.replaceChildren\(new Option\(controlCopy\[1\],''\)\)/);
 });
 
 test('campus.js translates Campus placeholder title so non-zh pages never flash English Campus', async () => {
@@ -32,12 +36,12 @@ test('campus.js translates Campus placeholder title so non-zh pages never flash 
 });
 
 test('top-nav labels contain no English nav words in any non-en language across all pages', async () => {
-  const enNav = ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner', 'Books'];
+  const enNav = ['Campus chat', 'Campus', 'Life', 'Study room', 'Studio', 'Student planner', 'Credits', 'Books'];
   const enExtra = new Set(['Discussion', 'Agenda', 'Life']);
   const nonEn = Object.keys(languages).filter(l => l !== 'en');
 
   // studio-copy.js (drives studio, learn, life)
-  const zhNav = { Chat: '校园问答', Campus: '校园广场', Life: '生活工具', 'Study room': '学习中心', Studio: '学习工坊', Planner: '学生工作台', Books: '找书' };
+  const zhNav = { 'Campus chat': '校园问答', Campus: '校园广场', Life: '生活工具', 'Study room': '学习中心', Studio: '学习工坊', 'Student planner': '学生工作台', Credits: '学分追踪', Books: '找书' };
   for (const lang of nonEn) {
     for (const key of enNav) {
       const val = studioTranslator(lang)(key, zhNav[key]);
@@ -48,42 +52,55 @@ test('top-nav labels contain no English nav words in any non-en language across 
   }
 
   // planner-copy.js
+  const navKeys = ['chat', 'campus', 'life', 'learn', 'studio', 'planner', 'degree', 'books'];
+  const keyMap = { chat: 'Campus chat', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', planner: 'Student planner', degree: 'Credits', books: 'Books' };
   for (const lang of nonEn) {
-    for (const [k, enVal] of Object.entries({ chat: 'Chat', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', planner: 'Planner', books: 'Books' })) {
+    for (const [k, enVal] of Object.entries(keyMap)) {
       const val = plannerCopy[lang][k];
       assert.ok(val && val.trim(), `plannerCopy ${lang}.${k}`);
       assert.notEqual(val, enVal, `plannerCopy ${lang}.${k} remained English`);
       assert.ok(!enExtra.has(val), `plannerCopy ${lang}.${k} used English-identical label ${val}`);
-    }
-    for (const [k, enVal] of Object.entries({ chat: 'Chat', campus: 'Campus', life: 'Life', learn: 'Study room', planner: 'Planner' })) {
-      if (!(k in navText[lang])) continue;
-      assert.notEqual(navText[lang][k], enVal, `navText ${lang}.${k} remained English`);
-      assert.ok(!enExtra.has(navText[lang][k]), `navText ${lang}.${k} used English-identical label ${navText[lang][k]}`);
+      assert.equal(navText[lang][k], val, `navText ${lang}.${k} must match plannerCopy`);
     }
   }
 
-  // campus.js NAV_I18N and campus.html prepaint navMap
+  // campus.js NAV_I18N and campus.html prepaint navMap and index.html navWords
   const campusJs = await read('static/campus.js');
   const campusHtml = await read('static/campus.html');
   const indexHtml = await read('static/index.html');
   assert.doesNotMatch(indexHtml, /language\.startsWith\('zh'\)\s*\?\s*'校园广场'\s*:\s*'Campus'/);
   assert.doesNotMatch(indexHtml, /language\.startsWith\('zh'\)\s*\?\s*'生活工具'\s*:\s*'Life'/);
 
-  for (const lang of nonEn) {
+  for (const lang of Object.keys(languages)) {
+    const expected = navKeys.map(k => plannerCopy[lang][k]);
     const jsRow = campusJs.match(new RegExp(`'?${lang}'?:\\s*\\[([^\\]]+)\\]`));
     assert.ok(jsRow, `campus.js missing NAV_I18N for ${lang}`);
     const jsLabels = [...jsRow[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
-    assert.equal(jsLabels.length, 7, `campus.js ${lang} must have 7 nav labels`);
-    jsLabels.forEach((label, i) => {
-      assert.notEqual(label, enNav[i], `campus.js ${lang} nav[${i}] remained English`);
-      assert.ok(!enExtra.has(label), `campus.js ${lang} nav[${i}] used English-identical label ${label}`);
-    });
+    assert.equal(jsLabels.length, 8, `campus.js ${lang} must have 8 nav labels`);
+    assert.deepEqual(jsLabels, expected, `campus.js ${lang} must match plannerCopy`);
+    if (lang !== 'en') {
+      jsLabels.forEach((label, i) => {
+        assert.notEqual(label, enNav[i], `campus.js ${lang} nav[${i}] remained English`);
+        assert.ok(!enExtra.has(label), `campus.js ${lang} nav[${i}] used English-identical label ${label}`);
+      });
+    }
 
     const htmlRow = campusHtml.match(new RegExp(`'?${lang}'?:\\s*\\[([^\\]]+)\\]`));
     assert.ok(htmlRow, `campus.html missing prepaint navMap for ${lang}`);
     const htmlLabels = [...htmlRow[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
     assert.deepEqual(htmlLabels, jsLabels, `campus.html prepaint navMap must match campus.js NAV_I18N for ${lang}`);
+
+    const idxNavBlock = indexHtml.match(/const navWords = \{([\s\S]*?)\}\[language\]/)[1];
+    const idxRow = idxNavBlock.match(new RegExp(`'?${lang}'?:\\s*\\[([^\\]]+)\\]`));
+    assert.ok(idxRow, `index.html missing navWords for ${lang}`);
+    const idxLabels = [...idxRow[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+    assert.deepEqual(idxLabels, expected, `index.html navWords ${lang} must match plannerCopy`);
+
+    for (const k of enNav) {
+      assert.equal(studioTranslator(lang)(k, zhNav[k]), expected[enNav.indexOf(k)], `studio-copy ${lang} ${k} must match plannerCopy`);
+    }
   }
+  assert.deepEqual(navKeys.map(k => plannerCopy.en[k]), enNav);
 });
 
 test('homepage localizes personalWorkspace and passes language to studyReply', async () => {

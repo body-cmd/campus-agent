@@ -239,11 +239,13 @@
       <div><h1 data-copy="brand">高校校园助手</h1><p data-copy="subtitle">国内外高校</p></div>
     </div>
     <div class="masthead-actions">
+      <a class="planner-link" id="open-chat" href="/" aria-current="page">校园问答</a>
       <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
       <a class="planner-link" id="open-life" href="/life">生活工具</a>
       <a class="planner-link" id="open-learn" data-nav-key="study" href="/learn">学习中心</a>
       <a class="planner-link" id="open-studio" data-nav-key="studio" href="/studio">学习工坊</a>
       <a class="planner-link" id="open-planner" href="/planner" data-copy="planner">学生工作台</a>
+      <a class="planner-link" id="open-degree" href="/degree">学分追踪</a>
       <a class="planner-link" id="open-books" href="/books">找书</a>
       <div class="language-control" hidden>
         <label for="language-picker" data-copy="language">语言</label>
@@ -406,26 +408,28 @@ let scrollFrame = 0;
 class ChatProblem extends Error {}
 
 const navWords = {
-  'zh-CN':['校园广场','生活工具','学习中心','学习工坊','学生工作台','找书'],
-  'zh-TW':['校園廣場','生活工具','學習中心','學習工坊','學生工作台','找書'],
-  en:['Campus','Life','Study room','Studio','Planner','Books'],
-  ja:['キャンパス','生活ツール','学習室','スタジオ','プランナー','本を探す'],
-  ko:['캠퍼스','생활 도구','학습실','스튜디오','플래너','책 찾기'],
-  es:['Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador','Libros'],
-  fr:['Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur','Livres'],
-}[language] || ['Campus','Life','Study room','Studio','Planner','Books'];
-const navText = (key) => ({ Campus: navWords[0], Life: navWords[1], 'Study room': navWords[2], Studio: navWords[3], Planner: navWords[4], Books: navWords[5] }[key] ?? key);
+  'zh-CN':['校园问答','校园广场','生活工具','学习中心','学习工坊','学生工作台','学分追踪','找书'],
+  'zh-TW':['校園問答','校園廣場','生活工具','學習中心','學習工坊','學生工作台','學分追蹤','找書'],
+  en:['Campus chat','Campus','Life','Study room','Studio','Student planner','Credits','Books'],
+  ja:['チャット','キャンパス','生活ツール','学習室','スタジオ','プランナー','単位管理','本を探す'],
+  ko:['채팅','캠퍼스','생활 도구','학습실','스튜디오','플래너','학점 관리','책 찾기'],
+  es:['Consultas','Plaza estudiantil','Vida diaria','Sala de estudio','Taller','Planificador','Créditos','Libros'],
+  fr:['Échanges','Place étudiante','Vie pratique','Espace d’étude','Atelier','Planificateur','Crédits','Livres'],
+}[language] || ['Campus chat','Campus','Life','Study room','Studio','Student planner','Credits','Books'];
+const navText = (key) => ({ Chat: navWords[0], Campus: navWords[1], Life: navWords[2], 'Study room': navWords[3], Studio: navWords[4], Planner: navWords[5], Credits: navWords[6], Books: navWords[7] }[key] ?? key);
 
 function localizePage() {
   document.title = `${t('brand')} · campus-agent`;
   for (const node of document.querySelectorAll('[data-copy]')) {
     node.textContent = t(node.dataset.copy, questionLimit);
   }
+  byId('open-chat').textContent = navText('Chat');
   byId('open-campus').textContent = navText('Campus');
   byId('open-life').textContent = navText('Life');
   byId('open-learn').textContent = navText('Study room');
   byId('open-studio').textContent = navText('Studio');
   byId('open-planner').textContent = navText('Planner');
+  byId('open-degree').textContent = navText('Credits');
   byId('open-books').textContent = navText('Books');
   const photoPlaceholder = document.querySelector('.campus-photos-home .photo-placeholder');
   if (photoPlaceholder) {
@@ -550,13 +554,16 @@ function showSchoolPreview() {
   byId('resources').hidden = !resources.firstElementChild;
   applySchool.hidden = preview === chatSchool;
   const workspaceSchool = preview ?? chatSchool;
-  byId('open-planner').href = '/planner?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
-  byId('open-learn').href = '/learn' + byId('open-planner').search;
+  const schoolQuery = '?school=' + encodeURIComponent(workspaceSchool?.id ?? '');
+  byId('open-chat').href = '/' + schoolQuery;
+  byId('open-planner').href = '/planner' + schoolQuery;
+  byId('open-degree').href = '/degree' + schoolQuery;
+  byId('open-learn').href = '/learn' + schoolQuery;
   byId('open-studio').textContent = navText('Studio');
-  byId('open-studio').href = '/studio' + byId('open-planner').search;
-  byId('open-campus').href = '/campus' + byId('open-planner').search;
-  byId('open-life').href = '/life' + byId('open-planner').search;
-  byId('open-books').href = '/books' + byId('open-planner').search;
+  byId('open-studio').href = '/studio' + schoolQuery;
+  byId('open-campus').href = '/campus' + schoolQuery;
+  byId('open-life').href = '/life' + schoolQuery;
+  byId('open-books').href = '/books' + schoolQuery;
   for (const link of document.querySelectorAll('.shortcuts a')) {
     link.href = byId('open-planner').href + link.hash;
   }

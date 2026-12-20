@@ -17,13 +17,13 @@
       ko: '한국어', es: 'Español', fr: 'Français'
     };
     var navMap = {
-      'zh-CN': ['校园问答', '校园广场', '生活工具', '学习中心', '学习工坊', '学生工作台', '找书'],
-      'zh-TW': ['校園問答', '校園廣場', '生活工具', '學習中心', '學習工坊', '學生工作台', '找書'],
-      en: ['Chat', 'Campus', 'Life', 'Study room', 'Studio', 'Planner', 'Books'],
-      ja: ['チャット', 'キャンパス', '生活ツール', '学習室', 'スタジオ', 'プランナー', '本を探す'],
-      ko: ['채팅', '캠퍼스', '생활 도구', '학습실', '스튜디오', '플래너', '책 찾기'],
-      es: ['Consultas', 'Plaza estudiantil', 'Vida diaria', 'Sala de estudio', 'Taller', 'Planificador', 'Libros'],
-      fr: ['Échanges', 'Place étudiante', 'Vie pratique', 'Espace d’étude', 'Atelier', 'Planificateur', 'Livres']
+      'zh-CN': ['校园问答', '校园广场', '生活工具', '学习中心', '学习工坊', '学生工作台', '学分追踪', '找书'],
+      'zh-TW': ['校園問答', '校園廣場', '生活工具', '學習中心', '學習工坊', '學生工作台', '學分追蹤', '找書'],
+      en: ['Campus chat', 'Campus', 'Life', 'Study room', 'Studio', 'Student planner', 'Credits', 'Books'],
+      ja: ['チャット', 'キャンパス', '生活ツール', '学習室', 'スタジオ', 'プランナー', '単位管理', '本を探す'],
+      ko: ['채팅', '캠퍼스', '생활 도구', '학습실', '스튜디오', '플래너', '학점 관리', '책 찾기'],
+      es: ['Consultas', 'Plaza estudiantil', 'Vida diaria', 'Sala de estudio', 'Taller', 'Planificador', 'Créditos', 'Libros'],
+      fr: ['Échanges', 'Place étudiante', 'Vie pratique', 'Espace d’étude', 'Atelier', 'Planificateur', 'Crédits', 'Livres']
     };
     var sectionMap = {
       'zh-CN': ['图书馆', '微缩地图', '校日历', '校大事', '校日志', '互助与讨论'],
@@ -68,10 +68,16 @@
     var nav = navMap[lang] || navMap.en;
     var init = window.__campusInitial;
     var schoolTitle = '';
+    var schoolId = '';
+    var subtitle = '';
+    var timeZone = '';
     try {
       var reqSchool = new URLSearchParams(location.search).get('school');
       if (init && init.names && (!reqSchool || reqSchool === init.id)) {
         schoolTitle = init.names[lang] || init.names.en || init.names['zh-CN'] || '';
+        schoolId = schoolTitle ? init.id : '';
+        subtitle = (init.subtitles && (init.subtitles[lang] || init.subtitles.en || init.subtitles['zh-CN'])) || '';
+        timeZone = init.timeZone || '';
       }
     } catch (e) {}
     document.documentElement.lang = lang;
@@ -81,6 +87,9 @@
       lang: lang,
       title: nav[1],
       schoolTitle: schoolTitle,
+      schoolId: schoolId,
+      subtitle: subtitle,
+      timeZone: timeZone,
       brand: brandMap[lang] || brandMap.en,
       langLabel: supported[lang] || supported['zh-CN'],
       nav: nav,
@@ -100,17 +109,18 @@
 <header class="masthead"><div class="masthead-inner">
   <a class="brand" href="/"><span class="brand-mark">校</span><span data-en="Campus Assistant">高校校园助手</span></a>
   <nav>
-    <a href="/" data-en="Chat">校园问答</a>
+    <a href="/" data-en="Campus chat">校园问答</a>
     <a href="/campus" aria-current="page" data-en="Campus">校园广场</a>
     <a href="/life" data-en="Life">生活工具</a>
     <a href="/learn" data-en="Study room">学习中心</a>
     <a href="/studio" data-en="Studio">学习工坊</a>
-    <a href="/planner" data-en="Planner">学生工作台</a>
+    <a href="/planner" data-en="Student planner">学生工作台</a>
+    <a href="/degree" data-en="Credits">学分追踪</a>
     <a href="/books" data-en="Books">找书</a>
     <button id="language" type="button" class="secondary">English</button>
   </nav>
 </div></header>
-<script>(function(){var p=window.__campusPrepaint;if(!p)return;var br=document.querySelector('header .brand span[data-en]');if(br&&p.brand)br.textContent=p.brand;var paths=['/','/campus','/life','/learn','/studio','/planner','/books'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
+<script>(function(){var p=window.__campusPrepaint;if(!p)return;var br=document.querySelector('header .brand span[data-en]');if(br&&p.brand)br.textContent=p.brand;var paths=['/','/campus','/life','/learn','/studio','/planner','/degree','/books'];var links=document.querySelectorAll('header nav a');for(var i=0;i<links.length;i++){var idx=paths.indexOf(links[i].pathname);if(idx!==-1)links[i].textContent=p.nav[idx];}var btn=document.getElementById('language');if(btn)btn.textContent=p.langLabel;})();</script>
 <main class="workspace">
   <div class="overview">
     <div><h1 id="name" data-en="Campus">校园广场</h1><script>(function(){var p=window.__campusPrepaint,el=document.getElementById('name');if(!p||!el)return;if(p.schoolTitle){el.textContent=p.schoolTitle;}else{el.textContent='';el.classList.add('name-loading');el.setAttribute('aria-busy','true');}})();</script><p id="region"></p><p id="campus-clock"></p></div>
@@ -128,9 +138,72 @@
     <a href="#calendar" data-en="Calendar">校日历</a><a href="#events" data-en="Events">校大事</a>
     <a href="#journal" data-en="My journal">校日志</a><a href="#forum" data-en="Community">互助与讨论</a>
   </div>
+  <script>(function(){
+    var p=window.__campusPrepaint;
+    if(!p)return;
+    var controls={
+      'zh-CN':['全部地区','全部所在地','搜索学校','地区','省市或国家','切换学校'],
+      'zh-TW':['全部地區','全部所在地','搜尋學校','地區','省市或國家','切換學校'],
+      en:['All regions','All locations','Search schools','Region','Province or country','School'],
+      ja:['すべての地域','すべての地域','大学を検索','地域','省・市または国','大学を選択'],
+      ko:['모든 지역','모든 위치','학교 검색','지역','지역 또는 국가','학교 선택'],
+      es:['Todas las regiones','Todas las ubicaciones','Buscar universidades','Región','Provincia o país','Universidad'],
+      fr:['Toutes les régions','Tous les lieux','Rechercher une université','Région','Province ou pays','Université']
+    };
+    var controlCopy=controls[p.lang]||controls.en;
+    var continent=document.getElementById('continent');
+    if(continent&&continent.options.length){
+      continent.options[0].textContent=controlCopy[0];
+      continent.setAttribute('aria-label',controlCopy[3]);
+    }
+    var areaSelect=document.getElementById('area');
+    if(areaSelect){
+      areaSelect.replaceChildren(new Option(controlCopy[1],''));
+      areaSelect.setAttribute('aria-label',controlCopy[4]);
+    }
+    var search=document.getElementById('search');
+    if(search){search.placeholder=controlCopy[2];search.setAttribute('aria-label',controlCopy[2]);}
+    var sectionLinks=document.querySelectorAll('.sections a');
+    for(var sectionIndex=0;sectionIndex<sectionLinks.length&&sectionIndex<p.sections.length;sectionIndex++)sectionLinks[sectionIndex].textContent=p.sections[sectionIndex];
+    if(!p.schoolId)return;
+    var timePrefix={
+      'zh-CN':'学校当地时间 · ','zh-TW':'學校當地時間 · ',en:'Campus time · ',
+      ja:'現地時間 · ',ko:'현지 시간 · ',es:'Hora del campus · ',fr:'Heure du campus · '
+    };
+    var preference={
+      'zh-CN':['★ 已设为我的学校 · 取消','☆ 设为我的学校','仅在此浏览器记住，下次打开时自动选择'],
+      'zh-TW':['★ 已設為我的學校 · 取消','☆ 設為我的學校','僅在此瀏覽器記住，下次開啟時自動選擇'],
+      en:['★ My school · Remove','☆ Set as my school','Remember in this browser only'],
+      ja:['★ マイスクール · 解除','☆ マイスクールに設定','このブラウザにのみ保存されます（次回自動で選択）'],
+      ko:['★ 내 학교 · 삭제','☆ 내 학교로 설정','이 브라우저에만 저장됩니다(다음 방문 시 자동 선택)'],
+      es:['★ Mi universidad · Quitar','☆ Establecer como mi universidad','Recordar solo en este navegador'],
+      fr:['★ Mon établissement · Retirer','☆ Définir comme mon établissement','Mémoriser uniquement dans ce navigateur']
+    };
+    if(p.subtitle)document.getElementById('region').textContent=p.subtitle;
+    if(p.timeZone){
+      try{
+        document.getElementById('campus-clock').textContent=(timePrefix[p.lang]||timePrefix.en)+new Intl.DateTimeFormat(p.lang,{timeZone:p.timeZone,weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).format(new Date());
+      }catch(e){}
+    }
+    if(p.schoolTitle){
+      var picker=document.getElementById('school');
+      picker.replaceChildren(new Option(p.schoolTitle,p.schoolId));
+      picker.value=p.schoolId;
+      picker.setAttribute('aria-label',controlCopy[5]);
+    }
+    var copy=preference[p.lang]||preference.en;
+    var saved='';
+    try{saved=localStorage.getItem('campus-agent:default-school:v1')||'';}catch(e){}
+    var selected=saved===p.schoolId;
+    var remember=document.getElementById('remember-school');
+    remember.hidden=false;
+    remember.setAttribute('aria-pressed',String(selected));
+    remember.textContent=selected?copy[0]:copy[1];
+    remember.title=copy[2];
+  })();</script>
   <section id="campus-hero" class="campus-hero" hidden aria-live="polite"><div class="hero-photo-frame"><img id="hero-photo" alt=""><p id="hero-attribution"></p></div></section>
   <div class="loading-skeleton" id="campus-loading" role="status" aria-live="polite" aria-label="加载中…"><span></span><span></span><span></span></div>
-  <script>(function(){var p=window.__campusPrepaint;if(!p)return;var links=document.querySelectorAll('.sections a');for(var i=0;i<links.length&&i<p.sections.length;i++)links[i].textContent=p.sections[i];var ld=document.getElementById('campus-loading');if(ld)ld.setAttribute('aria-label',p.loading);})();</script>
+  <script>(function(){var p=window.__campusPrepaint;if(!p)return;var ld=document.getElementById('campus-loading');if(ld)ld.setAttribute('aria-label',p.loading);})();</script>
   <p id="status" role="status"></p>
   <div class="board" id="board" hidden>
     <div class="stack">
@@ -208,6 +281,21 @@
   </div>
   <footer><span data-en="Regional order uses THE reputation data and editorial judgment.">地区内排序参考 THE 学术声誉，未覆盖部分采用编辑顺序。</span>
   <a href="https://github.com/body-cmd/campus-agent/issues/1" target="_blank" rel="noopener" data-en="Suggest a school or feature ↗">补充学校或提建议 ↗</a></footer>
+  <script>(function(){
+    var p=window.__campusPrepaint;if(!p)return;
+    var copy={
+      'zh-TW':['地區內排序參考 THE 學術聲譽，未涵蓋部分採用編輯順序。','補充學校或提建議 ↗'],
+      en:['Regional order uses THE reputation data and editorial judgment.','Suggest a school or feature ↗'],
+      ja:['地域内の並び順は THE 評価データと編集部判断に基づきます。','大学・機能を提案 ↗'],
+      ko:['지역 내 순서는 THE 평판 데이터와 편집 기준을 참고합니다.','학교·기능 제안 ↗'],
+      es:['El orden regional usa datos de reputación THE y criterio editorial.','Sugerir universidad o función ↗'],
+      fr:['L’ordre régional repose sur les données de réputation THE et un choix éditorial.','Suggérer une université ↗']
+    }[p.lang];
+    if(!copy)return;
+    var note=document.querySelector('footer span[data-en]'),suggest=document.querySelector('footer a[data-en]');
+    if(note)note.textContent=copy[0];
+    if(suggest)suggest.textContent=copy[1];
+  })();</script>
 </main>
 <dialog class="study">
   <form id="editor">

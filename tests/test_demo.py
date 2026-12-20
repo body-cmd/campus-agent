@@ -12,6 +12,7 @@ def test_public_preview_contains_only_static_files(tmp_path):
         page = (tmp_path / name).read_text(encoding="utf-8")
         assert "<body data-demo>" in page
         assert 'href="/planner"' not in page
+        assert 'href="/degree"' not in page
         assert 'href="/books"' not in page
         for path in re.findall(r'(?:href|src)="(\./[^"]+)"', page):
             assert (tmp_path / path).is_file()

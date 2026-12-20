@@ -76,11 +76,11 @@ export const plannerCopy = {
 
 // Navigation labels are shared by the planner and student-facing shell.
 export const navText = Object.freeze({
-  'zh-CN': { chat: '校园问答', planner: '学生工作台', learn: '学习中心', life: '校园生活' },
-  'zh-TW': { chat: '校園問答', planner: '學生工作台', learn: '學習中心', life: '校園生活' },
-  en: { chat: 'Campus chat', planner: 'Student planner', learn: 'Learning', life: 'Campus life' },
-  ja: { chat: 'チャット', planner: 'プランナー', learn: '学習室', life: '生活ツール' },
-  ko: { chat: '채팅', planner: '플래너', learn: '학습실', life: '생활 도구' },
-  es: { chat: 'Consultas', planner: 'Planificador', learn: 'Sala de estudio', life: 'Vida diaria' },
-  fr: { chat: 'Échanges', planner: 'Planificateur', learn: 'Espace d’étude', life: 'Vie pratique' },
+  'zh-CN': { chat: '校园问答', campus: '校园广场', life: '生活工具', learn: '学习中心', studio: '学习工坊', planner: '学生工作台', degree: '学分追踪', books: '找书' },
+  'zh-TW': { chat: '校園問答', campus: '校園廣場', life: '生活工具', learn: '學習中心', studio: '學習工坊', planner: '學生工作台', degree: '學分追蹤', books: '找書' },
+  en: { chat: 'Campus chat', campus: 'Campus', life: 'Life', learn: 'Study room', studio: 'Studio', planner: 'Student planner', degree: 'Credits', books: 'Books' },
+  ja: { chat: 'チャット', campus: 'キャンパス', life: '生活ツール', learn: '学習室', studio: 'スタジオ', planner: 'プランナー', degree: '単位管理', books: '本を探す' },
+  ko: { chat: '채팅', campus: '캠퍼스', life: '생활 도구', learn: '학습실', studio: '스튜디오', planner: '플래너', degree: '학점 관리', books: '책 찾기' },
+  es: { chat: 'Consultas', campus: 'Plaza estudiantil', life: 'Vida diaria', learn: 'Sala de estudio', studio: 'Taller', planner: 'Planificador', degree: 'Créditos', books: 'Libros' },
+  fr: { chat: 'Échanges', campus: 'Place étudiante', life: 'Vie pratique', learn: 'Espace d’étude', studio: 'Atelier', planner: 'Planificateur', degree: 'Crédits', books: 'Livres' },
 });

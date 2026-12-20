@@ -187,6 +187,50 @@ _AREAS = {
     for school_id in area["ids"] if isinstance(school_id, str)
 }
 
+_REGION_KEYS = ["中国内地", "中国香港", "中国澳门", "中国台湾", "亚洲", "北美洲", "欧洲", "大洋洲", "非洲", "南美洲"]
+_REGION_NAMES = {
+    "zh-TW": ["中國內地", "中國香港", "中國澳門", "中國臺灣", "亞洲", "北美洲", "歐洲", "大洋洲", "非洲", "南美洲"],
+    "en": ["Mainland China", "Hong Kong, China", "Macao, China", "Taiwan, China", "Asia", "North America", "Europe", "Oceania", "Africa", "South America"],
+    "ja": ["中国本土", "中国香港", "中国マカオ", "中国台湾", "アジア", "北米", "ヨーロッパ", "オセアニア", "アフリカ", "南米"],
+    "ko": ["중국 본토", "중국 홍콩", "중국 마카오", "중국 대만", "아시아", "북아메리카", "유럽", "오세아니아", "아프리카", "남아메리카"],
+    "es": ["China continental", "Hong Kong, China", "Macao, China", "Taiwán, China", "Asia", "América del Norte", "Europa", "Oceanía", "África", "América del Sur"],
+    "fr": ["Chine continentale", "Hong Kong, Chine", "Macao, Chine", "Taïwan, Chine", "Asie", "Amérique du Nord", "Europe", "Océanie", "Afrique", "Amérique du Sud"],
+}
+_AREA_NAMES = {
+    "zh-TW": {"北京":"北京","上海":"上海","天津":"天津","重庆":"重慶","广东":"廣東","浙江":"浙江","江苏":"江蘇","安徽":"安徽","湖北":"湖北","四川":"四川","陕西":"陝西","黑龙江":"黑龍江","福建":"福建","山东":"山東","吉林":"吉林","辽宁":"遼寧","甘肃":"甘肅","美国":"美國","加拿大":"加拿大","墨西哥":"墨西哥","英国":"英國","瑞士":"瑞士","德国":"德國","法国":"法國","荷兰":"荷蘭","日本":"日本","新加坡":"新加坡","韩国":"韓國","印度":"印度","马来西亚":"馬來西亞","澳大利亚":"澳洲","新西兰":"紐西蘭","南非":"南非","肯尼亚":"肯亞","巴西":"巴西","阿根廷":"阿根廷","智利":"智利"},
+    "ja": {"北京":"北京","上海":"上海","天津":"天津","重庆":"重慶","广东":"広東","浙江":"浙江","江苏":"江蘇","安徽":"安徽","湖北":"湖北","四川":"四川","陕西":"陝西","黑龙江":"黒竜江","福建":"福建","山东":"山東","吉林":"吉林","辽宁":"遼寧","甘肃":"甘粛","美国":"アメリカ","加拿大":"カナダ","墨西哥":"メキシコ","英国":"イギリス","瑞士":"スイス","德国":"ドイツ","法国":"フランス","荷兰":"オランダ","日本":"日本","新加坡":"シンガポール","韩国":"韓国","印度":"インド","马来西亚":"マレーシア","澳大利亚":"オーストラリア","新西兰":"ニュージーランド","南非":"南アフリカ","肯尼亚":"ケニア","巴西":"ブラジル","阿根廷":"アルゼンチン","智利":"チリ"},
+    "ko": {"北京":"베이징","上海":"상하이","天津":"톈진","重庆":"충칭","广东":"광둥","浙江":"저장","江苏":"장쑤","安徽":"안후이","湖北":"후베이","四川":"쓰촨","陕西":"산시","黑龙江":"헤이룽장","福建":"푸젠","山东":"산둥","吉林":"지린","辽宁":"랴오닝","甘肃":"간쑤","美国":"미국","加拿大":"캐나다","墨西哥":"멕시코","英国":"영국","瑞士":"스위스","德国":"독일","法国":"프랑스","荷兰":"네덜란드","日本":"일본","新加坡":"싱가포르","韩国":"한국","印度":"인도","马来西亚":"말레이시아","澳大利亚":"호주","新西兰":"뉴질랜드","南非":"남아프리카 공화국","肯尼亚":"케냐","巴西":"브라질","阿根廷":"아르헨티나","智利":"칠레"},
+    "es": {"美国":"Estados Unidos","加拿大":"Canadá","墨西哥":"México","英国":"Reino Unido","瑞士":"Suiza","德国":"Alemania","法国":"Francia","荷兰":"Países Bajos","日本":"Japón","新加坡":"Singapur","韩国":"Corea del Sur","印度":"India","马来西亚":"Malasia","澳大利亚":"Australia","新西兰":"Nueva Zelanda","南非":"Sudáfrica","肯尼亚":"Kenia","巴西":"Brasil","阿根廷":"Argentina","智利":"Chile"},
+    "fr": {"美国":"États-Unis","加拿大":"Canada","墨西哥":"Mexique","英国":"Royaume-Uni","瑞士":"Suisse","德国":"Allemagne","法国":"France","荷兰":"Pays-Bas","日本":"Japon","新加坡":"Singapour","韩国":"Corée du Sud","印度":"Inde","马来西亚":"Malaisie","澳大利亚":"Australie","新西兰":"Nouvelle-Zélande","南非":"Afrique du Sud","肯尼亚":"Kenya","巴西":"Brésil","阿根廷":"Argentine","智利":"Chili"},
+}
+
+
+def school_area(school: School) -> dict[str, str] | None:
+    return _AREAS.get(school.id)
+
+
+def localized_region(region: str, language: str) -> str:
+    try:
+        index = _REGION_KEYS.index(region)
+    except ValueError:
+        return region
+    return _REGION_NAMES.get(language, [])[index] if language in _REGION_NAMES else region
+
+
+def localized_area(region: str, area: dict[str, str] | None, language: str) -> str:
+    if not area or (region != "中国内地" and region.startswith("中国")):
+        return localized_region(region, language)
+    return _AREA_NAMES.get(language, {}).get(
+        area["name"], area["name"] if language.startswith("zh") else area["en"]
+    )
+
+
+def campus_location_label(school: School, language: str) -> str:
+    area = school_area(school)
+    return " · ".join(dict.fromkeys(
+        part for part in (localized_region(school.region, language), localized_area(school.region, area, language)) if part
+    ))
+
 # Regional display order anchored to THE World Reputation Rankings 2025.
 # Editorial ordering for institutions outside the verified entries, not official ranks.
 _DISPLAY = Path(__file__).with_name("school_order.txt").read_text(encoding="utf-8").split()

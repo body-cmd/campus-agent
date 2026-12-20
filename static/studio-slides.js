@@ -2,17 +2,17 @@ import { pptx } from './studio-slides-export.js';
 
 const styles = `
 .ca-slides, .ca-slides * { box-sizing:border-box }
-.ca-slides { font: 15px/1.5 system-ui,sans-serif; color:#183552; min-width:0; container-type:inline-size }
+.ca-slides { font: 15px/1.5 system-ui,sans-serif; color:#211d18; min-width:0; container-type:inline-size }
 .ca-slides .cs-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
 .ca-slides :is(button,input,textarea,select) {
-  font:inherit; color:#183552; background:white; border:1px solid #cbd9e6;
+  font:inherit; color:#211d18; background:#fffdf9; border:1px solid #b9aa95;
   padding:8px 12px; border-radius:12px; width:auto; min-width:0; margin:0
 }
 .ca-slides button { cursor:pointer; font-size:14px; font-weight:600; box-shadow:none }
-.ca-slides button:hover:enabled { border-color:#2464da; background:#edf5ff; color:#154db1 }
+.ca-slides button:hover:enabled { border-color:#a63224; background:#f5ebd8; color:#762218 }
 .ca-slides button:disabled { opacity:.45; cursor:default }
-.ca-slides button.cs-play { background:#185ada; color:white; border-color:transparent }
-.ca-slides :focus-visible { outline:3px solid #599df7; outline-offset:1px }
+.ca-slides button.cs-play { background:#a63224; color:white; border-color:transparent }
+.ca-slides :focus-visible { outline:3px solid #a63224; outline-offset:1px }
 .ca-slides label { display:grid; gap:4px; font-size:14px; font-weight:600; min-width:0 }
 .ca-slides :is(textarea,input) { width:100%; font-weight:400; font-size:16px }
 .ca-slides textarea { resize:vertical; min-height:6em }
@@ -20,8 +20,8 @@ const styles = `
 .ca-slides .cs-list { display:flex; flex-direction:column; gap:6px; overflow:auto; max-height:55vh; padding:4px }
 .ca-slides .cs-list button { display:flex; align-items:center; gap:10px; text-align:start; flex:none }
 .ca-slides .cs-list span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.ca-slides .cs-list small { color:#537397; font-variant-numeric:tabular-nums }
-.ca-slides [aria-current=true] { background:#e3efff; border-color:#4487ef; color:#154db1 }
+.ca-slides .cs-list small { color:#4b4238; font-variant-numeric:tabular-nums }
+.ca-slides [aria-current=true] { background:#f6e4df; border-color:#a63224; color:#762218 }
 .ca-slides .cs-fields { display:grid; gap:10px; margin-top:12px }
 .ca-slides .cs-frame { container-type:inline-size; min-width:0; width:100% }
 .ca-slides .cs-page {
@@ -42,7 +42,7 @@ const styles = `
 .ca-slides .cs-point { padding-inline-start:4cqw; position:relative }
 .ca-slides .cs-point::before { content:""; position:absolute; inset-inline-start:0; top:.55em; width:1.1cqw; height:1.1cqw; background:var(--accent); border-radius:50% }
 .ca-slides.cs-player {
-  background:#081322; color:white; margin:0; border:none; padding:12px;
+  background:#211d18; color:white; margin:0; border:none; padding:12px;
   width:100%; max-width:none; height:100dvh; max-height:none; overflow:auto
 }
 .ca-slides.cs-player:is([open],main) { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px }

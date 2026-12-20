@@ -25,6 +25,10 @@ def test_campus_page_injects_initial_school_names_for_known_school():
         assert init["names"]["fr"] == "Université de technologie du Guangdong"
         assert init["names"]["en"] == "Guangdong University of Technology"
         assert init["names"]["zh-CN"] == "广东工业大学"
+        assert init["subtitles"]["ko"] == "중국 본토 · 광둥"
+        assert init["subtitles"]["zh-CN"] == "中国内地 · 广东"
+        assert init["subtitles"]["en"] == "Mainland China · Guangdong"
+        assert init["timeZone"] == "Asia/Shanghai"
         assert 'rel="preconnect" href="https://upload.wikimedia.org"' in resp.text
 
 
@@ -49,3 +53,15 @@ def test_campus_page_omits_injection_without_valid_school():
             assert resp.status_code == 200
             assert "window.__campusInitial=" not in resp.text
             assert 'rel="preload" as="image"' not in resp.text
+
+
+def test_gzip_compresses_large_text_assets_and_api_json():
+    with TestClient(main.app) as client:
+        asset = client.get("/static/campus.js", headers={"Accept-Encoding": "gzip"})
+        assert asset.status_code == 200
+        assert asset.headers.get("content-encoding") == "gzip"
+
+        directory = client.get("/campus/schools", params={"lang": "en"}, headers={"Accept-Encoding": "gzip"})
+        assert directory.status_code == 200
+        assert directory.headers.get("content-encoding") == "gzip"
+        assert directory.json()

@@ -23,6 +23,7 @@ import httpx
 from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
@@ -33,8 +34,8 @@ load_dotenv()
 from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
-    DEFAULT_SCHOOL, SCHOOLS, chat_school, find_resources, resolve_school_mentions, resources_for,
-    school_choices, school_directory, school_display_name, school_hub,
+    DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, find_resources, resolve_school_mentions, resources_for,
+    school_area, school_choices, school_directory, school_display_name, school_hub,
 )
 from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
 from .llm import _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
@@ -137,7 +138,21 @@ async def lifespan(app: FastAPI):
         yield
 
 
+class _DisablePathSendForGzip:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope.get("type") == "http":
+            headers = dict(scope.get("headers", []))
+            if b"gzip" in headers.get(b"accept-encoding", b"").lower():
+                scope.get("extensions", {}).pop("http.response.pathsend", None)
+        await self.app(scope, receive, send)
+
+
 app = FastAPI(title="campus-agent", version="0.2.0", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(_DisablePathSendForGzip)
 app.include_router(accounts_router)
 app.include_router(community_router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -155,13 +170,21 @@ def campus_page(school: str | None = None):
         return FileResponse(campus_file)
     entry = SCHOOLS[school]
     names = {lang: school_display_name(entry, lang) for lang in LANGUAGE_NAMES}
+    area = school_area(entry)
+    subtitles = {lang: campus_location_label(entry, lang) for lang in LANGUAGE_NAMES}
     photo = _school_photos().get(school)
     photo_url = photo.get("url") if isinstance(photo, dict) else None
     preload_tag = ""
     if isinstance(photo_url, str) and photo_url.startswith("https://"):
         thumb_url = _commons_thumb_url(photo_url, 1280)
         preload_tag = f'<link rel="preload" as="image" href="{html.escape(thumb_url, quote=True)}" fetchpriority="high">\n'
-    initial_json = _safe_script_json({"id": school, "names": names, "photo": photo if isinstance(photo, dict) else None})
+    initial_json = _safe_script_json({
+        "id": school,
+        "names": names,
+        "subtitles": subtitles,
+        "timeZone": area.get("zone") if area else None,
+        "photo": photo if isinstance(photo, dict) else None,
+    })
     page_html = campus_file.read_text(encoding="utf-8")
     page_html = page_html.replace(
         "<title>校园广场</title>",
