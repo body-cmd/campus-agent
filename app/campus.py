@@ -421,22 +421,35 @@ def _mentions(query: str) -> SchoolMentions:
     explicit: dict[str, School] = {}
     ambiguous = []
     unlisted = False
-    tokens = _CJK_SCHOOL_TOKEN.finditer(query)
+    # 大学城 is a location after an alias, not a university suffix.
+    tokens = (
+        t for t in _CJK_SCHOOL_TOKEN.finditer(query)
+        if query[t.end() - 2:t.end() + 1] not in ("大学城", "大學城")
+    )
+    covered_until = 0
     token = next(tokens, None)
     for match in _SCHOOL_PATTERN.finditer(query):
+        # A complete name may contain no known alias at all.
         while token is not None and token.end() <= match.start():
+            if token.end() > covered_until:
+                unlisted = True
             token = next(tokens, None)
         # An alias ending before the school suffix belongs to a larger name.
         # Full names may end at or extend past this suffix (e.g. 伦敦大学学院).
         if token is not None and token.start() <= match.start() and match.end() < token.end():
             unlisted = True
             continue
+        covered_until = match.end()
         ids = _ALIASES[match.group()]
         if len(ids) == 1:
             school_id = next(iter(ids))
             explicit[school_id] = SCHOOLS[school_id]
         else:
             ambiguous.append(ids)
+
+    # Include trailing names and queries with no alias matches.
+    if token is not None and (token.end() > covered_until or next(tokens, None) is not None):
+        unlisted = True
 
     unresolved = set()
     for ids in ambiguous:

@@ -172,3 +172,27 @@ def test_verified_calendar_directory_and_service_hall():
 def test_audited_directory_links(school_id, topic, url):
     school = next(row for row in school_directory() if row["id"] == school_id)
     assert school["services"][topic] == url
+
+
+def test_gdut_alias_before_university_town():
+    question = "广工大学城校区每天图书馆几点闭馆？"
+    mentions = resolve_school_mentions(question)
+    assert not mentions.unlisted
+    assert [school.id for school in mentions.named] == ["gdut"]
+    [result] = json.loads(campus_lookup(question, "pku"))
+    assert result["url"] == "https://library.gdut.edu.cn/bggk/kfsj.htm"
+
+
+def test_library_closing_synonyms_at_university_town():
+    for verb in ("关门", "闭馆"):
+        [result] = json.loads(campus_lookup(f"广工大学城图书馆几点{verb}？"))
+        assert result["url"] == "https://library.gdut.edu.cn/bggk/kfsj.htm"
+
+
+def test_unlisted_full_name_without_alias_blocks_selected_school():
+    for name in ("嘉应学院", "广东药科大学"):
+        question = f"{name}的官网在哪里？"
+        assert resolve_school_mentions(question).unlisted
+        assert json.loads(campus_lookup(question, "gdut")) == []
+        assert resolve_school_mentions(f"北京大学和{name}的官网").unlisted
+        assert resolve_school_mentions(f"{name}和北京大学的官网").unlisted
