@@ -299,3 +299,25 @@ Early-stage, actively developed. Built and maintained by [Mingde Chen](https://g
 ## License
 
 [MIT](LICENSE)
+
+## Keenable 后台搜索
+
+在项目虚拟环境中运行独立进程，网页服务无需改动。
+
+```bash
+python -m app.keenable_poll --once
+python -m app.keenable_poll --interval 3600
+```
+
+第一条执行一轮，出现搜索或抓取错误时退出码为 1。第二条可作为独立后台 worker 的启动命令，启动即查，之后每轮结束等待一小时。部署时只运行一个实例，用 `--db` 指向持久卷上的 SQLite 文件。默认文件为 `.data/keenable.sqlite3`。
+
+默认使用免密钥 MCP 公共端点和服务默认的 pro 搜索。需要认证时，在部署平台的密钥管理器中将 Vault 条目映射到 worker 的运行时环境变量 `KEENABLE_API_KEY`，重启进程即可自动切换至 /mcp 并发送 X-API-Key。不要把密钥写入文件、启动参数或日志。轮询由本地进程调度，无需 Monitors。
+
+每轮从广工官网域、图书馆站点搜索学校新闻、图书馆通知和奖学金公示，每组取前三条。首次发现的 URL 抓取正文后进入待处理队列，可能包含历史文章。仅去除 URL 片段，同一 URL 更新正文不会再次入队。失败项未标记为已见，下次搜到会重试。正文为外部内容，可能截断，需审核后使用。
+
+```sql
+SELECT title, url, site, query, fetched_at, body FROM results
+WHERE state = 'pending' ORDER BY fetched_at;
+```
+
+fetched_at 为 UTC 抓取时间。消费后将对应行 state 更新为 done，保留记录以便跨轮去重。此进程不发布消息，也不修改页面。
