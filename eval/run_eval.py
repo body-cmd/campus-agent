@@ -7,13 +7,14 @@ import argparse
 import json
 import re
 import sys
+from time import perf_counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parent))
 
-from app.campus import find_resources
+from app.campus import chat_school, find_resources, resolve_school_mentions
 
 
 def load_cases(path=HERE / "cases.jsonl"):
@@ -21,9 +22,11 @@ def load_cases(path=HERE / "cases.jsonl"):
         return [json.loads(line) for line in source if line.strip()]
 
 
-def score_case(case, resources):
+def score_case(case, resources, *, reply=None):
     urls = [r.url for r in resources]
     evidence = "\n".join(f"{r.title} {r.description} {r.url}" for r in resources)
+    if reply is not None:
+        evidence = reply
     expected = case["expected_url_contains"]
     hit = expected in urls if expected else None
     missing = []
@@ -31,7 +34,8 @@ def score_case(case, resources):
         if case["category"] == "time_calc" and ":" not in keyword:
             # Require hours, so "1" cannot match a clock time or a URL.
             pattern = rf"(?<![\d.:]){re.escape(keyword)}\s*小时"
-            if not any(re.search(pattern, r.title + " " + r.description) for r in resources):
+            texts = [reply] if reply is not None else [r.title + " " + r.description for r in resources]
+            if not any(re.search(pattern, text) for text in texts):
                 missing.append(keyword)
         elif keyword not in evidence:
             missing.append(keyword)
@@ -52,10 +56,42 @@ def summarize(rows):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=HERE / "results" / "baseline_retrieval.json")
-    output = parser.parse_args().output
+def _local_turn(message, selected, history):
+    """Mirror the no-key /chat branch, including source cards and user history."""
+    from app.llm import local_reply
+
+    mentions = resolve_school_mentions(message)
+    school = chat_school(message, selected, mentions, history)
+    sources = find_resources(message, school, mentions=mentions, recent_questions=history)
+    return sources, local_reply(message, sources, mentions, demo=True, school=school)
+
+
+def run_chat_eval():
+    """Time all turns of each conversation. Score only its final answer."""
+    rows = []
+    for case in load_cases():
+        question = case["question"]
+        turns = question if isinstance(question, list) else [question]
+        history = []
+        start = perf_counter()
+        for message in turns:
+            sources, reply = _local_turn(message, case["school"], history)
+            history.insert(0, message)
+        elapsed = (perf_counter() - start) * 1000
+        row = score_case(case, sources, reply=reply)
+        row.update(reply=reply, elapsed_ms=round(elapsed, 4),
+                   matched_keywords=[k for k in case["expected_keywords"]
+                                     if k not in row["missing_keywords"]])
+        if len(turns) > 1 and case["school"] is None:
+            control, _ = _local_turn(turns[-1], None, [])
+            row["url_hit_without_history"] = case["expected_url_contains"] in [r.url for r in control]
+            if row["url_hit_without_history"]:
+                row["retrieval_correct"] = row["passed"] = False
+        rows.append(row)
+    return rows
+
+
+def run_retrieval_eval():
     rows = []
     for case in load_cases():
         question = case["question"]
@@ -70,6 +106,17 @@ def main():
                 row["retrieval_correct"] = row["passed"] = False
         rows.append(row)
 
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chat", action="store_true", help="Evaluate local no-key replies")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    filename = "baseline_chat.json" if args.chat else "baseline_retrieval.json"
+    output = args.output or HERE / "results" / filename
+    rows = run_chat_eval() if args.chat else run_retrieval_eval()
     categories = sorted({r["category"] for r in rows})
     report = {
         "summary": summarize(rows),

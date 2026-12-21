@@ -55,3 +55,29 @@ def test_follow_up_control_and_output(tmp_path, monkeypatch):
     controls = {r["id"]: r["url_hit_without_history"] for r in rows
                 if "url_hit_without_history" in r}
     assert controls == {"D1-57": False, "D1-59": False, "D1-60": False}
+
+
+def test_chat_eval_offline(monkeypatch):
+    import socket
+    from eval.run_eval import run_chat_eval
+
+    def reject_network(*args, **kwargs):
+        raise AssertionError("Local evaluation must not connect to a network")
+
+    monkeypatch.setattr(socket.socket, "connect", reject_network)
+    rows = run_chat_eval()
+    assert len(rows) == 60
+    for case, row in zip(load_cases(), rows):
+        assert row["id"] == case["id"]
+        assert row["reply"] and row["elapsed_ms"] >= 0
+        assert sorted(row["matched_keywords"] + row["missing_keywords"]) == sorted(case["expected_keywords"])
+    assert rows[0]["url_hit"] and "07:30" in rows[0]["matched_keywords"]
+    assert rows[-1]["url_hit"] and not rows[-1]["url_hit_without_history"]
+
+
+def test_chat_scores_body_separately_from_source():
+    case = load_cases()[0]
+    resource = CampusResource("", case["expected_url_contains"], "07:30")
+    row = score_case(case, [resource], reply="请查看官网")
+    assert row["url_hit"] and not row["passed"]
+    assert row["missing_keywords"] == ["07:30"]
