@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from anyio import CancelScope
 
-from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, resolve_school_mentions
+from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, local_resources, resolve_school_mentions
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
 from .search import _EXTRACT_MAX_ATTEMPTS, build_search_service, match_articles
 from .tools import TOOLS, calculator, get_time
@@ -72,7 +72,7 @@ class LLMError(Exception):
 def demo_reply(message: str) -> str:
     """Deterministic reply for the standalone demo and Modal."""
     mentions = resolve_school_mentions(message)
-    return local_reply(message, find_resources(message, mentions=mentions), mentions, demo=True)
+    return local_reply(message, local_resources(message, mentions=mentions), mentions, demo=True)
 
 
 def _gdut_hours(message: str, resources: Sequence[CampusResource]) -> str:

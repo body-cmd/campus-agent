@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(HERE.parent))
 
-from app.campus import chat_school, find_resources, resolve_school_mentions
+from app.campus import chat_school, find_resources, local_resources, resolve_school_mentions
 
 
 def load_cases(path=HERE / "cases.jsonl"):
@@ -62,7 +62,7 @@ def _local_turn(message, selected, history):
 
     mentions = resolve_school_mentions(message)
     school = chat_school(message, selected, mentions, history)
-    sources = find_resources(message, school, mentions=mentions, recent_questions=history)
+    sources = local_resources(message, school, mentions=mentions, recent_questions=history)
     return sources, local_reply(message, sources, mentions, demo=True, school=school)
 
 

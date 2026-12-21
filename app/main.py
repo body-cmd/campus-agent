@@ -34,7 +34,7 @@ load_dotenv()
 from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
-    DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, find_resources, resolve_school_mentions, resources_for,
+    DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, local_resources, resolve_school_mentions, resources_for,
     school_area, school_choices, school_directory, school_display_name, school_hub,
 )
 from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
@@ -338,7 +338,7 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
             except LLMError as exc:
                 yield _sse({"error": exc.public_message(req.language)})
         else:
-            resources = find_resources(
+            resources = await asyncio.to_thread(local_resources,
                 req.message, school, mentions=mentions,
                 recent_questions=questions, language=req.language,
             )
