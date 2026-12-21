@@ -109,24 +109,63 @@ def run_retrieval_eval():
     return rows
 
 
+def run_vector_eval():
+    """Recall@k counts exact target URL hits among the first k ranked items.
+
+    Each case has at most one relevant URL. Keep repeated chunks in rank
+    order and exclude abstention cases from both recall denominators.
+    """
+    from app.rag.chunk import gdut_chunks
+    from app.rag.embed import embed_texts
+    from app.rag.vector_store import build_index
+
+    cases = load_cases()
+    baseline = json.loads((HERE / "results/baseline_retrieval.json").read_text(encoding="utf-8"))
+    keyword = {row["id"]: row["urls"] for row in baseline["cases"]}
+    chunks = gdut_chunks()
+    store = build_index(embed_texts(c["text"] for c in chunks))
+    questions = [c["question"] for c in cases]
+    queries = embed_texts("\n".join(q) if isinstance(q, list) else q for q in questions)
+    rows = []
+    for case, query in zip(cases, queries, strict=True):
+        urls = [chunks[i]["url"] for i, _ in store.search(query)]
+        rows.append(dict(id=case["id"], target=case["expected_url_contains"],
+                         vector=urls, keyword=keyword[case["id"]]))
+    targets = [row for row in rows if row["target"]]
+    summary = dict(total=len(rows), chunks=len(chunks), url_targets=len(targets))
+    for method in ("vector", "keyword"):
+        summary[method] = {
+            f"recall@{k}": sum(r["target"] in r[method][:k] for r in targets) / len(targets)
+            for k in (3, 5)
+        }
+    return {"summary": summary, "cases": rows}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--chat", action="store_true", help="Evaluate local no-key replies")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--vector", action="store_true")
+    modes.add_argument("--chat", action="store_true", help="Evaluate local no-key replies")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     filename = "baseline_chat.json" if args.chat else "baseline_retrieval.json"
     output = args.output or HERE / "results" / filename
-    rows = run_chat_eval() if args.chat else run_retrieval_eval()
-    categories = sorted({r["category"] for r in rows})
-    report = {
-        "summary": summarize(rows),
-        "by_category": {c: summarize([r for r in rows if r["category"] == c]) for c in categories},
-        "cases": rows,
-    }
+    if args.vector:
+        output = args.output or HERE / "results/vector.json"
+        report = run_vector_eval()
+    else:
+        rows = run_chat_eval() if args.chat else run_retrieval_eval()
+        categories = sorted({r["category"] for r in rows})
+        report = {
+            "summary": summarize(rows),
+            "by_category": {c: summarize([r for r in rows if r["category"] == c]) for c in categories},
+            "cases": rows,
+        }
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(report["summary"])
-    print(report["by_category"])
+    if "by_category" in report:
+        print(report["by_category"])
 
 
 if __name__ == "__main__":
