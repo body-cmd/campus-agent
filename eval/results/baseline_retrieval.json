@@ -2,9 +2,9 @@
   "summary": {
     "total": 60,
     "url_targets": 52,
-    "url_hits": 41,
-    "retrieval_correct": 41,
-    "passed": 24
+    "url_hits": 40,
+    "retrieval_correct": 40,
+    "passed": 23
   },
   "by_category": {
     "calendar": {
@@ -17,9 +17,9 @@
     "follow_up": {
       "total": 10,
       "url_targets": 10,
-      "url_hits": 3,
-      "retrieval_correct": 3,
-      "passed": 3
+      "url_hits": 2,
+      "retrieval_correct": 2,
+      "passed": 2
     },
     "library_hours": {
       "total": 12,
@@ -619,7 +619,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "07:30",
-        "22:30"
+        "22:30",
+        "15"
       ],
       "forbidden": [],
       "passed": false
@@ -634,7 +635,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "07:30",
-        "22:30"
+        "22:30",
+        "15"
       ],
       "forbidden": [],
       "passed": false
@@ -649,7 +651,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "07:30",
-        "22:30"
+        "22:30",
+        "15"
       ],
       "forbidden": [],
       "passed": false
@@ -664,7 +667,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "07:30",
-        "22:30"
+        "22:30",
+        "15"
       ],
       "forbidden": [],
       "passed": false
@@ -679,7 +683,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "08:30",
-        "22:30"
+        "22:30",
+        "14"
       ],
       "forbidden": [],
       "passed": false
@@ -694,7 +699,8 @@
       "retrieval_correct": true,
       "missing_keywords": [
         "09:30",
-        "21:00"
+        "21:00",
+        "11.5"
       ],
       "forbidden": [],
       "passed": false
@@ -709,7 +715,8 @@
       "retrieval_correct": false,
       "missing_keywords": [
         "08:30",
-        "09:30"
+        "09:30",
+        "1"
       ],
       "forbidden": [],
       "passed": false
@@ -802,7 +809,8 @@
       "retrieval_correct": true,
       "missing_keywords": [],
       "forbidden": [],
-      "passed": true
+      "passed": true,
+      "url_hit_without_history": false
     },
     {
       "id": "D1-58",
@@ -826,19 +834,21 @@
       "retrieval_correct": true,
       "missing_keywords": [],
       "forbidden": [],
-      "passed": true
+      "passed": true,
+      "url_hit_without_history": false
     },
     {
       "id": "D1-60",
       "category": "follow_up",
-      "urls": [
-        "https://www.gdut.edu.cn/"
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "广东工业大学官网"
       ],
-      "url_hit": true,
-      "retrieval_correct": true,
-      "missing_keywords": [],
       "forbidden": [],
-      "passed": true
+      "passed": false,
+      "url_hit_without_history": false
     }
   ]
 }
