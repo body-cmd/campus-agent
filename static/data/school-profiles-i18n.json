@@ -398,6 +398,188 @@
    "en": "Broad learning, disciplined by propriety",
    "ja": "博く文を学び、礼をもって約す",
    "ko": "널리 글을 배우고 예로써 절제한다"
+  },
+  "szu": {
+   "kind": "motto",
+   "original": "自立，自律，自强",
+   "en": "Self-reliance, self-discipline, self-improvement",
+   "ja": "自立・自律・自強",
+   "ko": "자립, 자율, 자강"
+  },
+  "gzhu": {
+   "kind": "motto",
+   "original": "博学笃行，与时俱进",
+   "en": "Broad learning and earnest practice; keep pace with the times",
+   "ja": "博く学び篤く行い、時代とともに進む",
+   "ko": "널리 배우고 독실히 실천하며 시대와 함께 나아간다"
+  },
+  "scau": {
+   "kind": "motto",
+   "original": "修德、博学、求实、创新",
+   "en": "Cultivate virtue, learn broadly, seek truth from facts, innovate",
+   "ja": "徳を修め、博く学び、実を求め、革新する",
+   "ko": "덕을 닦고 널리 배우며 실사를 구하고 혁신한다"
+  },
+  "gdufs": {
+   "kind": "founded",
+   "original": "1995 年合并组建",
+   "en": "Formed by merger in 1995",
+   "ja": "1995年に合併して発足",
+   "ko": "1995년 통합 설립"
+  },
+  "uestc": {
+   "kind": "motto",
+   "original": "求实求真 大气大为",
+   "en": "Seek truth and facts; think big and achieve much",
+   "ja": "実と真を求め、大きな気概で大きなことを成す",
+   "ko": "실사와 진리를 구하고 큰 기개로 큰일을 한다"
+  },
+  "jlu": {
+   "kind": "motto",
+   "original": "求实创新 励志图强",
+   "en": "Seek truth from facts and innovate; strive with determination",
+   "ja": "実を求め革新し、志を励まして強くなる",
+   "ko": "실사를 구하고 혁신하며 뜻을 가다듬어 강해진다"
+  },
+  "nwpu": {
+   "kind": "motto",
+   "original": "公诚勇毅",
+   "en": "Public-spirited, sincere, courageous, resolute",
+   "ja": "公・誠・勇・毅",
+   "ko": "공정, 성실, 용기, 굳건함"
+  },
+  "tongji": {
+   "kind": "motto",
+   "original": "同舟共济",
+   "en": "Pull together in the same boat",
+   "ja": "同じ舟に乗り力を合わせる",
+   "ko": "한 배를 타고 함께 건넌다"
+  },
+  "upenn": {
+   "kind": "motto",
+   "original": "Leges sine moribus vanae",
+   "en": "Laws without morals are in vain",
+   "ja": "道徳なき法は空しい",
+   "ko": "도덕 없는 법은 헛되다"
+  },
+  "brown": {
+   "kind": "motto",
+   "original": "In Deo Speramus",
+   "en": "In God we hope",
+   "ja": "我ら神に望みを置く",
+   "ko": "우리는 하느님께 희망을 둔다"
+  },
+  "dartmouth": {
+   "kind": "motto",
+   "original": "Vox clamantis in deserto",
+   "en": "A voice crying in the wilderness",
+   "ja": "荒野で叫ぶ声",
+   "ko": "광야에서 외치는 소리"
+  },
+  "caltech": {
+   "kind": "motto",
+   "original": "\"The truth shall make you free\"",
+   "en": "\"The truth shall make you free\"",
+   "ja": "真理はあなたがたを自由にする",
+   "ko": "진리가 너희를 자유롭게 하리라"
+  },
+  "umich": {
+   "kind": "motto",
+   "original": "Artes, Scientia, Veritas",
+   "en": "Arts, knowledge, truth",
+   "ja": "芸術、知識、真理",
+   "ko": "예술, 지식, 진리"
+  },
+  "nyu": {
+   "kind": "motto",
+   "original": "Perstare et praestare",
+   "en": "To persevere and to excel",
+   "ja": "やり抜き、卓越する",
+   "ko": "끈기 있게 탁월하라"
+  },
+  "ubc": {
+   "kind": "motto",
+   "original": "Tuum Est",
+   "en": "It is yours",
+   "ja": "それはあなたのもの",
+   "ko": "그것은 당신의 것"
+  },
+  "mcgill": {
+   "kind": "founded",
+   "original": "1821 年创立",
+   "en": "Founded in 1821",
+   "ja": "1821年創立",
+   "ko": "1821년 설립"
+  },
+  "uwaterloo": {
+   "kind": "motto",
+   "original": "Concordia cum veritate",
+   "en": "In harmony with truth",
+   "ja": "真理と調和して",
+   "ko": "진리와 조화를 이루어"
+  },
+  "edinburgh": {
+   "kind": "founded",
+   "original": "1583 年创立",
+   "en": "Founded in 1583",
+   "ja": "1583年創立",
+   "ko": "1583년 설립"
+  },
+  "umacau": {
+   "kind": "motto",
+   "original": "Humanity, Integrity, Propriety, Wisdom, Sincerity",
+   "en": "Humanity, Integrity, Propriety, Wisdom, Sincerity",
+   "ja": "人間性、誠実、礼節、知恵、真心",
+   "ko": "인간애, 정직, 예의, 지혜, 성실"
+  },
+  "ntu-taiwan": {
+   "kind": "motto",
+   "original": "敦品勵學，愛國愛人",
+   "en": "Cultivate character and study diligently; love the nation and love people",
+   "ja": "品性を磨き学びに励み、国を愛し人を愛する",
+   "ko": "품성을 닦고 학문에 힘쓰며 나라와 사람을 사랑한다"
+  },
+  "keio": {
+   "kind": "motto",
+   "original": "ペンは剣よりも強し",
+   "en": "The pen is mightier than the sword",
+   "ja": "ペンは剣よりも強し",
+   "ko": "펜은 칼보다 강하다"
+  },
+  "yonsei": {
+   "kind": "motto",
+   "original": "Cognoscetis Veritatem et Veritas Liberabit Vos",
+   "en": "You shall know the truth, and the truth shall set you free",
+   "ja": "あなたがたは真理を知り、真理はあなたがたを自由にする",
+   "ko": "너희가 진리를 알지니 진리가 너희를 자유롭게 하리라"
+  },
+  "usyd": {
+   "kind": "motto",
+   "original": "Sidere mens eadem mutato",
+   "en": "The stars change, the mind remains the same",
+   "ja": "星は変われど心は変わらず",
+   "ko": "별은 바뀌어도 마음은 같다"
+  },
+  "unsw": {
+   "kind": "motto",
+   "original": "Scientia Corde Manu et Mente",
+   "en": "Knowledge by heart, hand and mind",
+   "ja": "心と手と精神による知識",
+   "ko": "마음과 손과 정신으로 얻는 지식"
+  },
+  "uoa-nz": {
+   "kind": "motto",
+   "original": "Ingenio et labore",
+   "en": "By ability and hard work",
+   "ja": "才能と勤勉によって",
+   "ko": "재능과 노력으로"
+  },
+  "um-my": {
+   "kind": "motto",
+   "original": "Ilmu Puncha Kemajuan",
+   "en": "Knowledge is the source of progress",
+   "ja": "知識は進歩の源",
+   "ko": "지식은 발전의 원천"
   }
  },
  "countries": {
@@ -519,6 +701,30 @@
     "en": "Sydney Opera House · shell-shaped roofs",
     "ja": "シドニー・オペラハウス · 貝殻状の屋根",
     "ko": "시드니 오페라 하우스 · 조개 모양 지붕"
+   }
+  },
+  "新西兰": {
+   "language": {
+    "en": "English, Māori",
+    "ja": "英語、マオリ語",
+    "ko": "영어, 마오리어"
+   },
+   "feature": {
+    "en": "Tongariro · Māori cultural landscape",
+    "ja": "トンガリロ · マオリの文化的景観",
+    "ko": "통가리로 · 마오리 문화 경관"
+   }
+  },
+  "马来西亚": {
+   "language": {
+    "en": "Malay and others",
+    "ja": "マレー語など",
+    "ko": "말레이어 등"
+   },
+   "feature": {
+    "en": "Melaka and George Town · historic port towns and shophouses",
+    "ja": "マラッカとジョージタウン · 歴史的港町とショップハウス",
+    "ko": "믈라카와 조지타운 · 역사적 항구 도시와 숍하우스"
    }
   }
  },

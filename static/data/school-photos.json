@@ -546,5 +546,185 @@
     "local": "/static/campuses/tju.jpg",
     "caption": "TJU Gate.JPG",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "upenn": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/College_Hall%2C_University_of_Pennsylvania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Michel Alexandre Salim",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:College_Hall%2C_University_of_Pennsylvania.jpg",
+    "local": "/static/campuses/upenn.jpg",
+    "caption": "College Hall, University of Pennsylvania.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "brown": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Brown_University_-_Van_Wickle_Gates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "P. Hughes",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brown_University_-_Van_Wickle_Gates.jpg",
+    "local": "/static/campuses/brown.jpg",
+    "caption": "Brown University - Van Wickle Gates.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "caltech": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/The_Millikan_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Canon.vs.nikon",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Millikan_Library.jpg",
+    "local": "/static/campuses/caltech.jpg",
+    "caption": "The Millikan Library.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "umich": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/UM-Hatcher-Graduate-Library_Ann-Arbor-MI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "SteveStrummer",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:UM-Hatcher-Graduate-Library_Ann-Arbor-MI.jpg",
+    "local": "/static/campuses/umich.jpg",
+    "caption": "UM-Hatcher-Graduate-Library Ann-Arbor-MI.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "nyu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Washington_Square_Arch%2C_New_York.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Marco Almbauer",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Washington_Square_Arch%2C_New_York.jpg",
+    "local": "/static/campuses/nyu.jpg",
+    "caption": "Washington Square Arch, New York.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "ubc": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Irving_K._Barber_UBC_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Xicotencatl",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Irving_K._Barber_UBC_01.jpg",
+    "local": "/static/campuses/ubc.jpg",
+    "caption": "Irving K. Barber UBC 01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mcgill": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Arts_Building%2C_McGill_University%2C_Aug_31_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "D. Benjamin Miller",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Arts_Building%2C_McGill_University%2C_Aug_31_2022.jpg",
+    "local": "/static/campuses/mcgill.jpg",
+    "caption": "Arts Building, McGill University, Aug 31 2022.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "uwaterloo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Dana_Porter_Library_-_Waterloo%2C_ON.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "JFVoll",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dana_Porter_Library_-_Waterloo%2C_ON.jpg",
+    "local": "/static/campuses/uwaterloo.jpg",
+    "caption": "Dana Porter Library - Waterloo, ON.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "usyd": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/The_University_of_Sydney%27s_Main_Quadrangle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Jason Tong",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_University_of_Sydney%27s_Main_Quadrangle.jpg",
+    "local": "/static/campuses/usyd.jpg",
+    "caption": "The University of Sydney's Main Quadrangle.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "uoa-nz": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Clock_Tower%2C_University_of_Auckland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Uhooep",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Clock_Tower%2C_University_of_Auckland.jpg",
+    "local": "/static/campuses/uoa-nz.jpg",
+    "caption": "Clock Tower, University of Auckland.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ntu-taiwan": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/NTU_Royal_Palm_Boulevard_20140407.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Daderot",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:NTU_Royal_Palm_Boulevard_20140407.jpg",
+    "local": "/static/campuses/ntu-taiwan.jpg",
+    "caption": "NTU Royal Palm Boulevard 20140407.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "keio": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Entrance_of_Keio_University_Old_Library_in_Minato%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Syced",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Keio_University_Old_Library_in_Minato%2C_Tokyo.jpg",
+    "local": "/static/campuses/keio.jpg",
+    "caption": "Entrance of Keio University Old Library in Minato, Tokyo.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "yonsei": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Underwood_Hall_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Tungdangthanh",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Underwood_Hall_Front.jpg",
+    "local": "/static/campuses/yonsei.jpg",
+    "caption": "Underwood Hall Front.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "scau": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E6%AD%A3%E9%97%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "zsldgjk",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E6%AD%A3%E9%97%A8.jpg",
+    "local": "/static/campuses/scau.jpg",
+    "caption": "华南农业大学正门.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "uestc": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/UESTC_-_Building_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "LimSoo-jung",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:UESTC_-_Building_1.jpg",
+    "local": "/static/campuses/uestc.jpg",
+    "caption": "UESTC - Building 1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "tongji": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Tongjidaxue_Tushuguan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Fayhoo",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tongjidaxue_Tushuguan.JPG",
+    "local": "/static/campuses/tongji.jpg",
+    "caption": "Tongjidaxue Tushuguan.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "nwpu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/%E7%A2%91%E6%9E%97_%E8%A5%BF%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%8F%8B%E8%B0%8A%E6%A0%A1%E5%8C%BA%E4%B8%9C%E9%97%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Liuxingy",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%A2%91%E6%9E%97_%E8%A5%BF%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%8F%8B%E8%B0%8A%E6%A0%A1%E5%8C%BA%E4%B8%9C%E9%97%A8.jpg",
+    "local": "/static/campuses/nwpu.jpg",
+    "caption": "碑林 西北工业大学友谊校区东门.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "jlu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Jilin_University_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Caliva",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jilin_University_Library.jpg",
+    "local": "/static/campuses/jlu.jpg",
+    "caption": "Jilin University Library.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "dartmouth": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Dartmouth_College_%28145565529%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Peter Alt",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dartmouth_College_%28145565529%29.jpeg",
+    "local": "/static/campuses/dartmouth.jpg",
+    "caption": "Dartmouth College (145565529).jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "umacau": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/University_of_Macau_New_Campus_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Abasaa",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:University_of_Macau_New_Campus_01.JPG",
+    "local": "/static/campuses/umacau.jpg",
+    "caption": "University of Macau New Campus 01.JPG",
+    "licenseUrl": ""
   }
 }

@@ -86,7 +86,7 @@ def test_closures_unlisted_days_and_unverified_schools():
     cam_sun = dashboard("cambridge", datetime(2027, 2, 7, 12, tzinfo=timezone.utc))
     assert cam_sun["libraries"][0]["state"] == "closed"
     # Schools without verified data must not receive invented hours or dates.
-    for school in ("tongji", "ecnu", "caltech", "umich"):
+    for school in ("ecnu", "cqu", "lzu", "cau"):
         data = dashboard(school, datetime(2027, 1, 10, tzinfo=timezone.utc))
         assert data["libraries"] == [] and data["remaining"] is None and data["events"] == {}
 
@@ -139,3 +139,27 @@ def test_day14_photo_credits():
     for key, photo in photos.items():
         assert photo["license"].startswith(("CC", "Public")), key
         assert photo["author"].strip() and photo["page"].startswith("https://commons.wikimedia.org/wiki/File:")
+
+
+def test_day15_schools_and_partial_verification():
+    from datetime import datetime, timezone
+    from app.dashboard import VERIFIED, CALENDARS, dashboard
+
+    assert len(set(VERIFIED) | set(CALENDARS)) >= 77
+    # Calendar-only and library-only schools show only what was verified.
+    jlu = dashboard("jlu", datetime(2027, 1, 5, tzinfo=timezone.utc))
+    assert jlu["libraries"] == [] and jlu["remaining"]["date"] == "2027-01-18"
+    dartmouth = dashboard("dartmouth", datetime(2026, 12, 24, 17, tzinfo=timezone.utc))
+    assert dartmouth["remaining"] is None and dartmouth["libraries"][0]["state"] == "closed"
+    # NYU Bobst runs 07:00 to 01:00; at 00:30 New York time it is still open.
+    nyu = dashboard("nyu", datetime(2027, 1, 12, 5, 30, tzinfo=timezone.utc))
+    assert nyu["clock"] == "00:30" and nyu["libraries"][0]["state"] == "open"
+    nyu_late = dashboard("nyu", datetime(2027, 1, 12, 7, 0, tzinfo=timezone.utc))
+    assert nyu_late["libraries"][0]["state"] == "closed"
+    # Southern-hemisphere schools use their own year-end dates, not a Northern winter break.
+    usyd = dashboard("usyd", datetime(2026, 12, 30, 1, tzinfo=timezone.utc))
+    assert usyd["libraries"][0]["state"] == "closed" and usyd["remaining"]["name"] == "第一学期开课"
+    xmu = dashboard("xmu", datetime(2026, 12, 30, tzinfo=timezone.utc))
+    assert xmu["remaining"]["date"] == "2027-01-10"
+    chicago = dashboard("uchicago", datetime(2027, 1, 12, 17, tzinfo=timezone.utc))  # Tue 11:00 Chicago
+    assert chicago["libraries"][0]["span"] == "08:00–24:00" and chicago["libraries"][0]["state"] == "open"

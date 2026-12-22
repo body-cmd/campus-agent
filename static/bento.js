@@ -45,6 +45,10 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 冬季学期开始|Winter term begins|冬学期開始|겨울 학기 시작
 期末考试开始|Exams begin|試験開始|기말시험 시작
 秋季学期考试结束|Autumn exams end|秋学期試験終了|가을학기 시험 종료
+年末休校开始|Year-end shutdown begins|年末休業開始|연말 휴교 시작
+第一学期开课|Semester 1 begins|第1学期開始|1학기 개강
+第二学期开课|Semester 2 begins|第2学期開始|2학기 개강
+学期休假开始|Semester break begins|学期間休暇開始|학기 휴식 시작
 冬季学期开课|Winter session begins|冬学期の授業開始|겨울 학기 개강
 全校冬季休校开始|Winter closure begins|冬季閉鎖の開始|겨울 휴교 시작
 独立活动期（IAP）开始|IAP begins|IAP開始|IAP 시작
