@@ -58,10 +58,14 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 今日时段未列出|No hours listed today|本日の時間は未掲載|오늘 운영 시간 미게재
 元旦|New Year’s Day|元日|새해 첫날
 寒假开始|Winter break|冬休み開始|겨울방학 시작
+精确与自然科学学院寒假开始|Exact and Natural Sciences winter break|理学部の冬休み開始|자연과학부 겨울방학 시작
+冬季学习与研究假开始|Winter vacation / study / research break|冬季休暇・学習研究期間開始|겨울방학 및 학습·연구 기간 시작
+国立教育学院教育学本科一年级第二学期开课|NIE BA/BSc (Education) Year 1 · Semester 2|国立教育学院教育学部1年・第2学期開始|국립교육원 교육학부 1학년 2학기 개강
 暑假开始|Summer break|夏休み開始|여름방학 시작
 寒假最后一天|Last day of winter break|冬休み最終日|겨울방학 마지막 날
 校庆日|Anniversary|創立記念日|개교기념일
 报到注册开始|Registration|登録開始|등록 시작
+学生注册日|Student registration day|学生登録日|학생 등록일
 大学城、龙洞、东风路、揭阳|University Town, Longdong, Dongfeng Rd, Jieyang|大学城・龍洞・東風路・掲陽|대학성·룽둥·둥펑루·제양
 番禺|Panyu|番禺|판위
 华工图书馆|SCUT Library|華南理工大学図書館|화남이공대 도서관

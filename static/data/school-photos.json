@@ -726,5 +726,158 @@
     "local": "/static/campuses/umacau.jpg",
     "caption": "University of Macau New Campus 01.JPG",
     "licenseUrl": ""
+  },
+  "uchicago": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/University_of_Chicago_main_quadrangles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Ndshankar",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:University_of_Chicago_main_quadrangles.jpg",
+    "local": "/static/campuses/uchicago.jpg",
+    "caption": "University of Chicago main quadrangles.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ntu-sg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/2016-08-18_Nanyang_Technological_University_Library_Outpost_SG_WMN0001.jpg",
+    "author": "WNakamura",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2016-08-18_Nanyang_Technological_University_Library_Outpost_SG_WMN0001.jpg",
+    "local": "/static/campuses/ntu-sg.jpg",
+    "caption": "2016-08-18 Nanyang Technological University Library Outpost SG WMN0001.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "uct": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/UCT_Cape_Town.jpg",
+    "author": "Danie van der Merwe",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:UCT_Cape_Town.jpg",
+    "local": "/static/campuses/uct.jpg",
+    "caption": "UCT Cape Town.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "wits": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/The_Wits_University_Great_Hall.jpg",
+    "author": "Samuella99 at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Wits_University_Great_Hall.jpg",
+    "local": "/static/campuses/wits.jpg",
+    "caption": "The Wits University Great Hall.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "usp": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Museu_de_Arte_Contempor%C3%A2nea_da_Universidade_de_S%C3%A3o_Paulo_2016_04.jpg",
+    "author": "Photograph by Mike Peel (www.mikepeel.net)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_Contempor%C3%A2nea_da_Universidade_de_S%C3%A3o_Paulo_2016_04.jpg",
+    "local": "/static/campuses/usp.jpg",
+    "caption": "Museu de Arte Contemporânea da Universidade de São Paulo 2016 04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "uba": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Facultad_de_Derecho%2C_Universidad_de_Buenos_Aires_.jpg",
+    "author": "Eugenio Hansen, OFS",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Facultad_de_Derecho%2C_Universidad_de_Buenos_Aires_.jpg",
+    "local": "/static/campuses/uba.jpg",
+    "caption": "Facultad de Derecho, Universidad de Buenos Aires .jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "gdufs": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/New_Gate_of_Guangdong_University_of_Foreign_Studies.jpg",
+    "author": "Hatsunium",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:New_Gate_of_Guangdong_University_of_Foreign_Studies.jpg",
+    "local": "/static/campuses/gdufs.jpg",
+    "caption": "New Gate of Guangdong University of Foreign Studies.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "gzhu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Namestone%2C_HEMC_Campus%2C_Guangzhou_University_20251018.jpg",
+    "author": "Jasonjiang.1998",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Namestone%2C_HEMC_Campus%2C_Guangzhou_University_20251018.jpg",
+    "local": "/static/campuses/gzhu.jpg",
+    "caption": "Namestone, HEMC Campus, Guangzhou University 20251018.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "bit-cn": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Main_gate_of_Beijing_Institute_of_Technology_main_campus_%2820210523072112%29.jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Main_gate_of_Beijing_Institute_of_Technology_main_campus_%2820210523072112%29.jpg",
+    "local": "/static/campuses/bit-cn.jpg",
+    "caption": "Main gate of Beijing Institute of Technology main campus (20210523072112).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cau": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/%E4%B8%AD%E5%9B%BD%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%A5%BF%E6%A0%A1%E5%8C%BA%E4%B8%BB%E6%A5%BC.JPG",
+    "author": "Loong",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%A5%BF%E6%A0%A1%E5%8C%BA%E4%B8%BB%E6%A5%BC.JPG",
+    "local": "/static/campuses/cau.jpg",
+    "caption": "中国农业大学西校区主楼.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ecnu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/%E5%8D%8E%E4%B8%9C%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF%E6%A0%A1%E5%8C%BA%E9%80%B8%E5%A4%AB%E6%A5%BC%E8%BF%91%E6%99%AF.JPG",
+    "author": "Zephilix",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E4%B8%9C%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%B8%AD%E5%B1%B1%E5%8C%97%E8%B7%AF%E6%A0%A1%E5%8C%BA%E9%80%B8%E5%A4%AB%E6%A5%BC%E8%BF%91%E6%99%AF.JPG",
+    "local": "/static/campuses/ecnu.jpg",
+    "caption": "华东师范大学中山北路校区逸夫楼近景.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "cqu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Chongqing_University_Main_Entrance.jpg",
+    "author": "Zhou Guanhuai",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chongqing_University_Main_Entrance.jpg",
+    "local": "/static/campuses/cqu.jpg",
+    "caption": "Chongqing University Main Entrance.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lzu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/%E5%85%B0%E5%B7%9E%E5%A4%A7%E5%AD%A6_-_panoramio.jpg",
+    "author": "dayu490301",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%85%B0%E5%B7%9E%E5%A4%A7%E5%AD%A6_-_panoramio.jpg",
+    "local": "/static/campuses/lzu.jpg",
+    "caption": "兰州大学 - panoramio.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "unam": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Planta_baja_de_la_Biblioteca_Central_de_la_UNAM_01.jpg",
+    "author": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Planta_baja_de_la_Biblioteca_Central_de_la_UNAM_01.jpg",
+    "local": "/static/campuses/unam.jpg",
+    "caption": "Planta baja de la Biblioteca Central de la UNAM 01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "um-my": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Malaya_University_Faculty_of_Laws_Building.jpg",
+    "author": "Chaoyang Sunrise",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Malaya_University_Faculty_of_Laws_Building.jpg",
+    "local": "/static/campuses/um-my.jpg",
+    "caption": "Malaya University Faculty of Laws Building.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "uonbi": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/University_of_Nairobi_Mahatma_Gandhi_Memorial_Library.jpg",
+    "author": "EstherWikipedian",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:University_of_Nairobi_Mahatma_Gandhi_Memorial_Library.jpg",
+    "local": "/static/campuses/uonbi.jpg",
+    "caption": "University of Nairobi Mahatma Gandhi Memorial Library.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "uchile": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Casa_Central_de_la_Universidad_de_Chile_I.jpg",
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_Central_de_la_Universidad_de_Chile_I.jpg",
+    "local": "/static/campuses/uchile.jpg",
+    "caption": "Casa Central de la Universidad de Chile I.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 }

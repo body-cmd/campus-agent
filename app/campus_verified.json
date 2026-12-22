@@ -858,7 +858,14 @@
     ]
    ]
   },
-  "libraries": [],
+  "libraries": [
+   {
+    "label": "馆方首页常规时段",
+    "label_en": "Library homepage hours",
+    "hours": "07:00–22:00",
+    "url": "https://lib.ruc.edu.cn/?wndtype=n"
+   }
+  ],
   "closures": [],
   "checked": "2026-12-22"
  },
@@ -908,7 +915,18 @@
     ]
    ]
   },
-  "libraries": [],
+  "libraries": [
+   {
+    "label": "中心馆开架区（学期内）",
+    "label_en": "Central Library open stacks (term)",
+    "hours": {
+     "mon-fri": "08:00–23:00",
+     "sat": "08:00–17:00",
+     "sun": "08:00–23:00"
+    },
+    "url": "https://lib.nankai.edu.cn/12084/list.htm"
+   }
+  ],
   "closures": [],
   "checked": "2026-12-22"
  },
@@ -2479,6 +2497,304 @@
     "note_en": "Page last updated 2026-10-15; closed on public holidays. The calendar is the bachelor's programme; there is no year-end break in 2026/27."
    }
   ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ecnu": {
+  "calendar": {
+   "url": "https://bksy.ecnu.edu.cn/_upload/article/files/68/ab/8c90cfe3440bbc55390186e56c8c/9718524b-bb5d-4eba-ad00-90201d3006b5.pdf#page=2",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "四层中文图书借阅区（I–Z）",
+    "label_en": "4F Chinese books (I–Z)",
+    "hours": "08:00–22:00",
+    "url": "https://lib.ecnu.edu.cn/kfsj/list.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ntu-sg": {
+  "calendar": {
+   "url": "https://www.ntu.edu.sg/media/docs/nielibraries/ote-documents/acad-calendar/academic-calendar-2026-2027.pdf#page=3",
+   "events": [
+    [
+     "2027-01-11",
+     "国立教育学院教育学本科一年级第二学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "李伟南图书馆（学期内）",
+    "label_en": "Lee Wee Nam Library (term)",
+    "hours": {
+     "mon-fri": "08:30–21:30",
+     "sat": "08:30–17:00",
+     "sun": "closed"
+    },
+    "url": "https://www.ntu.edu.sg/education/libraries/",
+    "note": "假期及延长开放日另见馆方公告。",
+    "note_en": "See library notices for vacation and extended hours."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "kind": "closed",
+    "url": "https://www.ntu.edu.sg/education/libraries/"
+   },
+   {
+    "start": "2026-12-04",
+    "end": "2027-01-09",
+    "kind": "notice",
+    "url": "https://www.ntu.edu.sg/education/libraries/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "anu": {
+  "calendar": {
+   "url": "https://www.anu.edu.au/directories/university-calendar?year=2027",
+   "events": [
+    [
+     "2027-02-22",
+     "第一学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Chifley 馆（学生刷卡）",
+    "label_en": "Chifley Library (student card)",
+    "hours": "00:00–24:00",
+    "url": "https://www.anu.edu.au/students/health-safety-wellbeing/living-well/studying-well",
+    "note": "仅限正常开放期间，装修及休校安排另查。",
+    "note_en": "Normal access only. Check refurbishment and shutdown notices."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "tudelft": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "中央馆学习区",
+    "label_en": "Library Learning Centre",
+    "hours": "08:00–24:00",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours",
+    "note": "12月24日至26日及31日16:30闭馆，元旦12:00开馆。",
+    "note_en": "Closes 16:30 on Dec 24–26 and 31. Opens at noon on Jan 1."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-26",
+    "kind": "notice",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "kind": "notice",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "sorbonne": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Axial-Caroli 图书馆",
+    "label_en": "Axial-Caroli Library",
+    "hours": {
+     "mon-fri": "10:30–19:00",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://sante.sorbonne-universite.fr/vie-de-campus/bibliotheques"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "iit-bombay": {
+  "calendar": {
+   "url": "https://acad.iitb.ac.in/sites/default/files/Academic%20Calendar%202026-27_Revised.pdf#page=5",
+   "events": [
+    [
+     "2026-11-29",
+     "冬假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆（节假日例外）",
+    "label_en": "Central Library (holiday exceptions)",
+    "hours": {
+     "mon-fri": "09:15–23:00",
+     "sat": "09:15–17:45",
+     "sun": "09:15–17:45"
+    },
+    "url": "https://www.library.iitb.ac.in/about-us/timings/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uct": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Chancellor Oppenheimer 馆（学期内）",
+    "label_en": "Chancellor Oppenheimer Library (term)",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat": "09:00–17:00",
+     "sun": "closed"
+    },
+    "url": "https://lib.uct.ac.za/about-us/library-hours/term-vac"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "wits": {
+  "calendar": {
+   "url": "https://www.wits.ac.za/students/academic-matters/term-dates/",
+   "events": [
+    [
+     "2027-06-29",
+     "冬季学习与研究假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "生物与物理科学馆（学期内）",
+    "label_en": "Biological and Physical Sciences Library (term)",
+    "hours": {
+     "mon-fri": "08:00–20:00",
+     "sat": "08:30–12:30",
+     "sun": "closed"
+    },
+    "url": "https://www.wits.ac.za/library/hours/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uonbi": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "常规时段（周日因馆而异）",
+    "label_en": "Regular hours (Sunday varies by branch)",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat": "08:00–17:00",
+     "sun": ""
+    },
+    "url": "https://uonlibrary.uonbi.ac.ke/basic-page/library-faqs"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "usp": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "数学与统计学院图书馆",
+    "label_en": "IME Library",
+    "hours": {
+     "mon-fri": "08:00–21:30",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://biblioteca.ime.usp.br/servicos/como-funciona/horario-de-funcionamento/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uba": {
+  "calendar": {
+   "url": "https://exactas.uba.ar/calendario-academico/",
+   "events": [
+    [
+     "2027-07-19",
+     "精确与自然科学学院寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "法学院安静阅览室",
+    "label_en": "Law Library · silent room",
+    "hours": {
+     "mon-fri": "08:00–20:00",
+     "sat": "09:00–20:30",
+     "sun": "09:00–20:30"
+    },
+    "url": "https://www.derecho.uba.ar/biblioteca/horarios.php"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uchile": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "法学院中央图书馆",
+    "label_en": "Law Faculty Central Library",
+    "hours": {
+     "mon-thu": "08:30–20:00",
+     "fri": "08:30–16:30"
+    },
+    "url": "https://derecho.uchile.cl/biblioteca/biblioteca-central/presentacion"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "unam": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "中央图书馆",
+    "label_en": "Biblioteca Central",
+    "hours": "08:30–21:30",
+    "url": "https://directoriosibi.dgb.unam.mx/info/12"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "bit-cn": {
+  "calendar": {
+   "url": "https://jwb.bit.edu.cn/old/docs/2026-04/ed48198b59c445ed96a6a3c8f0f7f8ad.pdf#page=2",
+   "events": [
+    [
+     "2027-02-26",
+     "学生注册日"
+    ]
+   ]
+  },
+  "libraries": [],
   "closures": [],
   "checked": "2026-12-22"
  }

@@ -94,9 +94,8 @@ async function atlas() {
     $('school-profile').replaceChildren(art(s,c,photos[s.id],true),info);
     return;
   }
-  const deep = new Set(Object.keys(i18n.schools));
-  $('coverage').textContent = '已核实图书馆时段与校历、并有四语（中/英/日/韩）档案的学校：' + deep.size + ' / ' + schools.length +
-    ' 所；其余学校的档案目前只有中文，开放时段和校历显示“未核实”。';
+  const translated = new Set(Object.keys(i18n.schools));
+  $("coverage").textContent = `中英日韩四语档案 ${translated.size} / ${schools.length} 所。图书馆时段与校历分别核实，缺少官方依据的项目标为“未核实”。`;
   const region = $('continent'), place = $('country'), query = $('lookup');
   const unique = values => [...new Set(values)];
   unique(schools.map(s=>s.region)).forEach(x=>region.add(new Option(x,x)));
@@ -124,7 +123,7 @@ async function atlas() {
         const link = make('a',s.name);
         link.href = '/campus/' + s.id + '?lang=' + encodeURIComponent(language);
         const text = make('div','');
-        text.append(make('small',s.area.name + ' · ' + s.id.toUpperCase() + (deep.has(s.id) ? ' · 时段已核实' : '')),link,make('p',s.english_name));
+        text.append(make('small',s.area.name + ' · ' + s.id.toUpperCase() + (translated.has(s.id) ? ' · 四语档案' : '')),link,make('p',s.english_name));
         card.append(art(s,country(s),photos[s.id],false),text);
         grid.append(card);
       }

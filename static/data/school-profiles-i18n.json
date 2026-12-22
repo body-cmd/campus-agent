@@ -580,6 +580,125 @@
    "en": "Knowledge is the source of progress",
    "ja": "知識は進歩の源",
    "ko": "지식은 발전의 원천"
+  },
+  "iit-bombay": {
+   "kind": "motto",
+   "original": "Jñānam paramam dhyeyam",
+   "en": "Knowledge is the highest goal",
+   "ja": "知識こそ最高の目標",
+   "ko": "지식이 최고의 목표다"
+  },
+  "lzu": {
+   "kind": "motto",
+   "original": "自强不息 独树一帜",
+   "en": "Strive ceaselessly and chart a distinctive path",
+   "ja": "たゆまず自らを磨き、独自の道を開く",
+   "ko": "끊임없이 정진하며 독자적인 길을 개척하라"
+  },
+  "uchile": {
+   "kind": "motto",
+   "original": "Donde todas las verdades se tocan",
+   "en": "Where all truths meet",
+   "ja": "すべての真理が出会うところ",
+   "ko": "모든 진리가 만나는 곳"
+  },
+  "wits": {
+   "kind": "motto",
+   "original": "Scientia et Labore",
+   "en": "Through knowledge and work",
+   "ja": "知と労働によって",
+   "ko": "지식과 노동으로"
+  },
+  "unam": {
+   "kind": "motto",
+   "original": "Por mi raza hablará el espíritu",
+   "en": "Through my people the spirit shall speak",
+   "ja": "我が民を通して精神が語る",
+   "ko": "우리 민족을 통해 정신이 말하리라"
+  },
+  "usp": {
+   "kind": "motto",
+   "original": "Scientia Vinces",
+   "en": "Through knowledge you will prevail",
+   "ja": "知によって勝利する",
+   "ko": "지식으로 승리하리라"
+  },
+  "sorbonne": {
+   "kind": "campus",
+   "original": "皮埃尔与玛丽·居里校区",
+   "en": "Pierre and Marie Curie Campus",
+   "ja": "ピエール・マリー・キュリーキャンパス",
+   "ko": "피에르·마리 퀴리 캠퍼스"
+  },
+  "bit-cn": {
+   "kind": "motto",
+   "original": "德以明理 学以精工",
+   "en": "Understand principles through virtue and master skills through study",
+   "ja": "徳で理を明らかにし、学びで技を磨く",
+   "ko": "덕으로 이치를 밝히고 배움으로 기술을 연마한다"
+  },
+  "cau": {
+   "kind": "motto",
+   "original": "解民生之多艰，育天下之英才",
+   "en": "Ease the hardships of the people and nurture talent for the world",
+   "ja": "民の苦難を解き、天下の英才を育てる",
+   "ko": "민생의 어려움을 풀고 세상의 인재를 기른다"
+  },
+  "tudelft": {
+   "kind": "founded",
+   "original": "1842 年创立",
+   "en": "Founded in 1842",
+   "ja": "1842年創立",
+   "ko": "1842년 설립"
+  },
+  "uba": {
+   "kind": "motto",
+   "original": "Argentum virtus robur et studium",
+   "en": "Silver, virtue, strength and study",
+   "ja": "銀、徳、力、学問",
+   "ko": "은, 덕, 힘과 학문"
+  },
+  "uct": {
+   "kind": "motto",
+   "original": "Spes Bona",
+   "en": "Good hope",
+   "ja": "良き希望",
+   "ko": "좋은 희망"
+  },
+  "uonbi": {
+   "kind": "motto",
+   "original": "Unitate et labore",
+   "en": "Through unity and work",
+   "ja": "団結と労働によって",
+   "ko": "단결과 노동으로"
+  },
+  "ecnu": {
+   "kind": "motto",
+   "original": "求实创造，为人师表",
+   "en": "Seek truth, innovate and set an example as a teacher",
+   "ja": "真実を求め、創造し、教師の模範となる",
+   "ko": "진실을 추구하고 창조하며 교사의 모범이 되자"
+  },
+  "ntu-sg": {
+   "kind": "landmark",
+   "original": "云南园",
+   "en": "Yunnan Garden",
+   "ja": "雲南園",
+   "ko": "윈난 정원"
+  },
+  "anu": {
+   "kind": "motto",
+   "original": "Naturam Primum Cognoscere Rerum",
+   "en": "First learn the nature of things",
+   "ja": "まず事物の本質を知る",
+   "ko": "먼저 사물의 본질을 알라"
+  },
+  "cqu": {
+   "kind": "founded",
+   "original": "1929 年创立",
+   "en": "Founded in 1929",
+   "ja": "1929年創立",
+   "ko": "1929년 설립"
   }
  },
  "countries": {
@@ -725,6 +844,114 @@
     "en": "Melaka and George Town · historic port towns and shophouses",
     "ja": "マラッカとジョージタウン · 歴史的港町とショップハウス",
     "ko": "믈라카와 조지타운 · 역사적 항구 도시와 숍하우스"
+   }
+  },
+  "墨西哥": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "UNAM central campus · architecture and murals",
+    "ja": "メキシコ国立自治大学中央キャンパスの建築と壁画",
+    "ko": "멕시코 국립 자치대 중앙 캠퍼스 건축과 벽화"
+   }
+  },
+  "法国": {
+   "language": {
+    "en": "French",
+    "ja": "フランス語",
+    "ko": "프랑스어"
+   },
+   "feature": {
+    "en": "Versailles · palace and geometric gardens",
+    "ja": "ヴェルサイユ宮殿と幾何学式庭園",
+    "ko": "베르사유 궁전과 기하학식 정원"
+   }
+  },
+  "荷兰": {
+   "language": {
+    "en": "Dutch",
+    "ja": "オランダ語",
+    "ko": "네덜란드어"
+   },
+   "feature": {
+    "en": "Amsterdam · canal ring",
+    "ja": "アムステルダムの環状運河地区",
+    "ko": "암스테르담 환상 운하 지구"
+   }
+  },
+  "印度": {
+   "language": {
+    "en": "Hindi, English, etc.",
+    "ja": "ヒンディー語・英語など",
+    "ko": "힌디어·영어 등"
+   },
+   "feature": {
+    "en": "Taj Mahal · white marble mausoleum",
+    "ja": "タージ・マハルの白大理石の霊廟",
+    "ko": "타지마할의 흰 대리석 영묘"
+   }
+  },
+  "南非": {
+   "language": {
+    "en": "Zulu, Xhosa, English, etc.",
+    "ja": "ズールー語・コサ語・英語など",
+    "ko": "줄루어·코사어·영어 등"
+   },
+   "feature": {
+    "en": "Robben Island · prison buildings",
+    "ja": "ロベン島の監獄建築",
+    "ko": "로벤섬 감옥 건축물"
+   }
+  },
+  "肯尼亚": {
+   "language": {
+    "en": "Swahili, English",
+    "ja": "スワヒリ語・英語",
+    "ko": "스와힐리어·영어"
+   },
+   "feature": {
+    "en": "Lamu Old Town · coral stone and mangrove timber",
+    "ja": "ラム旧市街のサンゴ石とマングローブ材",
+    "ko": "라무 구시가지의 산호석과 맹그로브 목재"
+   }
+  },
+  "巴西": {
+   "language": {
+    "en": "Portuguese",
+    "ja": "ポルトガル語",
+    "ko": "포르투갈어"
+   },
+   "feature": {
+    "en": "Brasília · modernist urban planning",
+    "ja": "ブラジリアのモダニズム都市計画",
+    "ko": "브라질리아 모더니즘 도시계획"
+   }
+  },
+  "阿根廷": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "Córdoba · Jesuit quarter and university buildings",
+    "ja": "コルドバのイエズス会地区と大学建築",
+    "ko": "코르도바 예수회 지구와 대학 건축물"
+   }
+  },
+  "智利": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "Valparaíso · hillside port city",
+    "ja": "バルパライソの丘陵に広がる港町",
+    "ko": "언덕에 자리한 항구 도시 발파라이소"
    }
   }
  },

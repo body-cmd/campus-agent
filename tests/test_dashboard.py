@@ -86,7 +86,7 @@ def test_closures_unlisted_days_and_unverified_schools():
     cam_sun = dashboard("cambridge", datetime(2027, 2, 7, 12, tzinfo=timezone.utc))
     assert cam_sun["libraries"][0]["state"] == "closed"
     # Schools without verified data must not receive invented hours or dates.
-    for school in ("ecnu", "cqu", "lzu", "cau"):
+    for school in ("cqu", "lzu", "cau"):
         data = dashboard(school, datetime(2027, 1, 10, tzinfo=timezone.utc))
         assert data["libraries"] == [] and data["remaining"] is None and data["events"] == {}
 
@@ -98,7 +98,8 @@ def test_profile_translations_cover_verified_schools():
 
     root = Path(__file__).resolve().parents[1] / "static"
     text = json.loads((root / "data" / "school-profiles-i18n.json").read_text(encoding="utf-8"))
-    assert set(text["schools"]) == set(VERIFIED) | set(CALENDARS)
+    from app.campus import SCHOOLS
+    assert set(VERIFIED) | set(CALENDARS) <= set(text["schools"]) == set(SCHOOLS)
     for entry in text["schools"].values():
         assert all(entry[key].strip() for key in ("original", "en", "ja", "ko"))
     for key, labels in text["labels"].items():
@@ -163,3 +164,20 @@ def test_day15_schools_and_partial_verification():
     assert xmu["remaining"]["date"] == "2027-01-10"
     chicago = dashboard("uchicago", datetime(2027, 1, 12, 17, tzinfo=timezone.utc))  # Tue 11:00 Chicago
     assert chicago["libraries"][0]["span"] == "08:00–24:00" and chicago["libraries"][0]["state"] == "open"
+
+
+def test_day16_profiles_and_partial_hours():
+    import json
+    from datetime import datetime, timezone
+    from pathlib import Path
+    from app.campus import SCHOOLS
+    from app.dashboard import dashboard
+
+    root = Path(__file__).resolve().parents[1] / "static/data"
+    assert set(json.loads((root / "school-photos.json").read_text())) == set(SCHOOLS)
+    translations = json.loads((root / "school-profiles-i18n.json").read_text())
+    assert set(translations["countries"]) == set(json.loads((root / "countries.json").read_text()))
+    sat = datetime(2027, 1, 9, 4, tzinfo=timezone.utc)
+    assert dashboard("ecnu", sat)["remaining"]["date"] == "2027-01-18"
+    assert dashboard("nankai", sat)["libraries"][0]["span"] == "08:00–17:00"
+    assert dashboard("uchile", sat)["libraries"][0]["state"] == "unlisted"
