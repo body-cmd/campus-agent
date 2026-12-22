@@ -130,6 +130,7 @@
     "region": "中国内地",
     "aliases": ["中大", "中山大學", "SYSU"],
     "resources": [
+      {"topic": "library_hours", "title": "中山大学南校园图书馆开放时间", "url": "https://library.sysu.edu.cn/opentime", "description": "南校园图书馆常规开放时间为每天 07:30–22:30，特殊安排以馆方公告为准。"},
       {"topic": "homepage", "title": "中山大学官网", "url": "https://www.sysu.edu.cn/", "description": "查看学校概况、院系和各校区资讯。"},
       {"topic": "library", "title": "中山大学图书馆", "url": "https://library.sysu.edu.cn/", "description": "查找馆藏、电子资源和各校区图书馆服务。"},
       {"topic": "teaching", "title": "中山大学教务部", "url": "https://jwb.sysu.edu.cn/", "description": "查看本科教学、教务和学籍管理通知。"},

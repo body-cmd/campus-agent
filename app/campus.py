@@ -610,6 +610,9 @@ def find_resources(
     return tuple(results)
 
 
+RAG_SCHOOLS = ("gdut", "scut", "sysu", "scnu", "jnu")
+
+
 def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None, ranker=None):
     """Retrieve official source cards for the local template and the chat UI."""
     mentions = mentions or resolve_school_mentions(text)
@@ -618,7 +621,7 @@ def local_resources(text, school=None, *, mentions=None, recent_questions=(), la
     if mentions.ambiguous or mentions.unlisted or len(mentions.named) > 1:
         return fallback
     selected = mentions.named[0].id if mentions.named else school
-    if selected not in ("gdut", "scut") or selected not in SCHOOLS:
+    if selected not in RAG_SCHOOLS or selected not in SCHOOLS:
         return fallback
 
     from .rag.retrieve import ranked_topics

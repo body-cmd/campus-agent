@@ -8,7 +8,7 @@ from .embed import embed_texts
 _lock = Lock()
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def _corpus(school):
     try:
         from .vector_store import build_index

@@ -1,13 +1,69 @@
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 
+const lang = document.documentElement.lang.split('-')[0];
+const zh = lang === 'zh';
+const en = lang === 'en';
+const language = document.documentElement.lang;
+const words = new Map();
+for (const row of `校历|Calendar|学年暦|학사 일정
+上个月|Previous month|前月|이전 달
+下个月|Next month|翌月|다음 달
+查看校历 ↗|Official calendar ↗|学年暦を見る ↗|학사 일정 보기 ↗
+常见问题|Common questions|よくある質問|자주 묻는 질문
+示例问题|Examples|質問例|예시 질문
+宿舍合买分摊|Split a purchase|共同購入の割り勘|공동 구매 정산
+总金额（元）|Total (CNY)|合計（元）|총액(위안)
+人数|People|人数|인원
+几人|How many?|何人？|몇 명?
+图书馆|Library|図書館|도서관
+按常规时段估算，假期及临时调整以公告为准。|Regular hours only. Check notices for exceptions.|通常の開館時間です。臨時変更はお知らせをご確認ください。|정규 운영 시간 기준입니다. 변경 사항은 공지를 확인하세요.
+馆方安排 ↗|Library notice ↗|開館案内 ↗|도서관 안내 ↗
+快捷提问|Quick questions|すぐに質問|빠른 질문
+本月暂无已核实节点|No verified dates this month|今月の確認済み日程はありません|이번 달 확인된 일정 없음
+输入金额和人数，自动分摊|Enter the total and group size.|金額と人数を入力してください|금액과 인원을 입력하세요
+金额须为正数，最多两位小数，人数为 1–9999 的整数|Positive total, up to 2 decimals. 1–9999 people.|正の金額を小数第2位まで、人数は1〜9999人で入力|양수 금액(소수점 둘째 자리까지), 1~9999명
+每人|Each|一人あたり|1인당
+暂无核实的开放时间|Hours unverified|開館時間は未確認です|운영 시간 미확인
+开放中|Open|開館中|운영 중
+已闭馆|Closed|閉館中|운영 종료
+校历和时段暂不可用，点击重试|Data unavailable. Retry|再読み込み|다시 시도
+正在读取校历与时段…|Loading…|読み込み中…|불러오는 중…
+暂无已核实节点|No verified dates|確認済み日程なし|확인된 일정 없음
+校历倒计时|Next event|次の予定|다음 일정
+倒计时|Countdown|あと|남은 시간
+天|d|日|일
+小时|h|時間|시간
+北京时间|Beijing|北京時間|베이징 시간
+元旦|New Year’s Day|元日|새해 첫날
+寒假开始|Winter break|冬休み開始|겨울방학 시작
+暑假开始|Summer break|夏休み開始|여름방학 시작
+寒假最后一天|Last day of winter break|冬休み最終日|겨울방학 마지막 날
+校庆日|Anniversary|創立記念日|개교기념일
+报到注册开始|Registration|登録開始|등록 시작
+大学城、龙洞、东风路、揭阳|University Town, Longdong, Dongfeng Rd, Jieyang|大学城・龍洞・東風路・掲陽|대학성·룽둥·둥펑루·제양
+番禺|Panyu|番禺|판위
+华工图书馆|SCUT Library|華南理工大学図書館|화남이공대 도서관
+南校园|South Campus|南キャンパス|남캠퍼스
+石牌校园|Shipai Campus|石牌キャンパス|스파이 캠퍼스
+石牌校区|Shipai Campus|石牌キャンパス|스파이 캠퍼스
+图书馆几点开门？|When does the library open?|図書館の開館時間は？|도서관 운영 시간은?
+学校官网在哪里？|Where is the official website?|公式サイトは？|공식 웹사이트는?
+这学期的校历在哪？|Where is the academic calendar?|学年暦はどこですか？|학사 일정은 어디에 있나요?
+图书馆周末几点闭馆？|Weekend library hours?|週末の図書館の開館時間は？|주말 도서관 운영 시간은?
+馆藏怎么查？|Library catalogue?|図書館の蔵書検索は？|도서관 소장 자료 검색은?`.split('\n')) {
+  const fields = row.split('|');
+  words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
+}
+const t = text => words.get(text) || text;
+
 function renderMonth(data, offset) {
   const date = new Date(data.today + 'T00:00:00Z');
   date.setUTCDate(1);
   date.setUTCMonth(date.getUTCMonth() + offset);
   const prefix = date.toISOString().slice(0, 7);
-  el('month').textContent = prefix.replace('-', ' 年 ') + ' 月';
-  const cells = Array.from('一二三四五六日', d => node('small', d));
+  el('month').textContent = date.toLocaleDateString(language, {year:'numeric', month:'long', timeZone:'UTC'});
+  const cells = Array.from({length:7}, (_, i) => node('small', new Date(2024, 0, i+1).toLocaleDateString(language, {weekday:'short'})));
   const notes = [];
   const pad = (date.getUTCDay() + 6) % 7;
   for (let i = 0; i < pad; i++) cells.push(node('span', ''));
@@ -17,13 +73,13 @@ function renderMonth(data, offset) {
     if (key === data.today) cell.setAttribute('aria-current', 'date');
     if (data.events[key]) {
       cell.className = 'marked';
-      notes.push(date.getUTCDate() + '日 ' + data.events[key]);
+      notes.push(date.getUTCDate() + ' · ' + t(data.events[key]));
     }
     cells.push(cell);
     date.setUTCDate(date.getUTCDate() + 1);
   }
   el('days').replaceChildren(...cells);
-  el('dates').textContent = notes.join(' · ') || '本月暂无已核实节点';
+  el('dates').textContent = notes.join(' · ') || t('本月暂无已核实节点');
 }
 
 function split() {
@@ -31,24 +87,65 @@ function split() {
   const count = Number(el('people').value);
   const out = el('share');
   if (!amount || !el('people').value) {
-    out.textContent = '输入金额和人数，自动分摊';
+    out.textContent = t('输入金额和人数，自动分摊');
     return;
   }
   if (!/^\d{1,9}(\.\d{1,2})?$/.test(amount) || +amount <= 0 ||
       !Number.isSafeInteger(count) || count < 1 || count > 9999) {
-    out.textContent = '金额须为正数，最多两位小数，人数为 1–9999 的整数';
+    out.textContent = t('金额须为正数，最多两位小数，人数为 1–9999 的整数');
     return;
   }
   const cents = Math.round(Number(amount) * 100);
   const base = Math.floor(cents / count);
   const extra = cents % count;
   const pay = n => '¥' + (n / 100).toFixed(2);
-  out.textContent = extra ? extra + ' 人各付 ' + pay(base + 1) + '，其余各付 ' + pay(base)
-    : '每人 ' + pay(base);
+  out.textContent = extra ? extra + ' × ' + pay(base + 1) + ' + ' + (count - extra) + ' × ' + pay(base)
+    : t('每人') + ' ' + pay(base);
+}
+
+function quickQuestions() {
+  const localized = {
+    ja: [['訪問者','図書館の開館時間は？'],['保護者','公式サイトは？'],['新入生','学年暦はどこですか？']],
+    ko: [['방문자','도서관 운영 시간은?'],['학부모','공식 웹사이트는?'],['신입생','학사 일정은 어디에 있나요?']],
+    fr: [['Visiteurs','Horaires de la bibliothèque ?'],['Parents','Site officiel ?'],['Étudiants','Calendrier universitaire ?']],
+    es: [['Visitantes','¿Horarios de la biblioteca?'],['Familias','¿Sitio web oficial?'],['Estudiantes','¿Calendario académico?']],
+    'zh-TW': [['訪客','圖書館幾點閉館？'],['家長','學校官網在哪裡？'],['新生','這學期的校曆在哪？']],
+  };
+  const examples = localized[language] ?? (zh ? [['访客','图书馆几点闭馆？'],['家长','学校官网在哪里？'],['新生','这学期的校历在哪？']] :
+    [['Visitors','What are the library hours?'],['Parents','Where is the official website?'],['New students','Where is the academic calendar?']]);
+  return examples;
+}
+
+export function exampleQuestions() {
+  return ['图书馆几点开门？', '学校官网在哪里？', '这学期的校历在哪？', '图书馆周末几点闭馆？', '馆藏怎么查？'].map(t)
+    .concat(quickQuestions().map(([,q]) => q));
 }
 
 export function mountBento(choice, enter) {
-  const questions = ['图书馆几点开门？', '学校官网在哪里？', '这学期的校历在哪？', '图书馆周末几点闭馆？', '馆藏怎么查？'];
+  el('bento-root').innerHTML = `  <div id="board" class="waiting">
+    <button id="board-state">正在读取校历与时段…</button>
+    <section class="live"><header><h3 id="month">校历</h3><button id="prev-month" aria-label="上个月">‹</button><button id="next-month" aria-label="下个月">›</button></header><div id="days"></div><small id="dates"></small></section>
+    <section class="live tea"><h3 id="until"></h3><strong id="remaining"></strong><div id="event-date"></div><a id="event-link" target="_blank" rel="noopener">查看校历 ↗</a></section>
+    <section><header><h3>常见问题</h3><small>示例问题</small></header><div id="popular"></div></section>
+    <section class="clay"><h3>宿舍合买分摊</h3><div class="expenses"><label>总金额（元）<input id="amount" inputmode="decimal" placeholder="0.00"></label><label>人数<input id="people" inputmode="numeric" placeholder="几人"></label></div><output id="share" for="amount people"></output></section>
+    <section class="live olive"><header><h3>图书馆</h3><small id="clock"></small></header><div id="hours"></div><small>按常规时段估算，假期及临时调整以公告为准。</small><a id="hours-link" target="_blank" rel="noopener">馆方安排 ↗</a></section>
+    <section><h3>快捷提问</h3><div id="samples"></div></section>
+  </div>`;
+  const board = el('board');
+  const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) walker.currentNode.data = t(walker.currentNode.data);
+  for (const button of board.querySelectorAll('[aria-label]')) button.ariaLabel = t(button.ariaLabel);
+  el('people').placeholder = t('几人');
+  const examples = quickQuestions();
+  el('samples').replaceChildren(...examples.map(([role, question]) => {
+    const button = document.createElement('button');
+    const title = document.createElement('b');
+    title.textContent = role;
+    button.append(title, question);
+    button.onclick = () => enter(question);
+    return button;
+  }));
+  const questions = exampleQuestions().slice(0, 5);
   el('popular').replaceChildren(...questions.map(q => {
     const button = node('button', q);
     button.onclick = () => enter(q);
@@ -70,18 +167,18 @@ export function mountBento(choice, enter) {
         el(id).onclick = () => renderMonth(data, offset += step);
       }
       const next = data.remaining;
-      el('until').textContent = next ? '距' + next.name + '还有' : '校历倒计时';
-      el('remaining').textContent = next ? next.days + ' 天 ' + next.hours + ' 小时' : '暂无已核实节点';
-      el('event-date').textContent = next ? next.date + ' · 北京时间零点' : '';
-      el('clock').textContent = '北京时间 ' + data.clock;
+      el('until').textContent = next ? t(next.name) + ' · ' + t('倒计时') : t('校历倒计时');
+      el('remaining').textContent = next ? next.days + ' ' + t('天') + ' ' + next.hours + ' ' + t('小时') : t('暂无已核实节点');
+      el('event-date').textContent = next ? next.date + ' · 00:00 UTC+8' : '';
+      el('clock').textContent = t('北京时间') + ' ' + data.clock;
       const list = el('hours');
       list.replaceChildren();
       for (const item of data.libraries) {
-        const line = node('div', item.label);
-        line.append(node('strong', item.active ? '开放中' : '已闭馆'), node('time', item.span));
+        const line = node('div', t(item.label));
+        line.append(node('strong', item.active ? t('开放中') : t('已闭馆')), node('time', item.span));
         list.append(line);
       }
-      if (!list.childElementCount) list.textContent = '暂无核实的开放时间';
+      if (!list.childElementCount) list.textContent = t('暂无核实的开放时间');
       for (const [id, url] of [['event-link', data.source], ['hours-link', data.hours_url]]) {
         el(id).hidden = !url;
         if (url) el(id).href = url;
@@ -90,20 +187,20 @@ export function mountBento(choice, enter) {
     } catch (error) {
       if (error.name === 'AbortError') return;
       el('board').classList.add('waiting');
-      el('board-state').textContent = '校历和时段暂不可用，点击重试';
+      el('board-state').textContent = t('校历和时段暂不可用，点击重试');
     }
   }
   function change() {
     offset = 0;
     el('board').classList.add('waiting');
-    el('board-state').textContent = '正在读取校历与时段…';
+    el('board-state').textContent = t('正在读取校历与时段…');
     load();
   }
-  choice.addEventListener('change', change);
+  choice.addEventListener?.('change', change);
   el('board-state').onclick = change;
   change();
   const timer = setInterval(() => {
-    if (el('entry').hidden) clearInterval(timer);
+    if (el('entry')?.hidden) clearInterval(timer);
     else load();
   }, 30000);
 }

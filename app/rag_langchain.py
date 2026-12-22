@@ -23,7 +23,7 @@ class SchoolEmbeddings(Embeddings):
         return self.embed_documents([text])[0]
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def build_langchain_retriever(school):
     splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=100)
     texts, metadata = [], []

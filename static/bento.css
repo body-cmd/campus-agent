@@ -44,3 +44,19 @@
 #entry #summary{width:100%}
 #board section{padding:18px}
 }
+#hub-content #board{margin:20px 0;color:#292720}
+#board button{cursor:pointer}
+#board #samples button{flex-wrap:wrap}
+#board #samples b{font:400 20px var(--display);margin:0}
+#board section{overflow-wrap:anywhere}
+#board header{background:none;padding:0;border:none;position:static}
+#board #days{grid-template-columns:repeat(7,minmax(0,1fr))}
+#board #days small{text-align:center}
+#board input{box-sizing:border-box}
+#board .expenses{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+#board [hidden]{display:none}
+:lang(ja) #board,:lang(ko) #board{font-family:system-ui,sans-serif}
+#board:lang(en){--display:Georgia,"Times New Roman",serif;font-family:system-ui,sans-serif}
+#board:lang(ja){--display:"Yu Mincho","Hiragino Mincho ProN",serif}
+#board:lang(ko){--display:"AppleMyungjo","Batang",serif}
+#board:not(:lang(zh)) h3{font-family:var(--display)}

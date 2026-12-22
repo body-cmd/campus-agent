@@ -274,15 +274,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
     <div class="choose"><select id="choose-school"></select><button id="enter" type="button"></button></div>
     <a id="detail"></a>
   </div>
-  <div id="board" class="waiting">
-    <button id="board-state">正在读取校历与时段…</button>
-    <section class="live"><header><h3 id="month">校历</h3><button id="prev-month" aria-label="上个月">‹</button><button id="next-month" aria-label="下个月">›</button></header><div id="days"></div><small id="dates"></small></section>
-    <section class="live tea"><h3 id="until"></h3><strong id="remaining"></strong><div id="event-date"></div><a id="event-link" target="_blank" rel="noopener">查看校历 ↗</a></section>
-    <section><header><h3>常见问题</h3><small>示例问题</small></header><div id="popular"></div></section>
-    <section class="clay"><h3>宿舍合买分摊</h3><div class="expenses"><label>总金额（元）<input id="amount" inputmode="decimal" placeholder="0.00"></label><label>人数<input id="people" inputmode="numeric" placeholder="几人"></label></div><output id="share" for="amount people"></output></section>
-    <section class="live olive"><header><h3>图书馆</h3><small id="clock"></small></header><div id="hours"></div><small>按常规时段估算，假期及临时调整以公告为准。</small><a id="hours-link" target="_blank" rel="noopener">馆方安排 ↗</a></section>
-    <section><h3>快捷提问</h3><div id="samples"></div></section>
-  </div>
+  <div id="bento-root"></div>
 </section>
 <main class="workspace">
   <section class="card coming-up" id="coming-up" hidden></section>
@@ -553,11 +545,11 @@ function schoolContext(school) {
   return `${schoolName(school)} · ${regionName(school.region)}`;
 }
 
-import { mountBento } from "/static/bento.js";
+import { mountBento, exampleQuestions } from "/static/bento.js";
 function setupEntry() {
   const quick = byId('quick-school');
   const choice = byId('choose-school');
-  const ordered = [...new Set(['gdut', 'scut', ...schools.keys()])].filter(id => schools.has(id));
+  const ordered = [...new Set(['gdut', 'scut', 'sysu', 'scnu', 'jnu', ...schools.keys()])].filter(id => schools.has(id));
   for (const select of [quick, choice]) {
     select.setAttribute('aria-label', t('schoolPicker'));
     select.replaceChildren(...ordered.map(id => new Option(schoolName(schools.get(id)), id)));
@@ -597,23 +589,6 @@ function setupEntry() {
   }
   byId('enter').onclick = () => enter();
   byId('open-chat').onclick = event => { event.preventDefault(); enter(); };
-  const localized = {
-    ja: [['訪問者','図書館の開館時間は？'],['保護者','公式サイトは？'],['新入生','学年暦はどこですか？']],
-    ko: [['방문자','도서관 운영 시간은?'],['학부모','공식 웹사이트는?'],['신입생','학사 일정은 어디에 있나요?']],
-    fr: [['Visiteurs','Horaires de la bibliothèque ?'],['Parents','Site officiel ?'],['Étudiants','Calendrier universitaire ?']],
-    es: [['Visitantes','¿Horarios de la biblioteca?'],['Familias','¿Sitio web oficial?'],['Estudiantes','¿Calendario académico?']],
-    'zh-TW': [['訪客','圖書館幾點閉館？'],['家長','學校官網在哪裡？'],['新生','這學期的校曆在哪？']],
-  };
-  const examples = localized[language] ?? (zh ? [['访客','图书馆几点闭馆？'],['家长','学校官网在哪里？'],['新生','这学期的校历在哪？']] :
-    [['Visitors','What are the library hours?'],['Parents','Where is the official website?'],['New students','Where is the academic calendar?']]);
-  byId('samples').replaceChildren(...examples.map(([role, question]) => {
-    const button = document.createElement('button');
-    const title = document.createElement('b');
-    title.textContent = role;
-    button.append(title, question);
-    button.onclick = () => enter(question);
-    return button;
-  }));
   mountBento(choice, enter);
   entry.hidden = false;
   document.body.classList.add('front');
@@ -1106,6 +1081,15 @@ renderScope();
 updateControls();
 refreshComingUp();
 directoryLoad = loadDirectory();
+directoryLoad.then(() => {
+  const params = new URLSearchParams(location.search);
+  const index = params.get('example');
+  if (chatSchool && /^[0-7]$/.test(index)) {
+    params.delete('example');
+    window.history.replaceState(null, '', '?' + params);
+    ask(exampleQuestions()[Number(index)]);
+  }
+});
 loadMode();
 </script>
 </body>

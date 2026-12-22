@@ -6,6 +6,9 @@ from .library_time import DAILY, WEEKDAY, WEEKEND, countdown
 
 CHINA = timezone(timedelta(hours=8))
 CALENDARS = {
+    "sysu": ("https://www.sysu.edu.cn/index/xl.htm", [("2027-01-18", "寒假开始")]),
+    "scnu": ("https://jw.scnu.edu.cn/a/20260407/3562.html", [("2027-01-25", "寒假开始")]),
+    "jnu": ("https://www.jnu.edu.cn/2022/0829/c36421a714341/page.htm", [("2027-01-24", "寒假开始")]),
     "gdut": ("https://jwc.gdut.edu.cn/info/1199/4396.htm", [
         ("2027-01-01", "元旦"),
         ("2027-01-16", "寒假开始"),
@@ -39,6 +42,12 @@ def dashboard(school, now=None):
         slots = {"大学城、龙洞、东风路、揭阳": DAILY, "番禺": WEEKEND if now.weekday() >= 5 else WEEKDAY}
     elif school == "scut":
         slots = {"华工图书馆": "07:30–23:00"}
+    elif school == "sysu":
+        slots = {"南校园": "07:30–22:30"}
+    elif school == "scnu":
+        slots = {"石牌校园": "07:10–22:30"}
+    elif school == "jnu":
+        slots = {"石牌校区": "07:00–22:30"}
     libraries = []
     for label, span in slots.items():
         start, end = span.split("–")

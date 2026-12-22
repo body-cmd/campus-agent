@@ -7,7 +7,7 @@ from app.rag_langchain import answer_with_langchain, build_langchain_retriever
 
 
 def test_retriever_returns_3():
-    for school in ("gdut", "scut"):
+    for school in ("gdut", "scut", "sysu", "scnu", "jnu"):
         docs = build_langchain_retriever(school).invoke("图书馆")
         assert len(docs) == 3
         assert all(doc.metadata["school"] == school for doc in docs)
