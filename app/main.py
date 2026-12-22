@@ -166,6 +166,11 @@ def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/schools", include_in_schema=False)
+def schools_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "schools.html")
+
+
 @app.get("/campus", include_in_schema=False)
 def campus_page(school: str | None = None):
     campus_file = STATIC_DIR / "campus.html"

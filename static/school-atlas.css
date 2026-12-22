@@ -1,0 +1,36 @@
+#atlas,#school-profile{color:#292720;font-family:Georgia,"Noto Serif SC",serif}
+#atlas{width:min(1180px,92%);margin:auto;padding:28px 0}
+#atlas nav,#atlas header,#school-profile nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#atlas a,#school-profile a{color:inherit;text-underline-offset:4px}
+#atlas header{margin:26px 0 20px}
+#atlas h1{font:400 clamp(40px,5vw,64px) var(--display);margin:0}
+#atlas h2{font-size:26px;margin:26px 0 14px}
+#filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}
+#filters>*{min-width:0;border:1px solid #b6ab98;background:#fbf8f0;padding:14px;font:inherit;color:inherit;border-radius:6px}
+#filters button{color:#fbf8f0;background:#292720;cursor:pointer}
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.atlas-grid article,#school-profile{background:#fbf8f0;border-radius:12px;border:1px solid #b6ab9866;overflow:hidden;position:relative}
+.atlas-grid article>div{padding:15px}
+.atlas-grid article:hover{border-color:#8c7459}
+.atlas-grid article>div a{display:block;font-size:19px;margin:6px 0;text-decoration:none}
+.atlas-grid article>div a:after{content:"";position:absolute;inset:0}
+.atlas-grid p,.atlas-grid small,#school-profile small{color:#655d50;font-size:13px;line-height:1.45;margin:0}
+.atlas-art{margin:0;position:relative;height:118px;background-color:hsl(var(--tone) 23% 84%);--line:hsl(var(--tone) 18% 43%/.28);overflow:hidden}
+.weave-0{background-image:repeating-radial-gradient(ellipse at bottom,var(--line) 0 1px,transparent 2px 7px);background-size:54px 27px}
+.weave-1{background-image:repeating-linear-gradient(45deg,var(--line) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,var(--line) 0 1px,transparent 1px 15px)}
+.weave-2{background-image:radial-gradient(circle at center,transparent 60%,var(--line) 61% 64%,transparent 65%);background-size:34px 34px}
+.weave-3{background-image:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 17px),repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 34px)}
+.weave-4{background-image:repeating-radial-gradient(ellipse at 30% 130%,var(--line) 0 1px,transparent 2px 12px)}
+.atlas-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.58) sepia(.16)}
+.atlas-art figcaption{position:absolute;z-index:1;bottom:8px;left:8px;background:#fbf8f0ed;padding:4px 7px;color:#292720;font:12px/1.5 system-ui;border-radius:3px}
+#school-profile{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:16px;margin:18px 0}
+#school-profile figure{height:100%;min-height:235px;border-radius:7px}
+#school-profile h2{font-size:28px;margin:0}
+#school-profile h3{margin:14px 0 0;font:600 16px serif}
+#school-profile p{margin:6px 0;line-height:1.55}
+#school-profile nav{justify-content:flex-start;font-size:13px;margin-top:12px}
+@media(max-width:950px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#school-profile{grid-template-columns:1fr;gap:14px}#filters{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.atlas-grid{grid-template-columns:1fr}#filters input{grid-column:1/-1}#filters button{grid-column:1/-1}}
+.atlas-art::before{content:attr(data-mark);position:absolute;right:6%;top:14%;font:italic 600 clamp(28px,3vw,44px) Georgia,serif;color:#33291e80}
+#school-profile div>a{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#school-profile>div{min-width:0}

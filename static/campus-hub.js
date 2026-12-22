@@ -1,3 +1,4 @@
+import { fillPicker } from "./school-atlas.js";
 import { mountBento, exampleQuestions } from "./bento.js";
 import { hubCopy, hubTopicLabel } from './campus-hub-copy.js';
 import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
@@ -188,7 +189,7 @@ async function setupSchoolSwitch() {
   const response = await fetch('/campus/schools?lang=' + encodeURIComponent(language));
   if (!response.ok) return;
   const entries = await response.json();
-  picker.replaceChildren(...entries.map(entry => new Option(schoolName(entry), entry.id)));
+  fillPicker(picker, entries);
   picker.value = schoolIdFromPath(location.pathname);
   picker.setAttribute('aria-label', t('hubLabel'));
   picker.onchange = () => location.assign('/campus/' + encodeURIComponent(picker.value) + location.search);

@@ -15,6 +15,7 @@
   <script type="module" src="/static/campus-hub.js"></script>
 <link rel="stylesheet" href="/static/ink-entry.css">
 <link rel="stylesheet" href="/static/bento.css">
+<link rel="stylesheet" href="/static/school-atlas.css">
 </head>
 <body>
   <header class="masthead">
@@ -41,6 +42,7 @@
     <div class="loading-skeleton" id="hub-loading" role="status" aria-live="polite"><span></span><span></span><span></span></div>
     <article id="hub-content" hidden>
       <select id="hub-switch" hidden></select>
+      <a href="/schools" style="color:inherit">高校目录 ↗</a>
       <header class="hub-header">
         <div>
           <span class="hub-eyebrow" data-hub="hubLabel">学校信息汇总</span>
@@ -51,6 +53,7 @@
         <div class="hub-actions" id="hub-actions"></div>
       </header>
       <p class="hub-note" data-hub="verifiedNote">本页仅聚合目录中已核实的公开链接与校方信息，不虚构开放时间、校历或新闻。</p>
+      <section id="school-profile"></section>
       <div id="bento-root"></div>
       <div class="hub-grid">
         <section class="planner-panel" id="hub-hours-card" aria-labelledby="hub-hours-heading">

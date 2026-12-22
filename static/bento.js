@@ -170,7 +170,7 @@ export function mountBento(choice, enter) {
       el('until').textContent = next ? t(next.name) + ' · ' + t('倒计时') : t('校历倒计时');
       el('remaining').textContent = next ? next.days + ' ' + t('天') + ' ' + next.hours + ' ' + t('小时') : t('暂无已核实节点');
       el('event-date').textContent = next ? next.date + ' · 00:00 UTC+8' : '';
-      el('clock').textContent = t('北京时间') + ' ' + data.clock;
+      el('clock').textContent = data.libraries.length ? t('北京时间') + ' ' + data.clock : '';
       const list = el('hours');
       list.replaceChildren();
       for (const item of data.libraries) {
