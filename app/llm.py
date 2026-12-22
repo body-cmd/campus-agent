@@ -106,12 +106,17 @@ def local_reply(
     language: ChatLanguage | None = None,
 ) -> str:
     """Reply using local tools and the official resource directory."""
+    from .rag.handbook import URL as handbook_url
+
     parts = []
     chinese = language is None or language.startswith("zh")
     separator = "、" if chinese or language == "ja" else ", "
     if mentions.ambiguous:
         names = separator.join(candidate.name if chinese else candidate.english_name for candidate in mentions.ambiguous)
         parts.append(chat_text(language, "ambiguous", names=names))
+    elif resources and resources[0].url.startswith(handbook_url + "#page="):
+        source = resources[0]
+        return f"{source.title}：{source.description}\n{source.url}"
     elif resources:
         titles = separator.join(resource.title for resource in resources)
         parts.append(chat_text(language, "sources", titles=titles))
