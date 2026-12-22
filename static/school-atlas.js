@@ -72,7 +72,7 @@ async function atlas() {
     let note = '';
     if (tongue !== 'zh' && entry) {
       fact = i18n.labels.kind[entry.kind][column] + ' · ' + (entry.kind === 'motto' || entry.kind === 'style' ?
-        entry.original + ' (' + entry[tongue] + ')' : entry[tongue]);
+        (entry.original === entry[tongue] ? entry.original : entry.original + ' (' + entry[tongue] + ')') : entry[tongue]);
       if (entry.kind === 'motto' || entry.kind === 'style') note = label('gloss_note');
     } else if (tongue !== 'zh') {
       fact = profile.fact || label('unverified');

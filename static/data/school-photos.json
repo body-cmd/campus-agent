@@ -366,5 +366,185 @@
     "local": "/static/campuses/xmu.jpg",
     "caption": "Panoramatic view of xiamen university at sunset.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "ruc": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Renmin_University_Entrance.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "螺钉",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Renmin_University_Entrance.JPG",
+    "local": "/static/campuses/ruc.jpg",
+    "caption": "Renmin University Entrance.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "hku": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/University_of_Hong_Kong_Main_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Adon3465",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:University_of_Hong_Kong_Main_Building.jpg",
+    "local": "/static/campuses/hku.jpg",
+    "caption": "University of Hong Kong Main Building.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "princeton": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Nassau_Hall_Princeton.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Smallbones",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nassau_Hall_Princeton.JPG",
+    "local": "/static/campuses/princeton.jpg",
+    "caption": "Nassau Hall Princeton.JPG",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "yale": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Harkness_Tower%2C_Yale_University%2C_New_Haven_CT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "John Phelan",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harkness_Tower%2C_Yale_University%2C_New_Haven_CT.jpg",
+    "local": "/static/campuses/yale.jpg",
+    "caption": "Harkness Tower, Yale University, New Haven CT.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "toronto": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/University_College%2C_University_of_Toronto%2C_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "BeautifulWaters",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:University_College%2C_University_of_Toronto%2C_Canada.jpg",
+    "local": "/static/campuses/toronto.jpg",
+    "caption": "University College, University of Toronto, Canada.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ucl": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Wilkins_Building_1%2C_UCL%2C_London_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wilkins_Building_1%2C_UCL%2C_London_-_Diliff.jpg",
+    "local": "/static/campuses/ucl.jpg",
+    "caption": "Wilkins Building 1, UCL, London - Diliff.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "tum": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/GER_M%C3%BCnchen%2C_Technische_Universit%C3%A4t_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "-wuppertaler",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GER_M%C3%BCnchen%2C_Technische_Universit%C3%A4t_001.jpg",
+    "local": "/static/campuses/tum.jpg",
+    "caption": "GER München, Technische Universität 001.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "columbia": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Columbia_University_Low_Memorial_Library_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Ashley98lee",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Columbia_University_Low_Memorial_Library_1.jpg",
+    "local": "/static/campuses/columbia.jpg",
+    "caption": "Columbia University Low Memorial Library 1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "cornell": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cornell_McGraw_Tower_and_Uris_Library_March09_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Notyourbroom",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cornell_McGraw_Tower_and_Uris_Library_March09_3.jpg",
+    "local": "/static/campuses/cornell.jpg",
+    "caption": "Cornell McGraw Tower and Uris Library March09 3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "ucla": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/2019_UCLA_Royce_Hall_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_2.jpg",
+    "local": "/static/campuses/ucla.jpg",
+    "caption": "2019 UCLA Royce Hall 2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "buaa": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Main_building_of_Beihang_University_Shahe_Campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "HoweyYuan",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Main_building_of_Beihang_University_Shahe_Campus.jpg",
+    "local": "/static/campuses/buaa.jpg",
+    "caption": "Main building of Beihang University Shahe Campus.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "sdu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/South_gate_of_Shandong_University_campus_2010-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "猫猫的日记本",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:South_gate_of_Shandong_University_campus_2010-06.JPG",
+    "local": "/static/campuses/sdu.jpg",
+    "caption": "South gate of Shandong University campus 2010-06.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "dlut": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Dalian_University_of_Technology_-_South_Gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Yoshi Canopus",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dalian_University_of_Technology_-_South_Gate.jpg",
+    "local": "/static/campuses/dlut.jpg",
+    "caption": "Dalian University of Technology - South Gate.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "lse": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/LSE_Old_Building_Entrance%2C_Houghton_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Shadowssettle",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LSE_Old_Building_Entrance%2C_Houghton_Street.jpg",
+    "local": "/static/campuses/lse.jpg",
+    "caption": "LSE Old Building Entrance, Houghton Street.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "epfl": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/EPFL_Rolex_Learning_Center-008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Fridolin freudenfett",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:EPFL_Rolex_Learning_Center-008.jpg",
+    "local": "/static/campuses/epfl.jpg",
+    "caption": "EPFL Rolex Learning Center-008.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "kyoto-u": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kyoto_University_clocktower_from_north.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "KATSURA Roen",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kyoto_University_clocktower_from_north.JPG",
+    "local": "/static/campuses/kyoto-u.jpg",
+    "caption": "Kyoto University clocktower from north.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "waseda": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Waseda_University_-_Okuma_Auditorium_-.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "XIIIfromTOKYO",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Waseda_University_-_Okuma_Auditorium_-.JPG",
+    "local": "/static/campuses/waseda.jpg",
+    "caption": "Waseda University - Okuma Auditorium -.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "kaist": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/KAIST_fountains_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "AhmadElq",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KAIST_fountains_view.jpg",
+    "local": "/static/campuses/kaist.jpg",
+    "caption": "KAIST fountains view.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "bnu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Main_building_of_Beijing_Normal_University_%2820200921154115%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Main_building_of_Beijing_Normal_University_%2820200921154115%29.jpg",
+    "local": "/static/campuses/bnu.jpg",
+    "caption": "Main building of Beijing Normal University (20200921154115).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "tju": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/TJU_Gate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Flsxx",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TJU_Gate.JPG",
+    "local": "/static/campuses/tju.jpg",
+    "caption": "TJU Gate.JPG",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   }
 }

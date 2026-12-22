@@ -216,6 +216,188 @@
    "en": "Sather Tower (the Campanile)",
    "ja": "サザー・タワー（カンパニール）",
    "ko": "새더 타워(캄파닐레)"
+  },
+  "ruc": {
+   "kind": "motto",
+   "original": "实事求是",
+   "en": "Seek truth from facts",
+   "ja": "事実に基づいて真理を求める",
+   "ko": "사실에서 진리를 구한다"
+  },
+  "bnu": {
+   "kind": "motto",
+   "original": "学为人师、行为世范",
+   "en": "Learn to be a teacher; act as a model for the world",
+   "ja": "学んで人の師となり、行いは世の模範となる",
+   "ko": "배워서 스승이 되고 행실로 세상의 모범이 된다"
+  },
+  "buaa": {
+   "kind": "motto",
+   "original": "德才兼备、知行合一",
+   "en": "Virtue and talent together; unity of knowledge and action",
+   "ja": "徳と才を兼ね備え、知と行を一致させる",
+   "ko": "덕과 재능을 겸비하고 지행합일을 이룬다"
+  },
+  "nankai": {
+   "kind": "motto",
+   "original": "允公允能，日新月异",
+   "en": "Devoted to the public good and capable; renewing day by day",
+   "ja": "公に尽くし能に長け、日々新たなり",
+   "ko": "공익에 충실하고 능력을 갖추며 나날이 새로워진다"
+  },
+  "xmu": {
+   "kind": "motto",
+   "original": "自强不息，止于至善",
+   "en": "Strive ceaselessly; rest only in perfection",
+   "ja": "自ら強く休まず、至善に止まる",
+   "ko": "스스로 강해지기를 쉬지 않고 지극한 선에 머문다"
+  },
+  "sdu": {
+   "kind": "motto",
+   "original": "学无止境 气有浩然",
+   "en": "Learning has no end; cultivate a noble spirit",
+   "ja": "学びに終わりなく、浩然の気を養う",
+   "ko": "배움에 끝이 없고 호연지기를 기른다"
+  },
+  "scu": {
+   "kind": "motto",
+   "original": "海纳百川 有容乃大",
+   "en": "The sea accepts all rivers; tolerance makes greatness",
+   "ja": "海は百川を納め、容れるをもって大となる",
+   "ko": "바다는 모든 강을 받아들이고 포용하여 위대해진다"
+  },
+  "hit": {
+   "kind": "motto",
+   "original": "规格严格，功夫到家",
+   "en": "Strict standards, thorough craftsmanship",
+   "ja": "規格は厳格に、技量は徹底的に",
+   "ko": "규격은 엄격하게, 솜씨는 철저하게"
+  },
+  "tju": {
+   "kind": "motto",
+   "original": "實事求是",
+   "en": "Seek truth from facts",
+   "ja": "事実に基づいて真理を求める",
+   "ko": "사실에서 진리를 구한다"
+  },
+  "dlut": {
+   "kind": "motto",
+   "original": "海纳百川，自强不息，厚德笃学，知行合一",
+   "en": "Welcome all rivers; strive ceaselessly; deep virtue and earnest study; unity of knowledge and action",
+   "ja": "海は百川を納め、自ら強く休まず、徳を厚くし学びに篤く、知行合一",
+   "ko": "모든 강을 받아들이고, 쉼 없이 스스로 강해지며, 덕을 두텁게 하고 학문에 독실하며, 지행합일"
+  },
+  "xjtu": {
+   "kind": "motto",
+   "original": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+   "en": "Diligent study, earnest aspiration, resolute action, loyal and considerate in duty",
+   "ja": "精勤して学び、篤く志を励まし、果敢に力行し、忠恕をもって事に任ず",
+   "ko": "부지런히 배우고, 뜻을 독실히 가다듬고, 과감히 실천하며, 충서로 맡은 일을 한다"
+  },
+  "ucla": {
+   "kind": "motto",
+   "original": "Fiat lux",
+   "en": "Let there be light",
+   "ja": "光あれ",
+   "ko": "빛이 있으라"
+  },
+  "uchicago": {
+   "kind": "motto",
+   "original": "Crescat scientia; vita excolatur",
+   "en": "Let knowledge grow; let life be enriched",
+   "ja": "知識が育ち、生活が豊かになりますように",
+   "ko": "지식이 자라 삶이 풍요로워지기를"
+  },
+  "toronto": {
+   "kind": "motto",
+   "original": "Velut arbor ævo",
+   "en": "As a tree through the ages",
+   "ja": "時代を超えて育つ木のように",
+   "ko": "세월과 함께 자라는 나무처럼"
+  },
+  "princeton": {
+   "kind": "motto",
+   "original": "Dei Sub Numine Viget",
+   "en": "Under God's power she flourishes",
+   "ja": "神の力のもとに栄える",
+   "ko": "하느님의 능력 아래 번성한다"
+  },
+  "kcl": {
+   "kind": "motto",
+   "original": "Sancte et Sapienter",
+   "en": "With holiness and wisdom",
+   "ja": "聖なるものと知恵をもって",
+   "ko": "거룩함과 지혜로"
+  },
+  "lse": {
+   "kind": "motto",
+   "original": "Rerum cognoscere causas",
+   "en": "To know the causes of things",
+   "ja": "物事の原因を知る",
+   "ko": "사물의 원인을 안다"
+  },
+  "epfl": {
+   "kind": "founded",
+   "original": "1969 年成为联邦理工学院",
+   "en": "Became a federal institute of technology in 1969",
+   "ja": "1969年に連邦工科大学となる",
+   "ko": "1969년 연방공과대학이 됨"
+  },
+  "tum": {
+   "kind": "motto",
+   "original": "The Entrepreneurial University",
+   "en": "The Entrepreneurial University",
+   "ja": "起業家精神を持つ大学",
+   "ko": "기업가적 대학"
+  },
+  "melbourne": {
+   "kind": "motto",
+   "original": "Postera Crescam Laude",
+   "en": "I shall grow in the esteem of future generations",
+   "ja": "後世の称賛とともに成長する",
+   "ko": "후세의 칭송 속에 성장하리라"
+  },
+  "ucl": {
+   "kind": "motto",
+   "original": "Cuncti adsint meritaeque expectent praemia palmae",
+   "en": "Let all come who by merit deserve the most reward",
+   "ja": "功績に値するすべての者が集い、栄冠の褒賞を待ち受けよ",
+   "ko": "공적에 합당한 모든 이는 와서 최고의 상을 기다리라"
+  },
+  "hkust": {
+   "kind": "founded",
+   "original": "1988 年创立",
+   "en": "Founded in 1988",
+   "ja": "1988年創立",
+   "ko": "1988년 설립"
+  },
+  "polyu": {
+   "kind": "motto",
+   "original": "開物成務 勵學利民",
+   "en": "Discover things and accomplish tasks; study diligently for the people's benefit",
+   "ja": "物事を開き務めを成し、学びに励み民に利する",
+   "ko": "사물을 열고 임무를 이루며 학문에 힘써 백성을 이롭게 한다"
+  },
+  "waseda": {
+   "kind": "principle",
+   "original": "学問の独立、学問の活用、模範国民の造就",
+   "en": "Independence of learning, practical use of learning, cultivating model citizens",
+   "ja": "学問の独立、学問の活用、模範国民の造就",
+   "ko": "학문의 독립, 학문의 활용, 모범 국민의 양성"
+  },
+  "nus": {
+   "kind": "campus",
+   "original": "肯特岗校区",
+   "en": "Kent Ridge Campus",
+   "ja": "ケント・リッジ・キャンパス",
+   "ko": "켄트 리지 캠퍼스"
+  },
+  "cuhk": {
+   "kind": "motto",
+   "original": "博文約禮",
+   "en": "Broad learning, disciplined by propriety",
+   "ja": "博く文を学び、礼をもって約す",
+   "ko": "널리 글을 배우고 예로써 절제한다"
   }
  },
  "countries": {
@@ -290,6 +472,54 @@
     "ja": "ベルン旧市街 · アーケードのある街路",
     "ko": "베른 구시가지 · 아케이드 거리"
    }
+  },
+  "加拿大": {
+   "language": {
+    "en": "English, French",
+    "ja": "英語、フランス語",
+    "ko": "영어, 프랑스어"
+   },
+   "feature": {
+    "en": "Old Québec · walls and gates",
+    "ja": "ケベック旧市街 · 城壁と城門",
+    "ko": "퀘벡 구시가지 · 성벽과 성문"
+   }
+  },
+  "德国": {
+   "language": {
+    "en": "German",
+    "ja": "ドイツ語",
+    "ko": "독일어"
+   },
+   "feature": {
+    "en": "Cologne Cathedral · twin Gothic spires",
+    "ja": "ケルン大聖堂 · ゴシック様式の双塔",
+    "ko": "쾰른 대성당 · 고딕 양식의 쌍탑"
+   }
+  },
+  "新加坡": {
+   "language": {
+    "en": "English, Malay, Chinese, Tamil",
+    "ja": "英語、マレー語、中国語、タミル語",
+    "ko": "영어, 말레이어, 중국어, 타밀어"
+   },
+   "feature": {
+    "en": "Singapore Botanic Gardens · tropical plants and gardens",
+    "ja": "シンガポール植物園 · 熱帯植物と庭園",
+    "ko": "싱가포르 식물원 · 열대 식물과 정원"
+   }
+  },
+  "澳大利亚": {
+   "language": {
+    "en": "English",
+    "ja": "英語",
+    "ko": "영어"
+   },
+   "feature": {
+    "en": "Sydney Opera House · shell-shaped roofs",
+    "ja": "シドニー・オペラハウス · 貝殻状の屋根",
+    "ko": "시드니 오페라 하우스 · 조개 모양 지붕"
+   }
   }
  },
  "labels": {
@@ -317,6 +547,18 @@
     "Campus landmark",
     "キャンパスのランドマーク",
     "캠퍼스 랜드마크"
+   ],
+   "campus": [
+    "校园",
+    "Campus",
+    "キャンパス",
+    "캠퍼스"
+   ],
+   "principle": [
+    "建学理念",
+    "Founding principles",
+    "建学の理念",
+    "건학 이념"
    ]
   },
   "title": [

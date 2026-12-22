@@ -65,7 +65,16 @@ def verified_libraries(entries, closures, now):
             item.update(active=False, state="unlisted")
         else:
             start, end = span.split("–")
-            item.update(span=span, active=start <= clock < end, state="open" if start <= clock < end else "closed")
+            overnight = end <= start and end != "24:00"
+            active = (clock >= start or clock < end) if overnight else start <= clock < end
+            if not active:
+                # An overnight session from yesterday may still be running (e.g. 08:00–02:00).
+                yesterday = day_hours(lib["hours"], (now.weekday() - 1) % 7)
+                if yesterday not in ("", "closed"):
+                    y_start, y_end = yesterday.split("–")
+                    if y_end <= y_start and y_end != "24:00" and clock < y_end:
+                        active, span = True, yesterday
+            item.update(span=span, active=active, state="open" if active else "closed")
         if lib.get("note"):
             item.update(note=lib["note"], note_en=lib["note_en"])
         out.append(item)

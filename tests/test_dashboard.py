@@ -86,7 +86,7 @@ def test_closures_unlisted_days_and_unverified_schools():
     cam_sun = dashboard("cambridge", datetime(2027, 2, 7, 12, tzinfo=timezone.utc))
     assert cam_sun["libraries"][0]["state"] == "closed"
     # Schools without verified data must not receive invented hours or dates.
-    for school in ("ucl", "nus", "princeton", "xjtu"):
+    for school in ("tongji", "ecnu", "caltech", "umich"):
         data = dashboard(school, datetime(2027, 1, 10, tzinfo=timezone.utc))
         assert data["libraries"] == [] and data["remaining"] is None and data["events"] == {}
 
@@ -110,3 +110,32 @@ def test_profile_translations_cover_verified_schools():
     for name in names:
         row = next((line for line in script.splitlines() if line.startswith(name + "|")), None)
         assert row and len(row.split("|")) == 4, name
+
+
+def test_overnight_hours_and_day14_schools():
+    from datetime import datetime, timezone
+    from app.dashboard import VERIFIED, dashboard
+
+    assert len(VERIFIED) >= 50
+    # Princeton Firestone: Sunday-Thursday 08:00-02:00, Friday-Saturday 08:00-23:00 (New York time).
+    thursday_night = dashboard("princeton", datetime(2027, 2, 5, 6, 0, tzinfo=timezone.utc))  # Fri 01:00
+    assert thursday_night["libraries"][0]["state"] == "open"
+    friday_morning = dashboard("princeton", datetime(2027, 2, 5, 8, 0, tzinfo=timezone.utc))  # Fri 03:00
+    assert friday_morning["libraries"][0]["state"] == "closed"
+    friday_noon = dashboard("princeton", datetime(2027, 2, 5, 17, 0, tzinfo=timezone.utc))
+    assert friday_noon["libraries"][0]["span"] == "08:00–23:00" and friday_noon["libraries"][0]["state"] == "open"
+    nus = dashboard("nus", datetime(2027, 1, 12, 2, 0, tzinfo=timezone.utc))  # Tue 10:00 in Singapore
+    assert (nus["utc"], nus["libraries"][0]["span"], nus["libraries"][0]["state"]) == ("UTC+8", "09:00–21:00", "open")
+    assert dashboard("nus", datetime(2027, 1, 17, 2, tzinfo=timezone.utc))["libraries"][0]["state"] == "closed"  # Sunday
+    assert dashboard("tum", datetime(2027, 1, 12, 12, tzinfo=timezone.utc))["libraries"][0]["span"] == "08:00–24:00"
+
+
+def test_day14_photo_credits():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    photos = json.loads((root / "static/data/school-photos.json").read_text(encoding="utf-8"))
+    assert len(photos) >= 63
+    for key, photo in photos.items():
+        assert photo["license"].startswith(("CC", "Public")), key
+        assert photo["author"].strip() and photo["page"].startswith("https://commons.wikimedia.org/wiki/File:")
