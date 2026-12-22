@@ -9,7 +9,7 @@ body .masthead a.planner-link,body .masthead nav a{background:none;border-color:
 body .masthead a:hover{text-decoration:underline}
 body .shortcuts>* svg,body #send,body .message.user,body .hub-actions .primary{background:var(--dark)!important;color:#fffaf0}
 body :is(.directory-jump,.source-title,.source-arrow,.hub-card-cta,.hub-links-list a){color:var(--dark)!important}
-body .panel-head,.hub-header{flex-wrap:wrap;gap:10px}
+body .panel-head,.hub-header{flex-wrap:wrap;gap:12px}
 #quick-school,#hub-switch{font:inherit;font-size:15px;min-height:40px;background:#faf6ec;color:var(--dark);border:1px solid var(--rule);padding:6px;max-width:min(100%,270px);border-radius:4px}
 #hub-switch{margin-bottom:18px}
 body .hub-actions{flex-wrap:wrap}
@@ -23,13 +23,13 @@ body .masthead{border-bottom:1px solid var(--rule);border-radius:0}
 #entry{max-width:1180px;width:90%;margin:0 auto;padding:clamp(45px,9vh,108px) 0 56px;color:var(--dark)}
 .front .workspace,.front .masthead-actions>a:not(#open-chat,#open-campus,#open-learn),.front .brand p{display:none!important}
 .front .masthead-inner{width:90%;max-width:1180px;display:flex;justify-content:space-between;flex-direction:row;flex-wrap:wrap;margin:auto;padding:20px 0}
-.front .masthead-actions{width:auto;gap:18px}
+.front .masthead-actions{width:auto;gap:16px}
 .front .masthead{background:transparent}
 #entry .intro{position:relative;isolation:isolate;padding:36px 0 70px}
 .intro img{position:absolute;right:-3%;width:57%;top:50%;transform:translateY(-53%);z-index:-1}
 #entry h2{font:400 clamp(46px,6vw,88px)/1.22 var(--display);margin:0 0 22px;letter-spacing:.025em}
 #entry p{font-size:18px;line-height:1.95;max-width:28em;margin:0 0 34px}
-#entry .choose{display:flex;max-width:490px;background:#fcf9f1;padding:6px;border:1px solid #766d5c;border-radius:6px;gap:5px}
+#entry .choose{display:flex;max-width:490px;background:#fcf9f1;padding:6px;border:1px solid #766d5c;border-radius:6px;gap:4px}
 #entry select{flex:1;min-width:0;width:0;border:0;background:transparent;color:inherit;font-size:18px;padding:0 12px}
 #entry button{box-shadow:none;cursor:pointer}
 #entry #enter{background:var(--dark);color:#fffaf1;border:0;border-radius:3px;padding:16px 24px;font-size:17px}

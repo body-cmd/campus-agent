@@ -6,7 +6,7 @@
 #entry #enter{padding:12px 18px}
 #entry #detail{margin-top:10px;font-size:14px}
 #board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:15px}
-#board section{min-width:0;display:flex;flex-direction:column;gap:13px;border:1px solid #62553c38;border-radius:15px;background:#fbf8f0;padding:22px;box-shadow:0 4px 10px #69593508}
+#board section{min-width:0;display:flex;flex-direction:column;gap:12px;border:1px solid #62553c38;border-radius:15px;background:#fbf8f0;padding:22px;box-shadow:0 4px 10px #69593508}
 #board section.tea{background:#ebddc3 url("./ink-campus.svg") right bottom/75% auto no-repeat;background-blend-mode:soft-light}
 #board section.clay{background:#f0dfd6}
 #board section.olive{background:#dfe3d5}
@@ -19,7 +19,7 @@
 #board header button{width:33px;height:33px;border:1px solid #77634955;font:24px Georgia;border-radius:50%}
 #board #board-state,#board.waiting .live{display:none}
 #board.waiting #board-state{display:block;grid-column:1/-1}
-#days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px;font:16px Georgia,serif}
+#days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px;font:16px Georgia,serif}
 #days span{line-height:25px;justify-self:center;min-width:26px;border-radius:50%}
 #days [aria-current]{background:#a63224;color:white}
 #days .marked{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
