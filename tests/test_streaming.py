@@ -56,6 +56,7 @@ class _Upstream(httpx.AsyncByteStream):
 
 @pytest.fixture
 def live_response(monkeypatch):
+    monkeypatch.setattr(main.app.state, "chat_cache", main.ResponseCache(), raising=False)
     monkeypatch.setattr(main, "API_KEY", "test-key")
     monkeypatch.setattr(llm, "API_KEY", "test-key")
     monkeypatch.setattr(llm, "BASE_URL", "https://provider.example/v1/")
@@ -236,9 +237,13 @@ def test_upstream_faults_send_safe_error_and_done(live_response, fault, prefix):
         return httpx.Response(status, stream=stream)
 
     events = asyncio.run(_collect(live_response, handler, message="你好"))
-    assert events[:-2] == ([{"content": prefix}] if prefix else [])
-    assert set(events[-2]) == {"error"}
-    assert "重试" in events[-2]["error"] and _PRIVATE not in events[-2]["error"]
+    if prefix:
+        assert events[:-2] == [{"content": prefix}]
+        assert set(events[-2]) == {"error"}
+        assert "重试" in events[-2]["error"]
+    else:
+        assert events[0]["content"] == llm.demo_reply("你好")
+    assert _PRIVATE not in str(events)
     assert events[-1] == "[DONE]"
     if fault != "connect":
         assert stream.closed
@@ -283,7 +288,7 @@ def test_live_prompt_uses_selected_language_and_translates_errors(live_response)
         return httpx.Response(503, text="provider detail")
 
     events = asyncio.run(_collect(live_response, handler, message="Bonjour", language="fr"))
-    assert events == [{"error": "Le service du modèle est temporairement indisponible. Réessayez plus tard."}, "[DONE]"]
+    assert events == [{"content": llm.chat_text("fr", "no_school")}, "[DONE]"]
 
 
 def test_school_switch_fallback_sources(live_response):
@@ -314,3 +319,109 @@ def test_ambiguous_school_clarification_stays_local_in_live_mode(live_response):
     content = events[0]["content"]
     assert "南京大学" in content and "南洋理工大学" in content
     assert set(events[0]["school_choices"]) == {"nju", "ntu-sg"}
+
+
+def test_backoff_and_rate_limit(live_response, monkeypatch, caplog):
+    delays = []
+    statuses = iter([503, 429, 200])
+
+    async def sleep(seconds):
+        delays.append(seconds)
+
+    async def handler(request):
+        status = next(statuses)
+        return httpx.Response(status, headers={"Retry-After": "2"} if status == 429 else {},
+                              content=_answer("ok"))
+
+    monkeypatch.setattr(llm.asyncio, "sleep", sleep)
+    assert asyncio.run(_collect(live_response, handler, message="你好")) == [{"content": "ok"}, "[DONE]"]
+    assert delays == [0.25, 2]
+    assert "reason=429" in caplog.text and "test-key" not in caplog.text
+
+
+@pytest.mark.parametrize("status", [401, 429])
+def test_no_retry_on_auth_or_long_cooldown(live_response, status):
+    calls = []
+
+    async def handler(request):
+        calls.append(status)
+        return httpx.Response(status, headers={"Retry-After": "120"})
+
+    events = asyncio.run(_collect(live_response, handler, message="广工官网", school="gdut"))
+    assert calls == [status]
+    assert events[0]["content"] and events[1]["sources"][0]["url"].startswith("https://")
+    assert events[-1] == "[DONE]"
+
+
+def test_timeout_backoff_fallback_then_cache(live_response, monkeypatch):
+    calls, delays = [], []
+
+    async def sleep(seconds):
+        delays.append(seconds)
+
+    async def handler(request):
+        calls.append(request)
+        if len(calls) <= 3:
+            raise httpx.ConnectTimeout(_PRIVATE)
+        return httpx.Response(200, content=_answer("online"))
+
+    monkeypatch.setattr(llm.asyncio, "sleep", sleep)
+
+    async def run():
+        return [await _collect(live_response, handler, message="你好") for _ in range(3)]
+
+    first, second, third = asyncio.run(run())
+    assert first[0]["content"] == llm.demo_reply("你好")
+    assert second == third == [{"content": "online"}, "[DONE]"]
+    assert delays == [0.25, 0.5] and len(calls) == 4
+
+
+def test_total_deadline_falls_back(live_response, monkeypatch):
+    async def handler(request):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(main, "MODEL_TIMEOUT", 0.02)
+    events = asyncio.run(_collect(live_response, handler, message="你好"))
+    assert events == [{"content": llm.demo_reply("你好")}, "[DONE]"]
+
+
+def test_cache_expiry_and_scope(monkeypatch):
+    from app import chat_cache
+
+    now = 0
+    monkeypatch.setattr(chat_cache, "monotonic", lambda: now)
+    cache = main.ResponseCache(capacity=2, ttl=5)
+    key = main.cache_key("官网", "gdut", "zh", [], "model")
+    cache.put(key, ["one"])
+    assert cache.get(key) == ("one",)
+    assert not cache.get(main.cache_key("官网", "scut", "zh", [], "model"))
+    assert not cache.get(main.cache_key("官网", "gdut", "en", [], "model"))
+    assert main.cache_key("官网", "gdut", "zh", ["context"], "model") is None
+    assert main.cache_key("现在几点", "gdut", "zh", [], "model") is None
+    now = 5
+    assert cache.get(key) is None
+    for i in range(3):
+        cache.put(i, ["frame"])
+    assert cache.get(0) is None
+
+
+def test_partial_answer_is_never_replayed_or_cached(live_response):
+    calls = []
+
+    async def handler(request):
+        calls.append(request)
+        body = _chunk({"content": "partial"}) if len(calls) == 1 else _answer("complete")
+        return httpx.Response(200, content=body)
+
+    async def run():
+        return [await _collect(live_response, handler, message="你好") for _ in range(2)]
+
+    first, second = asyncio.run(run())
+    assert first[0] == {"content": "partial"} and "error" in first[1]
+    assert second == [{"content": "complete"}, "[DONE]"]
+    assert len(calls) == 2
+
+
+def test_retry_after_date_and_malformed_header():
+    assert llm._retry_after("Fri, 31 Dec 2099 23:59:59 GMT") > 8
+    assert llm._retry_after("not a date") == 0
