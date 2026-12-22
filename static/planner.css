@@ -17,10 +17,10 @@ a { color: var(--brand); }
 .masthead { background: var(--cb-paper); border-bottom: 1px solid var(--line); }
 .masthead-inner, .workspace { width: min(74rem, calc(100% - 2rem)); margin-inline: auto; }
 .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: .8rem; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; font-size: 1.05rem; font-weight: 750; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; color: inherit; font-size: 1.05rem; font-weight: 750; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .65rem; color: var(--cb-paper); background: var(--brand); }
-.masthead-tools, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
-.masthead-tools { gap: .45rem .75rem; }
+.masthead-tools, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
+.masthead-tools { gap: .5rem .75rem; }
 #planner-language { width: auto; }
 nav a { padding: .45rem .65rem; border-radius: .45rem; font-size: .9rem; font-weight: 650; text-decoration: none; }
 nav a[aria-current] { background: var(--cb-paper-deep); }

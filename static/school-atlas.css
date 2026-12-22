@@ -1,6 +1,6 @@
 #atlas,#school-profile{color:#292720;font-family:Georgia,"Noto Serif SC",serif}
 #atlas{width:min(1180px,92%);margin:auto;padding:28px 0}
-#atlas nav,#atlas header,#school-profile nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#atlas nav,#atlas header,#school-profile nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #atlas a,#school-profile a{color:inherit;text-underline-offset:4px}
 #atlas header{margin:26px 0 20px}
 #atlas h1{font:400 clamp(40px,5vw,64px) var(--display);margin:0}
@@ -29,7 +29,7 @@
 #school-profile h3{margin:14px 0 0;font:600 16px serif}
 #school-profile p{margin:6px 0;line-height:1.55}
 #school-profile nav{justify-content:flex-start;font-size:13px;margin-top:12px}
-@media(max-width:950px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#school-profile{grid-template-columns:1fr;gap:14px}#filters{grid-template-columns:1fr 1fr}}
+@media(max-width:950px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#school-profile{grid-template-columns:1fr;gap:16px}#filters{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.atlas-grid{grid-template-columns:1fr}#filters input{grid-column:1/-1}#filters button{grid-column:1/-1}}
 .atlas-art::before{content:attr(data-mark);position:absolute;right:6%;top:14%;font:italic 600 clamp(28px,3vw,44px) Georgia,serif;color:#33291e80}
 #school-profile div>a{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
