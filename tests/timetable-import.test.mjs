@@ -101,7 +101,7 @@ test("calendar weekly rules preserve written wall times and expand BYDAY", () =>
 test("calendar rejects recurrence it cannot represent without dropping otherwise valid events", () => {
   const unsupported = [
     ["RRULE:FREQ=DAILY"],
-    ["RRULE:FREQ=WEEKLY;INTERVAL=2"],
+    ["RRULE:FREQ=WEEKLY;INTERVAL=3"],
     ["RRULE:FREQ=WEEKLY;BYDAY=1MO"],
     ["RRULE:FREQ=WEEKLY;BYDAY=TU"],
     ["RRULE:FREQ=WEEKLY;BYDAY=MO,MO"],
@@ -109,7 +109,7 @@ test("calendar rejects recurrence it cannot represent without dropping otherwise
     ["RRULE:FREQ=WEEKLY;COUNT=3;UNTIL=20250401T000000Z"],
     ["RRULE:FREQ=WEEKLY;FREQ=WEEKLY"],
     ["RRULE:FREQ=WEEKLY", "RRULE:FREQ=WEEKLY"],
-    ["RRULE:FREQ=WEEKLY", "EXDATE:20250113T090000"],
+    ["RRULE:FREQ=WEEKLY", "EXDATE:BADDATE"],
     ["RDATE:20250113T090000"],
     ["UID:lecture@example.test", "RRULE:FREQ=WEEKLY;BYDAY=MO"],
     ["UID:lecture@example.test", "RECURRENCE-ID:20250113T090000"],
@@ -121,12 +121,35 @@ test("calendar rejects recurrence it cannot represent without dropping otherwise
   ]);
 });
 
+test("calendar supports biweekly INTERVAL=2, DURATION, and EXDATE", () => {
+  const result = file("ics", calendar(
+    event("SUMMARY:Odd Lab", "DTSTART:20250106T090000", "DURATION:PT1H30M", "RRULE:FREQ=WEEKLY;INTERVAL=2"),
+    event("SUMMARY:Even Lab", "DTSTART:20250113T090000", "DURATION:PT90M", "RRULE:FREQ=WEEKLY;INTERVAL=2"),
+    weeklyEvent("RRULE:FREQ=WEEKLY", "EXDATE;VALUE=DATE:20250127,20250113", "EXDATE:20250203T090000"),
+    event("SUMMARY:Short Quiz", "DTSTART:20250107T140000", "DURATION:PT45M"),
+    event("SUMMARY:Bad Duration", "DTSTART:20250107T140000", "DURATION:P1D"),
+    event("SUMMARY:Sec Duration", "DTSTART:20250107T140000", "DURATION:PT1H0M15S"),
+    event("SUMMARY:Both End", "DTSTART:20250107T140000", "DTEND:20250107T150000", "DURATION:PT1H"),
+  ));
+  assert.deepEqual(result.rows, [
+    { number: 1, course: { ...course("Odd Lab", 1, "09:00", "10:30"), interval: 2, parity: "even" } },
+    { number: 2, course: { ...course("Even Lab", 1, "09:00", "10:30"), interval: 2, parity: "odd" } },
+    { number: 3, course: { ...course("Mathematics", 1, "09:00", "10:00"), exdates: ["2025-01-13", "2025-01-27", "2025-02-03"] } },
+    { number: 4, course: course("Short Quiz", 2, "14:00", "14:45") },
+    { number: 5, name: "Bad Duration", error: "crossMidnight" },
+    { number: 6, name: "Sec Duration", error: "calendarSeconds" },
+    { number: 7, name: "Both End", error: "calendarTime" },
+  ]);
+  assert.equal(scheduleOverlaps(result.rows[0].course, result.rows[1].course), false);
+  assert.equal(scheduleOverlaps(result.rows[0].course, result.rows[2].course), true);
+});
+
 test("calendar supplies row reasons for all-day, cross-day, and invalid timed events", () => {
   const result = file("ics", calendar(
     event("SUMMARY:Festival", "DTSTART;VALUE=DATE:20250106", "DTEND;VALUE=DATE:20250107"),
     event("SUMMARY:Night class", "DTSTART:20250106T230000", "DTEND:20250107T010000"),
     event("SUMMARY:Bad day", "DTSTART:20250229T090000", "DTEND:20250229T100000"),
-    event("SUMMARY:Duration only", "DTSTART:20250106T090000", "DURATION:PT1H"),
+    event("SUMMARY:Zero Duration", "DTSTART:20250106T090000", "DURATION:PT0M"),
     event("SUMMARY:Seconds", "DTSTART:20250106T090011", "DTEND:20250106T100000"),
     weeklyEvent("STATUS:CANCELLED"),
   ));
@@ -134,7 +157,7 @@ test("calendar supplies row reasons for all-day, cross-day, and invalid timed ev
     { number: 1, name: "Festival", error: "allDay" },
     { number: 2, name: "Night class", error: "crossMidnight" },
     { number: 3, name: "Bad day", error: "calendarTime" },
-    { number: 4, name: "Duration only", error: "calendarTime" },
+    { number: 4, name: "Zero Duration", error: "calendarTime" },
     { number: 5, name: "Seconds", error: "calendarSeconds" },
     { number: 6, name: "Mathematics", error: "cancelledEvent" },
   ]);

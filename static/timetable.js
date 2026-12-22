@@ -69,6 +69,243 @@ function showStatus(node, message, isError = false) {
   node.textContent = message;
 }
 
+function minutesOf(hhmm) {
+  return Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+}
+
+function parityBadge(parity) {
+  if (parity === "odd") return language.startsWith("zh") ? "单" : "Odd";
+  if (parity === "even") return language.startsWith("zh") ? "双" : "Even";
+  return "";
+}
+
+function mountTimetableParse(root, store, persist, getEntries) {
+  const zh = language.startsWith("zh");
+  const txt = zh ? {
+    heading: "粘贴课表智能解析",
+    privacy: "仅解析本次粘贴的文本，不索要教务密码或 Cookie，不写入服务端；预览确认后才保存到浏览器本地。",
+    preset: "上课时间预设",
+    placeholder: "例如：\n周一 08:30-10:05 物理实验（单周） @实验楼301\n周二 第1-2节 计算机网络 @理教201\n周三 19:00-21:35 软件工程 @教二101",
+    inputLabel: "粘贴课表文本",
+    parseBtn: "解析预览",
+    confirmBtn: "添加选中课程",
+    cancelBtn: "取消预览",
+    emptyText: "请先粘贴课表文本。",
+    parsing: "正在解析…",
+    error: "解析服务暂不可用，请稍后重试。",
+    summary: "解析方式：{mode} · 候选 {c} 条 · 警告 {w} 条（未写入服务端）",
+    modeLlm: "模型解析",
+    modeRules: "规则解析",
+    verified: "已核实",
+    unverified: "未核实",
+    source: "作息来源 ↗",
+    added: "已添加 {n} 门课程到当前浏览器。",
+    noSelection: "请先勾选至少一门课程。",
+    autoNone: "不指定学校预设（直接识别 HH:MM）",
+  } : {
+    heading: "Paste & parse schedule",
+    privacy: "Only the pasted text is parsed. No passwords or cookies are requested and nothing is saved on the server; save to localStorage only after preview confirmation.",
+    preset: "Bell-schedule preset",
+    placeholder: "Example:\nMon 08:30-10:05 Physics Lab (odd) @Lab 301\nTue 19:00-21:35 Software Engineering @Room 101",
+    inputLabel: "Schedule text",
+    parseBtn: "Parse preview",
+    confirmBtn: "Add selected",
+    cancelBtn: "Cancel preview",
+    emptyText: "Paste schedule text first.",
+    parsing: "Parsing…",
+    error: "Parsing service is unavailable. Please try again later.",
+    summary: "Mode: {mode} · {c} candidate(s) · {w} warning(s) (not persisted server-side)",
+    modeLlm: "LLM",
+    modeRules: "Rules",
+    verified: "Verified",
+    unverified: "Unverified",
+    source: "Bell source ↗",
+    added: "Added {n} course(s) to this browser.",
+    noSelection: "Select at least one course first.",
+    autoNone: "No preset (use explicit HH:MM)",
+  };
+
+  root.innerHTML = `
+    <h3 id="timetable-parse-heading">${txt.heading}</h3>
+    <p class="section-note">${txt.privacy}</p>
+    <form class="planner-form tt-parse-form" data-timetable-parse novalidate>
+      <label class="field">${txt.preset}
+        <select name="preset"></select>
+      </label>
+      <div class="field tt-preset-meta"><span class="section-note" data-preset-note></span><a data-preset-source target="_blank" rel="noopener" hidden>${txt.source}</a></div>
+      <label class="field tt-parse-text">${txt.inputLabel}
+        <textarea name="text" rows="4" placeholder="${txt.placeholder}"></textarea>
+      </label>
+      <div class="toolbar">
+        <button type="submit" data-action="parse-preview">${txt.parseBtn}</button>
+      </div>
+    </form>
+    <p class="status" data-parse-status role="status"></p>
+    <section data-parse-preview hidden>
+      <p class="section-note" data-parse-summary></p>
+      <ul class="tt-parse-warnings" data-parse-warnings></ul>
+      <ul class="item-list" data-parse-list role="list"></ul>
+      <div class="toolbar">
+        <button type="button" data-action="parse-confirm">${txt.confirmBtn}</button>
+        <button type="button" class="secondary" data-action="parse-cancel">${txt.cancelBtn}</button>
+      </div>
+    </section>`;
+
+  const doc = root.ownerDocument;
+  const form = root.querySelector("[data-timetable-parse]");
+  const presetSelect = form.elements.namedItem("preset");
+  const presetNote = form.querySelector("[data-preset-note]");
+  const presetSource = form.querySelector("[data-preset-source]");
+  const textField = form.elements.namedItem("text");
+  const status = root.querySelector("[data-parse-status]");
+  const panel = root.querySelector("[data-parse-preview]");
+  const summary = root.querySelector("[data-parse-summary]");
+  const warningList = root.querySelector("[data-parse-warnings]");
+  const list = root.querySelector("[data-parse-list]");
+  const confirm = root.querySelector('[data-action="parse-confirm"]');
+  const cancel = root.querySelector('[data-action="parse-cancel"]');
+  let presets = {};
+  let candidates = [];
+
+  function updatePresetMeta() {
+    const entry = presets[presetSelect.value];
+    if (!entry) {
+      presetNote.textContent = "";
+      presetSource.hidden = true;
+      return;
+    }
+    presetNote.textContent = `${entry.verified ? txt.verified : txt.unverified} · ${entry.note}`;
+    presetSource.hidden = !entry.source;
+    if (entry.source) presetSource.href = entry.source;
+  }
+
+  presetSelect.append(new Option(txt.autoNone, ""));
+  fetch("/static/data/bell-schedules.json")
+    .then(r => (r.ok ? r.json() : {}))
+    .then(data => {
+      presets = data;
+      for (const [code, entry] of Object.entries(data)) {
+        const tag = entry.verified ? txt.verified : txt.unverified;
+        presetSelect.append(new Option(`${entry.name}（${tag}）`, code));
+      }
+      const querySchool = new URLSearchParams(location.search).get("school") ?? "";
+      if (querySchool && data[querySchool]) presetSelect.value = querySchool;
+      updatePresetMeta();
+    })
+    .catch(() => {});
+  presetSelect.addEventListener("change", updatePresetMeta);
+
+  function hide() {
+    candidates = [];
+    panel.hidden = true;
+    warningList.replaceChildren();
+    list.replaceChildren();
+  }
+
+  function updateConfirm() {
+    confirm.disabled = !list.querySelector("input:checked");
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const raw = textField.value.trim();
+    hide();
+    if (!raw) {
+      showStatus(status, txt.emptyText, true);
+      textField.focus();
+      return;
+    }
+    showStatus(status, txt.parsing);
+    const existing = getEntries().map(c => ({
+      name: c.name, weekday: c.weekday, start: c.start, end: c.end,
+      parity: c.parity === "odd" || c.parity === "even" ? c.parity : "all",
+    }));
+    try {
+      const response = await fetch("/planner/parse-schedule", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: raw,
+          school: presetSelect.value || null,
+          existing,
+          language,
+        }),
+      });
+      if (response.status === 429) {
+        showStatus(status, zh ? "解析请求太频繁，请稍后再试。" : "Too many parse requests. Please wait.", true);
+        return;
+      }
+      if (!response.ok) throw new Error(String(response.status));
+      const data = await response.json();
+      candidates = data.candidates ?? [];
+      const warnings = data.warnings ?? [];
+      summary.textContent = txt.summary
+        .replace("{mode}", data.mode === "llm" ? txt.modeLlm : txt.modeRules)
+        .replace("{c}", String(candidates.length))
+        .replace("{w}", String(warnings.length));
+      warningList.replaceChildren(...warnings.map(w => {
+        const li = doc.createElement("li");
+        li.textContent = (w.line ? (zh ? `第 ${w.line} 行：` : `Line ${w.line}: `) : "") + w.message;
+        return li;
+      }));
+      list.replaceChildren(...candidates.map((course, index) => {
+        const li = doc.createElement("li");
+        li.className = "item";
+        const label = doc.createElement("label");
+        label.className = "import-choice";
+        const box = doc.createElement("input");
+        box.type = "checkbox";
+        box.value = String(index);
+        box.checked = !warnings.some(w => w.code === "conflict" && w.indices?.includes(index));
+        const name = doc.createElement("strong");
+        name.textContent = course.name;
+        const pTag = parityBadge(course.parity);
+        if (pTag) {
+          const badge = doc.createElement("span");
+          badge.className = "tt-parity";
+          badge.textContent = pTag;
+          name.append(" ", badge);
+        }
+        label.append(box, name);
+        const detail = doc.createElement("div");
+        detail.className = "section-note";
+        detail.textContent = [slotLabel(course), course.location, course.weeks].filter(Boolean).join(" · ");
+        li.append(label, detail);
+        return li;
+      }));
+      panel.hidden = false;
+      updateConfirm();
+      showStatus(status, "");
+    } catch {
+      showStatus(status, txt.error, true);
+    }
+  });
+
+  list.addEventListener("change", updateConfirm);
+  cancel.addEventListener("click", () => {
+    hide();
+    showStatus(status, "");
+    textField.focus();
+  });
+  confirm.addEventListener("click", () => {
+    const picked = Array.from(list.querySelectorAll("input:checked"), box => candidates[Number(box.value)]).filter(Boolean);
+    if (!picked.length) {
+      showStatus(status, txt.noSelection, true);
+      return;
+    }
+    const saved = store.read();
+    const additions = picked.map(c => {
+      const row = { id: newCourseId(), name: c.name, weekday: c.weekday, start: c.start, end: c.end, location: c.location ?? "" };
+      if (c.parity === "odd" || c.parity === "even") row.parity = c.parity;
+      return row;
+    });
+    if (!persist(saved.concat(additions), status)) return;
+    hide();
+    textField.value = "";
+    showStatus(status, txt.added.replace("{n}", String(additions.length)));
+  });
+}
+
 function mountTimetableImport(root, store, persist) {
   root.innerHTML = `
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
@@ -294,7 +531,7 @@ export function mountTimetable(root, store) {
     <p class="status" data-timetable-status role="status"></p>
     <button type="button" class="secondary" data-undo hidden>${translate(undoCopy, "undo")}</button>
     <p class="empty" data-timetable-empty>${copy("empty")}</p>
-    <ul class="item-list" data-timetable-list role="list"></ul>
+    <div class="tt-week-view" data-timetable-list role="region" aria-label="${copy("heading")}"></div>
     <div class="toolbar">
       <button type="button" class="danger" data-action="clear">${copy("clear")}</button>
     </div>
@@ -305,6 +542,7 @@ export function mountTimetable(root, store) {
         <button type="button" class="secondary" data-action="cancel-clear">${copy("cancelClear")}</button>
       </div>
     </div>
+    <section data-timetable-parse-root aria-labelledby="timetable-parse-heading"></section>
     <section data-timetable-import-root aria-labelledby="timetable-import-heading"></section>
     <h3>${copy("exportHeading")}</h3>
     <p class="section-note">${copy("exportNote")}</p>
@@ -345,43 +583,161 @@ export function mountTimetable(root, store) {
   const exportStatus = root.querySelector("[data-timetable-export-status]");
   const doc = root.ownerDocument;
   exportDate.value = formatDateInput(localDateISO(), language);
+  let activeDay = new Date().getDay() || 7;
+  const shortDayFormat = new Intl.DateTimeFormat(language, { weekday: "short", timeZone: "UTC" });
+  const SHORT_DAYS = CALENDAR_DAYS.map((_, i) => shortDayFormat.format(Date.UTC(2024, 0, i + 1)));
+
+  function buildCourseActions(course) {
+    const actions = doc.createElement("div");
+    actions.className = "item-actions";
+    for (const [action, style] of [["edit", "secondary"], ["remove", "danger"]]) {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = style;
+      button.dataset.action = action;
+      button.textContent = copy(action);
+      button.setAttribute("aria-label", copy(`${action}Label`, course));
+      actions.append(button);
+    }
+    return actions;
+  }
 
   function renderEntries() {
     const hasEntries = entries.length > 0;
     empty.hidden = hasEntries;
     clear.disabled = exportButton.disabled = !hasEntries;
-    const rows = doc.createDocumentFragment();
-    for (const course of entries) {
-      const item = doc.createElement("li");
-      item.className = "item";
-      item.dataset.courseId = course.id;
-      const details = doc.createElement("div");
-      const name = doc.createElement("strong");
-      name.textContent = course.name;
-      const slot = doc.createElement("div");
-      slot.textContent = slotLabel(course);
-      details.append(name, slot);
-      if (course.location) {
-        const location = doc.createElement("div");
-        location.className = "section-note";
-        location.textContent = course.location;
-        details.append(location);
-      }
-      const actions = doc.createElement("div");
-      actions.className = "item-actions";
-      for (const [action, style] of [["edit", "secondary"], ["remove", "danger"]]) {
-        const button = doc.createElement("button");
-        button.type = "button";
-        button.className = style;
-        button.dataset.action = action;
-        button.textContent = copy(action);
-        button.setAttribute("aria-label", copy(`${action}Label`, course));
-        actions.append(button);
-      }
-      item.append(details, actions);
-      rows.append(item);
+    if (!hasEntries) {
+      list.replaceChildren();
+      return;
     }
-    list.replaceChildren(rows);
+
+    const startMin = Math.min(8 * 60, ...entries.map(c => Math.floor(minutesOf(c.start) / 60) * 60));
+    const endMin = Math.max(22 * 60, ...entries.map(c => Math.ceil(minutesOf(c.end) / 60) * 60));
+    const slotCount = Math.ceil((endMin - startMin) / 30);
+    const pxPer30 = 48;
+    const totalHeight = slotCount * pxPer30;
+    const now = new Date();
+    const todayNum = now.getDay() || 7;
+    const nowTime = now.toTimeString().slice(0, 5);
+    const nextToday = entries.find(c => c.weekday === todayNum && c.end > nowTime);
+
+    // Desktop 12-column-spirit week grid (48px / 30 minutes).
+    const gridWrap = doc.createElement("div");
+    gridWrap.className = "tt-week-desktop";
+    const head = doc.createElement("div");
+    head.className = "tt-week-head";
+    head.append(doc.createElement("div"));
+    for (let d = 1; d <= 7; d++) {
+      const cell = doc.createElement("div");
+      cell.className = "tt-week-day-head" + (d === todayNum ? " is-today" : "");
+      cell.textContent = SHORT_DAYS[d - 1];
+      head.append(cell);
+    }
+    const body = doc.createElement("div");
+    body.className = "tt-week-body";
+    body.style.height = `${totalHeight}px`;
+
+    const ruler = doc.createElement("div");
+    ruler.className = "tt-week-ruler";
+    for (let s = 0; s < slotCount; s += 2) {
+      const mins = startMin + s * 30;
+      const tick = doc.createElement("span");
+      tick.style.top = `${s * pxPer30}px`;
+      tick.textContent = `${String(Math.floor(mins / 60)).padStart(2, "0")}:00`;
+      ruler.append(tick);
+    }
+    body.append(ruler);
+
+    for (let d = 1; d <= 7; d++) {
+      const col = doc.createElement("div");
+      col.className = "tt-week-col";
+      col.style.backgroundSize = `100% ${pxPer30}px`;
+      for (const course of entries.filter(c => c.weekday === d)) {
+        const block = doc.createElement("article");
+        block.className = "tt-block" + (course === nextToday ? " is-next" : "");
+        block.dataset.courseId = course.id;
+        const top = ((minutesOf(course.start) - startMin) / 30) * pxPer30;
+        const height = Math.max(pxPer30, ((minutesOf(course.end) - minutesOf(course.start)) / 30) * pxPer30);
+        block.style.top = `${top}px`;
+        block.style.height = `${height}px`;
+        const title = doc.createElement("strong");
+        title.textContent = course.name;
+        const pTag = parityBadge(course.parity);
+        if (pTag) {
+          const badge = doc.createElement("span");
+          badge.className = "tt-parity";
+          badge.textContent = pTag;
+          title.append(" ", badge);
+        }
+        const meta = doc.createElement("div");
+        meta.className = "tt-block-meta";
+        meta.textContent = `${course.start}–${course.end}` + (course.location ? ` · ${course.location}` : "");
+        block.append(title, meta, buildCourseActions(course));
+        col.append(block);
+      }
+      body.append(col);
+    }
+    gridWrap.append(head, body);
+
+    // Mobile <= 540px agenda + 44px day chips.
+    const mobile = doc.createElement("div");
+    mobile.className = "tt-week-mobile";
+    const chips = doc.createElement("div");
+    chips.className = "tt-day-chips";
+    chips.setAttribute("role", "tablist");
+    for (let d = 1; d <= 7; d++) {
+      const chip = doc.createElement("button");
+      chip.type = "button";
+      chip.role = "tab";
+      chip.className = "secondary tt-day-chip";
+      chip.setAttribute("aria-selected", String(d === activeDay));
+      chip.textContent = SHORT_DAYS[d - 1];
+      chip.addEventListener("click", () => {
+        activeDay = d;
+        renderEntries();
+      });
+      chips.append(chip);
+    }
+    const agendaList = doc.createElement("ul");
+    agendaList.className = "item-list";
+    agendaList.setAttribute("role", "list");
+    const dayCourses = entries.filter(c => c.weekday === activeDay);
+    if (!dayCourses.length) {
+      const emptyDay = doc.createElement("li");
+      emptyDay.className = "empty";
+      emptyDay.textContent = copy("empty");
+      agendaList.append(emptyDay);
+    } else {
+      for (const course of dayCourses) {
+        const item = doc.createElement("li");
+        item.className = "item" + (course === nextToday ? " is-next" : "");
+        item.dataset.courseId = course.id;
+        const details = doc.createElement("div");
+        const name = doc.createElement("strong");
+        name.textContent = course.name;
+        const pTag = parityBadge(course.parity);
+        if (pTag) {
+          const badge = doc.createElement("span");
+          badge.className = "tt-parity";
+          badge.textContent = pTag;
+          name.append(" ", badge);
+        }
+        const slot = doc.createElement("div");
+        slot.textContent = slotLabel(course);
+        details.append(name, slot);
+        if (course.location) {
+          const location = doc.createElement("div");
+          location.className = "section-note";
+          location.textContent = course.location;
+          details.append(location);
+        }
+        item.append(details, buildCourseActions(course));
+        agendaList.append(item);
+      }
+    }
+    mobile.append(chips, agendaList);
+
+    list.replaceChildren(gridWrap, mobile);
   }
 
   function resetDraft() {
@@ -433,7 +789,11 @@ export function mountTimetable(root, store) {
       (isTime(start) ? endField : startField).focus();
       return;
     }
+    const prior = editingId === null ? null : entries.find(entry => entry.id === editingId);
     const course = { name, weekday, start, end, location };
+    if (prior?.parity) course.parity = prior.parity;
+    if (prior?.interval) course.interval = prior.interval;
+    if (prior?.exdates) course.exdates = prior.exdates;
     const conflict = entries.find(entry => entry.id !== editingId && scheduleOverlaps(entry, course));
     if (conflict) {
       showStatus(status, copy("manualClash", conflict), true);
@@ -508,6 +868,7 @@ export function mountTimetable(root, store) {
     showStatus(exportStatus, copy("downloadedCalendar"));
   });
 
+  mountTimetableParse(root.querySelector("[data-timetable-parse-root]"), store, persist, () => entries);
   mountTimetableImport(root.querySelector("[data-timetable-import-root]"), store, persist);
   renderEntries();
 }
