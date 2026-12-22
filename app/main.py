@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import html
 import json
+import logging
 import os
 import re
 import time
@@ -38,7 +39,8 @@ from .campus import (  # noqa: E402
     school_area, school_choices, school_directory, school_display_name, school_hub,
 )
 from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
-from .llm import _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
+from .chat_cache import ResponseCache, cache_key  # noqa: E402
+from .llm import MODEL, _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 _COMMONS_RE = re.compile(r"^https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f]/[0-9a-f]{2})/([^/?#]+)$")
@@ -138,6 +140,7 @@ class _ChatResponse(StreamingResponse):
 async def lifespan(app: FastAPI):
     async with httpx.AsyncClient(trust_env=False) as client:
         app.state.http = client
+        app.state.chat_cache = ResponseCache()
         yield
 
 
@@ -342,6 +345,10 @@ def _check_chat_rate_limit(request: Request) -> None:
     seen.append(now)
 
 
+MODEL_TIMEOUT = 55
+logger = logging.getLogger(__name__)
+
+
 @app.post("/chat")
 async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
     _check_chat_rate_limit(request)
@@ -349,19 +356,45 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
         mentions = resolve_school_mentions(req.message)
         questions = [turn.content for turn in reversed(req.history) if turn.role == "user"]
         school = chat_school(req.message, req.school, mentions, questions)
+        use_local = True
         if API_KEY and not (mentions.ambiguous or mentions.unlisted):
             history = [turn.model_dump() for turn in req.history]
+            cache = app.state.chat_cache
+            key = cache_key(req.message, school, req.language, history, MODEL)
+            if cached := cache.get(key):
+                for frame in cached:
+                    yield frame
+                yield "data: [DONE]\n\n"
+                return
+            frames = []
+            size = 0
+            started = False
             try:
-                async with asyncio.timeout(55), aclosing(chat_with_model(
+                async with asyncio.timeout(MODEL_TIMEOUT), aclosing(chat_with_model(
                     req.message, app.state.http, history, school=school, language=req.language,
                 )) as events:
                     async for event in events:
-                        yield _sse(event)
-            except TimeoutError:
-                yield _sse({"error": "服务响应超时，请稍后重试。 Request timed out. Please retry."})
-            except LLMError as exc:
-                yield _sse({"error": exc.public_message(req.language)})
-        else:
+                        started = True
+                        frame = _sse(event)
+                        if key is not None:
+                            size += len(frame.encode())
+                            if size <= 65536 and len(frames) < 1024:
+                                frames.append(frame)
+                            else:
+                                key = None
+                        yield frame
+            except (TimeoutError, LLMError) as exc:
+                use_local = not started and (isinstance(exc, TimeoutError) or exc.can_fallback)
+                logger.warning("model stream failure=%s fallback=%s", type(exc).__name__, use_local)
+                if not use_local:
+                    message = (exc.public_message(req.language) if isinstance(exc, LLMError)
+                               else "服务响应超时，请稍后重试。 Request timed out. Please retry.")
+                    yield _sse({"error": message})
+            else:
+                use_local = False
+                if key is not None and frames:
+                    cache.put(key, frames)
+        if use_local:
             resources = await asyncio.to_thread(local_resources,
                 req.message, school, mentions=mentions,
                 recent_questions=questions, language=req.language,

@@ -10,6 +10,7 @@ from collections import defaultdict
 from collections.abc import AsyncGenerator, Sequence
 from contextlib import aclosing
 from dataclasses import asdict, dataclass, field
+from email.utils import parsedate_to_datetime
 from datetime import datetime, timedelta, timezone
 
 import httpx
@@ -65,6 +66,10 @@ _UNPAIRED_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 class LLMError(Exception):
     """Model failure identified by a public message key."""
+
+    @property
+    def can_fallback(self):
+        return str(self) != _TOOL_LIMIT
 
     def public_message(self, language: ChatLanguage | None) -> str:
         return chat_text(language, str(self))
@@ -334,6 +339,40 @@ async def _sse_lines(response: httpx.Response) -> AsyncGenerator[str, None]:
             pending.append(lines[-1])
 
 
+def _retry_after(value):
+    if not value:
+        return 0
+    try:
+        if value.isascii() and value.isdigit():
+            return float(value)
+        return max(0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
+async def _send_with_retry(client, request):
+    """Retry the handshake only. Never replay SSE data or completed tool rounds."""
+    for attempt in range(3):
+        delay = 0.25 * 2**attempt
+        try:
+            response = await asyncio.wait_for(client.send(request, stream=True), 12)
+        except (httpx.TransportError, TimeoutError) as exc:
+            reason = type(exc).__name__
+        else:
+            status = response.status_code
+            if status not in (408, 429) and status < 500:
+                return response
+            reason = str(status)
+            delay = max(delay, _retry_after(response.headers.get("Retry-After")))
+            await response.aclose()
+        retry = attempt < 2 and delay <= 8
+        logger.warning("model upstream reason=%s attempt=%d retry=%s delay=%.2fs",
+                       reason, attempt + 1, retry, delay if retry else 0)
+        if not retry:
+            raise LLMError(_UNAVAILABLE)
+        await asyncio.sleep(delay)
+
+
 async def _provider_chunks(http_client: httpx.AsyncClient, payload: dict) -> AsyncGenerator[str, None]:
     """Read one provider SSE round. A closed connection alone is not a completed round."""
     try:
@@ -344,17 +383,7 @@ async def _provider_chunks(http_client: httpx.AsyncClient, payload: dict) -> Asy
             json=payload,
             timeout=httpx.Timeout(12, connect=4),
         )
-        # Retry only before streaming begins. Never repeat a partial answer.
-        for attempt in range(2):
-            try:
-                response = await asyncio.wait_for(http_client.send(request, stream=True), 12)
-                if attempt or (response.status_code < 500 and response.status_code != 429):
-                    break
-                await response.aclose()
-            except (httpx.TransportError, TimeoutError):
-                if attempt:
-                    raise LLMError(_UNAVAILABLE) from None
-            await asyncio.sleep(0.25)
+        response = await _send_with_retry(http_client, request)
         try:
             response.raise_for_status()
             data_lines: list[str] = []
