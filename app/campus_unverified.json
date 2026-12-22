@@ -1,0 +1,44 @@
+{
+  "cqu": {
+    "checked": "2026-12-22",
+    "reason": {
+      "zh-CN": "校历和图书馆页面都没有读到现行官方内容：教务处校历页面返回 HTTP 412（需要浏览器脚本验证，本站不绕过），图书馆首页是脚本渲染页，没有可直接读取的开馆时段。",
+      "en": "No current official content could be read: the registrar's calendar page returns HTTP 412 (it needs a browser-script check, which this site does not bypass), and the library home page is script-rendered with no readable opening hours."
+    },
+    "attempts": [
+      {"url": "https://jwc.cqu.edu.cn/xl.htm", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://office.cqu.edu.cn/info/1021/2967.htm", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://ugs.cqu.edu.cn/info/1003/2621.htm", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://study.cqu.edu.cn/zxxx/shfw/tsgdsy.htm", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://lib.cqu.edu.cn/", "result": {"zh-CN": "可打开，但时段数据由脚本渲染，读不到", "en": "Opens, but hours are script-rendered and not readable"}},
+      {"url": "https://www.cqu.edu.cn/", "result": {"zh-CN": "可打开，校历入口仍指向上面的 412 页面", "en": "Opens, but its calendar link points to the 412 page above"}}
+    ]
+  },
+  "lzu": {
+    "checked": "2026-12-22",
+    "reason": {
+      "zh-CN": "兰州大学官网、教务处、新闻网和图书馆站点均返回 HTTP 412 脚本验证页，本站不绕过。检索只找到第三方转载的摘要，无法在官方页面核对，因此不收录。",
+      "en": "The university, registrar, news and library sites all return an HTTP 412 script-check page, which this site does not bypass. Searches only surface third-party summaries that cannot be checked on an official page, so nothing is recorded."
+    },
+    "attempts": [
+      {"url": "https://www.lzu.edu.cn/", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://jwc.lzu.edu.cn/", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://lib.lzu.edu.cn/", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}},
+      {"url": "https://news.lzu.edu.cn/", "result": {"zh-CN": "HTTP 412，需要脚本验证", "en": "HTTP 412, script check required"}}
+    ]
+  },
+  "cau": {
+    "checked": "2026-12-22",
+    "reason": {
+      "zh-CN": "图书馆官网的“开馆时间”页最后更新于 2022-01-18，没有区分学期与假期，不能当作本学年依据；校历在需要统一身份认证登录的校内平台上，公开页面读不到。",
+      "en": "The library's \"opening hours\" page was last updated on 2022-01-18 and does not separate term from vacation, so it is not a basis for this academic year. The calendar sits on an intranet platform behind university sign-in and is not publicly readable."
+    },
+    "attempts": [
+      {"url": "https://lib.cau.edu.cn/engine2/general/more?typeId=3445489&appId=651916&wfwfid=23242&pageId=111677&currentBranch=1", "result": {"zh-CN": "可打开，页面更新时间 2022-01-18", "en": "Opens; page last updated 2022-01-18"}},
+      {"url": "https://www.lib.cau.edu.cn/engine2/general/more?typeId=3445486&appId=651916&wfwfid=23242&pageId=111677&currentBranch=1", "result": {"zh-CN": "TLS 证书校验失败，未关闭校验", "en": "TLS certificate check failed; verification was not disabled"}},
+      {"url": "https://yt.cau.edu.cn/art/2026/7/7/art_43337_1121543.html", "result": {"zh-CN": "无法连接（HTTP 000）", "en": "Could not connect (HTTP 000)"}},
+      {"url": "https://news.cau.edu.cn/", "result": {"zh-CN": "可打开，首页无 2026-2027 学年校历或开馆时段公告", "en": "Opens, with no 2026-2027 calendar or opening-hours notice on the homepage"}},
+      {"url": "https://jwc.cau.edu.cn/col/col41137/index.html", "result": {"zh-CN": "可打开，校历入口跳转到需要登录的 one.cau.edu.cn", "en": "Opens; its calendar link goes to one.cau.edu.cn, which requires sign-in"}}
+    ]
+  }
+}

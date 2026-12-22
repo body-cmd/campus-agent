@@ -1,0 +1,3280 @@
+{
+  "handwritten": {
+    "summary": {
+      "original": {
+        "total": 60,
+        "url_targets": 52,
+        "url_hits": 52,
+        "retrieval_correct": 60,
+        "passed": 60,
+        "recall3": 0.9423076923076923,
+        "containment": 1.0,
+        "mean_ms": 6.236468333333334
+      },
+      "scut": {
+        "total": 10,
+        "url_targets": 10,
+        "url_hits": 10,
+        "retrieval_correct": 10,
+        "passed": 10,
+        "recall3": 1.0,
+        "containment": 1.0,
+        "mean_ms": 6.3320799999999995
+      }
+    },
+    "cases": [
+      {
+        "id": "D1-01",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 8.4994,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-02",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 7.1819,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-03",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.9173,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-04",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.7795,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-05",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.7525,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-06",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.7821,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-07",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.3776,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-08",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.5432,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-09",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.8158,
+        "matched_keywords": [
+          "08:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-10",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.7881,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-11",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.4311,
+        "matched_keywords": [
+          "09:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-12",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.5922,
+        "matched_keywords": [
+          "21:00"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-13",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.5093,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://www.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "D1-14",
+        "category": "calendar",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.5678,
+        "matched_keywords": [
+          "华南理工大学2026-2027学年第一学期校历"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-15",
+        "category": "calendar",
+        "urls": [
+          "https://www.szu.edu.cn/xxgk/xl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：深圳大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1393,
+        "matched_keywords": [
+          "深圳大学校历"
+        ],
+        "top3": [
+          "https://www.szu.edu.cn/xxgk/xl.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-16",
+        "category": "calendar",
+        "urls": [
+          "https://www.sustech.edu.cn/zh/academic-calendar.html"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南方科技大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0963,
+        "matched_keywords": [
+          "南方科技大学校历"
+        ],
+        "top3": [
+          "https://www.sustech.edu.cn/zh/academic-calendar.html"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-17",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.jnu.edu.cn/jdxl/list.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：暨南大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 31.0177,
+        "matched_keywords": [
+          "暨南大学校历"
+        ],
+        "top3": [
+          "https://jwc.jnu.edu.cn/jdxl/list.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-18",
+        "category": "calendar",
+        "urls": [
+          "https://jw.scnu.edu.cn/xiaoli/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南师范大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 31.4741,
+        "matched_keywords": [
+          "华南师范大学校历"
+        ],
+        "top3": [
+          "https://jw.scnu.edu.cn/xiaoli/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-19",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.scau.edu.cn/xl/list.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南农业大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1405,
+        "matched_keywords": [
+          "华南农业大学校历"
+        ],
+        "top3": [
+          "https://jwc.scau.edu.cn/xl/list.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-20",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.2735,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://jwc.gdut.edu.cn/jxrl.htm",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-21",
+        "category": "official",
+        "urls": [
+          "https://www.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广东工业大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.7605,
+        "matched_keywords": [
+          "广东工业大学官网"
+        ],
+        "top3": [
+          "https://www.gdut.edu.cn/",
+          "https://career.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-22",
+        "category": "official",
+        "urls": [
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工本科教务系统。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.6905,
+        "matched_keywords": [
+          "广工本科教务系统"
+        ],
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-23",
+        "category": "official",
+        "urls": [
+          "https://www.pku.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：北京大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1256,
+        "matched_keywords": [
+          "北京大学官网"
+        ],
+        "top3": [
+          "https://www.pku.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-24",
+        "category": "official",
+        "urls": [
+          "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：北京大学课程查询。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1029,
+        "matched_keywords": [
+          "北京大学课程查询"
+        ],
+        "top3": [
+          "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-25",
+        "category": "official",
+        "urls": [
+          "https://www.fudan.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：复旦大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0807,
+        "matched_keywords": [
+          "复旦大学官网"
+        ],
+        "top3": [
+          "https://www.fudan.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-26",
+        "category": "official",
+        "urls": [
+          "https://jwc.fudan.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：复旦大学教务处。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0844,
+        "matched_keywords": [
+          "复旦大学教务处"
+        ],
+        "top3": [
+          "https://jwc.fudan.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-27",
+        "category": "official",
+        "urls": [
+          "https://www.sjtu.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：上海交通大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0838,
+        "matched_keywords": [
+          "上海交通大学官网"
+        ],
+        "top3": [
+          "https://www.sjtu.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-28",
+        "category": "official",
+        "urls": [
+          "https://jwc.sjtu.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：上海交通大学教务处。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0876,
+        "matched_keywords": [
+          "上海交通大学教务处"
+        ],
+        "top3": [
+          "https://jwc.sjtu.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-29",
+        "category": "official",
+        "urls": [
+          "https://www.nju.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南京大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.091,
+        "matched_keywords": [
+          "南京大学官网"
+        ],
+        "top3": [
+          "https://www.nju.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-30",
+        "category": "official",
+        "urls": [
+          "https://jw.nju.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南京大学本科生院。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0829,
+        "matched_keywords": [
+          "南京大学本科生院"
+        ],
+        "top3": [
+          "https://jw.nju.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-31",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 11.6797,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-32",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.4987,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/campus-benchmark.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-33",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.4623,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-34",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.0779,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/ARCHITECTURE.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-35",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.4159,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-36",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0712,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-37",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0599,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-38",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0521,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-39",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0593,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-40",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0626,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-41",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.058,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-42",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0811,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-43",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0617,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-44",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 8.7519,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-45",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 8.2249,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-46",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.9936,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-47",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.7697,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-48",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，08:30 到 22:30 相差 14 小时。",
+        "elapsed_ms": 6.6818,
+        "matched_keywords": [
+          "08:30",
+          "22:30",
+          "14"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-49",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，09:30 到 21:00 相差 11.5 小时。",
+        "elapsed_ms": 6.8998,
+        "matched_keywords": [
+          "09:30",
+          "21:00",
+          "11.5"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-50",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，08:30 到 09:30 相差 1 小时。",
+        "elapsed_ms": 6.9275,
+        "matched_keywords": [
+          "08:30",
+          "09:30",
+          "1"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-51",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.4043,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-52",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.5512,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-53",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 14.6196,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-54",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 13.2773,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-55",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 14.0606,
+        "matched_keywords": [
+          "08:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-56",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.6505,
+        "matched_keywords": [
+          "09:30",
+          "21:00"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-57",
+        "category": "follow_up",
+        "urls": [
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工本科教务系统。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.5953,
+        "matched_keywords": [
+          "广工本科教务系统"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+          "https://ehall.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-58",
+        "category": "follow_up",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 13.0617,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "D1-59",
+        "category": "follow_up",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 7.3844,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-60",
+        "category": "follow_up",
+        "urls": [
+          "https://www.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广东工业大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 14.8245,
+        "matched_keywords": [
+          "广东工业大学官网"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+          "https://ehall.gdut.edu.cn/"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "SCUT-01",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.8557,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-02",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.2734,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-03",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.9834,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-04",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.3821,
+        "matched_keywords": [
+          "华南理工大学图书馆"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-05",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.3383,
+        "matched_keywords": [
+          "华南理工大学图书馆"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-06",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 7.3394,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-07",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 6.6389,
+        "matched_keywords": [
+          "23:00"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-08",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 5.995,
+        "matched_keywords": [
+          "另行通知"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-09",
+        "category": "scut",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.4884,
+        "matched_keywords": [
+          "2026-2027"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-10",
+        "category": "scut",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.0262,
+        "matched_keywords": [
+          "第一学期校历"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      }
+    ]
+  },
+  "langchain": {
+    "summary": {
+      "original": {
+        "total": 60,
+        "url_targets": 52,
+        "url_hits": 52,
+        "retrieval_correct": 60,
+        "passed": 60,
+        "recall3": 0.9423076923076923,
+        "containment": 1.0,
+        "mean_ms": 5.750948333333333
+      },
+      "scut": {
+        "total": 10,
+        "url_targets": 10,
+        "url_hits": 10,
+        "retrieval_correct": 10,
+        "passed": 10,
+        "recall3": 1.0,
+        "containment": 1.0,
+        "mean_ms": 5.18624
+      }
+    },
+    "cases": [
+      {
+        "id": "D1-01",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.9009,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-02",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.1975,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-03",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.1501,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-04",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.2919,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-05",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.2281,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-06",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 6.1243,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-07",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.6008,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-08",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.8484,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-09",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.9355,
+        "matched_keywords": [
+          "08:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-10",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 7.0958,
+        "matched_keywords": [
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-11",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.8066,
+        "matched_keywords": [
+          "09:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-12",
+        "category": "library_hours",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 5.9109,
+        "matched_keywords": [
+          "21:00"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-13",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.7953,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://www.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "D1-14",
+        "category": "calendar",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.4852,
+        "matched_keywords": [
+          "华南理工大学2026-2027学年第一学期校历"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-15",
+        "category": "calendar",
+        "urls": [
+          "https://www.szu.edu.cn/xxgk/xl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：深圳大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1379,
+        "matched_keywords": [
+          "深圳大学校历"
+        ],
+        "top3": [
+          "https://www.szu.edu.cn/xxgk/xl.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-16",
+        "category": "calendar",
+        "urls": [
+          "https://www.sustech.edu.cn/zh/academic-calendar.html"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南方科技大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0988,
+        "matched_keywords": [
+          "南方科技大学校历"
+        ],
+        "top3": [
+          "https://www.sustech.edu.cn/zh/academic-calendar.html"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-17",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.jnu.edu.cn/jdxl/list.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：暨南大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 29.8978,
+        "matched_keywords": [
+          "暨南大学校历"
+        ],
+        "top3": [
+          "https://jwc.jnu.edu.cn/jdxl/list.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-18",
+        "category": "calendar",
+        "urls": [
+          "https://jw.scnu.edu.cn/xiaoli/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南师范大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 35.034,
+        "matched_keywords": [
+          "华南师范大学校历"
+        ],
+        "top3": [
+          "https://jw.scnu.edu.cn/xiaoli/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-19",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.scau.edu.cn/xl/list.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南农业大学校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1404,
+        "matched_keywords": [
+          "华南农业大学校历"
+        ],
+        "top3": [
+          "https://jwc.scau.edu.cn/xl/list.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-20",
+        "category": "calendar",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.8335,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://jwc.gdut.edu.cn/jxrl.htm",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-21",
+        "category": "official",
+        "urls": [
+          "https://www.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广东工业大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.358,
+        "matched_keywords": [
+          "广东工业大学官网"
+        ],
+        "top3": [
+          "https://www.gdut.edu.cn/",
+          "https://career.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-22",
+        "category": "official",
+        "urls": [
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工本科教务系统。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.6977,
+        "matched_keywords": [
+          "广工本科教务系统"
+        ],
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-23",
+        "category": "official",
+        "urls": [
+          "https://www.pku.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：北京大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1486,
+        "matched_keywords": [
+          "北京大学官网"
+        ],
+        "top3": [
+          "https://www.pku.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-24",
+        "category": "official",
+        "urls": [
+          "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：北京大学课程查询。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.1068,
+        "matched_keywords": [
+          "北京大学课程查询"
+        ],
+        "top3": [
+          "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-25",
+        "category": "official",
+        "urls": [
+          "https://www.fudan.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：复旦大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0813,
+        "matched_keywords": [
+          "复旦大学官网"
+        ],
+        "top3": [
+          "https://www.fudan.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-26",
+        "category": "official",
+        "urls": [
+          "https://jwc.fudan.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：复旦大学教务处。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0839,
+        "matched_keywords": [
+          "复旦大学教务处"
+        ],
+        "top3": [
+          "https://jwc.fudan.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-27",
+        "category": "official",
+        "urls": [
+          "https://www.sjtu.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：上海交通大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0825,
+        "matched_keywords": [
+          "上海交通大学官网"
+        ],
+        "top3": [
+          "https://www.sjtu.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-28",
+        "category": "official",
+        "urls": [
+          "https://jwc.sjtu.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：上海交通大学教务处。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0864,
+        "matched_keywords": [
+          "上海交通大学教务处"
+        ],
+        "top3": [
+          "https://jwc.sjtu.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-29",
+        "category": "official",
+        "urls": [
+          "https://www.nju.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南京大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.079,
+        "matched_keywords": [
+          "南京大学官网"
+        ],
+        "top3": [
+          "https://www.nju.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-30",
+        "category": "official",
+        "urls": [
+          "https://jw.nju.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：南京大学本科生院。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 0.0838,
+        "matched_keywords": [
+          "南京大学本科生院"
+        ],
+        "top3": [
+          "https://jw.nju.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-31",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 4.8814,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-32",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 4.8981,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/campus-benchmark.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-33",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.0842,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-34",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.0721,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/student-feedback.md",
+          "https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/ARCHITECTURE.md"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-35",
+        "category": "official",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 6.2747,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-36",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0696,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-37",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0685,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-38",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0538,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-39",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0587,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-40",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0617,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-41",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0579,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-42",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0802,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-43",
+        "category": "unlisted",
+        "urls": [],
+        "url_hit": null,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "问题中的校名未全部匹配到目录。请确认学校全名，或从目录选择学校后重新提问。",
+        "elapsed_ms": 0.0603,
+        "matched_keywords": [],
+        "top3": [],
+        "recall_hit": null,
+        "group": "original"
+      },
+      {
+        "id": "D1-44",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.5279,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-45",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.1116,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-46",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.3944,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-47",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，07:30 到 22:30 相差 15 小时。",
+        "elapsed_ms": 6.1797,
+        "matched_keywords": [
+          "07:30",
+          "22:30",
+          "15"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-48",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，08:30 到 22:30 相差 14 小时。",
+        "elapsed_ms": 7.2014,
+        "matched_keywords": [
+          "08:30",
+          "22:30",
+          "14"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-49",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，09:30 到 21:00 相差 11.5 小时。",
+        "elapsed_ms": 6.396,
+        "matched_keywords": [
+          "09:30",
+          "21:00",
+          "11.5"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-50",
+        "category": "time_calc",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm\n按常规时间表，08:30 到 09:30 相差 1 小时。",
+        "elapsed_ms": 5.654,
+        "matched_keywords": [
+          "08:30",
+          "09:30",
+          "1"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-51",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 11.7716,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-52",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.7149,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-53",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 11.9902,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-54",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.0179,
+        "matched_keywords": [
+          "07:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-55",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 12.9804,
+        "matched_keywords": [
+          "08:30",
+          "22:30"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-56",
+        "category": "follow_up",
+        "urls": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n今天（北京时间 2026-12-22，周二）按常规表，番禺为 08:30–22:30。节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。服务台、借阅区等另有时间，详见 https://library.gdut.edu.cn/bggk/kfsj.htm",
+        "elapsed_ms": 11.9364,
+        "matched_keywords": [
+          "09:30",
+          "21:00"
+        ],
+        "top3": [
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-57",
+        "category": "follow_up",
+        "urls": [
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工本科教务系统。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.7315,
+        "matched_keywords": [
+          "广工本科教务系统"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+          "https://ehall.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-58",
+        "category": "follow_up",
+        "urls": [
+          "https://jwc.gdut.edu.cn/jxrl.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工教学日历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 10.8737,
+        "matched_keywords": [
+          "广工教学日历"
+        ],
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://library.gdut.edu.cn/bggk/kfsj.htm"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "D1-59",
+        "category": "follow_up",
+        "urls": [
+          "https://career.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广工学生就业指导中心。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.8019,
+        "matched_keywords": [
+          "广工学生就业指导中心"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://career.gdut.edu.cn/",
+          "https://www.gdut.edu.cn/",
+          "https://jxfw.gdut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "original"
+      },
+      {
+        "id": "D1-60",
+        "category": "follow_up",
+        "urls": [
+          "https://www.gdut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：广东工业大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 9.7305,
+        "matched_keywords": [
+          "广东工业大学官网"
+        ],
+        "url_hit_without_history": false,
+        "top3": [
+          "https://jxfw.gdut.edu.cn/",
+          "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+          "https://ehall.gdut.edu.cn/"
+        ],
+        "recall_hit": false,
+        "group": "original"
+      },
+      {
+        "id": "SCUT-01",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.29,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-02",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 4.9439,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-03",
+        "category": "scut",
+        "urls": [
+          "https://www.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学官网。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.4674,
+        "matched_keywords": [
+          "华南理工大学官网"
+        ],
+        "top3": [
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-04",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 4.9804,
+        "matched_keywords": [
+          "华南理工大学图书馆"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-05",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 4.9788,
+        "matched_keywords": [
+          "华南理工大学图书馆"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-06",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 5.335,
+        "matched_keywords": [
+          "07:30"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-07",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 4.9563,
+        "matched_keywords": [
+          "23:00"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-08",
+        "category": "scut",
+        "urls": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学图书馆开放时间。最新开放时间、安排和办理要求请以官网为准。\n常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。 详见 https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+        "elapsed_ms": 4.98,
+        "matched_keywords": [
+          "另行通知"
+        ],
+        "top3": [
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.lib.scut.edu.cn/",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-09",
+        "category": "scut",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.901,
+        "matched_keywords": [
+          "2026-2027"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.scut.edu.cn/",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      },
+      {
+        "id": "SCUT-10",
+        "category": "scut",
+        "urls": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+        ],
+        "url_hit": true,
+        "retrieval_correct": true,
+        "missing_keywords": [],
+        "forbidden": [],
+        "passed": true,
+        "reply": "可参考这些学校官方入口：华南理工大学2026-2027学年第一学期校历。最新开放时间、安排和办理要求请以官网为准。",
+        "elapsed_ms": 5.0296,
+        "matched_keywords": [
+          "第一学期校历"
+        ],
+        "top3": [
+          "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm",
+          "https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm",
+          "https://www.scut.edu.cn/"
+        ],
+        "recall_hit": true,
+        "group": "scut"
+      }
+    ]
+  }
+}
