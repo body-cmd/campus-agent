@@ -65,7 +65,7 @@ def school_chunks(school):
 
     # Project documentation is context, never a university notice.
     for path in sorted((ROOT / "docs").glob("*.md")):
-        if path.name in {"langchain-vs-local.md", "multi-school-notes.md"}:
+        if path.name in {"langchain-vs-local.md", "multi-school-notes.md", "ui-day9.md"}:
             continue  # Training notes may contain other schools and evaluation answers.
         url = f"https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/{path.name}"
         sections = re.split(r"(?m)^##? ", path.read_text(encoding="utf-8"))

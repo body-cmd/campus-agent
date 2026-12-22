@@ -177,3 +177,16 @@ async function init() {
 }
 
 init();
+
+async function setupSchoolSwitch() {
+  const picker = $('hub-switch');
+  const response = await fetch('/campus/schools?lang=' + encodeURIComponent(language));
+  if (!response.ok) return;
+  const entries = await response.json();
+  picker.replaceChildren(...entries.map(entry => new Option(schoolName(entry), entry.id)));
+  picker.value = schoolIdFromPath(location.pathname);
+  picker.setAttribute('aria-label', t('hubLabel'));
+  picker.onchange = () => location.assign('/campus/' + encodeURIComponent(picker.value) + location.search);
+  picker.hidden = false;
+}
+setupSchoolSwitch().catch(() => { $('hub-switch').hidden = true; });

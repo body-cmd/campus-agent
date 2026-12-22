@@ -230,14 +230,23 @@
 <link rel="stylesheet" href="/static/school-background.css">
   <link rel="stylesheet" href="/static/glass.css">
   <link rel="stylesheet" href="/static/nudges.css">
+<link rel="stylesheet" href="/static/ink-entry.css">
+<script>
+if (!document.documentElement.lang.startsWith('zh')) {
+  const font = document.createElement('link');
+  font.rel = 'stylesheet';
+  font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Noto+Serif+JP&family=Noto+Serif+KR&display=swap';
+  document.head.append(font);
+}
+</script>
 </head>
 <body>
 <header class="masthead">
   <div class="masthead-inner">
-    <div class="brand">
+    <a class="brand" href="/">
       <div class="brand-mark" aria-hidden="true">校</div>
       <div><h1 data-copy="brand">高校校园助手</h1><p data-copy="subtitle">国内外高校</p></div>
-    </div>
+    </a>
     <div class="masthead-actions">
       <a class="planner-link" id="open-chat" href="/" aria-current="page">校园问答</a>
       <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
@@ -256,11 +265,22 @@
     </div>
   </div>
 </header>
+<section id="entry" hidden>
+  <div class="intro">
+    <img src="/static/ink-campus.svg" alt="">
+    <h2 id="headline"></h2>
+    <p id="summary"></p>
+    <div class="choose"><select id="choose-school"></select><button id="enter" type="button"></button></div>
+    <a id="detail"></a>
+  </div>
+  <div id="samples"></div>
+</section>
 <main class="workspace">
   <section class="card coming-up" id="coming-up" hidden></section>
   <section class="card chat" id="chat" aria-labelledby="chat-title">
     <header class="panel-head">
       <div><h2 id="chat-title" data-copy="chat">校园问答</h2><p class="panel-scope" id="chat-scope">问答范围：所有学校</p></div>
+      <select id="quick-school" hidden></select>
       <div class="panel-actions">
         <a class="directory-jump" href="#directory" data-copy="directory">学校目录</a>
         <button class="quiet-button" id="new-chat" type="button"><span aria-hidden="true">＋</span><span data-copy="newChat">新对话</span></button>
@@ -524,7 +544,72 @@ function schoolContext(school) {
   return `${schoolName(school)} · ${regionName(school.region)}`;
 }
 
+function setupEntry() {
+  const quick = byId('quick-school');
+  const choice = byId('choose-school');
+  const ordered = [...new Set(['gdut', 'scut', ...schools.keys()])].filter(id => schools.has(id));
+  for (const select of [quick, choice]) {
+    select.setAttribute('aria-label', t('schoolPicker'));
+    select.replaceChildren(...ordered.map(id => new Option(schoolName(schools.get(id)), id)));
+  }
+  quick.prepend(new Option(t('allSchools'), ''));
+  quick.value = chatSchool?.id ?? '';
+  quick.hidden = false;
+  function switchTo(id) {
+    schoolSearch.value = regionPicker.value = '';
+    filterSchools(id);
+    applySchool.click();
+  }
+  quick.onchange = () => switchTo(quick.value);
+  if (requestedSchool || location.hash || new URLSearchParams(location.search).has('school')) return;
+  const zh = language.startsWith('zh');
+  const en = language === 'en';
+  const entry = byId('entry');
+  byId('headline').textContent = zh ? '校园事，随时问' : en ? 'Ask about campus' : t('heroTitle');
+  byId('summary').textContent = zh ? '查广工、华工等高校的官网、教务入口、图书馆开放时间和校历，回答附学校官方链接。' : en ? 'Find university websites, course portals, library hours and academic calendars with official links.' : t('heroDescription');
+  if (language === 'zh-TW') {
+    byId('headline').textContent = '校園事，隨時問';
+    byId('summary').textContent = '查廣工、華工等高校的官網、教務入口、圖書館開放時間和校曆，回答附學校官方連結。';
+  }
+  byId('enter').textContent = t('chat') + ' →';
+  const detail = byId('detail');
+  choice.onchange = () => {
+    detail.href = '/campus/' + choice.value;
+    detail.textContent = schoolName(schools.get(choice.value)) + ' ↗';
+  };
+  choice.onchange();
+  function enter(question) {
+    entry.hidden = true;
+    byId('open-chat').onclick = null;
+    document.body.classList.remove('front');
+    switchTo(choice.value);
+    if (question) ask(question);
+  }
+  byId('enter').onclick = () => enter();
+  byId('open-chat').onclick = event => { event.preventDefault(); enter(); };
+  const localized = {
+    ja: [['訪問者','図書館の開館時間は？'],['保護者','公式サイトは？'],['新入生','学年暦はどこですか？']],
+    ko: [['방문자','도서관 운영 시간은?'],['학부모','공식 웹사이트는?'],['신입생','학사 일정은 어디에 있나요?']],
+    fr: [['Visiteurs','Horaires de la bibliothèque ?'],['Parents','Site officiel ?'],['Étudiants','Calendrier universitaire ?']],
+    es: [['Visitantes','¿Horarios de la biblioteca?'],['Familias','¿Sitio web oficial?'],['Estudiantes','¿Calendario académico?']],
+    'zh-TW': [['訪客','圖書館幾點閉館？'],['家長','學校官網在哪裡？'],['新生','這學期的校曆在哪？']],
+  };
+  const examples = localized[language] ?? (zh ? [['访客','图书馆几点闭馆？'],['家长','学校官网在哪里？'],['新生','这学期的校历在哪？']] :
+    [['Visitors','What are the library hours?'],['Parents','Where is the official website?'],['New students','Where is the academic calendar?']]);
+  byId('samples').replaceChildren(...examples.map(([role, question]) => {
+    const button = document.createElement('button');
+    const title = document.createElement('b');
+    title.textContent = role;
+    button.append(title, question);
+    button.onclick = () => enter(question);
+    return button;
+  }));
+  entry.hidden = false;
+  document.body.classList.add('front');
+}
+
 function renderScope() {
+  byId('quick-school').value = chatSchool?.id ?? '';
   byId('chat-scope').textContent = t('scope', { scope: chatSchool ? schoolContext(chatSchool) : t('allSchools') });
   renderPrompts();
 }
@@ -650,6 +735,7 @@ async function loadDirectory() {
     schoolChoices.flush(schools);
     byId('directory-controls').hidden = false;
     directoryStatus.textContent = '';
+    setupEntry();
   } catch {
     directoryStatus.textContent = t('directoryUnavailable');
     reloadDirectory.hidden = false;
