@@ -81,6 +81,7 @@ for (const row of `校历|Calendar|学年暦|학사 일정
   words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
 }
 const t = text => words.get(text) || text;
+export const nodeName = t;
 
 function renderMonth(data, offset) {
   const date = new Date(data.today + 'T00:00:00Z');

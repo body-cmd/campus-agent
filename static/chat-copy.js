@@ -1,7 +1,7 @@
 export const chatCopy = {
   'zh-CN': {
     brand: '高校校园助手', subtitle: '国内外高校', planner: '学生工作台', language: '语言',
-    modeChecking: '正在确认模式', chat: '校园问答', scope: '问答范围：{scope}', directory: '学校目录',
+    modeChecking: '正在确认模式', chat: '校园问答', scope: '问答范围：{scope}', directory: '学校目录', trust: '数据可信度',
     newChat: '新对话', transcript: '对话记录', heroTitle: '想查什么校园信息？',
     heroDescription: '查找国内外高校的官网、图书馆和公开校园服务入口。', suggestions: '常见问题',
     retry: '重试上一条', questionLabel: '你的问题', keysIdle: 'Enter 发送 · Shift + Enter 换行',
@@ -40,7 +40,7 @@ export const chatCopy = {
   },
   'zh-TW': {
     brand: '高校校園助手', subtitle: '國內外大專院校', planner: '學生工作台', language: '語言',
-    modeChecking: '正在確認模式', chat: '校園問答', scope: '問答範圍：{scope}', directory: '學校目錄',
+    modeChecking: '正在確認模式', chat: '校園問答', scope: '問答範圍：{scope}', directory: '學校目錄', trust: '資料可信度',
     newChat: '新增對話', transcript: '對話記錄', heroTitle: '想查詢哪些校園資訊？',
     heroDescription: '查找國內外大專院校的官方網站、圖書館與公開校園服務。', suggestions: '常見問題',
     retry: '重試上一題', questionLabel: '你的問題', keysIdle: 'Enter 送出 · Shift + Enter 換行',
@@ -80,7 +80,7 @@ export const chatCopy = {
   },
   en: {
     brand: 'Campus Assistant', subtitle: 'Universities worldwide', planner: 'Student planner', language: 'Language',
-    modeChecking: 'Checking mode', chat: 'Campus Q&A', scope: 'Chat scope: {scope}', directory: 'School directory',
+    modeChecking: 'Checking mode', chat: 'Campus Q&A', scope: 'Chat scope: {scope}', directory: 'School directory', trust: 'Data trust',
     newChat: 'New chat', transcript: 'Conversation history', heroTitle: 'What campus information are you looking for?',
     heroDescription: 'Find official university websites, libraries, and public campus services worldwide.', suggestions: 'Suggested questions',
     retry: 'Retry last question', questionLabel: 'Your question', keysIdle: 'Enter to send · Shift + Enter for a new line',
@@ -121,7 +121,7 @@ export const chatCopy = {
   },
   ja: {
     brand: 'キャンパスアシスタント', subtitle: '世界の大学', planner: '学生プランナー', language: '言語',
-    modeChecking: 'モードを確認中', chat: 'キャンパスQ&A', scope: '質問の対象：{scope}', directory: '大学一覧',
+    modeChecking: 'モードを確認中', chat: 'キャンパスQ&A', scope: '質問の対象：{scope}', directory: '大学一覧', trust: 'データの信頼性',
     newChat: '新しいチャット', transcript: 'チャット履歴', heroTitle: 'どんなキャンパス情報をお探しですか？',
     heroDescription: '世界の大学の公式サイト、図書館、一般公開されている学内サービスを探せます。', suggestions: '質問の例',
     retry: '前の質問を再送信', questionLabel: '質問', keysIdle: 'Enter で送信 · Shift + Enter で改行',
@@ -161,7 +161,7 @@ export const chatCopy = {
   },
   ko: {
     brand: '캠퍼스 도우미', subtitle: '전 세계 대학', planner: '학생 플래너', language: '언어',
-    modeChecking: '모드 확인 중', chat: '캠퍼스 질의응답', scope: '질문 범위: {scope}', directory: '대학 목록',
+    modeChecking: '모드 확인 중', chat: '캠퍼스 질의응답', scope: '질문 범위: {scope}', directory: '대학 목록', trust: '데이터 신뢰도',
     newChat: '새 대화', transcript: '대화 기록', heroTitle: '어떤 캠퍼스 정보를 찾고 계신가요?',
     heroDescription: '전 세계 대학의 공식 웹사이트, 도서관, 공개 캠퍼스 서비스를 찾아보세요.', suggestions: '추천 질문',
     retry: '이전 질문 다시 보내기', questionLabel: '질문', keysIdle: 'Enter로 보내기 · Shift + Enter로 줄 바꿈',
@@ -201,7 +201,7 @@ export const chatCopy = {
   },
   es: {
     brand: 'Asistente universitario', subtitle: 'Universidades de todo el mundo', planner: 'Agenda estudiantil', language: 'Idioma',
-    modeChecking: 'Comprobando el modo', chat: 'Preguntas sobre el campus', scope: 'Ámbito de la consulta: {scope}', directory: 'Directorio de universidades',
+    modeChecking: 'Comprobando el modo', chat: 'Preguntas sobre el campus', scope: 'Ámbito de la consulta: {scope}', directory: 'Directorio de universidades', trust: 'Fiabilidad de los datos',
     newChat: 'Nueva conversación', transcript: 'Historial de la conversación', heroTitle: '¿Qué información del campus buscas?',
     heroDescription: 'Encuentra sitios web oficiales, bibliotecas y servicios públicos de universidades de todo el mundo.', suggestions: 'Preguntas sugeridas',
     retry: 'Reintentar la última pregunta', questionLabel: 'Tu pregunta', keysIdle: 'Enter para enviar · Mayús + Enter para saltar de línea',
@@ -241,7 +241,7 @@ export const chatCopy = {
   },
   fr: {
     brand: 'Assistant universitaire', subtitle: 'Universités du monde entier', planner: 'Agenda étudiant', language: 'Langue',
-    modeChecking: 'Vérification du mode', chat: 'Questions sur le campus', scope: 'Périmètre des questions : {scope}', directory: 'Annuaire des universités',
+    modeChecking: 'Vérification du mode', chat: 'Questions sur le campus', scope: 'Périmètre des questions : {scope}', directory: 'Annuaire des universités', trust: 'Fiabilité des données',
     newChat: 'Nouvelle conversation', transcript: 'Historique de la conversation', heroTitle: 'Que cherchez-vous sur le campus ?',
     heroDescription: 'Trouvez les sites officiels, les bibliothèques et les services publics des universités du monde entier.', suggestions: 'Exemples de questions',
     retry: 'Renvoyer la dernière question', questionLabel: 'Votre question', keysIdle: 'Entrée pour envoyer · Maj + Entrée pour revenir à la ligne',

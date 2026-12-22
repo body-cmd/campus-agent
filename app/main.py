@@ -166,6 +166,11 @@ def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/trust", include_in_schema=False)
+def trust_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "trust.html")
+
+
 @app.get("/schools", include_in_schema=False)
 def schools_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "schools.html")
@@ -269,6 +274,12 @@ def campus_dashboard(school_id: str) -> dict:
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)
+
+
+@app.get("/campus/trust")
+def campus_trust(lang: ChatLanguage | None = None) -> dict:
+    from .trust import trust_report
+    return trust_report(lang)
 
 
 @app.get("/campus/resources")

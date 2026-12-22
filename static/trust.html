@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据可信度 · 校园助手</title>
+<link rel="stylesheet" href="/static/glass.css">
+<link rel="stylesheet" href="/static/ink-entry.css">
+<link rel="stylesheet" href="/static/school-atlas.css">
+<link rel="stylesheet" href="/static/trust.css">
+<script type="module" src="/static/trust.js"></script>
+</head>
+<body>
+<main id="trust">
+  <nav><a href="/" data-t="home">← 校园助手</a><a href="/schools" data-t="directory">高校目录 →</a></nav>
+  <header><h1 data-t="title">数据可信度</h1></header>
+  <p id="lede" class="trust-lede" data-t="lede"></p>
+  <p id="status" role="status">加载中…</p>
+  <div id="content" hidden>
+    <section aria-labelledby="h-coverage"><h2 id="h-coverage" data-t="coverageTitle"></h2><div id="cards" class="trust-cards"></div></section>
+    <section aria-labelledby="h-rules"><h2 id="h-rules" data-t="rulesTitle"></h2><ol id="rules" class="trust-rules"></ol></section>
+    <section aria-labelledby="h-missing"><h2 id="h-missing" data-t="missingTitle"></h2><p id="missing-note" class="atlas-note"></p><div id="missing" class="trust-missing"></div><p id="partial" class="atlas-note"></p></section>
+    <section aria-labelledby="h-eval"><h2 id="h-eval" data-t="evalTitle"></h2><div id="evaluation"></div></section>
+    <section aria-labelledby="h-sources"><h2 id="h-sources" data-t="sourcesTitle"></h2>
+      <p class="atlas-note" data-t="sourcesNote"></p>
+      <form id="source-filter" role="search" onsubmit="return false">
+        <input type="search" id="source-q" aria-label="search" data-t-placeholder="searchPlaceholder">
+        <select id="source-status" aria-label="status"></select>
+      </form>
+      <p id="source-count" role="status" class="atlas-note"></p>
+      <ul id="sources" class="trust-sources"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>
