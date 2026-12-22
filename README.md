@@ -4,15 +4,25 @@
 
 campus-agent is a campus assistant and university directory for students in China and abroad. It combines a curated directory of official links for 100 universities with a streaming chat assistant, a student planner, a community board and an in-browser document, spreadsheet and slide editor (Campus Studio). The backend is FastAPI with an OpenAI-compatible model API. The front end is plain HTML and JavaScript with no build step.
 
-**Live demo:** https://campus-agent-6z5d.onrender.com (Render free plan; it sleeps when idle, so the first request can take about a minute). Health check: https://campus-agent-6z5d.onrender.com/health
+**Live demo:** https://campus-agent-6z5d.onrender.com. Health check: https://campus-agent-6z5d.onrender.com/health
 
 A static, fictional-data preview is also published on GitHub Pages: [校园广场](https://body-cmd.github.io/campus-agent/) · [学习中心](https://body-cmd.github.io/campus-agent/learn.html).
 
 > 在中文页面按地区、中英文校名或简称查找高校官网、图书馆和已收录的学生服务。未选择学校时，即使没有配置模型，也可以先问“MIT 官网”，再问“那图书馆呢？”。助手会从最近六轮用户提问中查找校名。若最近一次提及多所学校、校名有歧义或未收录，助手会停止沿用之前的学校。
 
+## Day 20 verification · 2026-12-23
+
+[申请用项目小结](docs/application-summary.md) · [Reproduction and results](eval/results/day20.md) · [Data sources](docs/ARCHITECTURE.md)
+
+- **97/100 schools** have verified library hours or calendar events. Both are available for 74 schools, hours alone for 14 and events alone for 9. The remaining 3 have [documented gaps](app/campus_unverified.json). A directory link alone does not count.
+- **100/100** have credited campus photos (95 local) and **100/100** have Chinese, English, Japanese and Korean profiles. See `/trust` for individual sources and the historical 60-question benchmark.
+- **77/77 per offline chat pipeline** on the original 60, SCUT 10 and PDF 7 cases. The local GDUT handbook path returns page citations. Only five schools use the optional BGE/FAISS directory retrieval path.
+- **Regression** — pytest 425 passed, 2 skipped. Node 208 passed, 5 skipped. Both had zero failures. Mocked outages test [retry, fallback and caching](docs/ui-day19.md). Production savings and availability were not measured.
+- Shipmas receipt ID `CAMPUS-AGENT-R1` was supplied by the project owner and has not been independently verified.
+
 ## Features
 
-- **100-school directory.** 39 universities in mainland China, six in Hong Kong, Macao and Taiwan, and 55 in 20 other countries. Every entry has an official homepage and library link. 19 have a direct library-hours page and 91 have an academic calendar link. Search by Chinese or English name or alias, for example `深大`, `早稲田大学` or `EPFL`. Available through the hub at `/campus` and `GET /campus/schools`.
+- **100-school directory.** 39 universities in mainland China, six in Hong Kong, Macao and Taiwan, and 55 in 20 other countries. Every entry has an official homepage and library link. 23 have a direct library-hours page and 94 have an academic calendar link. Search by Chinese or English name or alias, for example `深大`, `早稲田大学` or `EPFL`. Available through the hub at `/campus` and `GET /campus/schools`.
 - **Chat with live search.** `/` streams answers over SSE. The directory is consulted first. In live mode, fact questions such as hours, deadlines and fees also trigger a web search (Tavily, then Exa) and page extraction, and the excerpts are given to the model as untrusted evidence. Without a model key, chat still answers directory, time and arithmetic questions. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **Campus Studio** at `/studio`: a tutor with worked examples and step hints, a document editor (DOCX, HTML, Markdown export), a 100 × 26 spreadsheet (CSV import, XLSX export) and slides (PPTX or offline HTML export). Drafts stay in the browser.
 - **Seven languages.** Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish and French in chat, the planner and Studio. Directory descriptions keep their published Chinese wording.
@@ -82,7 +92,7 @@ Check a deployment with `curl https://<your-host>/health`. It returns `{"status"
 ## Tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt -r requirements-rag.txt
 python -m pytest -q
 node --test --test-concurrency=1 "tests/*.test.mjs"  # Node.js 24
 cargo test --locked                                    # Rust
@@ -157,7 +167,7 @@ cargo run --locked -- serve 8777
 
 The directory covers 100 universities. There are 39 in 17 mainland provinces and municipalities, six across Hong Kong, Macao and Taiwan, and 55 across 20 other countries. Switch between English and Chinese in the hub. Filter by region and location, or search by a name or alias such as `深大`, `早稲田大学`, `연세대학교` or `EPFL`. The clock shows the main campus time zone. Personal planner dates still use the device's local time.
 
-All entries include a university homepage and a library resource. There are 19 direct library-hours links and 91 academic calendar links. The hub labels search fallbacks separately. For example, see [Shenzhen University hours](https://www.lib.szu.edu.cn/services/hours), [Xiamen University hours](https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm), [McGill hours](https://www.mcgill.ca/libraries/using-libraries/hours) and [UNSW hours](https://www.library.unsw.edu.au/about-unsw-library/opening-hours). Availability can vary by network and campus.
+All entries include a university homepage and a library resource. There are 23 direct library-hours links and 94 academic calendar links. The hub labels search fallbacks separately. For example, see [Shenzhen University hours](https://www.lib.szu.edu.cn/services/hours), [Xiamen University hours](https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm), [McGill hours](https://www.mcgill.ca/libraries/using-libraries/hours) and [UNSW hours](https://www.library.unsw.edu.au/about-unsw-library/opening-hours). Availability can vary by network and campus.
 
 Choose a university and a date. Sign in from the planner to create journal entries, share events or reply to topics. Posts, replies and events expose the account username publicly. Enrollment and alumni status are unverified. Journal entries are filtered by account on the server and stored as plain text in the application database.
 
