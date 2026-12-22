@@ -2797,5 +2797,49 @@
   "libraries": [],
   "closures": [],
   "checked": "2026-12-22"
+ },
+ "cqu": {
+  "calendar": {
+   "url": "https://ugs.cqu.edu.cn/__local/7/BF/81/D5A96CE30F006ED9EE1B34829E6_51E009EE_84228.png",
+   "events": [
+    [
+     "2027-01-25",
+     "寒假开始"
+    ],
+    [
+     "2027-02-21",
+     "寒假最后一天"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-23"
+ },
+ "lzu": {
+  "calendar": {
+   "url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260717/5d5ae58d6a464e76a898e30980238c00.pdf",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-18",
+     "学生注册日"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ],
+    [
+     "2027-07-12",
+     "暑假开始"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-23"
  }
 }

@@ -39,7 +39,7 @@ def test_verified_schools_have_sourced_data():
 
     assert len(VERIFIED) >= 20
     for school, data in VERIFIED.items():
-        assert school in SCHOOLS and data["checked"] == "2026-12-22"
+        assert school in SCHOOLS and date.fromisoformat(data["checked"]) >= date(2026, 12, 22)
         ZoneInfo(_AREAS[school]["zone"])
         assert data["libraries"] or data["calendar"]
         if data["calendar"]:
@@ -85,10 +85,15 @@ def test_closures_unlisted_days_and_unverified_schools():
     assert whu_sat["libraries"][0]["state"] == "unlisted" and whu_sat["libraries"][0]["span"] is None
     cam_sun = dashboard("cambridge", datetime(2027, 2, 7, 12, tzinfo=timezone.utc))
     assert cam_sun["libraries"][0]["state"] == "closed"
+    # Schools with newly verified official calendars still leave unverified library hours empty.
+    jan = datetime(2027, 1, 10, tzinfo=timezone.utc)
+    cqu = dashboard("cqu", jan)
+    assert cqu["libraries"] == [] and cqu["remaining"]["date"] == "2027-01-25"
+    lzu = dashboard("lzu", jan)
+    assert lzu["libraries"] == [] and lzu["remaining"]["date"] == "2027-01-18"
     # Schools without verified data must not receive invented hours or dates.
-    for school in ("cqu", "lzu", "cau"):
-        data = dashboard(school, datetime(2027, 1, 10, tzinfo=timezone.utc))
-        assert data["libraries"] == [] and data["remaining"] is None and data["events"] == {}
+    cau = dashboard("cau", jan)
+    assert cau["libraries"] == [] and cau["remaining"] is None and cau["events"] == {}
 
 
 def test_profile_translations_cover_verified_schools():
