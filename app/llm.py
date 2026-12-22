@@ -119,6 +119,10 @@ def local_reply(
             parts.append(hours)
             if calculate_hours and (times := interval(message)):
                 parts.append(time_difference(**times))
+    if chinese and "scut" in SCHOOLS:
+        schedule = SCHOOLS["scut"].resources.get("library_hours")
+        if schedule and schedule in resources and not _LINK.search(message):
+            parts.append(f"{schedule.description} 详见 {schedule.url}")
     if mentions.unlisted:
         parts.append(chat_text(language, "unlisted"))
     if _CURRENT_TIME.search(message):

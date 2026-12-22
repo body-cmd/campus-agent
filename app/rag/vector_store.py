@@ -4,7 +4,8 @@ import numpy as np
 
 
 class VectorStore:
-    def __init__(self, index):
+    def __init__(self, index, school=None):
+        self.school = school
         self.index = index
 
     def search(self, query_vec, k=5):
@@ -19,15 +20,15 @@ class VectorStore:
         faiss.write_index(self.index, str(path))
 
 
-def build_index(embeddings):
+def build_index(embeddings, school=None):
     rows = np.ascontiguousarray(embeddings, dtype=np.float32)
     if rows.ndim != 2 or not rows.size:
         raise ValueError("expected a nonempty embedding matrix")
     index = faiss.IndexFlatIP(rows.shape[1])
     index.add(rows)
-    return VectorStore(index)
+    return VectorStore(index, school)
 
 
-def load(path):
+def load(path, school=None):
     """Load a trusted local index saved by VectorStore.save."""
-    return VectorStore(faiss.read_index(str(path)))
+    return VectorStore(faiss.read_index(str(path)), school)

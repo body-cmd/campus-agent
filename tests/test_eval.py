@@ -4,12 +4,12 @@ from app.campus import CampusResource
 from eval.run_eval import load_cases, score_case
 
 
-def test_load_cases_60():
+def test_load_cases_70():
     cases = load_cases()
-    assert len(cases) == len({c["id"] for c in cases}) == 60
+    assert len(cases) == len({c["id"] for c in cases}) == 70
     assert Counter(c["category"] for c in cases) == {
         "library_hours": 12, "calendar": 8, "official": 15,
-        "unlisted": 8, "time_calc": 7, "follow_up": 10,
+        "unlisted": 8, "time_calc": 7, "follow_up": 10, "scut": 10,
     }
 
 
@@ -66,13 +66,13 @@ def test_chat_eval_offline(monkeypatch):
 
     monkeypatch.setattr(socket.socket, "connect", reject_network)
     rows = run_chat_eval()
-    assert len(rows) == 60
+    assert len(rows) == 70
     for case, row in zip(load_cases(), rows):
         assert row["id"] == case["id"]
         assert row["reply"] and row["elapsed_ms"] >= 0
         assert sorted(row["matched_keywords"] + row["missing_keywords"]) == sorted(case["expected_keywords"])
     assert rows[0]["url_hit"] and "07:30" in rows[0]["matched_keywords"]
-    assert rows[-1]["url_hit"] and not rows[-1]["url_hit_without_history"]
+    assert rows[59]["url_hit"] and not rows[59]["url_hit_without_history"]
 
 
 def test_chat_scores_body_separately_from_source():

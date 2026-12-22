@@ -66,7 +66,7 @@ def _local_turn(message, selected, history):
     return sources, local_reply(message, sources, mentions, demo=True, school=school)
 
 
-def run_chat_eval():
+def run_chat_eval(turn=_local_turn):
     """Time all turns of each conversation. Score only its final answer."""
     rows = []
     for case in load_cases():
@@ -75,7 +75,7 @@ def run_chat_eval():
         history = []
         start = perf_counter()
         for message in turns:
-            sources, reply = _local_turn(message, case["school"], history)
+            sources, reply = turn(message, case["school"], history)
             history.insert(0, message)
         elapsed = (perf_counter() - start) * 1000
         row = score_case(case, sources, reply=reply)
@@ -83,7 +83,7 @@ def run_chat_eval():
                    matched_keywords=[k for k in case["expected_keywords"]
                                      if k not in row["missing_keywords"]])
         if len(turns) > 1 and case["school"] is None:
-            control, _ = _local_turn(turns[-1], None, [])
+            control, _ = turn(turns[-1], None, [])
             row["url_hit_without_history"] = case["expected_url_contains"] in [r.url for r in control]
             if row["url_hit_without_history"]:
                 row["retrieval_correct"] = row["passed"] = False
@@ -119,7 +119,7 @@ def run_vector_eval():
     from app.rag.embed import embed_texts
     from app.rag.vector_store import build_index
 
-    cases = load_cases()
+    cases = [c for c in load_cases() if c["id"].startswith("D1-")]
     baseline = json.loads((HERE / "results/baseline_retrieval.json").read_text(encoding="utf-8"))
     keyword = {row["id"]: row["urls"] for row in baseline["cases"]}
     chunks = gdut_chunks()
@@ -141,13 +141,61 @@ def run_vector_eval():
     return {"summary": summary, "cases": rows}
 
 
+def run_multischool_eval():
+    from app.rag.retrieve import _corpus, embed_texts
+    from app.rag_langchain import answer_with_langchain, build_langchain_retriever
+
+    cases = load_cases()
+    report = {}
+    for school in ("gdut", "scut"):
+        if not _corpus(school):
+            raise RuntimeError("local RAG dependencies and BGE cache required")
+        build_langchain_retriever(school)
+    for name, turn in (("handwritten", _local_turn), ("langchain", answer_with_langchain)):
+        rows = run_chat_eval(turn)
+        for case, row in zip(cases, rows, strict=True):
+            q = case["question"]
+            turns = q if isinstance(q, list) else [q]
+            mentions = resolve_school_mentions(turns[-1])
+            selected = chat_school(turns[-1], case["school"], mentions, turns[:-1][::-1])
+            school = mentions.named[0].id if mentions.named else selected
+            urls = row["urls"][:3]
+            if school in ("gdut", "scut") and not (mentions.unlisted or mentions.ambiguous):
+                query = "\n".join(turns)
+                if name == "langchain":
+                    urls = [d.metadata["url"] for d in build_langchain_retriever(school).invoke(query)]
+                else:
+                    chunks, index = _corpus(school)
+                    vector = embed_texts([query], school=school, local_files_only=True)[0]
+                    urls = [chunks[i]["url"] for i, _ in index.search(vector, 3)]
+            target = case["expected_url_contains"]
+            row.update(top3=urls, recall_hit=target in urls if target else None,
+                       group="scut" if case["id"].startswith("SCUT-") else "original")
+        summary = {}
+        for group in ("original", "scut"):
+            subset = [r for r in rows if r["group"] == group]
+            targets = [r for r in subset if r["recall_hit"] is not None]
+            summary[group] = dict(summarize(subset),
+                recall3=sum(r["recall_hit"] for r in targets) / len(targets),
+                containment=sum(not r["missing_keywords"] and not r["forbidden"] for r in subset) / len(subset),
+                mean_ms=sum(r["elapsed_ms"] for r in subset) / len(subset))
+        report[name] = dict(summary=summary, cases=rows)
+        print(name, summary)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--multischool", action="store_true")
     modes.add_argument("--vector", action="store_true")
     modes.add_argument("--chat", action="store_true", help="Evaluate local no-key replies")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.multischool:
+        output = args.output or HERE / "results/day8_multischool.json"
+        output.write_text(json.dumps(run_multischool_eval(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
     filename = "baseline_chat.json" if args.chat else "baseline_retrieval.json"
     output = args.output or HERE / "results" / filename
     if args.vector:

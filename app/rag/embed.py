@@ -11,6 +11,10 @@ def _model(local_files_only):
     return SentenceTransformer(MODEL, device="cpu", local_files_only=local_files_only)
 
 
-def embed_texts(texts, *, local_files_only=False):
+def embed_texts(texts, *, school=None, local_files_only=False):
     """Return normalized embeddings in input order."""
+    if school is not None:
+        from app.campus import SCHOOLS
+        if school not in SCHOOLS:
+            raise ValueError("unknown school")
     return _model(local_files_only).encode(list(texts), normalize_embeddings=True, show_progress_bar=False)

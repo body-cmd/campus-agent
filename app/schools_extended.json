@@ -8,6 +8,7 @@
     "resources": [
       {"topic":"homepage","title":"华南理工大学官网","url":"https://www.scut.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"华南理工大学图书馆","url":"https://www.lib.scut.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"华南理工大学图书馆开放时间","url":"https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm","description":"常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。"},
       {"topic":"calendar","title":"华南理工大学2026-2027学年第一学期校历","url":"https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm","description":"查看本科教学排课通知，附件2为学校发布的学期校历（Excel）。"}
     ]
   },

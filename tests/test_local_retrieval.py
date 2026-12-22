@@ -3,7 +3,7 @@ from app.rag import retrieve
 
 
 def test_semantic_source_and_school_boundary(monkeypatch):
-    def rank(query, preferred):
+    def rank(query, preferred, school):
         assert query == "哪里能看职位信息"
         assert not preferred
         return [("careers", 0.64)]
@@ -22,7 +22,7 @@ def test_rerank_official_chunks(monkeypatch):
 
     chunks = [dict(topic=topic, title="", text=text) for topic, text in
               [("project_docs", "职位信息"), ("homepage", "概况"), ("careers", "职位信息")]]
-    monkeypatch.setattr(retrieve, "_corpus", lambda: (chunks, Index()))
+    monkeypatch.setattr(retrieve, "_corpus", lambda school: (chunks, Index()))
     monkeypatch.setattr(retrieve, "embed_texts", lambda *args, **kwargs: [[1]])
     assert [key for key, _ in retrieve.ranked_topics("职位信息", set())] == ["careers", "homepage"]
 

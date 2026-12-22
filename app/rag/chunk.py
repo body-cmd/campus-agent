@@ -1,5 +1,5 @@
-"""Build the GDUT corpus locally. Dates denote ingestion unless verified_on is set."""
-import json
+"""Build school corpora locally. Dates denote ingestion unless verified_on is set."""
+from app.campus import SCHOOLS
 import re
 from datetime import date
 from pathlib import Path
@@ -46,27 +46,35 @@ def build_chunks(school, topic, text, url, *, title=None, verified_on=None):
     ]
 
 
-def gdut_chunks():
-    directory = ROOT / "app/schools_gdut.json"
-    [school] = json.loads(directory.read_text(encoding="utf-8"))
+def school_chunks(school):
     chunks = []
-    for item in school["resources"]:
-        topic, url = item["topic"], item["url"]
-        chunks.extend(build_chunks("gdut", topic, item["description"], url, title=item["title"]))
-        if topic == "library_hours":
+    for topic, item in SCHOOLS[school].resources.items():
+        url = item.url
+        verified = "2026-12-22" if (school, topic) == ("scut", "library_hours") else None
+        chunks.extend(build_chunks(school, topic, item.description, url, title=item.title, verified_on=verified))
+        if school == "gdut" and topic == "library_hours":
             schedule = [(campus, "每天", "07:30–22:30") for campus in ("大学城", "龙洞", "东风路", "揭阳")]
             schedule.extend([("番禺", "工作日", "08:30–22:30"), ("番禺", "周末", "09:30–21:00")])
             for campus, days, hours in schedule:
                 text = f"{campus}校区图书馆{days}常规开放时间为 {hours}。节假日开放安排以馆方公告为准。"
-                chunks.extend(build_chunks("gdut", topic, text, url,
+                chunks.extend(build_chunks(school, topic, text, url,
                                            title=f"广工图书馆 · {campus}校区{days}", verified_on="2026-12-19"))
+
+    if school != "gdut":
+        return chunks
 
     # Project documentation is context, never a university notice.
     for path in sorted((ROOT / "docs").glob("*.md")):
+        if path.name in {"langchain-vs-local.md", "multi-school-notes.md"}:
+            continue  # Training notes may contain other schools and evaluation answers.
         url = f"https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/{path.name}"
         sections = re.split(r"(?m)^##? ", path.read_text(encoding="utf-8"))
         for section in filter(None, sections):
             heading, _, body = section.partition("\n")
-            chunks.extend(build_chunks("gdut", "project_docs", body, url,
+            chunks.extend(build_chunks(school, "project_docs", body, url,
                                        title=f"项目文档 · {heading}"))
     return chunks
+
+
+def gdut_chunks():
+    return school_chunks("gdut")

@@ -610,7 +610,7 @@ def find_resources(
     return tuple(results)
 
 
-def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None):
+def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None, ranker=None):
     """Retrieve official source cards for the local template and the chat UI."""
     mentions = mentions or resolve_school_mentions(text)
     history = tuple(recent_questions)
@@ -618,12 +618,12 @@ def local_resources(text, school=None, *, mentions=None, recent_questions=(), la
     if mentions.ambiguous or mentions.unlisted or len(mentions.named) > 1:
         return fallback
     selected = mentions.named[0].id if mentions.named else school
-    if selected != "gdut" or "gdut" not in SCHOOLS:
+    if selected not in ("gdut", "scut") or selected not in SCHOOLS:
         return fallback
 
     from .rag.retrieve import ranked_topics
 
-    entry = SCHOOLS["gdut"]
+    entry = SCHOOLS[selected]
     urls = {r.url for r in fallback}
     preferred = {key for key, r in entry.resources.items() if r.url in urls}
     query = _normalize(text)
@@ -633,7 +633,7 @@ def local_resources(text, school=None, *, mentions=None, recent_questions=(), la
         query = history[0] + "\n" + query
     if preferred == {"homepage"} and not _TOPICS["homepage"].search(query):
         preferred.clear()  # A default homepage is not an explicit keyword match.
-    ranked = ranked_topics(query, preferred)
+    ranked = (ranker or ranked_topics)(query, preferred, selected)
     if not ranked:
         return fallback
     # Preserve requested links missed by the five chunks, including multi-topic turns.
