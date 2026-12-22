@@ -15,8 +15,9 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from anyio import CancelScope
 
-from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, resolve_school_mentions
+from .campus import SCHOOLS, CampusResource, School, SchoolMentions, find_resources, local_resources, resolve_school_mentions
 from .chat_language import LANGUAGE_NAMES, ChatLanguage, chat_text
+from .library_time import DAILY, WEEKDAY, WEEKEND, interval, time_difference
 from .search import _EXTRACT_MAX_ATTEMPTS, build_search_service, match_articles
 from .tools import TOOLS, calculator, get_time
 
@@ -72,7 +73,7 @@ class LLMError(Exception):
 def demo_reply(message: str) -> str:
     """Deterministic reply for the standalone demo and Modal."""
     mentions = resolve_school_mentions(message)
-    return local_reply(message, find_resources(message, mentions=mentions), mentions, demo=True)
+    return local_reply(message, local_resources(message, mentions=mentions), mentions, demo=True)
 
 
 def _gdut_hours(message: str, resources: Sequence[CampusResource]) -> str:
@@ -83,11 +84,11 @@ def _gdut_hours(message: str, resources: Sequence[CampusResource]) -> str:
     if not any(resource.url == url for resource in resources) or _LINK.search(message):
         return ""
     today = datetime.now(timezone(timedelta(hours=8))).date()
-    panyu = "09:30–21:00" if today.weekday() >= 5 else "08:30–22:30"
+    panyu = WEEKEND if today.weekday() >= 5 else WEEKDAY
     return (
         "广工图书馆常规开放时间（开馆、阅览区、自修室，官网图片核对于 2026-12-19）\n"
-        "大学城、龙洞、东风路、揭阳校区每天 07:30–22:30。"
-        "番禺校区周一至周五 08:30–22:30，周六、周日 09:30–21:00。\n"
+        f"大学城、龙洞、东风路、揭阳校区每天 {DAILY}。"
+        f"番禺校区周一至周五 {WEEKDAY}，周六、周日 {WEEKEND}。\n"
         f"今天（北京时间 {today}，周{'一二三四五六日'[today.weekday()]}）按常规表，番禺为 {panyu}。"
         "节假日、寒暑假及临时调整以馆方公告为准，常规表不能确认当天实际开放情况。"
         f"服务台、借阅区等另有时间，详见 {url}"
@@ -100,6 +101,7 @@ def local_reply(
     mentions: SchoolMentions,
     *,
     demo: bool,
+    calculate_hours: bool = True,
     school: str | None = None,
     language: ChatLanguage | None = None,
 ) -> str:
@@ -115,6 +117,13 @@ def local_reply(
         parts.append(chat_text(language, "sources", titles=titles))
         if chinese and (hours := _gdut_hours(message, resources)):
             parts.append(hours)
+            if calculate_hours and (times := interval(message)):
+                parts.append(time_difference(**times))
+    if chinese and not _LINK.search(message):
+        for code in ("scut", "sysu", "scnu", "jnu"):
+            schedule = SCHOOLS[code].resources.get("library_hours") if code in SCHOOLS else None
+            if schedule and schedule in resources:
+                parts.append(f"{schedule.description} 详见 {schedule.url}")
     if mentions.unlisted:
         parts.append(chat_text(language, "unlisted"))
     if _CURRENT_TIME.search(message):

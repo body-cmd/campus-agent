@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="#322f27">
+<defs>
+<filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".027 .09" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="24"/></filter>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#444339"/><stop offset="1" stop-color="#eee7d7" stop-opacity=".1"/></linearGradient>
+<g id="roof"><path d="M-103 -12 Q-83 1 -18 -22 L0 -34 18 -22 Q83 1 103 -12 Q87 4 69 5 H-69 Q-87 4 -103 -12"/><path d="M-76 8H76V12H-76Z"/><path fill="#70685a" d="M-62 13H62V36H-62Z"/><path stroke="#eee5d4" stroke-width="5" d="M-52 15v20m16 0V15m16 0v20m14 0V15m12 0v20m14 0V15m16 0v20m16 0V15"/></g>
+<g id="pine" filter="url(#wash)"><path d="M0 0l-6 -45 -20 2 16 -18 -14 3 18 -21 -8 3 13 -34 9 30 -4 -2 17 19 -13 -1 17 19 -18 -3 5 32z"/></g>
+</defs>
+<circle cx="514" cy="100" r="44" fill="#af4631" opacity=".84"/>
+<g filter="url(#wash)" fill="url(#mist)">
+<path opacity=".32" d="M0 267L96 202 157 188 244 112 287 142 341 72 385 122 408 111 538 213 616 135 720 77V327H0Z"/>
+<path opacity=".5" d="M60 304L186 218 233 229 298 180 336 199 443 130 535 220 594 174 720 137V350H60Z"/>
+<path opacity=".74" d="M320 340L432 264 530 260 648 182 720 200V371H320Z"/>
+</g>
+<g transform="translate(454 220)"><use href="#roof" y="78"/><use href="#roof" transform="translate(0 41) scale(.83)"/><use href="#roof" transform="translate(0 10) scale(.68)"/><use href="#roof" transform="translate(0 -15) scale(.53)"/><path d="M-3 -39L0 -69 3 -39Z"/></g>
+<g opacity=".83"><use href="#pine" transform="translate(360 348) scale(.8)"/><use href="#pine" x="320" y="354"/><use href="#pine" x="549" y="350"/><use href="#pine" transform="translate(587 355) scale(1.35)"/><use href="#pine" x="626" y="360"/></g>
+<path filter="url(#wash)" d="M97 355L222 341 284 313 393 333 494 327 571 305 649 328 720 294V352Z" opacity=".75"/>
+<path fill="none" stroke="#514d42" opacity=".65" d="M44 365l626 -5 -411 13 295 3 -220 10 138 4 -56 7M281 405h197M177 382h94M528 392h114"/>
+<path d="M140 135q14 -1 20 6 6 -13 24 -13 -16 3 -23 18zM197 99q10 1 15 6 7 -10 17 -9 -9 2 -16 13zM226 144l13 4q5 -8 14 -7l-14 10z"/>
+</svg>

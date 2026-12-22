@@ -1,0 +1,854 @@
+{
+  "summary": {
+    "total": 60,
+    "url_targets": 52,
+    "url_hits": 40,
+    "retrieval_correct": 40,
+    "passed": 23
+  },
+  "by_category": {
+    "calendar": {
+      "total": 8,
+      "url_targets": 8,
+      "url_hits": 6,
+      "retrieval_correct": 6,
+      "passed": 6
+    },
+    "follow_up": {
+      "total": 10,
+      "url_targets": 10,
+      "url_hits": 2,
+      "retrieval_correct": 2,
+      "passed": 2
+    },
+    "library_hours": {
+      "total": 12,
+      "url_targets": 12,
+      "url_hits": 11,
+      "retrieval_correct": 11,
+      "passed": 0
+    },
+    "official": {
+      "total": 15,
+      "url_targets": 15,
+      "url_hits": 15,
+      "retrieval_correct": 15,
+      "passed": 15
+    },
+    "time_calc": {
+      "total": 7,
+      "url_targets": 7,
+      "url_hits": 6,
+      "retrieval_correct": 6,
+      "passed": 0
+    },
+    "unlisted": {
+      "total": 8,
+      "url_targets": 0,
+      "url_hits": 0,
+      "retrieval_correct": 0,
+      "passed": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "D1-01",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-02",
+      "category": "library_hours",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-03",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-04",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-05",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-06",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-07",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-08",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-09",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "08:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-10",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-11",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "09:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-12",
+      "category": "library_hours",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "21:00"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-13",
+      "category": "calendar",
+      "urls": [
+        "https://www.gdut.edu.cn/"
+      ],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "广工教学日历"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-14",
+      "category": "calendar",
+      "urls": [
+        "https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-15",
+      "category": "calendar",
+      "urls": [
+        "https://www.szu.edu.cn/"
+      ],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "深圳大学校历"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-16",
+      "category": "calendar",
+      "urls": [
+        "https://www.sustech.edu.cn/zh/academic-calendar.html"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-17",
+      "category": "calendar",
+      "urls": [
+        "https://jwc.jnu.edu.cn/jdxl/list.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-18",
+      "category": "calendar",
+      "urls": [
+        "https://jw.scnu.edu.cn/xiaoli/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-19",
+      "category": "calendar",
+      "urls": [
+        "https://jwc.scau.edu.cn/xl/list.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-20",
+      "category": "calendar",
+      "urls": [
+        "https://jwc.gdut.edu.cn/jxrl.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-21",
+      "category": "official",
+      "urls": [
+        "https://www.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-22",
+      "category": "official",
+      "urls": [
+        "https://jxfw.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-23",
+      "category": "official",
+      "urls": [
+        "https://www.pku.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-24",
+      "category": "official",
+      "urls": [
+        "https://dean.pku.edu.cn/service/web/courseSearch.php"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-25",
+      "category": "official",
+      "urls": [
+        "https://www.fudan.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-26",
+      "category": "official",
+      "urls": [
+        "https://jwc.fudan.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-27",
+      "category": "official",
+      "urls": [
+        "https://www.sjtu.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-28",
+      "category": "official",
+      "urls": [
+        "https://jwc.sjtu.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-29",
+      "category": "official",
+      "urls": [
+        "https://www.nju.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-30",
+      "category": "official",
+      "urls": [
+        "https://jw.nju.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-31",
+      "category": "official",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-32",
+      "category": "official",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-33",
+      "category": "official",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-34",
+      "category": "official",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-35",
+      "category": "official",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true
+    },
+    {
+      "id": "D1-36",
+      "category": "unlisted",
+      "urls": [
+        "https://www.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-37",
+      "category": "unlisted",
+      "urls": [
+        "https://jxfw.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-38",
+      "category": "unlisted",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-39",
+      "category": "unlisted",
+      "urls": [
+        "https://library.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-40",
+      "category": "unlisted",
+      "urls": [
+        "https://jwc.gdut.edu.cn/jxrl.htm"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-41",
+      "category": "unlisted",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-42",
+      "category": "unlisted",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-43",
+      "category": "unlisted",
+      "urls": [
+        "https://jxfw.gdut.edu.cn/"
+      ],
+      "url_hit": null,
+      "retrieval_correct": false,
+      "missing_keywords": [],
+      "forbidden": [
+        "gdut.edu.cn"
+      ],
+      "passed": false
+    },
+    {
+      "id": "D1-44",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30",
+        "22:30",
+        "15"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-45",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30",
+        "22:30",
+        "15"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-46",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30",
+        "22:30",
+        "15"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-47",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "07:30",
+        "22:30",
+        "15"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-48",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "08:30",
+        "22:30",
+        "14"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-49",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/bggk/kfsj.htm"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [
+        "09:30",
+        "21:00",
+        "11.5"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-50",
+      "category": "time_calc",
+      "urls": [
+        "https://library.gdut.edu.cn/"
+      ],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "08:30",
+        "09:30",
+        "1"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-51",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "07:30",
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-52",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "07:30",
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-53",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "07:30",
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-54",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "07:30",
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-55",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "08:30",
+        "22:30"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-56",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "09:30",
+        "21:00"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-57",
+      "category": "follow_up",
+      "urls": [
+        "https://jxfw.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true,
+      "url_hit_without_history": false
+    },
+    {
+      "id": "D1-58",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "广工教学日历"
+      ],
+      "forbidden": [],
+      "passed": false
+    },
+    {
+      "id": "D1-59",
+      "category": "follow_up",
+      "urls": [
+        "https://career.gdut.edu.cn/"
+      ],
+      "url_hit": true,
+      "retrieval_correct": true,
+      "missing_keywords": [],
+      "forbidden": [],
+      "passed": true,
+      "url_hit_without_history": false
+    },
+    {
+      "id": "D1-60",
+      "category": "follow_up",
+      "urls": [],
+      "url_hit": false,
+      "retrieval_correct": false,
+      "missing_keywords": [
+        "广东工业大学官网"
+      ],
+      "forbidden": [],
+      "passed": false,
+      "url_hit_without_history": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+#entry{padding:20px 0 44px}
+#entry .intro{padding:10px 0 30px}
+#entry .intro img{height:100%;width:49%;right:0;transform:translateY(-50%)}
+#entry #headline{font-size:clamp(38px,4.5vw,64px);margin-bottom:8px}
+#entry #summary{font-size:16px;line-height:1.65;margin-bottom:15px}
+#entry #enter{padding:12px 18px}
+#entry #detail{margin-top:10px;font-size:14px}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:15px}
+#board section{min-width:0;display:flex;flex-direction:column;gap:13px;border:1px solid #62553c38;border-radius:15px;background:#fbf8f0;padding:22px;box-shadow:0 4px 10px #69593508}
+#board section.tea{background:#ebddc3 url("./ink-campus.svg") right bottom/75% auto no-repeat;background-blend-mode:soft-light}
+#board section.clay{background:#f0dfd6}
+#board section.olive{background:#dfe3d5}
+#board header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#board h3{margin:0 auto 0 0;font-size:25px;line-height:1.3}
+#board small{font-size:13px;color:#595245}
+#board a{color:#292720;text-underline-offset:4px;margin-top:auto;width:fit-content}
+#board button{color:#292720;border:none;background:none;padding:0;box-shadow:none;line-height:1.5;font-family:inherit}
+#board button:hover{text-decoration:underline;text-underline-offset:4px}
+#board header button{width:33px;height:33px;border:1px solid #77634955;font:24px Georgia;border-radius:50%}
+#board #board-state,#board.waiting .live{display:none}
+#board.waiting #board-state{display:block;grid-column:1/-1}
+#days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px;font:16px Georgia,serif}
+#days span{line-height:25px;justify-self:center;min-width:26px;border-radius:50%}
+#days [aria-current]{background:#a63224;color:white}
+#days .marked{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+#dates{margin-top:auto}
+#remaining{font:normal clamp(30px,3vw,48px) Georgia,serif;margin-top:18px}
+#popular{counter-reset:rank}
+#popular button,#board #samples button{display:flex;align-items:center;width:100%;gap:12px;padding:12px 0;border-radius:0;border-top:1px solid #65593e30;text-align:left;font-size:15px}
+#popular button:before{counter-increment:rank;content:counter(rank,decimal-leading-zero);font:italic 17px Georgia;color:#a63224}
+#popular button:after,#board #samples button:after{content:"↗";margin-left:auto}
+#board #samples{display:block;border:0;padding:0}
+#board #samples b{font-size:21px;flex-shrink:0;margin:0}
+#board #samples b:after{content:none}
+.expenses{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.expenses label{min-width:0}
+.expenses input{width:100%;min-width:0;background:#fffaf0;border:1px solid #66594566;border-radius:6px;margin-top:8px;padding:12px;font:18px Georgia,serif;color:#292720}
+#share{font-size:17px;border-top:1px dashed #77634977;padding-top:14px;margin-top:8px}
+#hours strong{float:right}
+#hours time{display:block;font:20px Georgia;margin:3px 0 9px}
+@media(max-width:950px){
+#board{grid-template-columns:minmax(0,1fr)}
+#entry .intro img{position:relative;width:100%;height:148px;transform:none;top:auto}
+#entry #summary{width:100%}
+#board section{padding:18px}
+}
+#hub-content #board{margin:20px 0;color:#292720}
+#board button{cursor:pointer}
+#board #samples button{flex-wrap:wrap}
+#board #samples b{font:400 20px var(--display);margin:0}
+#board section{overflow-wrap:anywhere}
+#board header{background:none;padding:0;border:none;position:static}
+#board #days{grid-template-columns:repeat(7,minmax(0,1fr))}
+#board #days small{text-align:center}
+#board input{box-sizing:border-box}
+#board .expenses{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+#board [hidden]{display:none}
+:lang(ja) #board,:lang(ko) #board{font-family:system-ui,sans-serif}
+#board:lang(en){--display:Georgia,"Times New Roman",serif;font-family:system-ui,sans-serif}
+#board:lang(ja){--display:"Yu Mincho","Hiragino Mincho ProN",serif}
+#board:lang(ko){--display:"AppleMyungjo","Batang",serif}
+#board:not(:lang(zh)) h3{font-family:var(--display)}

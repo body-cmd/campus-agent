@@ -8,6 +8,7 @@
     "resources": [
       {"topic":"homepage","title":"华南理工大学官网","url":"https://www.scut.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"华南理工大学图书馆","url":"https://www.lib.scut.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
+      {"topic":"library_hours","title":"华南理工大学图书馆开放时间","url":"https://www.lib.scut.edu.cn/2025/0527/c8738a592453/page.htm","description":"常规开放时间为每天 07:30–23:00，法定节假日及寒暑假另行通知。"},
       {"topic":"calendar","title":"华南理工大学2026-2027学年第一学期校历","url":"https://www2.scut.edu.cn/marine/2026/0424/c39455a625675/page.htm","description":"查看本科教学排课通知，附件2为学校发布的学期校历（Excel）。"}
     ]
   },
@@ -44,6 +45,8 @@
     "region": "中国内地",
     "aliases": ["暨大","JNU"],
     "resources": [
+      {"topic": "library_hours", "title": "暨南大学石牌校区图书馆开放时间", "url": "https://culture.jnu.edu.cn/whcg2/list2.htm", "description": "石牌校区图书馆常规开放时间为每天 07:00–22:30，特殊安排以馆方公告为准。"},
+      {"topic": "teaching", "title": "暨南大学本科生院", "url": "https://jwc.jnu.edu.cn/", "description": "查询本科教学与教务通知。"},
       {"topic":"homepage","title":"暨南大学官网","url":"https://www.jnu.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"暨南大学图书馆","url":"https://lib.jnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
       {"topic":"calendar","title":"暨南大学校历","url":"https://jwc.jnu.edu.cn/jdxl/list.htm","description":"查看学校的教学安排和重要日期。"}
@@ -56,6 +59,8 @@
     "region": "中国内地",
     "aliases": ["华南师大","SCNU"],
     "resources": [
+      {"topic": "library_hours", "title": "华南师范大学石牌校园图书馆开放时间", "url": "https://lib.scnu.edu.cn/guide/shipaixiaoqukaifangshijian/", "description": "石牌校园图书馆常规开放时间为每天 07:10–22:30，特殊安排以馆方公告为准。"},
+      {"topic": "teaching", "title": "华南师范大学本科生院", "url": "https://jw.scnu.edu.cn/", "description": "查询本科教学与教务通知。"},
       {"topic":"homepage","title":"华南师范大学官网","url":"https://www.scnu.edu.cn/","description":"学校主页、公告及校园服务。"},
       {"topic":"library","title":"华南师范大学图书馆","url":"https://lib.scnu.edu.cn/","description":"查询图书馆信息及馆藏服务。"},
       {"topic":"calendar","title":"华南师范大学校历","url":"https://jw.scnu.edu.cn/xiaoli/","description":"查看学校的教学安排和重要日期。"}

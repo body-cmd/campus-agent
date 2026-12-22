@@ -1,0 +1,402 @@
+{
+  "gdut": {
+    "fact": "校训 · 团结 勤奋 求是 创新",
+    "source": "https://en.wikipedia.org/wiki/Guangdong_University_of_Technology"
+  },
+  "tsinghua": {
+    "fact": "校训 · 自强不息、厚德载物",
+    "source": "https://en.wikipedia.org/wiki/Tsinghua_University"
+  },
+  "pku": {
+    "fact": "校史 · 1898 年创立",
+    "source": "https://en.wikipedia.org/wiki/Peking_University"
+  },
+  "fudan": {
+    "fact": "校训 · 博学而笃志，切问而近思",
+    "source": "https://en.wikipedia.org/wiki/Fudan_University"
+  },
+  "sjtu": {
+    "fact": "校训 · 饮水思源，爱国荣校",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University"
+  },
+  "zju": {
+    "fact": "校训 · 求是创新",
+    "source": "https://en.wikipedia.org/wiki/Zhejiang_University"
+  },
+  "nju": {
+    "fact": "校训 · 诚朴雄伟励学敦行",
+    "source": "https://en.wikipedia.org/wiki/Nanjing_University"
+  },
+  "ustc": {
+    "fact": "校训 · 红专并进，理实交融",
+    "source": "https://en.wikipedia.org/wiki/University_of_Science_and_Technology_of_China"
+  },
+  "whu": {
+    "fact": "校训 · 自强 弘毅 求是 拓新",
+    "source": "https://en.wikipedia.org/wiki/Wuhan_University"
+  },
+  "hust": {
+    "fact": "校训 · 明德、厚学、求是、创新",
+    "source": "https://en.wikipedia.org/wiki/Huazhong_University_of_Science_and_Technology"
+  },
+  "sysu": {
+    "fact": "校训 · 博学、审问、慎思、明辨、笃行",
+    "source": "https://en.wikipedia.org/wiki/Sun_Yat-sen_University"
+  },
+  "scu": {
+    "fact": "校训 · 海纳百川 有容乃大",
+    "source": "https://en.wikipedia.org/wiki/Sichuan_University"
+  },
+  "xjtu": {
+    "fact": "校训 · 精勤求学，敦笃励志，果毅力行，忠恕任事",
+    "source": "https://en.wikipedia.org/wiki/Xi%27an_Jiaotong_University"
+  },
+  "hit": {
+    "fact": "校训 · 规格严格，功夫到家",
+    "source": "https://en.wikipedia.org/wiki/Harbin_Institute_of_Technology"
+  },
+  "ruc": {
+    "fact": "校训 · 实事求是",
+    "source": "https://en.wikipedia.org/wiki/Renmin_University_of_China"
+  },
+  "hku": {
+    "fact": "校训 · Sapientia et Virtus",
+    "source": "https://en.wikipedia.org/wiki/The_University_of_Hong_Kong"
+  },
+  "hkust": {
+    "fact": "校史 · 1988 年创立",
+    "source": "https://en.wikipedia.org/wiki/The_Hong_Kong_University_of_Science_and_Technology"
+  },
+  "cuhk": {
+    "fact": "校训 · 博文約禮",
+    "source": "https://en.wikipedia.org/wiki/The_Chinese_University_of_Hong_Kong"
+  },
+  "polyu": {
+    "fact": "校训 · 開物成務 勵學利民",
+    "source": "https://en.wikipedia.org/wiki/The_Hong_Kong_Polytechnic_University"
+  },
+  "umacau": {
+    "fact": "校训 · Humanity, Integrity, Propriety, Wisdom, Sincerity",
+    "source": "https://en.wikipedia.org/wiki/University_of_Macau"
+  },
+  "ntu-taiwan": {
+    "fact": "校训 · 敦品勵學，愛國愛人",
+    "source": "https://en.wikipedia.org/wiki/National_Taiwan_University"
+  },
+  "harvard": {
+    "fact": "校训 · Veritas",
+    "source": "https://en.wikipedia.org/wiki/Harvard_University"
+  },
+  "mit": {
+    "fact": "校训 · Mens et Manus",
+    "source": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology"
+  },
+  "stanford": {
+    "fact": "校训 · Die Luft der Freiheit weht",
+    "source": "https://en.wikipedia.org/wiki/Stanford_University"
+  },
+  "princeton": {
+    "fact": "校训 · Dei Sub Numine Viget",
+    "source": "https://en.wikipedia.org/wiki/Princeton_University"
+  },
+  "yale": {
+    "fact": "校训 · Lux et veritas",
+    "source": "https://en.wikipedia.org/wiki/Yale_University"
+  },
+  "berkeley": {
+    "fact": "校园地标 · 萨瑟塔（钟楼）",
+    "source": "https://visit.berkeley.edu/campus-attractions/campanile"
+  },
+  "toronto": {
+    "fact": "校训 · Velut arbor ævo",
+    "source": "https://en.wikipedia.org/wiki/University_of_Toronto"
+  },
+  "oxford": {
+    "fact": "校训 · Dominus illuminatio mea",
+    "source": "https://en.wikipedia.org/wiki/University_of_Oxford"
+  },
+  "cambridge": {
+    "fact": "校训 · Hinc lucem et pocula sacra",
+    "source": "https://en.wikipedia.org/wiki/University_of_Cambridge"
+  },
+  "imperial": {
+    "fact": "校训 · Scientia, imperii decus et tutamen",
+    "source": "https://en.wikipedia.org/wiki/Imperial_College_London"
+  },
+  "ucl": {
+    "fact": "校训 · Cuncti adsint meritaeque expectent praemia palmae",
+    "source": "https://en.wikipedia.org/wiki/University_College_London"
+  },
+  "eth-zurich": {
+    "fact": "校园地标 · 戈特弗里德·森佩尔设计的主楼",
+    "source": "https://ethz.ch/content/dam/ethz/main/campus/campus-erleben/eth-entdecken/Buildings-on-campus-zentrum-barrier-free.pdf#page=5"
+  },
+  "tum": {
+    "fact": "校训 · The Entrepreneurial University",
+    "source": "https://en.wikipedia.org/wiki/Technical_University_of_Munich"
+  },
+  "sorbonne": {
+    "fact": "校园 · 皮埃尔与玛丽·居里校区",
+    "source": "https://www.sorbonne-universite.fr/vie-des-campus/campus-et-sites/liste-des-campus-et-sites"
+  },
+  "tokyo": {
+    "fact": "校史 · 1877 年创立",
+    "source": "https://en.wikipedia.org/wiki/The_University_of_Tokyo"
+  },
+  "nus": {
+    "fact": "校园 · 肯特岗校区",
+    "source": "https://www.nus.edu.sg/contact"
+  },
+  "ntu-sg": {
+    "fact": "校园地标 · 云南园",
+    "source": "https://www.ntu.edu.sg/research/research-at-ntu/detail/the-rejuvenated-yunnan-garden-a-sprawling-open-space-of-greenery-waterscapes-and-heritage-landmarks-officially-opened-its-doors-on-13-february-2020"
+  },
+  "snu": {
+    "fact": "校训 · Veritas Lux Mea",
+    "source": "https://en.wikipedia.org/wiki/Seoul_National_University"
+  },
+  "iit-bombay": {
+    "fact": "校训 · Jñānam paramam dhyeyam",
+    "source": "https://en.wikipedia.org/wiki/Indian_Institute_of_Technology_Bombay"
+  },
+  "anu": {
+    "fact": "校训 · Naturam Primum Cognoscere Rerum",
+    "source": "https://en.wikipedia.org/wiki/The_Australian_National_University"
+  },
+  "melbourne": {
+    "fact": "校训 · Postera Crescam Laude",
+    "source": "https://en.wikipedia.org/wiki/University_of_Melbourne"
+  },
+  "uct": {
+    "fact": "校训 · Spes Bona",
+    "source": "https://en.wikipedia.org/wiki/University_of_Cape_Town"
+  },
+  "wits": {
+    "fact": "校训 · Scientia et Labore",
+    "source": "https://en.wikipedia.org/wiki/University_of_the_Witwatersrand"
+  },
+  "usp": {
+    "fact": "校训 · Scientia Vinces",
+    "source": "https://en.wikipedia.org/wiki/University_of_S%C3%A3o_Paulo"
+  },
+  "columbia": {
+    "fact": "校史 · 1754 年创立",
+    "source": "https://en.wikipedia.org/wiki/Columbia_University"
+  },
+  "upenn": {
+    "fact": "校训 · Leges sine moribus vanae",
+    "source": "https://en.wikipedia.org/wiki/University_of_Pennsylvania"
+  },
+  "cornell": {
+    "fact": "校史 · 1865 年创立",
+    "source": "https://en.wikipedia.org/wiki/Cornell_University"
+  },
+  "brown": {
+    "fact": "校训 · In Deo Speramus",
+    "source": "https://en.wikipedia.org/wiki/Brown_University"
+  },
+  "dartmouth": {
+    "fact": "校训 · Vox clamantis in deserto",
+    "source": "https://en.wikipedia.org/wiki/Dartmouth_College"
+  },
+  "caltech": {
+    "fact": "校训 · \"The truth shall make you free\"",
+    "source": "https://en.wikipedia.org/wiki/California_Institute_of_Technology"
+  },
+  "ucla": {
+    "fact": "校训 · Fiat lux",
+    "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Los_Angeles"
+  },
+  "uba": {
+    "fact": "校训 · Argentum virtus robur et studium",
+    "source": "https://en.wikipedia.org/wiki/University_of_Buenos_Aires"
+  },
+  "scut": {
+    "fact": "校训 · 博学慎思 明辨笃行",
+    "source": "https://en.wikipedia.org/wiki/South_China_University_of_Technology"
+  },
+  "szu": {
+    "fact": "校训 · 自立，自律，自强",
+    "source": "https://en.wikipedia.org/wiki/Shenzhen_University"
+  },
+  "sustech": {
+    "fact": "校训 · 明德求是，日新自强",
+    "source": "https://en.wikipedia.org/wiki/Southern_University_of_Science_and_Technology"
+  },
+  "jnu": {
+    "fact": "校训 · 忠信笃敬",
+    "source": "https://en.wikipedia.org/wiki/Jinan_University"
+  },
+  "scnu": {
+    "fact": "校训 · 艰苦奋斗、严谨治学、求实创新、为人师表",
+    "source": "https://statics.scnu.edu.cn/pics/yjsy/2025/1229/1766974960920043.pdf#page=22"
+  },
+  "scau": {
+    "fact": "校训 · 修德、博学、求实、创新",
+    "source": "https://en.wikipedia.org/wiki/South_China_Agricultural_University"
+  },
+  "gdufs": {
+    "fact": "校史 · 1995 年合并组建",
+    "source": "https://en.wikipedia.org/wiki/Guangdong_University_of_Foreign_Studies"
+  },
+  "gzhu": {
+    "fact": "校训 · 博学笃行，与时俱进",
+    "source": "https://en.wikipedia.org/wiki/Guangzhou_University"
+  },
+  "bnu": {
+    "fact": "校训 · 学为人师、行为世范",
+    "source": "https://en.wikipedia.org/wiki/Beijing_Normal_University"
+  },
+  "buaa": {
+    "fact": "校训 · 德才兼备、知行合一",
+    "source": "https://en.wikipedia.org/wiki/Beihang_University"
+  },
+  "bit-cn": {
+    "fact": "校训 · 德以明理 学以精工",
+    "source": "https://en.wikipedia.org/wiki/Beijing_Institute_of_Technology"
+  },
+  "cau": {
+    "fact": "校训 · 解民生之多艰，育天下之英才",
+    "source": "https://en.wikipedia.org/wiki/China_Agricultural_University"
+  },
+  "tongji": {
+    "fact": "校训 · 同舟共济",
+    "source": "https://en.wikipedia.org/wiki/Tongji_University"
+  },
+  "ecnu": {
+    "fact": "校训 · 求实创造，为人师表",
+    "source": "https://en.wikipedia.org/wiki/East_China_Normal_University"
+  },
+  "nankai": {
+    "fact": "校训 · 允公允能，日新月异",
+    "source": "https://en.wikipedia.org/wiki/Nankai_University"
+  },
+  "tju": {
+    "fact": "校训 · 實事求是",
+    "source": "https://en.wikipedia.org/wiki/Tianjin_University"
+  },
+  "xmu": {
+    "fact": "校训 · 自强不息，止于至善",
+    "source": "https://en.wikipedia.org/wiki/Xiamen_University"
+  },
+  "sdu": {
+    "fact": "校训 · 学无止境 气有浩然",
+    "source": "https://en.wikipedia.org/wiki/Shandong_University"
+  },
+  "jlu": {
+    "fact": "校训 · 求实创新 励志图强",
+    "source": "https://en.wikipedia.org/wiki/Jilin_University"
+  },
+  "dlut": {
+    "fact": "校训 · 海纳百川，自强不息，厚德笃学，知行合一",
+    "source": "https://en.wikipedia.org/wiki/Dalian_University_of_Technology"
+  },
+  "cqu": {
+    "fact": "校史 · 1929 年创立",
+    "source": "https://en.wikipedia.org/wiki/Chongqing_University"
+  },
+  "uestc": {
+    "fact": "校训 · 求实求真 大气大为",
+    "source": "https://en.wikipedia.org/wiki/University_of_Electronic_Science_and_Technology_of_China"
+  },
+  "nwpu": {
+    "fact": "校训 · 公诚勇毅",
+    "source": "https://en.wikipedia.org/wiki/Northwestern_Polytechnical_University"
+  },
+  "lzu": {
+    "fact": "校训 · 自强不息 独树一帜",
+    "source": "https://en.wikipedia.org/wiki/Lanzhou_University"
+  },
+  "ubc": {
+    "fact": "校训 · Tuum Est",
+    "source": "https://en.wikipedia.org/wiki/University_of_British_Columbia"
+  },
+  "mcgill": {
+    "fact": "校史 · 1821 年创立",
+    "source": "https://en.wikipedia.org/wiki/McGill_University"
+  },
+  "uwaterloo": {
+    "fact": "校训 · Concordia cum veritate",
+    "source": "https://en.wikipedia.org/wiki/University_of_Waterloo"
+  },
+  "uchicago": {
+    "fact": "校训 · Crescat scientia; vita excolatur",
+    "source": "https://en.wikipedia.org/wiki/University_of_Chicago"
+  },
+  "umich": {
+    "fact": "校训 · Artes, Scientia, Veritas",
+    "source": "https://en.wikipedia.org/wiki/University_of_Michigan"
+  },
+  "nyu": {
+    "fact": "校训 · Perstare et praestare",
+    "source": "https://en.wikipedia.org/wiki/New_York_University"
+  },
+  "unam": {
+    "fact": "校训 · Por mi raza hablará el espíritu",
+    "source": "https://en.wikipedia.org/wiki/National_Autonomous_University_of_Mexico"
+  },
+  "edinburgh": {
+    "fact": "校史 · 1583 年创立",
+    "source": "https://en.wikipedia.org/wiki/University_of_Edinburgh"
+  },
+  "kcl": {
+    "fact": "校训 · Sancte et Sapienter",
+    "source": "https://en.wikipedia.org/wiki/King%27s_College_London"
+  },
+  "lse": {
+    "fact": "校训 · Rerum cognoscere causas",
+    "source": "https://en.wikipedia.org/wiki/London_School_of_Economics"
+  },
+  "epfl": {
+    "fact": "校史 · 1969 年成为联邦理工学院",
+    "source": "https://en.wikipedia.org/wiki/Swiss_Federal_Institute_of_Technology_Lausanne"
+  },
+  "tudelft": {
+    "fact": "校史 · 1842 年创立",
+    "source": "https://en.wikipedia.org/wiki/Delft_University_of_Technology"
+  },
+  "kyoto-u": {
+    "fact": "学风 · 自由の学風",
+    "source": "https://en.wikipedia.org/wiki/Kyoto_University"
+  },
+  "waseda": {
+    "fact": "建学理念 · 学問の独立、学問の活用、模範国民の造就",
+    "source": "https://en.wikipedia.org/wiki/Waseda_University"
+  },
+  "keio": {
+    "fact": "校训 · ペンは剣よりも強し",
+    "source": "https://en.wikipedia.org/wiki/Keio_University"
+  },
+  "kaist": {
+    "fact": "校史 · 1971 年创立",
+    "source": "https://en.wikipedia.org/wiki/Korea_Advanced_Institute_of_Science_and_Technology"
+  },
+  "yonsei": {
+    "fact": "校训 · Cognoscetis Veritatem et Veritas Liberabit Vos",
+    "source": "https://en.wikipedia.org/wiki/Yonsei_University"
+  },
+  "um-my": {
+    "fact": "校训 · Ilmu Puncha Kemajuan",
+    "source": "https://en.wikipedia.org/wiki/Universiti_Malaya"
+  },
+  "usyd": {
+    "fact": "校训 · Sidere mens eadem mutato",
+    "source": "https://en.wikipedia.org/wiki/University_of_Sydney"
+  },
+  "unsw": {
+    "fact": "校训 · Scientia Corde Manu et Mente",
+    "source": "https://en.wikipedia.org/wiki/University_of_New_South_Wales"
+  },
+  "uoa-nz": {
+    "fact": "校训 · Ingenio et labore",
+    "source": "https://en.wikipedia.org/wiki/University_of_Auckland"
+  },
+  "uonbi": {
+    "fact": "校训 · Unitate et labore",
+    "source": "https://en.wikipedia.org/wiki/University_of_Nairobi"
+  },
+  "uchile": {
+    "fact": "校训 · Donde todas las verdades se tocan",
+    "source": "https://en.wikipedia.org/wiki/University_of_Chile"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高校目录 · 校园助手</title>
+<link rel="stylesheet" href="/static/glass.css">
+<link rel="stylesheet" href="/static/ink-entry.css">
+<link rel="stylesheet" href="/static/school-atlas.css">
+<script type="module" src="/static/school-atlas.js"></script>
+</head>
+<body>
+<main id="atlas">
+  <nav><a href="/">← 校园助手</a><a href="/?school=">校园问答 →</a></nav>
+  <header><h1>高校目录</h1><span id="total" role="status">加载中…</span></header>
+  <form id="filters" role="search">
+    <input type="search" id="lookup" placeholder="搜索学校、英文名或简称" aria-label="搜索学校">
+    <select id="continent" aria-label="地区"><option value="">所有地区</option></select>
+    <select id="country" aria-label="国家或省区"><option value="">所有国家 / 省区</option></select>
+    <button type="reset">重置</button>
+  </form>
+  <div id="results"></div>
+</main>
+</body>
+</html>

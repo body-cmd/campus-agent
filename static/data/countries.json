@@ -1,0 +1,170 @@
+{
+  "中国": {
+    "language": "中文",
+    "feature": "长城 · 沿山脊延展的防御工事",
+    "source": "https://whc.unesco.org/en/list/438/",
+    "reference": "https://en.wikipedia.org/wiki/China#Languages",
+    "pattern": 0,
+    "hue": 0
+  },
+  "美国": {
+    "language": "英语",
+    "feature": "自由女神像 · 铜制纪念雕像",
+    "source": "https://whc.unesco.org/en/list/307/",
+    "reference": "https://en.wikipedia.org/wiki/United_States#Languages",
+    "pattern": 1,
+    "hue": 37
+  },
+  "加拿大": {
+    "language": "英语、法语",
+    "feature": "魁北克老城 · 城墙与城门",
+    "source": "https://whc.unesco.org/en/list/300/",
+    "reference": "https://en.wikipedia.org/wiki/Canada#Languages",
+    "pattern": 2,
+    "hue": 74
+  },
+  "墨西哥": {
+    "language": "西班牙语",
+    "feature": "墨西哥国立自治大学中心校区 · 建筑与壁画",
+    "source": "https://whc.unesco.org/en/list/1250/",
+    "reference": "https://en.wikipedia.org/wiki/Mexico#Languages",
+    "pattern": 3,
+    "hue": 1
+  },
+  "英国": {
+    "language": "英语",
+    "feature": "威斯敏斯特宫 · 哥特复兴式建筑",
+    "source": "https://whc.unesco.org/en/list/426/",
+    "reference": "https://en.wikipedia.org/wiki/United_Kingdom#Languages",
+    "pattern": 4,
+    "hue": 38
+  },
+  "瑞士": {
+    "language": "德语、法语、意大利语、罗曼什语",
+    "feature": "伯尔尼旧城 · 拱廊街道",
+    "source": "https://whc.unesco.org/en/list/267/",
+    "reference": "https://en.wikipedia.org/wiki/Switzerland#Languages",
+    "pattern": 0,
+    "hue": 75
+  },
+  "德国": {
+    "language": "德语",
+    "feature": "科隆大教堂 · 哥特式双塔",
+    "source": "https://whc.unesco.org/en/list/292/",
+    "reference": "https://en.wikipedia.org/wiki/Germany#Languages",
+    "pattern": 1,
+    "hue": 2
+  },
+  "法国": {
+    "language": "法语",
+    "feature": "凡尔赛宫 · 宫殿与几何式园林",
+    "source": "https://whc.unesco.org/en/list/83/",
+    "reference": "https://en.wikipedia.org/wiki/France#Languages",
+    "pattern": 2,
+    "hue": 39
+  },
+  "荷兰": {
+    "language": "荷兰语",
+    "feature": "阿姆斯特丹 · 环形运河街区",
+    "source": "https://whc.unesco.org/en/list/1349/",
+    "reference": "https://en.wikipedia.org/wiki/Netherlands#Languages",
+    "pattern": 3,
+    "hue": 76
+  },
+  "日本": {
+    "language": "日语",
+    "feature": "古都京都 · 木构寺院与庭园",
+    "source": "https://whc.unesco.org/en/list/688/",
+    "reference": "https://en.wikipedia.org/wiki/Japan#Languages",
+    "pattern": 4,
+    "hue": 3
+  },
+  "新加坡": {
+    "language": "英语、马来语、华语、泰米尔语",
+    "feature": "新加坡植物园 · 热带植物与园林",
+    "source": "https://whc.unesco.org/en/list/1483/",
+    "reference": "https://en.wikipedia.org/wiki/Singapore#Languages",
+    "pattern": 0,
+    "hue": 40
+  },
+  "韩国": {
+    "language": "韩语",
+    "feature": "昌德宫 · 顺应山地的宫苑",
+    "source": "https://whc.unesco.org/en/list/816/",
+    "reference": "https://en.wikipedia.org/wiki/South_Korea#Languages",
+    "pattern": 1,
+    "hue": 77
+  },
+  "印度": {
+    "language": "印地语、英语等",
+    "feature": "泰姬陵 · 白色大理石陵墓",
+    "source": "https://whc.unesco.org/en/list/252/",
+    "reference": "https://en.wikipedia.org/wiki/India#Languages",
+    "pattern": 2,
+    "hue": 4
+  },
+  "马来西亚": {
+    "language": "马来语等",
+    "feature": "马六甲与乔治市 · 历史港口与店屋",
+    "source": "https://whc.unesco.org/en/list/1223/",
+    "reference": "https://en.wikipedia.org/wiki/Malaysia#Languages",
+    "pattern": 3,
+    "hue": 41
+  },
+  "澳大利亚": {
+    "language": "英语",
+    "feature": "悉尼歌剧院 · 壳状屋顶",
+    "source": "https://whc.unesco.org/en/list/166/",
+    "reference": "https://en.wikipedia.org/wiki/Australia#Languages",
+    "pattern": 4,
+    "hue": 78
+  },
+  "新西兰": {
+    "language": "英语、毛利语等",
+    "feature": "汤加里罗 · 毛利文化景观",
+    "source": "https://whc.unesco.org/en/list/421/",
+    "reference": "https://en.wikipedia.org/wiki/New_Zealand#Languages",
+    "pattern": 0,
+    "hue": 5
+  },
+  "南非": {
+    "language": "祖鲁语、科萨语、英语等",
+    "feature": "罗本岛 · 岛上的监狱建筑",
+    "source": "https://whc.unesco.org/en/list/916/",
+    "reference": "https://en.wikipedia.org/wiki/South_Africa#Languages",
+    "pattern": 1,
+    "hue": 42
+  },
+  "肯尼亚": {
+    "language": "斯瓦希里语、英语",
+    "feature": "拉穆古城 · 珊瑚石与红树林木材",
+    "source": "https://whc.unesco.org/en/list/1055/",
+    "reference": "https://en.wikipedia.org/wiki/Kenya#Languages",
+    "pattern": 2,
+    "hue": 79
+  },
+  "巴西": {
+    "language": "葡萄牙语",
+    "feature": "巴西利亚 · 现代主义城市规划",
+    "source": "https://whc.unesco.org/en/list/445/",
+    "reference": "https://en.wikipedia.org/wiki/Brazil#Languages",
+    "pattern": 3,
+    "hue": 6
+  },
+  "阿根廷": {
+    "language": "西班牙语",
+    "feature": "科尔多瓦 · 耶稣会街区与大学建筑",
+    "source": "https://whc.unesco.org/en/list/995/",
+    "reference": "https://en.wikipedia.org/wiki/Argentina#Languages",
+    "pattern": 4,
+    "hue": 43
+  },
+  "智利": {
+    "language": "西班牙语",
+    "feature": "瓦尔帕莱索 · 依山而建的港城",
+    "source": "https://whc.unesco.org/en/list/959/",
+    "reference": "https://en.wikipedia.org/wiki/Chile#Languages",
+    "pattern": 0,
+    "hue": 80
+  }
+}

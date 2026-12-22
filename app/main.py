@@ -34,7 +34,7 @@ load_dotenv()
 from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .campus import (  # noqa: E402
-    DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, find_resources, resolve_school_mentions, resources_for,
+    DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, local_resources, resolve_school_mentions, resources_for,
     school_area, school_choices, school_directory, school_display_name, school_hub,
 )
 from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
@@ -166,6 +166,11 @@ def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/schools", include_in_schema=False)
+def schools_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "schools.html")
+
+
 @app.get("/campus", include_in_schema=False)
 def campus_page(school: str | None = None):
     campus_file = STATIC_DIR / "campus.html"
@@ -253,6 +258,14 @@ def health() -> dict:
     }
 
 
+@app.get("/campus/dashboard/{school_id}")
+def campus_dashboard(school_id: str) -> dict:
+    from .dashboard import dashboard
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return dashboard(school_id)
+
+
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)
@@ -338,7 +351,7 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
             except LLMError as exc:
                 yield _sse({"error": exc.public_message(req.language)})
         else:
-            resources = find_resources(
+            resources = await asyncio.to_thread(local_resources,
                 req.message, school, mentions=mentions,
                 recent_questions=questions, language=req.language,
             )

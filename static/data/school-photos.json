@@ -3,112 +3,163 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/%E5%B9%BF%E5%B7%A5%E5%A4%A7%E4%B8%9C%E9%A3%8E%E8%B7%AF%E6%A0%A1%E5%8C%BA%E5%8D%97%E8%8B%91%E5%A4%A7%E9%97%A8.jpg",
     "author": "Lhzss8",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E5%B7%A5%E5%A4%A7%E4%B8%9C%E9%A3%8E%E8%B7%AF%E6%A0%A1%E5%8C%BA%E5%8D%97%E8%8B%91%E5%A4%A7%E9%97%A8.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E5%B7%A5%E5%A4%A7%E4%B8%9C%E9%A3%8E%E8%B7%AF%E6%A0%A1%E5%8C%BA%E5%8D%97%E8%8B%91%E5%A4%A7%E9%97%A8.jpg",
+    "local": "/static/campuses/gdut.jpg",
+    "caption": "广工大东风路校区南苑大门.jpg"
   },
   "tsinghua": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Streetview_of_Tsinghua_University.jpg",
     "author": "HoweyYuan",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Streetview_of_Tsinghua_University.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Streetview_of_Tsinghua_University.jpg",
+    "caption": "Streetview of Tsinghua University.jpg"
   },
   "pku": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/The_scenery_of_Yannan_Garden_of_Peking_University.jpg",
     "author": "星外之神",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:The_scenery_of_Yannan_Garden_of_Peking_University.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:The_scenery_of_Yannan_Garden_of_Peking_University.jpg",
+    "caption": "The scenery of Yannan Garden of Peking University.jpg"
   },
   "fudan": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Fudan_University_Jiangwan_Campus.jpg",
     "author": "Prcmise",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Fudan_University_Jiangwan_Campus.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Fudan_University_Jiangwan_Campus.jpg",
+    "local": "/static/campuses/fudan.jpg",
+    "caption": "Fudan University Jiangwan Campus.jpg"
   },
   "sjtu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Shanghai_Jiao_Tong_University_Gate.jpg",
     "author": "Yxh1433",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Jiao_Tong_University_Gate.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Jiao_Tong_University_Gate.jpg",
+    "caption": "Shanghai Jiao Tong University Gate.jpg"
   },
   "zju": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/After_snow_-_International_Campus%2C_Zhejiang_University.png",
     "author": "HNlander",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:After_snow_-_International_Campus,_Zhejiang_University.png"
+    "page": "https://commons.wikimedia.org/wiki/File:After_snow_-_International_Campus%2C_Zhejiang_University.png",
+    "caption": "After snow - International Campus, Zhejiang University.png"
   },
   "nju": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Main_Gate_of_Nanjing_University_Gulou_Campus_2012-11.JPG",
     "author": "猫猫的日记本",
     "license": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Main_Gate_of_Nanjing_University_Gulou_Campus_2012-11.JPG"
+    "page": "https://commons.wikimedia.org/wiki/File:Main_Gate_of_Nanjing_University_Gulou_Campus_2012-11.JPG",
+    "caption": "Main Gate of Nanjing University Gulou Campus 2012-11.JPG"
   },
   "ustc": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Gate_of_USTC.JPG",
     "author": "Ryanli",
     "license": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Gate_of_USTC.JPG"
+    "page": "https://commons.wikimedia.org/wiki/File:Gate_of_USTC.JPG",
+    "caption": "Gate of USTC.JPG"
   },
   "whu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Wuhan_University_Library_Front_View.jpg",
-    "author": "Yxh1433",
+    "author": "谢宇杰",
     "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Wuhan_University_Library_Front_View.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Wuhan_University_Library_Front_View.jpg",
+    "caption": "Wuhan University Library Front View.jpg"
   },
   "hust": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Huazhong_University_of_Science_and_Technology_-_main_square_-_snow_-_P1050005.JPG",
-    "author": "Vmenkov",
+    "author": "User:Vmenkov",
     "license": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Huazhong_University_of_Science_and_Technology_-_main_square_-_snow_-_P1050005.JPG"
+    "page": "https://commons.wikimedia.org/wiki/File:Huazhong_University_of_Science_and_Technology_-_main_square_-_snow_-_P1050005.JPG",
+    "caption": "Huazhong University of Science and Technology - main square - snow - P1050005.JPG"
   },
   "sysu": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/%E5%8E%9F%E5%9B%BD%E7%AB%8B%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%82%B2%E9%A6%86.jpg",
-    "author": "TimWu007",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E5%9B%BD%E7%AB%8B%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%82%B2%E9%A6%86.jpg"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/North_Square_of_SYSU.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "AlexHe34",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:North_Square_of_SYSU.jpg",
+    "local": "/static/campuses/sysu.jpg",
+    "caption": "North Square of SYSU.jpg"
   },
   "scu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Sichuan_University_Jiangan_Library.jpg",
     "author": "Eike.Binternagel",
     "license": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Sichuan_University_Jiangan_Library.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Sichuan_University_Jiangan_Library.jpg",
+    "caption": "Sichuan University Jiangan Library.jpg"
   },
   "scut": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/South_China_University_of_Technology_South_Campus.jpg",
     "author": "LPS.1",
-    "license": "CC0"
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:South_China_University_of_Technology_South_Campus.jpg",
+    "local": "/static/campuses/scut.jpg",
+    "caption": "South China University of Technology South Campus.jpg"
   },
   "szu": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Building_of_Humanities_Yuehai_Campus%2C_Shenzhen_University.jpg",
     "author": "Iuliusnanus",
-    "license": "CC BY-SA 2.0"
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Building_of_Humanities_Yuehai_Campus%2C_Shenzhen_University.jpg",
+    "caption": "Building of Humanities Yuehai Campus, Shenzhen University.jpg"
   },
   "sustech": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sunset_of_Shenzhen_Southern_University_of_Science_and_Technology_Campus.jpg",
     "author": "Dinkun Chen",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_of_Shenzhen_Southern_University_of_Science_and_Technology_Campus.jpg",
+    "caption": "Sunset of Shenzhen Southern University of Science and Technology Campus.jpg"
   },
   "harvard": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Harvard_University_aerial_20250415.jpg",
     "author": "Nickknack00",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvard_University_aerial_20250415.jpg",
+    "caption": "Harvard University aerial 20250415.jpg"
   },
   "mit": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg",
-    "author": "Faolin42",
-    "license": "CC BY 3.0"
+    "author": "John Phelan",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg",
+    "local": "/static/campuses/mit.jpg",
+    "caption": "MIT Building 10 and the Great Dome, Cambridge MA.jpg"
   },
   "stanford": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Stanford_University_Main_Quad_May_2011_005.jpg",
     "author": "King of Hearts",
-    "license": "CC BY-SA 3.0"
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stanford_University_Main_Quad_May_2011_005.jpg",
+    "local": "/static/campuses/stanford.jpg",
+    "caption": "Stanford University Main Quad May 2011 005.jpg"
   },
   "oxford": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/1_oxford_aerial_panorama_2016.jpg",
     "author": "Chensiyuan",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1_oxford_aerial_panorama_2016.jpg",
+    "local": "/static/campuses/oxford.jpg",
+    "caption": "1 oxford aerial panorama 2016.jpg"
   },
   "cambridge": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Exterior_of_Cambridge_University_Library.jpg",
     "author": "JLukz",
-    "license": "CC0"
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_Cambridge_University_Library.jpg",
+    "caption": "Exterior of Cambridge University Library.jpg"
+  },
+  "scnu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/The_library_of_South_China_Normal_University_in_Higher_Education_Mega_Center_p1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "Dqwyy",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_library_of_South_China_Normal_University_in_Higher_Education_Mega_Center_p1.jpg",
+    "local": "/static/campuses/scnu.jpg",
+    "caption": "The library of South China Normal University in Higher Education Mega Center p1.jpg"
+  },
+  "jnu": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Jinan_University_20201003.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "author": "中少",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jinan_University_20201003.jpg",
+    "local": "/static/campuses/jnu.jpg",
+    "caption": "Jinan University 20201003.jpg"
   }
 }

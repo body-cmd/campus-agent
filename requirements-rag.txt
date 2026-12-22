@@ -1,0 +1,5 @@
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+pydantic-settings==2.10.1

@@ -388,7 +388,7 @@ _CJK_SCHOOL_TOKEN = re.compile(
 )
 
 _LIBRARY_HOURS = re.compile(
-    r"开放|開放|开门|開門|关门|關門|开馆|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
+    r"晚开|开放|開放|开门|開門|关门|關門|开馆|闭馆|閉館|营业|營業|几点|幾點|開館|운영 시간|개관"
     r"|이용시간|이용 시간|\b(?:hours|open|close|horarios?|horários?|öffnungszeiten|heures? d[’']ouverture|horaires?)\b"
 )
 _TOPICS = {
@@ -401,7 +401,7 @@ _TOPICS = {
         r"|\b(?:grades?|course (?:selection|registration)|timetable|notas|horario|emploi du temps)\b"
     ),
     "calendar": re.compile(
-        r"校历|校曆|教[學学]日[历曆]|[學学]年行事曆|学年暦|학사 일정|教学周|第几周|放[寒暑]假|什么时候开学"
+        r"校历|校曆|教[學学]日[历曆]|[學学]年行事曆|学年暦|학사 일정|教学周|第几周|[寒暑]假|什么时候开学"
         r"|\b(?:academic calendar|calendario académico|calendrier universitaire)\b"
     ),
     "library": re.compile(
@@ -421,22 +421,35 @@ def _mentions(query: str) -> SchoolMentions:
     explicit: dict[str, School] = {}
     ambiguous = []
     unlisted = False
-    tokens = _CJK_SCHOOL_TOKEN.finditer(query)
+    # 大学城 is a location after an alias, not a university suffix.
+    tokens = (
+        t for t in _CJK_SCHOOL_TOKEN.finditer(query)
+        if query[t.end() - 2:t.end() + 1] not in ("大学城", "大學城")
+    )
+    covered_until = 0
     token = next(tokens, None)
     for match in _SCHOOL_PATTERN.finditer(query):
+        # A complete name may contain no known alias at all.
         while token is not None and token.end() <= match.start():
+            if token.end() > covered_until:
+                unlisted = True
             token = next(tokens, None)
         # An alias ending before the school suffix belongs to a larger name.
         # Full names may end at or extend past this suffix (e.g. 伦敦大学学院).
         if token is not None and token.start() <= match.start() and match.end() < token.end():
             unlisted = True
             continue
+        covered_until = match.end()
         ids = _ALIASES[match.group()]
         if len(ids) == 1:
             school_id = next(iter(ids))
             explicit[school_id] = SCHOOLS[school_id]
         else:
             ambiguous.append(ids)
+
+    # Include trailing names and queries with no alias matches.
+    if token is not None and (token.end() > covered_until or next(tokens, None) is not None):
+        unlisted = True
 
     unresolved = set()
     for ids in ambiguous:
@@ -459,6 +472,7 @@ def _school_follow_up(query: str) -> bool:
 
 
 _HOURS_FOLLOW_UP = re.compile(
+    r"(?:那)?(?:大学城|龙洞|东风路|揭阳|番禺)校区(?:每天|工作日|周末)呢?|"
     r"(?:那|请问)?(?:今天|明天|周末)?(?:(?:几点|幾點|什么时候|什麼時候)(?:开门|開門|关门|關門|开馆|闭馆|閉館|开放|開放)"
     r"|开放时间|開放時間|营业时间|几点开馆|几点闭馆|开到几点)呢?"
     r"|(?:when|what time) does it (?:open|close)|(?:opening |closing )?hours",
@@ -594,3 +608,43 @@ def find_resources(
                 matches.append(localize_resource(entry, topic, resources[topic], language))
         results.extend(matches or (localize_resource(entry, "homepage", resources["homepage"], language),))
     return tuple(results)
+
+
+RAG_SCHOOLS = ("gdut", "scut", "sysu", "scnu", "jnu")
+
+
+def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None, ranker=None):
+    """Retrieve official source cards for the local template and the chat UI."""
+    mentions = mentions or resolve_school_mentions(text)
+    history = tuple(recent_questions)
+    fallback = find_resources(text, school, mentions=mentions, recent_questions=history, language=language)
+    if mentions.ambiguous or mentions.unlisted or len(mentions.named) > 1:
+        return fallback
+    selected = mentions.named[0].id if mentions.named else school
+    if selected not in RAG_SCHOOLS or selected not in SCHOOLS:
+        return fallback
+
+    from .rag.retrieve import ranked_topics
+
+    entry = SCHOOLS[selected]
+    urls = {r.url for r in fallback}
+    preferred = {key for key, r in entry.resources.items() if r.url in urls}
+    query = _normalize(text)
+    if _school_follow_up(query) and preferred == {"homepage"}:
+        return fallback  # A bare school switch supplies no independent topic.
+    if history and (_hours_follow_up(query) or _school_follow_up(query)):
+        query = history[0] + "\n" + query
+    if preferred == {"homepage"} and not _TOPICS["homepage"].search(query):
+        preferred.clear()  # A default homepage is not an explicit keyword match.
+    ranked = (ranker or ranked_topics)(query, preferred, selected)
+    if not ranked:
+        return fallback
+    # Preserve requested links missed by the five chunks, including multi-topic turns.
+    if preferred:
+        order = [key for key, _ in ranked if key in preferred]
+        order.extend(key for key in entry.resources if key in preferred and key not in order)
+        return tuple(localize_resource(entry, key, entry.resources[key], language) for key in order)
+    key, score = ranked[0]
+    if score < 0.60 or key not in entry.resources:
+        return fallback
+    return (localize_resource(entry, key, entry.resources[key], language),)

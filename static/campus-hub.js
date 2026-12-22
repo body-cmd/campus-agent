@@ -1,3 +1,5 @@
+import { fillPicker } from "./school-atlas.js";
+import { mountBento, exampleQuestions } from "./bento.js";
 import { hubCopy, hubTopicLabel } from './campus-hub-copy.js';
 import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
 import { plannerCopy } from './planner-copy.js';
@@ -168,6 +170,10 @@ async function init() {
     const data = await response.json();
     statusEl.textContent = '';
     renderHub(data);
+    mountBento({value: id}, question => {
+      const query = new URLSearchParams({school: id, lang: language, example: exampleQuestions().indexOf(question)});
+      location.assign('/?' + query);
+    });
   } catch {
     loadingEl.hidden = true;
     statusEl.setAttribute('data-error', '');
@@ -177,3 +183,16 @@ async function init() {
 }
 
 init();
+
+async function setupSchoolSwitch() {
+  const picker = $('hub-switch');
+  const response = await fetch('/campus/schools?lang=' + encodeURIComponent(language));
+  if (!response.ok) return;
+  const entries = await response.json();
+  fillPicker(picker, entries);
+  picker.value = schoolIdFromPath(location.pathname);
+  picker.setAttribute('aria-label', t('hubLabel'));
+  picker.onchange = () => location.assign('/campus/' + encodeURIComponent(picker.value) + location.search);
+  picker.hidden = false;
+}
+setupSchoolSwitch().catch(() => { $('hub-switch').hidden = true; });
