@@ -33,5 +33,5 @@ def test_daily_ui_reports_never_enter_gdut_corpus():
     from pathlib import Path
     reports = [p.name for p in (Path(__file__).resolve().parents[1] / "docs").glob("ui-day*.md")]
     assert reports
-    reports.append("application-summary.md")
+    reports.extend(["application-summary.md", "design-systems.md"])
     assert not [c for c in gdut_chunks() if any(name in c["url"] for name in reports)]
