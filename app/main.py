@@ -253,6 +253,14 @@ def health() -> dict:
     }
 
 
+@app.get("/campus/dashboard/{school_id}")
+def campus_dashboard(school_id: str) -> dict:
+    from .dashboard import dashboard
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return dashboard(school_id)
+
+
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)

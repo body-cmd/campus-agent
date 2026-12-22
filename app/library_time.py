@@ -29,3 +29,9 @@ def time_difference(start: str, end: str) -> str:
     if delta.days < 0:
         raise ValueError("end precedes start")
     return f"按常规时间表，{start} 到 {end} 相差 {delta.total_seconds() / 3600:g} 小时。"
+
+
+def countdown(now: datetime, target: datetime) -> dict:
+    """Whole days and hours remaining until the start of a calendar date."""
+    hours = max(0, int((target - now).total_seconds() // 3600))
+    return {"days": hours // 24, "hours": hours % 24}

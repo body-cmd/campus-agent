@@ -231,6 +231,7 @@
   <link rel="stylesheet" href="/static/glass.css">
   <link rel="stylesheet" href="/static/nudges.css">
 <link rel="stylesheet" href="/static/ink-entry.css">
+<link rel="stylesheet" href="/static/bento.css">
 <script>
 if (!document.documentElement.lang.startsWith('zh')) {
   const font = document.createElement('link');
@@ -273,7 +274,15 @@ if (!document.documentElement.lang.startsWith('zh')) {
     <div class="choose"><select id="choose-school"></select><button id="enter" type="button"></button></div>
     <a id="detail"></a>
   </div>
-  <div id="samples"></div>
+  <div id="board" class="waiting">
+    <button id="board-state">正在读取校历与时段…</button>
+    <section class="live"><header><h3 id="month">校历</h3><button id="prev-month" aria-label="上个月">‹</button><button id="next-month" aria-label="下个月">›</button></header><div id="days"></div><small id="dates"></small></section>
+    <section class="live tea"><h3 id="until"></h3><strong id="remaining"></strong><div id="event-date"></div><a id="event-link" target="_blank" rel="noopener">查看校历 ↗</a></section>
+    <section><header><h3>常见问题</h3><small>示例问题</small></header><div id="popular"></div></section>
+    <section class="clay"><h3>宿舍合买分摊</h3><div class="expenses"><label>总金额（元）<input id="amount" inputmode="decimal" placeholder="0.00"></label><label>人数<input id="people" inputmode="numeric" placeholder="几人"></label></div><output id="share" for="amount people"></output></section>
+    <section class="live olive"><header><h3>图书馆</h3><small id="clock"></small></header><div id="hours"></div><small>按常规时段估算，假期及临时调整以公告为准。</small><a id="hours-link" target="_blank" rel="noopener">馆方安排 ↗</a></section>
+    <section><h3>快捷提问</h3><div id="samples"></div></section>
+  </div>
 </section>
 <main class="workspace">
   <section class="card coming-up" id="coming-up" hidden></section>
@@ -544,6 +553,7 @@ function schoolContext(school) {
   return `${schoolName(school)} · ${regionName(school.region)}`;
 }
 
+import { mountBento } from "/static/bento.js";
 function setupEntry() {
   const quick = byId('quick-school');
   const choice = byId('choose-school');
@@ -604,6 +614,7 @@ function setupEntry() {
     button.onclick = () => enter(question);
     return button;
   }));
+  mountBento(choice, enter);
   entry.hidden = false;
   document.body.classList.add('front');
 }
