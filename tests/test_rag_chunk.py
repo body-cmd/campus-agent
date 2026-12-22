@@ -27,3 +27,10 @@ def test_gdut_corpus():
     hours = [c for c in chunks if c["verified_on"] == "2026-12-19"]
     assert len(hours) == 6
     assert any("番禺校区图书馆周末" in c["text"] and "09:30–21:00" in c["text"] for c in hours)
+
+
+def test_daily_ui_reports_never_enter_gdut_corpus():
+    from pathlib import Path
+    reports = [p.name for p in (Path(__file__).resolve().parents[1] / "docs").glob("ui-day*.md")]
+    assert reports
+    assert not [c for c in gdut_chunks() if any(name in c["url"] for name in reports)]

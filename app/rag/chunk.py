@@ -1,6 +1,7 @@
 """Build school corpora locally. Dates denote ingestion unless verified_on is set."""
 from app.campus import SCHOOLS
 import re
+from fnmatch import fnmatch
 from datetime import date
 from pathlib import Path
 
@@ -67,8 +68,8 @@ def school_chunks(school):
 
     # Project documentation is context, never a university notice.
     for path in sorted((ROOT / "docs").glob("*.md")):
-        if path.name in {"langchain-vs-local.md", "multi-school-notes.md", "ui-day9.md", "ui-day10.md", "ui-day11.md", "ui-day12.md", "bento-palette.md"}:
-            continue  # Training notes may contain other schools and evaluation answers.
+        if path.name in {"langchain-vs-local.md", "multi-school-notes.md", "bento-palette.md"} or fnmatch(path.name, "ui-day*.md"):
+            continue  # Training notes and daily UI reports may contain other schools and evaluation answers.
         url = f"https://github.com/body-cmd/campus-agent/blob/dd9a0855f46ad6caf8b0c30ca43b6fdb0c439347/docs/{path.name}"
         sections = re.split(r"(?m)^##? ", path.read_text(encoding="utf-8"))
         for section in filter(None, sections):
