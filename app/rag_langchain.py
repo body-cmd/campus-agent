@@ -42,9 +42,25 @@ def ranked_topics(query, preferred, school):
     return rerank(query, preferred, [(doc.metadata, 1 - float(d) / 2) for doc, d in hits])
 
 
+@lru_cache(maxsize=1)
+def handbook_retriever():
+    from langchain_community.retrievers.tfidf import TFIDFRetriever
+    from .rag.handbook import pdf_chunks
+
+    chunks = pdf_chunks("gdut")
+    return TFIDFRetriever.from_texts(
+        [c["text"] for c in chunks], metadatas=chunks,
+        tfidf_params={"analyzer": "char", "ngram_range": (2, 4)}, k=8,
+    )
+
+
+def handbook_hits(query):
+    return [doc.metadata for doc in handbook_retriever().invoke(query)]
+
+
 def answer_with_langchain(question, school, history=()):
     mentions = resolve_school_mentions(question)
     selected = chat_school(question, school, mentions, history)
     sources = local_resources(question, selected, mentions=mentions, recent_questions=history,
-                              ranker=ranked_topics)
+                              ranker=ranked_topics, pdf_retriever=handbook_hits)
     return sources, local_reply(question, sources, mentions, demo=True, school=selected)

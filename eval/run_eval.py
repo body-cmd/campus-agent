@@ -66,10 +66,10 @@ def _local_turn(message, selected, history):
     return sources, local_reply(message, sources, mentions, demo=True, school=school)
 
 
-def run_chat_eval(turn=_local_turn):
+def run_chat_eval(turn=_local_turn, cases=None):
     """Time all turns of each conversation. Score only its final answer."""
     rows = []
-    for case in load_cases():
+    for case in load_cases() if cases is None else cases:
         question = case["question"]
         turns = question if isinstance(question, list) else [question]
         history = []
@@ -190,6 +190,7 @@ def main():
     modes.add_argument("--multischool", action="store_true")
     modes.add_argument("--vector", action="store_true")
     modes.add_argument("--chat", action="store_true", help="Evaluate local no-key replies")
+    parser.add_argument("--langchain", action="store_true", help="Use LangChain with --chat")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.multischool:
@@ -202,7 +203,14 @@ def main():
         output = args.output or HERE / "results/vector.json"
         report = run_vector_eval()
     else:
-        rows = run_chat_eval() if args.chat else run_retrieval_eval()
+        if args.chat:
+            turn = _local_turn
+            if args.langchain:
+                from app.rag_langchain import answer_with_langchain
+                turn = answer_with_langchain
+            rows = run_chat_eval(turn, load_cases() + load_cases(HERE / "pdf_cases.jsonl"))
+        else:
+            rows = run_retrieval_eval()
         categories = sorted({r["category"] for r in rows})
         report = {
             "summary": summarize(rows),

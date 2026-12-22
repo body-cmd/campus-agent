@@ -613,7 +613,7 @@ def find_resources(
 RAG_SCHOOLS = ("gdut", "scut", "sysu", "scnu", "jnu")
 
 
-def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None, ranker=None):
+def local_resources(text, school=None, *, mentions=None, recent_questions=(), language=None, ranker=None, pdf_retriever=None):
     """Retrieve official source cards for the local template and the chat UI."""
     mentions = mentions or resolve_school_mentions(text)
     history = tuple(recent_questions)
@@ -623,6 +623,11 @@ def local_resources(text, school=None, *, mentions=None, recent_questions=(), la
     selected = mentions.named[0].id if mentions.named else school
     if selected not in RAG_SCHOOLS or selected not in SCHOOLS:
         return fallback
+
+    from .rag.handbook import INTENT, evidence
+    if selected == "gdut" and INTENT.search(text):
+        if source := evidence(text, selected, pdf_retriever):
+            return (source,)
 
     from .rag.retrieve import ranked_topics
 
