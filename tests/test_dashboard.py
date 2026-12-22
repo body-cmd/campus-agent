@@ -28,3 +28,85 @@ def test_guangzhou_school_sources_and_breaks():
         assert school + '.edu.cn/' in data['hours_url']
         assert span in demo_reply(SCHOOLS[school].name + '图书馆几点开门？')
         assert 'teaching' in SCHOOLS[school].resources
+
+
+def test_verified_schools_have_sourced_data():
+    import json
+    from datetime import date
+    from zoneinfo import ZoneInfo
+    from app.campus import SCHOOLS, _AREAS
+    from app.dashboard import VERIFIED, day_hours
+
+    assert len(VERIFIED) >= 20
+    for school, data in VERIFIED.items():
+        assert school in SCHOOLS and data["checked"] == "2026-12-22"
+        ZoneInfo(_AREAS[school]["zone"])
+        assert data["libraries"] or data["calendar"]
+        if data["calendar"]:
+            assert data["calendar"]["url"].startswith("https://")
+            days = [day for day, _ in data["calendar"]["events"]]
+            assert days == sorted(days) and all(date.fromisoformat(day) for day in days)
+        for lib in data["libraries"]:
+            assert lib["url"].startswith("https://") and lib["label"] and lib["label_en"]
+            for weekday in range(7):
+                span = day_hours(lib["hours"], weekday)
+                assert span in ("", "closed") or span.count("–") == 1
+        for closure in data["closures"]:
+            assert closure["start"] <= closure["end"] and closure["kind"] in ("closed", "notice")
+            assert closure["url"].startswith("https://")
+
+
+def test_overseas_schools_use_local_time_zone():
+    from datetime import datetime, timezone
+    from app.dashboard import dashboard
+
+    moment = datetime(2027, 1, 12, 15, 0, tzinfo=timezone.utc)  # Tuesday
+    mit = dashboard("mit", moment)
+    assert (mit["tz"], mit["utc"], mit["clock"]) == ("America/New_York", "UTC-5", "10:00")
+    assert mit["libraries"][0]["span"] == "09:00–21:00" and mit["libraries"][0]["state"] == "open"
+    assert mit["remaining"]["name"] == "春季学期开课" and mit["remaining"]["date"] == "2027-02-01"
+    tokyo = dashboard("tokyo", moment)
+    assert (tokyo["clock"], tokyo["utc"]) == ("00:00", "UTC+9")
+    assert tokyo["libraries"][0]["state"] == "closed"
+    sat = datetime(2027, 1, 9, 12, 0, tzinfo=timezone.utc)
+    assert dashboard("tokyo", sat)["libraries"][0]["span"] == "09:00–19:00"
+    assert dashboard("cambridge", datetime(2027, 1, 10, 12, tzinfo=timezone.utc))["libraries"][0]["state"] == "closed"
+
+
+def test_closures_unlisted_days_and_unverified_schools():
+    from datetime import datetime, timezone
+    from app.dashboard import dashboard
+
+    christmas = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+    assert dashboard("yale", christmas)["libraries"][0]["state"] == "closed"
+    assert dashboard("yale", christmas)["libraries"][0]["closure_url"].startswith("https://")
+    assert dashboard("stanford", christmas)["libraries"][0]["state"] == "notice"
+    whu_sat = dashboard("whu", datetime(2027, 1, 9, 4, tzinfo=timezone.utc))
+    assert whu_sat["libraries"][0]["state"] == "unlisted" and whu_sat["libraries"][0]["span"] is None
+    cam_sun = dashboard("cambridge", datetime(2027, 2, 7, 12, tzinfo=timezone.utc))
+    assert cam_sun["libraries"][0]["state"] == "closed"
+    # Schools without verified data must not receive invented hours or dates.
+    for school in ("ucl", "nus", "princeton", "xjtu"):
+        data = dashboard(school, datetime(2027, 1, 10, tzinfo=timezone.utc))
+        assert data["libraries"] == [] and data["remaining"] is None and data["events"] == {}
+
+
+def test_profile_translations_cover_verified_schools():
+    import json
+    from app.dashboard import VERIFIED, CALENDARS
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "static"
+    text = json.loads((root / "data" / "school-profiles-i18n.json").read_text(encoding="utf-8"))
+    assert set(text["schools"]) == set(VERIFIED) | set(CALENDARS)
+    for entry in text["schools"].values():
+        assert all(entry[key].strip() for key in ("original", "en", "ja", "ko"))
+    for key, labels in text["labels"].items():
+        if key != "kind":
+            assert len(labels) == 4
+    # Every calendar event name must have a four-language entry in the dashboard script.
+    script = (root / "bento.js").read_text(encoding="utf-8")
+    names = {name for data in VERIFIED.values() if data["calendar"] for _, name in data["calendar"]["events"]}
+    for name in names:
+        row = next((line for line in script.splitlines() if line.startswith(name + "|")), None)
+        assert row and len(row.split("|")) == 4, name

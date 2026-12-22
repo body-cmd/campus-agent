@@ -35,6 +35,20 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 天|d|日|일
 小时|h|時間|시간
 北京时间|Beijing|北京時間|베이징 시간
+当地时间|Local time|現地時間|현지 시간
+冬假开始|Winter break begins|冬季休業開始|겨울방학 시작
+冬假最后一天|Last day of winter break|冬季休業最終日|겨울방학 마지막 날
+春季学期开课|Spring classes begin|春学期の授業開始|봄학기 개강
+春季学期开始|Spring term begins|春学期開始|봄학기 시작
+秋季学期结束|Autumn term ends|秋学期終了|가을학기 종강
+学期结束|Term ends|学期終了|학기 종료
+冬季学期开课|Winter session begins|冬学期の授業開始|겨울 학기 개강
+全校冬季休校开始|Winter closure begins|冬季閉鎖の開始|겨울 휴교 시작
+独立活动期（IAP）开始|IAP begins|IAP開始|IAP 시작
+圣诞前夕校假|Christmas Eve holiday|クリスマスイブの休業|크리스마스 이브 휴일
+假期闭馆|Closed for holidays|休業のため閉館|휴일 휴관
+休校期间，开放以馆方公告为准|Break period: check library notice|休業期間中は図書館の告知を確認|휴교 기간: 도서관 공지 확인
+今日时段未列出|No hours listed today|本日の時間は未掲載|오늘 운영 시간 미게재
 元旦|New Year’s Day|元日|새해 첫날
 寒假开始|Winter break|冬休み開始|겨울방학 시작
 暑假开始|Summer break|夏休み開始|여름방학 시작
@@ -169,13 +183,18 @@ export function mountBento(choice, enter) {
       const next = data.remaining;
       el('until').textContent = next ? t(next.name) + ' · ' + t('倒计时') : t('校历倒计时');
       el('remaining').textContent = next ? next.days + ' ' + t('天') + ' ' + next.hours + ' ' + t('小时') : t('暂无已核实节点');
-      el('event-date').textContent = next ? next.date + ' · 00:00 UTC+8' : '';
-      el('clock').textContent = data.libraries.length ? t('北京时间') + ' ' + data.clock : '';
+      el('event-date').textContent = next ? next.date + ' · 00:00 ' + data.utc : '';
+      el('clock').textContent = data.libraries.length ? (data.tz === 'Asia/Shanghai' ? t('北京时间') : t('当地时间') + ' ' + data.utc) + ' ' + data.clock : '';
       const list = el('hours');
       list.replaceChildren();
+      const states = {open: '开放中', closed: '已闭馆', unlisted: '今日时段未列出', notice: '休校期间，开放以馆方公告为准'};
       for (const item of data.libraries) {
-        const line = node('div', t(item.label));
-        line.append(node('strong', item.active ? t('开放中') : t('已闭馆')), node('time', item.span));
+        const name = zh ? item.label : (t(item.label) !== item.label ? t(item.label) : item.label_en ?? item.label);
+        const line = node('div', name);
+        const status = item.closure_url && item.state === 'closed' ? '假期闭馆' : states[item.state] ?? states.closed;
+        line.append(node('strong', t(status)), node('time', item.span ?? ''));
+        const note = zh ? item.note : item.note_en;
+        if (note) line.append(node('small', note));
         list.append(line);
       }
       if (!list.childElementCount) list.textContent = t('暂无核实的开放时间');

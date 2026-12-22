@@ -34,3 +34,5 @@
 .atlas-art::before{content:attr(data-mark);position:absolute;right:6%;top:14%;font:italic 600 clamp(28px,3vw,44px) Georgia,serif;color:#33291e80}
 #school-profile div>a{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 #school-profile>div{min-width:0}
+.atlas-note{margin:-8px 0 18px;font-size:14px;line-height:1.6;opacity:.8}
+#school-profile small{display:block;opacity:.75;margin:-4px 0 10px;line-height:1.5}

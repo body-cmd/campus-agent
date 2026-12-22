@@ -38,6 +38,8 @@
 #share{font-size:17px;border-top:1px dashed #77634977;padding-top:14px;margin-top:8px}
 #hours strong{float:right}
 #hours time{display:block;font:20px Georgia;margin:3px 0 9px}
+#hours small{display:block;margin:2px 0 10px;line-height:1.5;opacity:.75}
+#hours time:empty{display:none}
 @media(max-width:950px){
 #board{grid-template-columns:minmax(0,1fr)}
 #entry .intro img{position:relative;width:100%;height:148px;transform:none;top:auto}
