@@ -1,0 +1,2801 @@
+{
+ "tsinghua": {
+  "calendar": {
+   "url": "https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "总馆（西馆、北馆）",
+    "label_en": "Main Library (West & North wings)",
+    "hours": "08:00–22:00",
+    "url": "https://lib.tsinghua.edu.cn/kgsj.htm",
+    "note": "本科生寒假日期读自官网校历图片；页面未注明是否仅限学期内。",
+    "note_en": "Calendar date read from the official calendar image. The page does not say whether hours are term-only."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "pku": {
+  "calendar": {
+   "url": "https://www.pku.edu.cn/detail/3377.html",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "综合服务台与借还总台",
+    "label_en": "Service desk and circulation",
+    "hours": "08:00–22:00",
+    "url": "https://www.lib.pku.edu.cn/3wxbz/32fwsjyfwfb/index.htm"
+   },
+   {
+    "label": "开架阅览室（东区、西区）",
+    "label_en": "Open-stack reading rooms (East & West)",
+    "hours": "06:30–22:30",
+    "url": "https://www.lib.pku.edu.cn/3wxbz/32fwsjyfwfb/index.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "fudan": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "文科图书馆（邯郸校区）",
+    "label_en": "Humanities Library (Handan campus)",
+    "hours": "08:00–22:00",
+    "url": "https://library.fudan.edu.cn/e7/cf/c42796a518095/page.htm",
+    "note": "页面更新于 2026-06-26。2026–2027 校历需统一身份认证，未能核实寒假日期。",
+    "note_en": "Page updated 2026-06-26. The 2026–27 calendar needs campus login, so its break date is unverified."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "sjtu": {
+  "calendar": {
+   "url": "https://jwc.sjtu.edu.cn/jxxl/bnxlst.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "闵行校区主馆",
+    "label_en": "Minhang campus main library",
+    "hours": "08:00–22:30",
+    "url": "https://old.lib.sjtu.edu.cn/f/content/detail.shtml?id=1858",
+    "note": "考试季（第 15 周周一至第 18 周周四）为 07:30–23:30，此处未换算为具体日期。",
+    "note_en": "Exam season (week 15 Monday to week 18 Thursday) is 07:30–23:30; not converted to dates here."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "zju": {
+  "calendar": {
+   "url": "https://iczu.zju.edu.cn/xl/list.htm",
+   "events": [
+    [
+     "2027-01-16",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "主馆",
+    "label_en": "Main Library",
+    "hours": "08:30–22:30",
+    "url": "https://libweb.zju.edu.cn/55986/list.htm",
+    "note": "来源页更新于 2025-01-21，页面未写明校区。",
+    "note_en": "Source page last updated 2025-01-21 and names no campus."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "nju": {
+  "calendar": {
+   "url": "https://jw.nju.edu.cn/d6/23/c24809a841251/page.htm",
+   "events": [
+    [
+     "2027-01-10",
+     "秋季学期结束"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "仙林图书馆 · 阅览区",
+    "label_en": "Xianlin Library · reading areas",
+    "hours": "08:00–22:30",
+    "url": "https://lib.nju.edu.cn/gytsg/kfsj.htm"
+   },
+   {
+    "label": "仙林图书馆 · 期刊区与总服务台",
+    "label_en": "Xianlin Library · periodicals and desk",
+    "hours": "08:00–23:00",
+    "url": "https://lib.nju.edu.cn/gytsg/kfsj.htm",
+    "note": "校历未写明寒假起止日，仅核实学期结束与春季开课。",
+    "note_en": "The calendar gives no winter-break dates; only term end and spring start are verified."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ustc": {
+  "calendar": {
+   "url": "https://www.teach.ustc.edu.cn/calendar/20135.html",
+   "events": [
+    [
+     "2027-01-16",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "东区图书馆 · 服务台",
+    "label_en": "East Library · service desk",
+    "hours": "08:00–22:00",
+    "url": "https://lib.ustc.edu.cn/%E6%9C%AC%E9%A6%86%E6%A6%82%E5%86%B5/%E6%97%A5%E5%B8%B8%E5%BC%80%E6%94%BE%E6%97%B6%E9%97%B4/",
+    "note": "寒假、考试周、法定节假日期间会调整。",
+    "note_en": "Adjusted during winter break, exam weeks and public holidays."
+   },
+   {
+    "label": "东区图书馆 · 自习室",
+    "label_en": "East Library · study rooms",
+    "hours": "07:00–23:00",
+    "url": "https://lib.ustc.edu.cn/%E6%9C%AC%E9%A6%86%E6%A6%82%E5%86%B5/%E6%97%A5%E5%B8%B8%E5%BC%80%E6%94%BE%E6%97%B6%E9%97%B4/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "whu": {
+  "calendar": {
+   "url": "https://uc.whu.edu.cn/info/1687/126981.htm",
+   "events": [
+    [
+     "2027-01-17",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "总馆 · 阅览区",
+    "label_en": "Main Library · reading areas",
+    "hours": {
+     "mon-fri": "08:00–22:30",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://oldwww.lib.whu.edu.cn/webfile/category/Open_Hours.html",
+    "note": "来源页未写周末时段，也无更新日期。",
+    "note_en": "The source page lists no weekend hours and shows no update date."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "hust": {
+  "calendar": {
+   "url": "https://ugs.hust.edu.cn/info/1145/7424.htm",
+   "events": [
+    [
+     "2027-01-17",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "主馆",
+    "label_en": "Main Library",
+    "hours": "08:00–22:00",
+    "url": "https://lib.hust.edu.cn/",
+    "note": "来源公告更新于 2025-09-19，未提寒假或考试周安排。",
+    "note_en": "Source notice updated 2025-09-19; it does not cover winter break or exam weeks."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "sustech": {
+  "calendar": {
+   "url": "https://www.sustech.edu.cn/zh/academic-calendar.html",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ],
+    [
+     "2027-02-15",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "一丹图书馆",
+    "label_en": "Yidan Library",
+    "hours": "08:00–24:00",
+    "url": "https://lib.sustech.edu.cn/kgsj_77/list.htm"
+   },
+   {
+    "label": "一丹图书馆 · 一楼 24 小时区",
+    "label_en": "Yidan Library · 24-hour zone",
+    "hours": "00:00–24:00",
+    "url": "https://lib.sustech.edu.cn/kgsj_77/list.htm",
+    "note": "法定节假日开放时间以馆方通知为准。",
+    "note_en": "Public-holiday hours follow library notices."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "mit": {
+  "calendar": {
+   "url": "https://registrar.mit.edu/calendar",
+   "events": [
+    [
+     "2027-01-04",
+     "独立活动期（IAP）开始"
+    ],
+    [
+     "2027-02-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Hayden 图书馆",
+    "label_en": "Hayden Library",
+    "hours": {
+     "mon-thu": "09:00–21:00",
+     "fri": "09:00–18:00",
+     "sat": "",
+     "sun": "14:00–21:00"
+    },
+    "url": "https://libraries.mit.edu/hours/",
+    "note": "秋季学期时段；周六仅提供自习空间，无馆员服务时段。",
+    "note_en": "Fall 2026 term hours. Saturday is study space only, with no staffed hours."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-20",
+    "end": "2027-01-01",
+    "kind": "notice",
+    "url": "https://libraries.mit.edu/hours/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "stanford": {
+  "calendar": {
+   "url": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027",
+   "events": [
+    [
+     "2026-12-19",
+     "全校冬季休校开始"
+    ],
+    [
+     "2027-01-04",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Green 图书馆",
+    "label_en": "Green Library",
+    "hours": {
+     "mon-thu": "08:00–24:00",
+     "fri": "08:00–19:00",
+     "sat": "10:00–18:00",
+     "sun": "12:00–24:00"
+    },
+    "url": "https://library-hours.stanford.edu/?week=2026W46"
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-19",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "harvard": {
+  "calendar": {
+   "url": "https://registrar.fas.harvard.edu/calendars",
+   "events": [
+    [
+     "2026-12-20",
+     "冬假开始"
+    ],
+    [
+     "2027-01-25",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Widener 图书馆",
+    "label_en": "Widener Library",
+    "hours": {
+     "mon-thu": "09:00–22:00",
+     "fri": "09:00–19:00",
+     "sat": "09:00–17:00",
+     "sun": "12:00–20:00"
+    },
+    "url": "https://library.harvard.edu/libraries",
+    "note": "此为 2027 年 1 月下旬起的学期时段；冬假期间缩短。",
+    "note_en": "Term pattern seen for late January 2027 onward. Shortened during winter recess."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-20",
+    "end": "2027-01-24",
+    "kind": "notice",
+    "url": "https://library.harvard.edu/libraries"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "yale": {
+  "calendar": {
+   "url": "https://catalog.yale.edu/ycps/calendar/",
+   "events": [
+    [
+     "2026-12-22",
+     "冬假开始"
+    ],
+    [
+     "2027-01-19",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Sterling 纪念图书馆",
+    "label_en": "Sterling Memorial Library",
+    "hours": {
+     "mon-thu": "08:30–24:00",
+     "fri": "08:30–19:00",
+     "sat": "10:00–18:00",
+     "sun": "12:00–24:00"
+    },
+    "url": "https://library.yale.edu/hours-libraries",
+    "note": "18:00 后需刷耶鲁卡进入。",
+    "note_en": "Yale ID swipe required after 6 pm."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://library.yale.edu/hours-libraries"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "columbia": {
+  "calendar": {
+   "url": "https://bulletin.columbia.edu/columbia-college/academic-calendar/",
+   "events": [
+    [
+     "2026-12-23",
+     "冬假开始"
+    ],
+    [
+     "2027-01-19",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Butler 图书馆（流通台）",
+    "label_en": "Butler Library (circulation)",
+    "hours": {
+     "mon-thu": "09:00–21:00",
+     "fri": "09:00–19:00",
+     "sat": "11:00–18:00",
+     "sun": "12:00–21:00"
+    },
+    "url": "https://hours.library.columbia.edu/?library=butler",
+    "note": "这是流通台时段；学期内馆舍对持卡人 24 小时开放。",
+    "note_en": "Circulation-desk hours. The building is open 24 hours to ID holders during term."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "kind": "closed",
+    "url": "https://hours.library.columbia.edu/?library=butler"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2027-01-02",
+    "kind": "closed",
+    "url": "https://hours.library.columbia.edu/?library=butler"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "cornell": {
+  "calendar": {
+   "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+   "events": [
+    [
+     "2026-12-19",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-04",
+     "冬季学期开课"
+    ],
+    [
+     "2027-01-25",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Olin 图书馆",
+    "label_en": "Olin Library",
+    "hours": {
+     "mon-thu": "08:00–24:00",
+     "fri": "08:00–18:00",
+     "sat": "10:00–18:00",
+     "sun": "10:00–24:00"
+    },
+    "url": "https://olinuris.library.cornell.edu/homepage/full-hours"
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://blogs.cornell.edu/olinuris/olin-and-uris-winter-break-hours/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "berkeley": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Doe 图书馆",
+    "label_en": "Doe Library",
+    "hours": {
+     "mon-fri": "08:00–21:00",
+     "sat": "closed",
+     "sun": "13:00–21:00"
+    },
+    "url": "https://www.lib.berkeley.edu/monthly-calendar?nid=16648&selected_date=2026-11-01&show_form=no",
+    "note": "来源为 2026 年 11 月月历；校历中无寒假条目，未核实日期。",
+    "note_en": "From the November 2026 library calendar. The registrar lists no winter-recess entry, so dates are unverified."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-20",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://www.lib.berkeley.edu/visit/doe"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "cambridge": {
+  "calendar": {
+   "url": "https://www.cam.ac.uk/about-the-university/term-dates-and-calendars",
+   "events": [
+    [
+     "2026-12-19",
+     "学期结束"
+    ],
+    [
+     "2027-01-05",
+     "春季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "大学图书馆（West Road）",
+    "label_en": "University Library (West Road)",
+    "hours": {
+     "mon-fri": "09:00–19:00",
+     "sat": "09:00–16:45",
+     "sun": "closed"
+    },
+    "url": "https://libguides.cam.ac.uk/Welcome",
+    "note": "官方写作 Term ends，未使用“假期”一词。",
+    "note_en": "The official page says “Term ends”; it does not use the word vacation."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.libraries.cam.ac.uk/about/service-updates"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "oxford": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Weston 图书馆阅览室",
+    "label_en": "Weston Library reading rooms",
+    "hours": {
+     "mon-fri": "09:00–19:00",
+     "sat": "10:00–16:00",
+     "sun": ""
+    },
+    "url": "https://www.bodleian.ox.ac.uk/libraries/weston",
+    "note": "来源页未写周日，也未注明是否仅限学期内；牛津官网校历因访问受限未核实。",
+    "note_en": "The page lists no Sunday and does not say term-only. The central Oxford term dates could not be fetched, so they are unverified."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.bodleian.ox.ac.uk/libraries/weston"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "imperial": {
+  "calendar": {
+   "url": "https://www.imperial.ac.uk/admin-services/registry/term-dates/",
+   "events": [
+    [
+     "2026-12-11",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-02",
+     "春季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Abdus Salam 图书馆（原中央馆）",
+    "label_en": "Abdus Salam Library (formerly Central Library)",
+    "hours": {
+     "mon-thu": "00:00–24:00",
+     "fri": "00:00–23:00",
+     "sat": "10:00–24:00",
+     "sun": "00:00–24:00"
+    },
+    "url": "https://www.imperial.ac.uk/admin-services/library/use-the-library/our-libraries/",
+    "note": "全天开放，周五 23:00 至周六 10:00 夜间闭馆。",
+    "note_en": "Open around the clock, closed overnight from 23:00 Friday to 10:00 Saturday."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://www.imperial.ac.uk/admin-services/library/use-the-library/our-libraries/christmas-and-new-year-opening-hours-2026---2027/"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://www.imperial.ac.uk/admin-services/library/use-the-library/our-libraries/christmas-and-new-year-opening-hours-2026---2027/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "eth-zurich": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "ETH 图书馆阅览室（主楼）",
+    "label_en": "ETH Library reading room (Main Building)",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat-sun": "09:00–17:00"
+    },
+    "url": "https://library.ethz.ch/standorte-und-medien/standorte-und-oeffnungszeiten/lesesaal.html",
+    "note": "德语页面；有“特殊开放时间”另页。学期日期未在官网直接给出，未核实。",
+    "note_en": "German-language page that links separate deviating hours. Semester dates are not stated directly, so they are unverified."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "tokyo": {
+  "calendar": {
+   "url": "https://www.u-tokyo.ac.jp/ja/students/classes/gakujireki.html",
+   "events": [
+    [
+     "2026-12-29",
+     "冬假开始"
+    ],
+    [
+     "2027-01-03",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "综合图书馆（本乡）",
+    "label_en": "General Library (Hongo)",
+    "hours": {
+     "mon-fri": "09:00–22:30",
+     "sat-sun": "09:00–19:00"
+    },
+    "url": "https://www.lib.u-tokyo.ac.jp/ja/library/general/user-guide/calendar",
+    "note": "平常期时段；8 月与 3 月缩短（平日 09:00–21:00，周末 09:00–17:00）。闭馆日在日历 PDF 中以颜色标注，未逐日读取。",
+    "note_en": "Normal period. August and March are shorter (weekdays 09:00–21:00, weekends 09:00–17:00). Closure days are colour-coded in the calendar PDF and were not read day by day."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-29",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://www.u-tokyo.ac.jp/ja/students/classes/gakujireki.html"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "kyoto-u": {
+  "calendar": {
+   "url": "https://www.kyoto-u.ac.jp/ja/education-campus/curriculum/calendar",
+   "events": [
+    [
+     "2026-12-29",
+     "冬假开始"
+    ],
+    [
+     "2027-01-03",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "附属图书馆（主馆）",
+    "label_en": "Main Library",
+    "hours": {
+     "mon-fri": "08:30–21:30",
+     "sat-sun": "10:00–19:00"
+    },
+    "url": "https://www.kulib.kyoto-u.ac.jp/mainlib/service/hours",
+    "note": "校外人士平日从 09:00 起；公休日与检修日另行公布。",
+    "note_en": "Outside visitors from 09:00 on weekdays. Closure and maintenance days are announced separately."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-29",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.kulib.kyoto-u.ac.jp/mainlib/service/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "snu": {
+  "calendar": {
+   "url": "https://www.snu.ac.kr/academics/resources/calendar",
+   "events": [
+    [
+     "2026-12-22",
+     "冬假开始"
+    ],
+    [
+     "2027-02-28",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆（本馆）",
+    "label_en": "Central Library (main building)",
+    "hours": {
+     "mon-fri": "09:00–21:00",
+     "sat": "10:00–17:00",
+     "sun": "13:00–17:00"
+    },
+    "url": "https://lib.snu.ac.kr/about/hour-directions/hours/central/",
+    "note": "这是书库与参考室时段；其他阅览室时段不同。",
+    "note_en": "Hours for the main stack and reference rooms. Other rooms in the building differ."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "kaist": {
+  "calendar": {
+   "url": "https://www.kaist.ac.kr/kr/html/edu/03110101.html",
+   "events": [
+    [
+     "2026-12-18",
+     "秋季学期结束"
+    ],
+    [
+     "2027-03-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "学术文化馆（主图书馆）",
+    "label_en": "Main Library (Academic Cultural Complex)",
+    "hours": {
+     "mon-sat": "09:00–24:00",
+     "sun": "13:00–24:00"
+    },
+    "url": "https://library.kaist.ac.kr/libGuidance/libInfo/libIntrcn.do",
+    "note": "政府公布的公休日闭馆。KAIST 未设“寒假开始”条目。",
+    "note_en": "Closed on government holidays. KAIST lists no winter-vacation start date."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "hku": {
+  "calendar": {
+   "url": "https://aas.hku.hk/important-academic-dates/",
+   "events": [
+    [
+     "2026-12-24",
+     "圣诞前夕校假"
+    ],
+    [
+     "2027-01-18",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "主图书馆",
+    "label_en": "Main Library",
+    "hours": {
+     "mon-fri": "08:30–22:00",
+     "sat-sun": "09:00–17:00"
+    },
+    "url": "https://lib.hku.hk/general/hours/",
+    "note": "时段取自图书馆官网逐日数据（2026-11 周）；官方未设“寒假开始”条目。",
+    "note_en": "From the library's per-day data feed (week of 9 Nov 2026). HKU publishes no winter-break start date."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://lib.hku.hk/general/hours/holiday.html"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "ruc": {
+  "calendar": {
+   "url": "https://www.ruc.edu.cn/xiaoli.html",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "馆方首页常规时段",
+    "label_en": "Library homepage hours",
+    "hours": "07:00–22:00",
+    "url": "https://lib.ruc.edu.cn/?wndtype=n"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "bnu": {
+  "calendar": {
+   "url": "https://www.bnu.edu.cn/xysh/syxx/xl/29736b4df42e4b5b971a5fc68a8d9ed7.htm",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "buaa": {
+  "calendar": {
+   "url": "https://jiaowu.buaa.edu.cn/info/1175/9000.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-03-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "nankai": {
+  "calendar": {
+   "url": "https://jwc.nankai.edu.cn/2026/0622/c35439a598731/page.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中心馆开架区（学期内）",
+    "label_en": "Central Library open stacks (term)",
+    "hours": {
+     "mon-fri": "08:00–23:00",
+     "sat": "08:00–17:00",
+     "sun": "08:00–23:00"
+    },
+    "url": "https://lib.nankai.edu.cn/12084/list.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "xmu": {
+  "calendar": {
+   "url": "https://jwc.xmu.edu.cn/",
+   "events": [
+    [
+     "2027-01-10",
+     "寒假开始"
+    ],
+    [
+     "2027-02-14",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "思明校区总馆 · 基本书库",
+    "label_en": "Siming campus main library · stacks",
+    "hours": "08:00–23:00",
+    "url": "https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm",
+    "note": "平日开放时间表；寒暑假闭馆时间另行公告，周三 14:30–18:00 暂停人工服务。",
+    "note_en": "Weekday schedule. Winter and summer closures are announced separately. Staffed service pauses Wed 14:30–18:00."
+   },
+   {
+    "label": "思明校区总馆 · 总服务台",
+    "label_en": "Siming campus main library · service desk",
+    "hours": "08:00–22:00",
+    "url": "https://library.xmu.edu.cn/fw/fwzn/skjh/kfsj.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "sdu": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "济南、青岛各校区（借阅服务）",
+    "label_en": "Jinan and Qingdao campuses (lending)",
+    "hours": "07:00–22:30",
+    "url": "https://library.sdu.edu.cn/page/open_time.html",
+    "note": "页面把各校区合并为一行，未注明是否仅限学期内；本科生院校历需登录，未核实。",
+    "note_en": "The page merges all campuses into one row and does not say term-only. The registrar calendar needs login, so it is unverified."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "scu": {
+  "calendar": {
+   "url": "https://jwc.scu.edu.cn/info/1101/10727.htm",
+   "events": [
+    [
+     "2027-01-17",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "文理图书馆",
+    "label_en": "Wenli (Arts & Sciences) Library",
+    "hours": "07:00–23:30",
+    "url": "https://lib.scu.edu.cn/engine2/general/more?appId=12172135&websiteId=949080&wfwfid=23112&pageId=2299562&typeId=32759909&currentBranch=1",
+    "note": "寒假日期读自校历图片（第 21 周起为寒假）。江安馆时段不同，未收录。",
+    "note_en": "Break date read from the calendar image (week 21 onward). Jiang'an Library hours differ and are not included."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "hit": {
+  "calendar": {
+   "url": "https://www.hit.edu.cn/xl_11600/list.htm",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "一区、二区 · 借阅区",
+    "label_en": "Zones 1 and 2 · lending areas",
+    "hours": "08:00–22:30",
+    "url": "https://lib.hit.edu.cn/14763/list.htm",
+    "note": "仅适用于春、秋学期，寒暑假另行通知。寒假日期读自校历表格。",
+    "note_en": "Spring and autumn terms only; vacation hours are announced separately. Break date read from the calendar table."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "tju": {
+  "calendar": {
+   "url": "https://oaa.tju.edu.cn/images/26-27diyixuenianxiaoli.jpg",
+   "events": [
+    [
+     "2027-01-25",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "图书馆（入馆规则页）",
+    "label_en": "Library (entry rules page)",
+    "hours": "08:00–22:30",
+    "url": "https://home.lib.tju.edu.cn/engine2/general/more?t=CE53C27B907D2005287725F43F903A645CF7B8815A97FCC771D017C498D1466D7EE9776D343A1A83",
+    "note": "页面未指定校区，注明法定节假日和寒暑假另行安排。春季开学日期未找到。",
+    "note_en": "The page names no campus and says holidays and vacations are arranged separately. The spring start date was not found."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "dlut": {
+  "calendar": {
+   "url": "https://www.dlut.edu.cn/ggfw/xqxl.htm",
+   "events": [
+    [
+     "2027-01-11",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "伯川图书馆",
+    "label_en": "Bochuan Library",
+    "hours": "07:00–22:00",
+    "url": "https://lib.dlut.edu.cn/gqgk/kfsj.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "xjtu": {
+  "calendar": {
+   "url": "https://jwc.xjtu.edu.cn/2026-2027.jpg",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "钱学森图书馆（兴庆校区）· 总借书处",
+    "label_en": "Qian Xuesen Library (Xingqing) · main desk",
+    "hours": "08:00–22:00",
+    "url": "https://www.lib.xjtu.edu.cn/engine2/general/more?appId=744065&websiteId=27676&wfwfid=17071&pageId=131204&typeId=3441249&currentBranch=0",
+    "note": "节假日及特殊时期以馆方公告为准；寒假日期读自校历图格。",
+    "note_en": "Holiday and special-period hours follow library notices. Break date read from the calendar grid."
+   },
+   {
+    "label": "钱学森图书馆 · 自习室",
+    "label_en": "Qian Xuesen Library · study rooms",
+    "hours": "07:30–23:00",
+    "url": "https://www.lib.xjtu.edu.cn/engine2/general/more?appId=744065&websiteId=27676&wfwfid=17071&pageId=131204&typeId=3441249&currentBranch=0"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ucla": {
+  "calendar": {
+   "url": "https://registrar.ucla.edu/calendars/annual-academic-calendar",
+   "events": [
+    [
+     "2026-12-11",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-04",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Young 研究图书馆",
+    "label_en": "Charles E. Young Research Library",
+    "hours": {
+     "mon-thu": "08:00–22:00",
+     "fri": "08:00–18:00",
+     "sat": "10:00–18:00",
+     "sun": "12:00–21:00"
+    },
+    "url": "https://calendar.library.ucla.edu/hours",
+    "note": "此为 2027 年 1 月下旬的冬季学期时段。校历写“冬季闭校 12 月待定”，圣诞假日为 12-24、12-25。",
+    "note_en": "Winter-quarter pattern seen for late January 2027. The calendar says winter campus closure is TBD; Christmas holiday is 24–25 Dec."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "kind": "notice",
+    "url": "https://registrar.ucla.edu/calendars/annual-academic-calendar"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "uchicago": {
+  "calendar": {
+   "url": "https://events.uchicago.edu/academic/calendar/year.php",
+   "events": [
+    [
+     "2026-12-12",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-04",
+     "冬季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Regenstein 图书馆",
+    "label_en": "Regenstein Library",
+    "hours": {
+     "mon-thu": "08:00–24:00",
+     "fri": "08:00–23:00",
+     "sat": "09:00–23:00",
+     "sun": "09:00–24:00"
+    },
+    "url": "https://rooms.lib.uchicago.edu/api_hours_grid.php?iid=482&format=json&weeks=1&systemTime=0&date=2026-11-02",
+    "note": "取自馆方 LibCal 数据（图书馆官网被验证码拦截）。12-12 至 12-24 缩短，12-25、12-26 闭馆。",
+    "note_en": "From the library's own LibCal data (the main site sits behind a bot check). Shortened 12–24 Dec; closed 25 and 26 Dec."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://rooms.lib.uchicago.edu/"
+   },
+   {
+    "start": "2026-12-12",
+    "end": "2026-12-24",
+    "kind": "notice",
+    "url": "https://rooms.lib.uchicago.edu/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "toronto": {
+  "calendar": {
+   "url": "https://daniels.calendar.utoronto.ca/sessional-dates",
+   "events": [
+    [
+     "2026-12-24",
+     "全校冬季休校开始"
+    ],
+    [
+     "2027-01-11",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Robarts 图书馆",
+    "label_en": "Robarts Library",
+    "hours": {
+     "mon-fri": "08:30–23:00",
+     "sat": "09:00–22:00",
+     "sun": "10:00–22:00"
+    },
+    "url": "https://library.utoronto.ca/library/robarts",
+    "note": "时段取自 2027 年 1 月 11 日起的各周；12-21 至 1-05 缩短或闭馆。校历取自多伦多大学 Daniels 学院，非全校统一页。",
+    "note_en": "From weeks starting 11 Jan 2027. Hours are reduced or closed 21 Dec–5 Jan. Calendar is from the Daniels faculty page, not a university-wide page."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-10",
+    "kind": "notice",
+    "url": "https://library.utoronto.ca/library/robarts"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "princeton": {
+  "calendar": {
+   "url": "https://registrar.princeton.edu/sites/g/files/toruqf136/files/documents/Classroom%20Assignment%20Production%20Schedule_AY2026-2027_v1.pdf",
+   "events": [
+    [
+     "2027-01-25",
+     "春季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Firestone 图书馆",
+    "label_en": "Firestone Library",
+    "hours": {
+     "mon-thu": "08:00–02:00",
+     "fri": "08:00–23:00",
+     "sat": "08:00–23:00",
+     "sun": "08:00–02:00"
+    },
+    "url": "https://libcal.princeton.edu/hours",
+    "note": "周日至周四开到次日凌晨 2 点。数据来自馆方 LibCal；官网被拦截，校历节点取自注册处排课日程 PDF，没有“寒假开始”条目。",
+    "note_en": "Sunday to Thursday run to 2 a.m. the next day. Data from the library's LibCal; the main site is blocked. The spring date comes from the registrar's scheduling PDF, which has no winter-break entry."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-20",
+    "end": "2027-01-23",
+    "kind": "notice",
+    "url": "https://libcal.princeton.edu/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "kcl": {
+  "calendar": {
+   "url": "https://self-service.kcl.ac.uk/article/KA-01913/en-us",
+   "events": [
+    [
+     "2026-12-18",
+     "学期结束"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Maughan 图书馆",
+    "label_en": "Maughan Library",
+    "hours": "09:00–01:00",
+    "url": "https://libanswers.kcl.ac.uk/faq/247134",
+    "note": "凭 KCL 卡入馆，表中合并单元格，星号含义未确认。学期窗口 9 月 14 日–12 月 20 日、1 月 4 日起。1 月 22 日开课与另一官方文件冲突，未收录。",
+    "note_en": "Entry needs a KCL card. Merged table cell; the asterisk meaning is unconfirmed. Term window 14 Sep–20 Dec and from 4 Jan. A 22 Jan teaching start conflicts with another official document, so it is left out."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://libanswers.kcl.ac.uk/faq/247134"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "lse": {
+  "calendar": {
+   "url": "https://info.lse.ac.uk/current-students/term-dates",
+   "events": [
+    [
+     "2026-12-14",
+     "冬假开始"
+    ],
+    [
+     "2027-01-11",
+     "冬季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "LSE 图书馆（Lionel Robbins）",
+    "label_en": "LSE Library (Lionel Robbins Building)",
+    "hours": "08:00–24:00",
+    "url": "https://www.lse.ac.uk/library/using-library/opening-hours",
+    "note": "仅限持卡者。12-23 至 12-31 缩短为 08:00–19:00，12-25、12-26、1-01 闭馆。",
+    "note_en": "Cardholders only. 23–31 Dec is shortened to 08:00–19:00; closed 25, 26 Dec and 1 Jan."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://www.lse.ac.uk/library/using-library/opening-hours"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://www.lse.ac.uk/library/using-library/opening-hours"
+   },
+   {
+    "start": "2026-12-23",
+    "end": "2026-12-31",
+    "kind": "notice",
+    "url": "https://www.lse.ac.uk/library/using-library/opening-hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "epfl": {
+  "calendar": {
+   "url": "https://www.epfl.ch/education/studies/en/rules-and-regulations/academic-calendar/",
+   "events": [
+    [
+     "2026-12-18",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-11",
+     "期末考试开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "EPFL 图书馆（Rolex 学习中心）",
+    "label_en": "EPFL Library (Rolex Learning Center)",
+    "hours": "07:00–24:00",
+    "url": "https://www.epfl.ch/campus/library/",
+    "note": "官方写明每天开放；12-24 至 1-03 另有节日时段，未打开核对。",
+    "note_en": "Open every day per the official page. A separate holiday schedule for 24 Dec–3 Jan was not opened."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://www.epfl.ch/campus/library/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "tum": {
+  "calendar": {
+   "url": "https://www.tum.de/fileadmin/w00bfo/www/Studium/Im_Studium/Termine_Fristen/251118__Rundschreiben__Termine_und_Feiertage_2026-2027_final.pdf",
+   "events": [
+    [
+     "2026-12-24",
+     "冬假开始"
+    ],
+    [
+     "2027-01-06",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "慕尼黑主校区分馆",
+    "label_en": "Munich Main Campus branch",
+    "hours": {
+     "mon-fri": "08:00–24:00",
+     "sat-sun": "09:00–22:00"
+    },
+    "url": "https://www.ub.tum.de/en/opening-hours",
+    "note": "12-24 至 12-27、12-31 至 1-01 闭馆。冬假为德文 Weihnachtsferien（含 1-06）。",
+    "note_en": "Closed 24–27 Dec and 31 Dec–1 Jan. The break is the official Weihnachtsferien, through 6 Jan."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-27",
+    "kind": "closed",
+    "url": "https://www.ub.tum.de/en/opening-hours"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://www.ub.tum.de/en/opening-hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "melbourne": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Baillieu 图书馆",
+    "label_en": "Baillieu Library",
+    "hours": {
+     "mon-thu": "09:00–20:00",
+     "fri": "09:00–17:00",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://unimelb.libcal.com/hours",
+    "note": "周末时段不稳定（有施工闭馆周），未列。官网被拦截，时段取自馆方 LibCal；校历未核实。",
+    "note_en": "Weekend hours vary (including building-works closures) and are not listed. Main site blocked; hours from the library's LibCal. Calendar unverified."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://unimelb.libcal.com/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "ucl": {
+  "calendar": {
+   "url": "https://www.ucl.ac.uk/study/current-students/life-ucl/term-dates-and-closures",
+   "events": [
+    [
+     "2026-12-18",
+     "学期结束"
+    ],
+    [
+     "2026-12-23",
+     "全校冬季休校开始"
+    ],
+    [
+     "2027-01-11",
+     "春季学期开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "UCL 主图书馆（Wilkins）",
+    "label_en": "UCL Main Library (Wilkins Building)",
+    "hours": {
+     "mon-fri": "08:30–24:00",
+     "sat-sun": "11:00–21:00"
+    },
+    "url": "https://library-calendars.ucl.ac.uk/hours",
+    "note": "12-23 起 17:30 闭校，至 1-04 09:00。",
+    "note_en": "Closed from 17:30 on 23 Dec until 09:00 on 4 Jan."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.ucl.ac.uk/library/using-library/membership-services"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "hkust": {
+  "calendar": {
+   "url": "https://registry.hkust.edu.hk/calendar_dates/dates26-27confirmed.pdf",
+   "events": [
+    [
+     "2026-12-19",
+     "秋季学期结束"
+    ],
+    [
+     "2027-02-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "polyu": {
+  "calendar": {
+   "url": "https://www.polyu.edu.hk/ar/docdrive/polyu-students/AC.pdf",
+   "events": [
+    [
+     "2026-12-18",
+     "秋季学期考试结束"
+    ],
+    [
+     "2027-01-11",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "包玉刚图书馆",
+    "label_en": "Pao Yue-kong Library",
+    "hours": {
+     "mon-sat": "08:30–23:00",
+     "sun": "12:00–23:00"
+    },
+    "url": "https://www.lib.polyu.edu.hk/about-us/hours",
+    "note": "官方“学期时段”自 2026-12-19 起；公众假期时段见馆方假期页，未核对。",
+    "note_en": "The official term-time block starts 19 Dec 2026. Public-holiday hours are on the library holiday page and were not checked."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "kind": "notice",
+    "url": "https://www.lib.polyu.edu.hk/about-us/hours"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "kind": "notice",
+    "url": "https://www.lib.polyu.edu.hk/about-us/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "waseda": {
+  "calendar": {
+   "url": "https://www.waseda.jp/inst/student/news/12549",
+   "events": [
+    [
+     "2026-12-22",
+     "冬假开始"
+    ],
+    [
+     "2027-01-05",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆",
+    "label_en": "Central Library",
+    "hours": {
+     "mon-sat": "09:00–22:00",
+     "sun": "10:00–17:00"
+    },
+    "url": "https://www.waseda.jp/library/libraries/central/",
+    "note": "常规时段；各季休业期间时段不同，未提取。公众假日闭馆（授课日除外）。",
+    "note_en": "Regular hours. Vacation-period hours differ and were not extracted. Closed on public holidays except class days."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-22",
+    "end": "2027-01-05",
+    "kind": "notice",
+    "url": "https://www.waseda.jp/library/libraries/central/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "nus": {
+  "calendar": {
+   "url": "https://www.nus.edu.sg/registrar/docs/default-source/calendar/ay2026-2027.pdf",
+   "events": [
+    [
+     "2026-12-06",
+     "冬假开始"
+    ],
+    [
+     "2027-01-11",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆",
+    "label_en": "Central Library",
+    "hours": {
+     "mon-fri": "09:00–21:00",
+     "sat": "10:00–17:00",
+     "sun": "closed"
+    },
+    "url": "https://nus.libcal.com/",
+    "note": "官网被拦截，时段取自 NUS 图书馆 LibCal 公开数据。",
+    "note_en": "Main site blocked; hours from the public LibCal data of NUS Libraries."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-10",
+    "kind": "notice",
+    "url": "https://nus.libcal.com/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "cuhk": {
+  "calendar": {
+   "url": "https://www.res.cuhk.edu.hk/wp-content/uploads/general-information/Calendar-View-for-Academic-Year_2026-27_eng_final.pdf",
+   "events": [
+    [
+     "2026-12-23",
+     "秋季学期考试结束"
+    ],
+    [
+     "2027-01-11",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "大学图书馆",
+    "label_en": "University Library",
+    "hours": {
+     "mon-fri": "08:20–22:00",
+     "sat": "08:20–19:00",
+     "sun": "11:00–19:00"
+    },
+    "url": "https://www.lib.cuhk.edu.hk/en/use/hours/calendar/",
+    "note": "常规时段取自馆方开放时间日历数据；12-24、12-31 为 09:00–17:00。",
+    "note_en": "Regular hours from the library opening-hours calendar data. 24 and 31 Dec are 09:00–17:00."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-27",
+    "kind": "closed",
+    "url": "https://www.lib.cuhk.edu.hk/en/use/hours/calendar/"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://www.lib.cuhk.edu.hk/en/use/hours/calendar/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "szu": {
+  "calendar": {
+   "url": "https://www.szu.edu.cn/xxgk/xl.htm",
+   "events": [
+    [
+     "2027-01-25",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "粤海校区北馆",
+    "label_en": "Yuehai campus North Hall",
+    "hours": "07:30–23:30",
+    "url": "https://www.lib.szu.edu.cn/services/hours",
+    "note": "页面修订于 2026-09-30；寒暑假与法定假日以最新公告为准。",
+    "note_en": "Page revised 2026-09-30. Vacation and public-holiday hours follow notices."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "gzhu": {
+  "calendar": {
+   "url": "https://jwc.gzhu.edu.cn/info/1255/5695.htm",
+   "events": [
+    [
+     "2027-01-09",
+     "寒假开始"
+    ],
+    [
+     "2027-03-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "大学城总馆",
+    "label_en": "University Town main library",
+    "hours": "06:30–22:30",
+    "url": "https://lib.gzhu.edu.cn/gzfw/kfsj.htm",
+    "note": "页面日期 2026-04-24；法定节假日不开放。日期读自校历图片。",
+    "note_en": "Page dated 2026-04-24. Closed on public holidays. Calendar dates read from the calendar image."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "scau": {
+  "calendar": {
+   "url": "https://jwc.scau.edu.cn/2026/0427/c6957a433190/page.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "主馆",
+    "label_en": "Main Library",
+    "hours": "07:00–22:30",
+    "url": "https://lib.scau.edu.cn/2020/0601/c11449a247003/page.htm",
+    "note": "来源页发布于 2021-12，较旧；启林、泰山分馆另列未收录。",
+    "note_en": "The source page dates from 2021-12. Qilin and Taishan branches are not included."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "gdufs": {
+  "calendar": {
+   "url": "https://www.gdufs.edu.cn/fwdh/xl.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-03-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "白云山校区 · 阅览区",
+    "label_en": "Baiyunshan campus · reading areas",
+    "hours": "07:00–24:00",
+    "url": "https://lib.gdufs.edu.cn/fwzn/fwqykfsj/bysxqtsgkfsj.htm",
+    "note": "开放时间在页面内嵌图片中，页面日期 2026-09-09。大学城校区未收录。",
+    "note_en": "Hours are in an image on a page dated 2026-09-09. The University Town campus is not included."
+   },
+   {
+    "label": "白云山校区 · 借阅服务区",
+    "label_en": "Baiyunshan campus · borrowing desk",
+    "hours": "08:30–22:00",
+    "url": "https://lib.gdufs.edu.cn/fwzn/fwqykfsj/bysxqtsgkfsj.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uestc": {
+  "calendar": {
+   "url": "https://online.uestc.edu.cn/page/calendar",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-03-01",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "清水河图书馆 · 开馆",
+    "label_en": "Qingshuihe Library · building",
+    "hours": "07:00–22:30",
+    "url": "https://www.lib.uestc.edu.cn/engine2/general/more?t=115BA60854CC1CF58C1BFBA50D90BF7327D45015D8A258980EFCEA47C18D55092A8505F4CFB9DE7A912CA5C7B79DB9DA",
+    "note": "页面写“节假日开放另见通知”；寒暑假另行通知。",
+    "note_en": "Holiday hours are announced separately; so are vacation hours."
+   },
+   {
+    "label": "清水河图书馆 · 人工服务",
+    "label_en": "Qingshuihe Library · staffed service",
+    "hours": "08:30–22:00",
+    "url": "https://www.lib.uestc.edu.cn/engine2/general/more?t=115BA60854CC1CF58C1BFBA50D90BF7327D45015D8A258980EFCEA47C18D55092A8505F4CFB9DE7A912CA5C7B79DB9DA"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "jlu": {
+  "calendar": {
+   "url": "https://jwc.jlu.edu.cn/info/1067/12765.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "nwpu": {
+  "calendar": {
+   "url": "https://xygg.nwpu.edu.cn/info/1003/22073.htm",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "tongji": {
+  "calendar": {
+   "url": "https://jwc.tongji.edu.cn/xxxl/list.htm",
+   "events": [
+    [
+     "2027-01-15",
+     "秋季学期结束"
+    ],
+    [
+     "2027-02-22",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "upenn": {
+  "calendar": {
+   "url": "https://almanac.upenn.edu/penn-academic-calendar",
+   "events": [
+    [
+     "2026-12-17",
+     "秋季学期结束"
+    ],
+    [
+     "2027-01-20",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Van Pelt 图书馆",
+    "label_en": "Van Pelt Library",
+    "hours": {
+     "mon-thu": "08:30–24:00",
+     "fri": "08:30–21:00",
+     "sat": "10:00–18:00",
+     "sun": "10:00–24:00"
+    },
+    "url": "https://libcal.library.upenn.edu/hours",
+    "note": "取自馆方 LibCal 数据。校历无寒假条目，只收秋季结束与春季开课。",
+    "note_en": "From the library's LibCal data. The calendar lists no winter break, so only term end and spring start are included."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://libcal.library.upenn.edu/hours"
+   },
+   {
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "kind": "notice",
+    "url": "https://libcal.library.upenn.edu/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "brown": {
+  "calendar": {
+   "url": "https://families.brown.edu/important-dates",
+   "events": [
+    [
+     "2026-12-21",
+     "冬假开始"
+    ],
+    [
+     "2027-01-27",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Rockefeller 图书馆",
+    "label_en": "Rockefeller Library",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat": "10:00–22:00",
+     "sun": "10:00–22:00"
+    },
+    "url": "https://library.brown.edu/libweb/hours.php",
+    "note": "另有刷卡入馆时段 22:00 至次日 02:00（周一至周四、周日）。",
+    "note_en": "Card-swipe access continues 22:00–02:00 on some nights."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "dartmouth": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Baker-Berry 图书馆",
+    "label_en": "Baker-Berry Library",
+    "hours": {
+     "mon-fri": "08:00–24:00",
+     "sat": "10:00–24:00",
+     "sun": "10:00–24:00"
+    },
+    "url": "https://libcal.dartmouth.edu/hours",
+    "note": "取自馆方 LibCal；官网跳转到检索页无时段。校历（注册处 403）未核实。",
+    "note_en": "From the library's LibCal; the main site redirects to the catalogue. The registrar calendar (403) is unverified."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-23",
+    "end": "2026-12-26",
+    "kind": "closed",
+    "url": "https://libcal.dartmouth.edu/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "caltech": {
+  "calendar": {
+   "url": "https://registrar.caltech.edu/documents/25766/AcademicCalendar2026-27.pdf",
+   "events": [
+    [
+     "2026-12-12",
+     "冬假开始"
+    ],
+    [
+     "2027-01-03",
+     "冬假最后一天"
+    ],
+    [
+     "2027-01-04",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Sherman Fairchild 图书馆",
+    "label_en": "Sherman Fairchild Library",
+    "hours": {
+     "mon": "08:00–24:00",
+     "tue-thu": "00:00–24:00",
+     "fri": "00:00–20:00",
+     "sat": "12:00–20:00",
+     "sun": "12:00–20:00"
+    },
+    "url": "https://library.caltech.edu/locations/hours",
+    "note": "需出示 Caltech 证件。周一 8 点至周五 20 点连续开放。",
+    "note_en": "Caltech ID required. Open continuously from Monday 08:00 to Friday 20:00."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://library.caltech.edu/locations/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "umich": {
+  "calendar": {
+   "url": "https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf",
+   "events": [
+    [
+     "2026-12-18",
+     "秋季学期考试结束"
+    ],
+    [
+     "2027-01-13",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Hatcher 研究生图书馆",
+    "label_en": "Hatcher Graduate Library",
+    "hours": {
+     "mon-thu": "08:00–24:00",
+     "fri": "08:00–17:00",
+     "sat": "10:00–17:00",
+     "sun": "13:00–24:00"
+    },
+    "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/",
+    "note": "读自官网页面内嵌的结构化数据；考试周时段未核实。校历没有寒假条目。",
+    "note_en": "Read from structured data embedded in the official page. Exam-week hours are unverified. The calendar lists no winter break."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-01",
+    "kind": "closed",
+    "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "nyu": {
+  "calendar": {
+   "url": "https://bulletins.nyu.edu/nyu/academic-calendar/",
+   "events": [
+    [
+     "2026-12-22",
+     "秋季学期考试结束"
+    ],
+    [
+     "2027-01-19",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Bobst 图书馆（夹层至 10 层）",
+    "label_en": "Bobst Library (mezzanine to floor 10)",
+    "hours": "07:00–01:00",
+    "url": "https://nyu.libcal.com/hours",
+    "note": "一层与地下 1、2 层 24 小时开放；校外人士凌晨 1–7 点不可进入。校历无寒假条目。",
+    "note_en": "Floor 1 and lower levels 1–2 are open 24 hours. Visitors have no access 01:00–07:00. The calendar lists no winter break."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-23",
+    "end": "2026-12-27",
+    "kind": "closed",
+    "url": "https://nyu.libcal.com/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "ubc": {
+  "calendar": {
+   "url": "https://vancouver.calendar.ubc.ca/dates-and-deadlines",
+   "events": [
+    [
+     "2026-12-22",
+     "学期结束"
+    ],
+    [
+     "2027-01-05",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Koerner 图书馆",
+    "label_en": "Koerner Library",
+    "hours": {
+     "mon-thu": "08:00–20:00",
+     "fri": "08:00–18:00",
+     "sat-sun": "11:00–18:00"
+    },
+    "url": "https://libcal.library.ubc.ca/hours",
+    "note": "取自馆方 LibCal；1 月第一周缩短。校历写 Term 1 考试至 12-22，未单列假期。",
+    "note_en": "From the library's LibCal; shortened in the first week of January. The calendar ends Term 1 exams on 22 Dec and lists no break."
+   },
+   {
+    "label": "Irving K. Barber 学习中心",
+    "label_en": "Irving K. Barber Learning Centre",
+    "hours": "06:00–24:00",
+    "url": "https://libcal.library.ubc.ca/hours"
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-28",
+    "kind": "notice",
+    "url": "https://vancouver.calendar.ubc.ca/dates-and-deadlines"
+   },
+   {
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "kind": "notice",
+    "url": "https://vancouver.calendar.ubc.ca/dates-and-deadlines"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "mcgill": {
+  "calendar": {
+   "url": "https://www.mcgill.ca/importantdates/key-dates",
+   "events": [
+    [
+     "2026-12-24",
+     "冬假开始"
+    ],
+    [
+     "2027-01-01",
+     "冬假最后一天"
+    ],
+    [
+     "2027-01-05",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "McLennan-Redpath 图书馆综合体",
+    "label_en": "McLennan-Redpath Library Complex",
+    "hours": "08:00–24:00",
+    "url": "https://www.mcgill.ca/libraries/using-libraries/hours",
+    "note": "此为 2027 年 1 月 10 日起各周的时段；1 月 3–9 日为 08:00–22:00。馆方数据只提供当前及之后的周。",
+    "note_en": "Pattern for weeks from 10 Jan 2027; 3–9 Jan is 08:00–22:00. The library feed only returns the current and later weeks."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-02",
+    "kind": "closed",
+    "url": "https://www.mcgill.ca/libraries/using-libraries/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "uwaterloo": {
+  "calendar": {
+   "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/university-holiday-closure",
+   "events": [
+    [
+     "2026-12-24",
+     "全校冬季休校开始"
+    ],
+    [
+     "2027-01-11",
+     "冬季学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Dana Porter 图书馆",
+    "label_en": "Dana Porter Library",
+    "hours": {
+     "mon-fri": "08:00–21:00",
+     "sat-sun": "11:00–21:00"
+    },
+    "url": "https://libcal.uwaterloo.ca/hours",
+    "note": "取自馆方 LibCal；考试周与假期时段不同。",
+    "note_en": "From the library's LibCal; exam-period and holiday hours differ."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2027-01-03",
+    "kind": "notice",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/university-holiday-closure"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "edinburgh": {
+  "calendar": {
+   "url": "https://semester-dates.ed.ac.uk/202627",
+   "events": [
+    [
+     "2026-12-22",
+     "冬假开始"
+    ],
+    [
+     "2027-01-10",
+     "冬假最后一天"
+    ],
+    [
+     "2027-01-11",
+     "春季学期开始"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "umacau": {
+  "calendar": {
+   "url": "https://reg.um.edu.mo/university-almanac/",
+   "events": [
+    [
+     "2026-12-18",
+     "冬假开始"
+    ],
+    [
+     "2027-01-04",
+     "第二学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "大学图书馆 · 馆舍",
+    "label_en": "University Library · building",
+    "hours": "08:00–24:00",
+    "url": "https://library.um.edu.mo/lib_info/openhours_en",
+    "note": "馆舍开放时间；学期内柜台服务时段较短。公共假日柜台关闭。",
+    "note_en": "Building hours. Counters are shorter in term and closed on public holidays."
+   },
+   {
+    "label": "大学图书馆 · 柜台（学期内）",
+    "label_en": "University Library · counters (term)",
+    "hours": {
+     "mon-fri": "09:00–20:30",
+     "sat-sun": "10:00–17:30"
+    },
+    "url": "https://library.um.edu.mo/lib_info/openhours_en"
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "kind": "notice",
+    "url": "https://library.um.edu.mo/lib_info/openhours_en"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "kind": "notice",
+    "url": "https://library.um.edu.mo/lib_info/openhours_en"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "ntu-taiwan": {
+  "calendar": {
+   "url": "https://www.aca.ntu.edu.tw/w/aca/Calendar",
+   "events": [
+    [
+     "2026-12-28",
+     "寒假开始"
+    ],
+    [
+     "2027-02-22",
+     "第二学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "总图书馆 · 阅览区（学期中）",
+    "label_en": "Main Library · reading areas (term)",
+    "hours": {
+     "mon-sat": "08:00–22:00",
+     "sun": "08:00–17:00"
+    },
+    "url": "https://www.lib.ntu.edu.tw/hours",
+    "note": "学期中（2026-09-07 至 12-27）时段；寒假（12-28 至 2027-02-21）周一至周五 08:00–21:00，周末 08:00–17:00。",
+    "note_en": "Term hours (7 Sep–27 Dec). Winter vacation (28 Dec–21 Feb) is Mon–Fri 08:00–21:00 and weekends 08:00–17:00."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-28",
+    "end": "2027-02-21",
+    "kind": "notice",
+    "url": "https://www.lib.ntu.edu.tw/hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "keio": {
+  "calendar": {
+   "url": "https://www.students.keio.ac.jp/com/class/schedule/academic-calendar.html",
+   "events": [
+    [
+     "2026-12-28",
+     "冬假开始"
+    ],
+    [
+     "2027-01-04",
+     "冬假最后一天"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "三田媒体中心 · 新馆",
+    "label_en": "Mita Media Center · new building",
+    "hours": {
+     "mon-fri": "08:45–22:00",
+     "sat": "08:45–18:00",
+     "sun": ""
+    },
+    "url": "https://www.lib.keio.ac.jp/mita/calendar/index.html",
+    "note": "授课期间外周一至周五缩短为 08:45–20:00；周日仅特别开馆。校历写作“冬季休校”（三田、日吉、矢上）。",
+    "note_en": "Outside classes Mon–Fri closes at 20:00. Sundays are special openings only. The calendar calls the break 冬季休校 (Mita, Hiyoshi, Yagami)."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "yonsei": {
+  "calendar": {
+   "url": "https://www.yonsei.ac.kr/sc/373/subview.do",
+   "events": [
+    [
+     "2026-12-22",
+     "冬假开始"
+    ],
+    [
+     "2027-03-02",
+     "春季学期开课"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "usyd": {
+  "calendar": {
+   "url": "https://www.sydney.edu.au/students/news/announcements/support-over-the-break.html",
+   "events": [
+    [
+     "2026-12-18",
+     "年末休校开始"
+    ],
+    [
+     "2027-02-22",
+     "第一学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Fisher 图书馆（公众时段）",
+    "label_en": "Fisher Library (community access)",
+    "hours": {
+     "mon-fri": "09:00–20:00",
+     "sat-sun": "10:00–14:00"
+    },
+    "url": "https://usyd.libcal.com/widget/hours/grid?iid=1447",
+    "note": "学生与教职工刷卡全天可进。此为 2026 年第二学期时段；2027 年第一学期周一至周五改为 08:00–20:00。",
+    "note_en": "Staff and students can enter 24 hours with a card. Semester 2 2026 pattern; from Semester 1 2027 weekdays open at 08:00."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.library.sydney.edu.au/about/news/shutdown-2026"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "unsw": {
+  "calendar": {
+   "url": "https://www.inside.unsw.edu.au/campus-culture/read-our-essential-guide-campus-operations-during-the-year-end-break",
+   "events": [
+    [
+     "2026-12-21",
+     "年末休校开始"
+    ],
+    [
+     "2027-02-15",
+     "第一学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "主图书馆",
+    "label_en": "Main Library",
+    "hours": "07:00–22:00",
+    "url": "https://www.library.unsw.edu.au/about-unsw-library/opening-hours",
+    "note": "每天 07:00–22:00；22:00–07:00 仅限 UNSW 师生。8 层自 2026-08-12 起装修关闭。",
+    "note_en": "Open daily 07:00–22:00; 22:00–07:00 is for UNSW staff and students only. Level 8 closed for refurbishment since 12 Aug 2026."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-22",
+    "end": "2027-01-03",
+    "kind": "closed",
+    "url": "https://www.library.unsw.edu.au/about-unsw-library/opening-hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "uoa-nz": {
+  "calendar": {
+   "url": "https://www.auckland.ac.nz/en/students/academic-information/important-dates.html",
+   "events": [
+    [
+     "2027-03-01",
+     "第一学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "总图书馆",
+    "label_en": "General Library",
+    "hours": {
+     "mon-thu": "08:00–22:00",
+     "fri": "08:00–20:00",
+     "sat-sun": "09:00–20:00"
+    },
+    "url": "https://www.auckland.ac.nz/en/library/hours.html",
+    "note": "官方未区分学期与假期；12-20 15:00 起暑期闭馆，1-05 重开。公共假日通常 09:00–17:00。",
+    "note_en": "No term/vacation split on the page. Summer closedown from 15:00 on 20 Dec; reopens 5 Jan. Public holidays are usually 09:00–17:00."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-21",
+    "end": "2027-01-04",
+    "kind": "closed",
+    "url": "https://www.auckland.ac.nz/en/library/hours/public-holiday-hours.html"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "um-my": {
+  "calendar": {
+   "url": "https://aasd.um.edu.my/academic-calendar",
+   "events": [
+    [
+     "2027-02-05",
+     "学期休假开始"
+    ],
+    [
+     "2027-03-01",
+     "第二学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆",
+    "label_en": "Central Library",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat-sun": "09:00–16:00"
+    },
+    "url": "https://umlib.um.edu.my/opening-hours-amp-locations",
+    "note": "页面更新于 2026-10-15；公共假日闭馆。校历为本科课程；2026/27 没有年末长假。",
+    "note_en": "Page last updated 2026-10-15; closed on public holidays. The calendar is the bachelor's programme; there is no year-end break in 2026/27."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ecnu": {
+  "calendar": {
+   "url": "https://bksy.ecnu.edu.cn/_upload/article/files/68/ab/8c90cfe3440bbc55390186e56c8c/9718524b-bb5d-4eba-ad00-90201d3006b5.pdf#page=2",
+   "events": [
+    [
+     "2027-01-18",
+     "寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "四层中文图书借阅区（I–Z）",
+    "label_en": "4F Chinese books (I–Z)",
+    "hours": "08:00–22:00",
+    "url": "https://lib.ecnu.edu.cn/kfsj/list.htm"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "ntu-sg": {
+  "calendar": {
+   "url": "https://www.ntu.edu.sg/media/docs/nielibraries/ote-documents/acad-calendar/academic-calendar-2026-2027.pdf#page=3",
+   "events": [
+    [
+     "2027-01-11",
+     "国立教育学院教育学本科一年级第二学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "李伟南图书馆（学期内）",
+    "label_en": "Lee Wee Nam Library (term)",
+    "hours": {
+     "mon-fri": "08:30–21:30",
+     "sat": "08:30–17:00",
+     "sun": "closed"
+    },
+    "url": "https://www.ntu.edu.sg/education/libraries/",
+    "note": "假期及延长开放日另见馆方公告。",
+    "note_en": "See library notices for vacation and extended hours."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "kind": "closed",
+    "url": "https://www.ntu.edu.sg/education/libraries/"
+   },
+   {
+    "start": "2026-12-04",
+    "end": "2027-01-09",
+    "kind": "notice",
+    "url": "https://www.ntu.edu.sg/education/libraries/"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "anu": {
+  "calendar": {
+   "url": "https://www.anu.edu.au/directories/university-calendar?year=2027",
+   "events": [
+    [
+     "2027-02-22",
+     "第一学期开课"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "Chifley 馆（学生刷卡）",
+    "label_en": "Chifley Library (student card)",
+    "hours": "00:00–24:00",
+    "url": "https://www.anu.edu.au/students/health-safety-wellbeing/living-well/studying-well",
+    "note": "仅限正常开放期间，装修及休校安排另查。",
+    "note_en": "Normal access only. Check refurbishment and shutdown notices."
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "tudelft": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "中央馆学习区",
+    "label_en": "Library Learning Centre",
+    "hours": "08:00–24:00",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours",
+    "note": "12月24日至26日及31日16:30闭馆，元旦12:00开馆。",
+    "note_en": "Closes 16:30 on Dec 24–26 and 31. Opens at noon on Jan 1."
+   }
+  ],
+  "closures": [
+   {
+    "start": "2026-12-24",
+    "end": "2026-12-26",
+    "kind": "notice",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours"
+   },
+   {
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "kind": "notice",
+    "url": "https://www.tudelft.nl/en/library/visit/plan-your-visit/locations-and-opening-hours"
+   }
+  ],
+  "checked": "2026-12-22"
+ },
+ "sorbonne": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Axial-Caroli 图书馆",
+    "label_en": "Axial-Caroli Library",
+    "hours": {
+     "mon-fri": "10:30–19:00",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://sante.sorbonne-universite.fr/vie-de-campus/bibliotheques"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "iit-bombay": {
+  "calendar": {
+   "url": "https://acad.iitb.ac.in/sites/default/files/Academic%20Calendar%202026-27_Revised.pdf#page=5",
+   "events": [
+    [
+     "2026-11-29",
+     "冬假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "中央图书馆（节假日例外）",
+    "label_en": "Central Library (holiday exceptions)",
+    "hours": {
+     "mon-fri": "09:15–23:00",
+     "sat": "09:15–17:45",
+     "sun": "09:15–17:45"
+    },
+    "url": "https://www.library.iitb.ac.in/about-us/timings/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uct": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "Chancellor Oppenheimer 馆（学期内）",
+    "label_en": "Chancellor Oppenheimer Library (term)",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat": "09:00–17:00",
+     "sun": "closed"
+    },
+    "url": "https://lib.uct.ac.za/about-us/library-hours/term-vac"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "wits": {
+  "calendar": {
+   "url": "https://www.wits.ac.za/students/academic-matters/term-dates/",
+   "events": [
+    [
+     "2027-06-29",
+     "冬季学习与研究假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "生物与物理科学馆（学期内）",
+    "label_en": "Biological and Physical Sciences Library (term)",
+    "hours": {
+     "mon-fri": "08:00–20:00",
+     "sat": "08:30–12:30",
+     "sun": "closed"
+    },
+    "url": "https://www.wits.ac.za/library/hours/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uonbi": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "常规时段（周日因馆而异）",
+    "label_en": "Regular hours (Sunday varies by branch)",
+    "hours": {
+     "mon-fri": "08:00–22:00",
+     "sat": "08:00–17:00",
+     "sun": ""
+    },
+    "url": "https://uonlibrary.uonbi.ac.ke/basic-page/library-faqs"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "usp": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "数学与统计学院图书馆",
+    "label_en": "IME Library",
+    "hours": {
+     "mon-fri": "08:00–21:30",
+     "sat": "",
+     "sun": ""
+    },
+    "url": "https://biblioteca.ime.usp.br/servicos/como-funciona/horario-de-funcionamento/"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uba": {
+  "calendar": {
+   "url": "https://exactas.uba.ar/calendario-academico/",
+   "events": [
+    [
+     "2027-07-19",
+     "精确与自然科学学院寒假开始"
+    ]
+   ]
+  },
+  "libraries": [
+   {
+    "label": "法学院安静阅览室",
+    "label_en": "Law Library · silent room",
+    "hours": {
+     "mon-fri": "08:00–20:00",
+     "sat": "09:00–20:30",
+     "sun": "09:00–20:30"
+    },
+    "url": "https://www.derecho.uba.ar/biblioteca/horarios.php"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "uchile": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "法学院中央图书馆",
+    "label_en": "Law Faculty Central Library",
+    "hours": {
+     "mon-thu": "08:30–20:00",
+     "fri": "08:30–16:30"
+    },
+    "url": "https://derecho.uchile.cl/biblioteca/biblioteca-central/presentacion"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "unam": {
+  "calendar": null,
+  "libraries": [
+   {
+    "label": "中央图书馆",
+    "label_en": "Biblioteca Central",
+    "hours": "08:30–21:30",
+    "url": "https://directoriosibi.dgb.unam.mx/info/12"
+   }
+  ],
+  "closures": [],
+  "checked": "2026-12-22"
+ },
+ "bit-cn": {
+  "calendar": {
+   "url": "https://jwb.bit.edu.cn/old/docs/2026-04/ed48198b59c445ed96a6a3c8f0f7f8ad.pdf#page=2",
+   "events": [
+    [
+     "2027-02-26",
+     "学生注册日"
+    ]
+   ]
+  },
+  "libraries": [],
+  "closures": [],
+  "checked": "2026-12-22"
+ }
+}

@@ -1,0 +1,1064 @@
+{
+ "schools": {
+  "gdut": {
+   "kind": "motto",
+   "original": "团结 勤奋 求是 创新",
+   "en": "Unity, diligence, truth-seeking, innovation",
+   "ja": "団結・勤勉・真理探究・革新",
+   "ko": "단결, 근면, 실사구시, 혁신"
+  },
+  "scut": {
+   "kind": "motto",
+   "original": "博学慎思 明辨笃行",
+   "en": "Study widely, think carefully, discern clearly, practice faithfully",
+   "ja": "博く学び、慎んで思い、明らかに弁じ、篤く行う",
+   "ko": "널리 배우고 신중히 생각하며 분명히 가리고 독실히 행한다"
+  },
+  "sysu": {
+   "kind": "motto",
+   "original": "博学、审问、慎思、明辨、笃行",
+   "en": "Study extensively, inquire accurately, reflect carefully, discriminate clearly, practice earnestly",
+   "ja": "博く学び、審らかに問い、慎んで思い、明らかに弁じ、篤く行う",
+   "ko": "널리 배우고, 자세히 묻고, 신중히 생각하고, 분명히 가리고, 독실히 행한다"
+  },
+  "scnu": {
+   "kind": "motto",
+   "original": "艰苦奋斗、严谨治学、求实创新、为人师表",
+   "en": "Hard work, rigorous scholarship, truth-seeking and innovation, being a role model as a teacher",
+   "ja": "刻苦奮闘、厳謹な学問、実事求是と革新、人の師表となる",
+   "ko": "각고분투, 엄정한 학문, 실사구시와 혁신, 교사로서의 모범"
+  },
+  "jnu": {
+   "kind": "motto",
+   "original": "忠信笃敬",
+   "en": "Loyalty, trustworthiness, sincerity, reverence",
+   "ja": "忠・信・篤・敬",
+   "ko": "충성, 신의, 독실, 공경"
+  },
+  "tsinghua": {
+   "kind": "motto",
+   "original": "自强不息、厚德载物",
+   "en": "Self-discipline and social commitment",
+   "ja": "自ら強くあり続け、徳を厚くして物事を担う",
+   "ko": "스스로 끊임없이 강해지고 덕을 두터이 하여 만물을 품는다"
+  },
+  "pku": {
+   "kind": "founded",
+   "original": "1898 年创立",
+   "en": "Founded in 1898",
+   "ja": "1898年創立",
+   "ko": "1898년 설립"
+  },
+  "fudan": {
+   "kind": "motto",
+   "original": "博学而笃志，切问而近思",
+   "en": "Broad learning with firm purpose; earnest inquiry with close reflection",
+   "ja": "博く学んで志を篤くし、切に問うて近く思う",
+   "ko": "널리 배워 뜻을 두텁게 하고 절실히 묻고 가까이 생각한다"
+  },
+  "sjtu": {
+   "kind": "motto",
+   "original": "饮水思源，爱国荣校",
+   "en": "When drinking water, remember its source; love the country and honor the school",
+   "ja": "水を飲むときは源を思い、国を愛し母校の名誉を高める",
+   "ko": "물을 마실 때 근원을 생각하고, 나라를 사랑하며 학교를 빛낸다"
+  },
+  "zju": {
+   "kind": "motto",
+   "original": "求是创新",
+   "en": "Seek truth, pursue innovation",
+   "ja": "真理を求め、革新する",
+   "ko": "실사구시, 창신"
+  },
+  "nju": {
+   "kind": "motto",
+   "original": "诚朴雄伟励学敦行",
+   "en": "Sincerity, simplicity, grandeur; diligent study and earnest practice",
+   "ja": "誠・朴・雄・偉。学に励み、行いに篤し",
+   "ko": "성실·소박·웅대·위대. 배움에 힘쓰고 실천에 돈독하다"
+  },
+  "ustc": {
+   "kind": "motto",
+   "original": "红专并进，理实交融",
+   "en": "Both politically sound and professionally expert; theory and practice combined",
+   "ja": "思想と専門性をともに高め、理論と実践を融合する",
+   "ko": "사상과 전문성을 함께 높이고 이론과 실천을 융합한다"
+  },
+  "whu": {
+   "kind": "motto",
+   "original": "自强 弘毅 求是 拓新",
+   "en": "Self-improvement, perseverance, truth-seeking, innovation",
+   "ja": "自彊・弘毅・求是・拓新（自ら強く、志高く、真理を求め、新境地を拓く）",
+   "ko": "자강, 홍의, 구시, 척신"
+  },
+  "hust": {
+   "kind": "motto",
+   "original": "明德、厚学、求是、创新",
+   "en": "Moral integrity, profound learning, truth-seeking, innovation",
+   "ja": "明徳・厚学・求是・創新",
+   "ko": "명덕, 후학, 구시, 창신"
+  },
+  "sustech": {
+   "kind": "motto",
+   "original": "明德求是，日新自强",
+   "en": "Cultivate virtue and seek truth; renew daily and strengthen oneself",
+   "ja": "徳を明らかにし真理を求め、日々新たに自ら強くあれ",
+   "ko": "덕을 밝히고 진리를 구하며 날로 새로워지고 스스로 강해진다"
+  },
+  "mit": {
+   "kind": "motto",
+   "original": "Mens et Manus",
+   "en": "Mind and hand",
+   "ja": "精神と手",
+   "ko": "정신과 손"
+  },
+  "stanford": {
+   "kind": "motto",
+   "original": "Die Luft der Freiheit weht",
+   "en": "The wind of freedom blows",
+   "ja": "自由の風が吹く",
+   "ko": "자유의 바람이 분다"
+  },
+  "harvard": {
+   "kind": "motto",
+   "original": "Veritas",
+   "en": "Truth",
+   "ja": "真理",
+   "ko": "진리"
+  },
+  "yale": {
+   "kind": "motto",
+   "original": "Lux et veritas",
+   "en": "Light and truth",
+   "ja": "光と真理",
+   "ko": "빛과 진리"
+  },
+  "columbia": {
+   "kind": "founded",
+   "original": "1754 年创立",
+   "en": "Founded in 1754",
+   "ja": "1754年創立",
+   "ko": "1754년 설립"
+  },
+  "cornell": {
+   "kind": "founded",
+   "original": "1865 年创立",
+   "en": "Founded in 1865",
+   "ja": "1865年創立",
+   "ko": "1865년 설립"
+  },
+  "cambridge": {
+   "kind": "motto",
+   "original": "Hinc lucem et pocula sacra",
+   "en": "From here, light and sacred draughts",
+   "ja": "ここから光と聖なる杯を",
+   "ko": "여기서 빛과 성스러운 샘물을"
+  },
+  "oxford": {
+   "kind": "motto",
+   "original": "Dominus illuminatio mea",
+   "en": "The Lord is my light",
+   "ja": "主はわが光",
+   "ko": "주님은 나의 빛"
+  },
+  "imperial": {
+   "kind": "motto",
+   "original": "Scientia, imperii decus et tutamen",
+   "en": "Knowledge is the adornment and safeguard of the Empire",
+   "ja": "知識は帝国の誉れであり守りである",
+   "ko": "지식은 제국의 영예이자 방패이다"
+  },
+  "tokyo": {
+   "kind": "founded",
+   "original": "1877 年创立",
+   "en": "Founded in 1877",
+   "ja": "1877年創立",
+   "ko": "1877년 설립"
+  },
+  "kyoto-u": {
+   "kind": "style",
+   "original": "自由の学風",
+   "en": "Liberal academic tradition",
+   "ja": "自由の学風",
+   "ko": "자유로운 학풍"
+  },
+  "snu": {
+   "kind": "motto",
+   "original": "Veritas Lux Mea",
+   "en": "Truth is my light",
+   "ja": "真理は我が光",
+   "ko": "진리는 나의 빛"
+  },
+  "kaist": {
+   "kind": "founded",
+   "original": "1971 年创立",
+   "en": "Founded in 1971",
+   "ja": "1971年創立",
+   "ko": "1971년 설립"
+  },
+  "hku": {
+   "kind": "motto",
+   "original": "Sapientia et Virtus",
+   "en": "Wisdom and virtue",
+   "ja": "知恵と徳",
+   "ko": "지혜와 덕"
+  },
+  "eth-zurich": {
+   "kind": "landmark",
+   "original": "戈特弗里德·森佩尔设计的主楼",
+   "en": "Main building designed by Gottfried Semper",
+   "ja": "ゴットフリート・ゼンパー設計の本館",
+   "ko": "고트프리트 젬퍼가 설계한 본관"
+  },
+  "berkeley": {
+   "kind": "landmark",
+   "original": "萨瑟塔（钟楼）",
+   "en": "Sather Tower (the Campanile)",
+   "ja": "サザー・タワー（カンパニール）",
+   "ko": "새더 타워(캄파닐레)"
+  },
+  "ruc": {
+   "kind": "motto",
+   "original": "实事求是",
+   "en": "Seek truth from facts",
+   "ja": "事実に基づいて真理を求める",
+   "ko": "사실에서 진리를 구한다"
+  },
+  "bnu": {
+   "kind": "motto",
+   "original": "学为人师、行为世范",
+   "en": "Learn to be a teacher; act as a model for the world",
+   "ja": "学んで人の師となり、行いは世の模範となる",
+   "ko": "배워서 스승이 되고 행실로 세상의 모범이 된다"
+  },
+  "buaa": {
+   "kind": "motto",
+   "original": "德才兼备、知行合一",
+   "en": "Virtue and talent together; unity of knowledge and action",
+   "ja": "徳と才を兼ね備え、知と行を一致させる",
+   "ko": "덕과 재능을 겸비하고 지행합일을 이룬다"
+  },
+  "nankai": {
+   "kind": "motto",
+   "original": "允公允能，日新月异",
+   "en": "Devoted to the public good and capable; renewing day by day",
+   "ja": "公に尽くし能に長け、日々新たなり",
+   "ko": "공익에 충실하고 능력을 갖추며 나날이 새로워진다"
+  },
+  "xmu": {
+   "kind": "motto",
+   "original": "自强不息，止于至善",
+   "en": "Strive ceaselessly; rest only in perfection",
+   "ja": "自ら強く休まず、至善に止まる",
+   "ko": "스스로 강해지기를 쉬지 않고 지극한 선에 머문다"
+  },
+  "sdu": {
+   "kind": "motto",
+   "original": "学无止境 气有浩然",
+   "en": "Learning has no end; cultivate a noble spirit",
+   "ja": "学びに終わりなく、浩然の気を養う",
+   "ko": "배움에 끝이 없고 호연지기를 기른다"
+  },
+  "scu": {
+   "kind": "motto",
+   "original": "海纳百川 有容乃大",
+   "en": "The sea accepts all rivers; tolerance makes greatness",
+   "ja": "海は百川を納め、容れるをもって大となる",
+   "ko": "바다는 모든 강을 받아들이고 포용하여 위대해진다"
+  },
+  "hit": {
+   "kind": "motto",
+   "original": "规格严格，功夫到家",
+   "en": "Strict standards, thorough craftsmanship",
+   "ja": "規格は厳格に、技量は徹底的に",
+   "ko": "규격은 엄격하게, 솜씨는 철저하게"
+  },
+  "tju": {
+   "kind": "motto",
+   "original": "實事求是",
+   "en": "Seek truth from facts",
+   "ja": "事実に基づいて真理を求める",
+   "ko": "사실에서 진리를 구한다"
+  },
+  "dlut": {
+   "kind": "motto",
+   "original": "海纳百川，自强不息，厚德笃学，知行合一",
+   "en": "Welcome all rivers; strive ceaselessly; deep virtue and earnest study; unity of knowledge and action",
+   "ja": "海は百川を納め、自ら強く休まず、徳を厚くし学びに篤く、知行合一",
+   "ko": "모든 강을 받아들이고, 쉼 없이 스스로 강해지며, 덕을 두텁게 하고 학문에 독실하며, 지행합일"
+  },
+  "xjtu": {
+   "kind": "motto",
+   "original": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+   "en": "Diligent study, earnest aspiration, resolute action, loyal and considerate in duty",
+   "ja": "精勤して学び、篤く志を励まし、果敢に力行し、忠恕をもって事に任ず",
+   "ko": "부지런히 배우고, 뜻을 독실히 가다듬고, 과감히 실천하며, 충서로 맡은 일을 한다"
+  },
+  "ucla": {
+   "kind": "motto",
+   "original": "Fiat lux",
+   "en": "Let there be light",
+   "ja": "光あれ",
+   "ko": "빛이 있으라"
+  },
+  "uchicago": {
+   "kind": "motto",
+   "original": "Crescat scientia; vita excolatur",
+   "en": "Let knowledge grow; let life be enriched",
+   "ja": "知識が育ち、生活が豊かになりますように",
+   "ko": "지식이 자라 삶이 풍요로워지기를"
+  },
+  "toronto": {
+   "kind": "motto",
+   "original": "Velut arbor ævo",
+   "en": "As a tree through the ages",
+   "ja": "時代を超えて育つ木のように",
+   "ko": "세월과 함께 자라는 나무처럼"
+  },
+  "princeton": {
+   "kind": "motto",
+   "original": "Dei Sub Numine Viget",
+   "en": "Under God's power she flourishes",
+   "ja": "神の力のもとに栄える",
+   "ko": "하느님의 능력 아래 번성한다"
+  },
+  "kcl": {
+   "kind": "motto",
+   "original": "Sancte et Sapienter",
+   "en": "With holiness and wisdom",
+   "ja": "聖なるものと知恵をもって",
+   "ko": "거룩함과 지혜로"
+  },
+  "lse": {
+   "kind": "motto",
+   "original": "Rerum cognoscere causas",
+   "en": "To know the causes of things",
+   "ja": "物事の原因を知る",
+   "ko": "사물의 원인을 안다"
+  },
+  "epfl": {
+   "kind": "founded",
+   "original": "1969 年成为联邦理工学院",
+   "en": "Became a federal institute of technology in 1969",
+   "ja": "1969年に連邦工科大学となる",
+   "ko": "1969년 연방공과대학이 됨"
+  },
+  "tum": {
+   "kind": "motto",
+   "original": "The Entrepreneurial University",
+   "en": "The Entrepreneurial University",
+   "ja": "起業家精神を持つ大学",
+   "ko": "기업가적 대학"
+  },
+  "melbourne": {
+   "kind": "motto",
+   "original": "Postera Crescam Laude",
+   "en": "I shall grow in the esteem of future generations",
+   "ja": "後世の称賛とともに成長する",
+   "ko": "후세의 칭송 속에 성장하리라"
+  },
+  "ucl": {
+   "kind": "motto",
+   "original": "Cuncti adsint meritaeque expectent praemia palmae",
+   "en": "Let all come who by merit deserve the most reward",
+   "ja": "功績に値するすべての者が集い、栄冠の褒賞を待ち受けよ",
+   "ko": "공적에 합당한 모든 이는 와서 최고의 상을 기다리라"
+  },
+  "hkust": {
+   "kind": "founded",
+   "original": "1988 年创立",
+   "en": "Founded in 1988",
+   "ja": "1988年創立",
+   "ko": "1988년 설립"
+  },
+  "polyu": {
+   "kind": "motto",
+   "original": "開物成務 勵學利民",
+   "en": "Discover things and accomplish tasks; study diligently for the people's benefit",
+   "ja": "物事を開き務めを成し、学びに励み民に利する",
+   "ko": "사물을 열고 임무를 이루며 학문에 힘써 백성을 이롭게 한다"
+  },
+  "waseda": {
+   "kind": "principle",
+   "original": "学問の独立、学問の活用、模範国民の造就",
+   "en": "Independence of learning, practical use of learning, cultivating model citizens",
+   "ja": "学問の独立、学問の活用、模範国民の造就",
+   "ko": "학문의 독립, 학문의 활용, 모범 국민의 양성"
+  },
+  "nus": {
+   "kind": "campus",
+   "original": "肯特岗校区",
+   "en": "Kent Ridge Campus",
+   "ja": "ケント・リッジ・キャンパス",
+   "ko": "켄트 리지 캠퍼스"
+  },
+  "cuhk": {
+   "kind": "motto",
+   "original": "博文約禮",
+   "en": "Broad learning, disciplined by propriety",
+   "ja": "博く文を学び、礼をもって約す",
+   "ko": "널리 글을 배우고 예로써 절제한다"
+  },
+  "szu": {
+   "kind": "motto",
+   "original": "自立，自律，自强",
+   "en": "Self-reliance, self-discipline, self-improvement",
+   "ja": "自立・自律・自強",
+   "ko": "자립, 자율, 자강"
+  },
+  "gzhu": {
+   "kind": "motto",
+   "original": "博学笃行，与时俱进",
+   "en": "Broad learning and earnest practice; keep pace with the times",
+   "ja": "博く学び篤く行い、時代とともに進む",
+   "ko": "널리 배우고 독실히 실천하며 시대와 함께 나아간다"
+  },
+  "scau": {
+   "kind": "motto",
+   "original": "修德、博学、求实、创新",
+   "en": "Cultivate virtue, learn broadly, seek truth from facts, innovate",
+   "ja": "徳を修め、博く学び、実を求め、革新する",
+   "ko": "덕을 닦고 널리 배우며 실사를 구하고 혁신한다"
+  },
+  "gdufs": {
+   "kind": "founded",
+   "original": "1995 年合并组建",
+   "en": "Formed by merger in 1995",
+   "ja": "1995年に合併して発足",
+   "ko": "1995년 통합 설립"
+  },
+  "uestc": {
+   "kind": "motto",
+   "original": "求实求真 大气大为",
+   "en": "Seek truth and facts; think big and achieve much",
+   "ja": "実と真を求め、大きな気概で大きなことを成す",
+   "ko": "실사와 진리를 구하고 큰 기개로 큰일을 한다"
+  },
+  "jlu": {
+   "kind": "motto",
+   "original": "求实创新 励志图强",
+   "en": "Seek truth from facts and innovate; strive with determination",
+   "ja": "実を求め革新し、志を励まして強くなる",
+   "ko": "실사를 구하고 혁신하며 뜻을 가다듬어 강해진다"
+  },
+  "nwpu": {
+   "kind": "motto",
+   "original": "公诚勇毅",
+   "en": "Public-spirited, sincere, courageous, resolute",
+   "ja": "公・誠・勇・毅",
+   "ko": "공정, 성실, 용기, 굳건함"
+  },
+  "tongji": {
+   "kind": "motto",
+   "original": "同舟共济",
+   "en": "Pull together in the same boat",
+   "ja": "同じ舟に乗り力を合わせる",
+   "ko": "한 배를 타고 함께 건넌다"
+  },
+  "upenn": {
+   "kind": "motto",
+   "original": "Leges sine moribus vanae",
+   "en": "Laws without morals are in vain",
+   "ja": "道徳なき法は空しい",
+   "ko": "도덕 없는 법은 헛되다"
+  },
+  "brown": {
+   "kind": "motto",
+   "original": "In Deo Speramus",
+   "en": "In God we hope",
+   "ja": "我ら神に望みを置く",
+   "ko": "우리는 하느님께 희망을 둔다"
+  },
+  "dartmouth": {
+   "kind": "motto",
+   "original": "Vox clamantis in deserto",
+   "en": "A voice crying in the wilderness",
+   "ja": "荒野で叫ぶ声",
+   "ko": "광야에서 외치는 소리"
+  },
+  "caltech": {
+   "kind": "motto",
+   "original": "\"The truth shall make you free\"",
+   "en": "\"The truth shall make you free\"",
+   "ja": "真理はあなたがたを自由にする",
+   "ko": "진리가 너희를 자유롭게 하리라"
+  },
+  "umich": {
+   "kind": "motto",
+   "original": "Artes, Scientia, Veritas",
+   "en": "Arts, knowledge, truth",
+   "ja": "芸術、知識、真理",
+   "ko": "예술, 지식, 진리"
+  },
+  "nyu": {
+   "kind": "motto",
+   "original": "Perstare et praestare",
+   "en": "To persevere and to excel",
+   "ja": "やり抜き、卓越する",
+   "ko": "끈기 있게 탁월하라"
+  },
+  "ubc": {
+   "kind": "motto",
+   "original": "Tuum Est",
+   "en": "It is yours",
+   "ja": "それはあなたのもの",
+   "ko": "그것은 당신의 것"
+  },
+  "mcgill": {
+   "kind": "founded",
+   "original": "1821 年创立",
+   "en": "Founded in 1821",
+   "ja": "1821年創立",
+   "ko": "1821년 설립"
+  },
+  "uwaterloo": {
+   "kind": "motto",
+   "original": "Concordia cum veritate",
+   "en": "In harmony with truth",
+   "ja": "真理と調和して",
+   "ko": "진리와 조화를 이루어"
+  },
+  "edinburgh": {
+   "kind": "founded",
+   "original": "1583 年创立",
+   "en": "Founded in 1583",
+   "ja": "1583年創立",
+   "ko": "1583년 설립"
+  },
+  "umacau": {
+   "kind": "motto",
+   "original": "Humanity, Integrity, Propriety, Wisdom, Sincerity",
+   "en": "Humanity, Integrity, Propriety, Wisdom, Sincerity",
+   "ja": "人間性、誠実、礼節、知恵、真心",
+   "ko": "인간애, 정직, 예의, 지혜, 성실"
+  },
+  "ntu-taiwan": {
+   "kind": "motto",
+   "original": "敦品勵學，愛國愛人",
+   "en": "Cultivate character and study diligently; love the nation and love people",
+   "ja": "品性を磨き学びに励み、国を愛し人を愛する",
+   "ko": "품성을 닦고 학문에 힘쓰며 나라와 사람을 사랑한다"
+  },
+  "keio": {
+   "kind": "motto",
+   "original": "ペンは剣よりも強し",
+   "en": "The pen is mightier than the sword",
+   "ja": "ペンは剣よりも強し",
+   "ko": "펜은 칼보다 강하다"
+  },
+  "yonsei": {
+   "kind": "motto",
+   "original": "Cognoscetis Veritatem et Veritas Liberabit Vos",
+   "en": "You shall know the truth, and the truth shall set you free",
+   "ja": "あなたがたは真理を知り、真理はあなたがたを自由にする",
+   "ko": "너희가 진리를 알지니 진리가 너희를 자유롭게 하리라"
+  },
+  "usyd": {
+   "kind": "motto",
+   "original": "Sidere mens eadem mutato",
+   "en": "The stars change, the mind remains the same",
+   "ja": "星は変われど心は変わらず",
+   "ko": "별은 바뀌어도 마음은 같다"
+  },
+  "unsw": {
+   "kind": "motto",
+   "original": "Scientia Corde Manu et Mente",
+   "en": "Knowledge by heart, hand and mind",
+   "ja": "心と手と精神による知識",
+   "ko": "마음과 손과 정신으로 얻는 지식"
+  },
+  "uoa-nz": {
+   "kind": "motto",
+   "original": "Ingenio et labore",
+   "en": "By ability and hard work",
+   "ja": "才能と勤勉によって",
+   "ko": "재능과 노력으로"
+  },
+  "um-my": {
+   "kind": "motto",
+   "original": "Ilmu Puncha Kemajuan",
+   "en": "Knowledge is the source of progress",
+   "ja": "知識は進歩の源",
+   "ko": "지식은 발전의 원천"
+  },
+  "iit-bombay": {
+   "kind": "motto",
+   "original": "Jñānam paramam dhyeyam",
+   "en": "Knowledge is the highest goal",
+   "ja": "知識こそ最高の目標",
+   "ko": "지식이 최고의 목표다"
+  },
+  "lzu": {
+   "kind": "motto",
+   "original": "自强不息 独树一帜",
+   "en": "Strive ceaselessly and chart a distinctive path",
+   "ja": "たゆまず自らを磨き、独自の道を開く",
+   "ko": "끊임없이 정진하며 독자적인 길을 개척하라"
+  },
+  "uchile": {
+   "kind": "motto",
+   "original": "Donde todas las verdades se tocan",
+   "en": "Where all truths meet",
+   "ja": "すべての真理が出会うところ",
+   "ko": "모든 진리가 만나는 곳"
+  },
+  "wits": {
+   "kind": "motto",
+   "original": "Scientia et Labore",
+   "en": "Through knowledge and work",
+   "ja": "知と労働によって",
+   "ko": "지식과 노동으로"
+  },
+  "unam": {
+   "kind": "motto",
+   "original": "Por mi raza hablará el espíritu",
+   "en": "Through my people the spirit shall speak",
+   "ja": "我が民を通して精神が語る",
+   "ko": "우리 민족을 통해 정신이 말하리라"
+  },
+  "usp": {
+   "kind": "motto",
+   "original": "Scientia Vinces",
+   "en": "Through knowledge you will prevail",
+   "ja": "知によって勝利する",
+   "ko": "지식으로 승리하리라"
+  },
+  "sorbonne": {
+   "kind": "campus",
+   "original": "皮埃尔与玛丽·居里校区",
+   "en": "Pierre and Marie Curie Campus",
+   "ja": "ピエール・マリー・キュリーキャンパス",
+   "ko": "피에르·마리 퀴리 캠퍼스"
+  },
+  "bit-cn": {
+   "kind": "motto",
+   "original": "德以明理 学以精工",
+   "en": "Understand principles through virtue and master skills through study",
+   "ja": "徳で理を明らかにし、学びで技を磨く",
+   "ko": "덕으로 이치를 밝히고 배움으로 기술을 연마한다"
+  },
+  "cau": {
+   "kind": "motto",
+   "original": "解民生之多艰，育天下之英才",
+   "en": "Ease the hardships of the people and nurture talent for the world",
+   "ja": "民の苦難を解き、天下の英才を育てる",
+   "ko": "민생의 어려움을 풀고 세상의 인재를 기른다"
+  },
+  "tudelft": {
+   "kind": "founded",
+   "original": "1842 年创立",
+   "en": "Founded in 1842",
+   "ja": "1842年創立",
+   "ko": "1842년 설립"
+  },
+  "uba": {
+   "kind": "motto",
+   "original": "Argentum virtus robur et studium",
+   "en": "Silver, virtue, strength and study",
+   "ja": "銀、徳、力、学問",
+   "ko": "은, 덕, 힘과 학문"
+  },
+  "uct": {
+   "kind": "motto",
+   "original": "Spes Bona",
+   "en": "Good hope",
+   "ja": "良き希望",
+   "ko": "좋은 희망"
+  },
+  "uonbi": {
+   "kind": "motto",
+   "original": "Unitate et labore",
+   "en": "Through unity and work",
+   "ja": "団結と労働によって",
+   "ko": "단결과 노동으로"
+  },
+  "ecnu": {
+   "kind": "motto",
+   "original": "求实创造，为人师表",
+   "en": "Seek truth, innovate and set an example as a teacher",
+   "ja": "真実を求め、創造し、教師の模範となる",
+   "ko": "진실을 추구하고 창조하며 교사의 모범이 되자"
+  },
+  "ntu-sg": {
+   "kind": "landmark",
+   "original": "云南园",
+   "en": "Yunnan Garden",
+   "ja": "雲南園",
+   "ko": "윈난 정원"
+  },
+  "anu": {
+   "kind": "motto",
+   "original": "Naturam Primum Cognoscere Rerum",
+   "en": "First learn the nature of things",
+   "ja": "まず事物の本質を知る",
+   "ko": "먼저 사물의 본질을 알라"
+  },
+  "cqu": {
+   "kind": "founded",
+   "original": "1929 年创立",
+   "en": "Founded in 1929",
+   "ja": "1929年創立",
+   "ko": "1929년 설립"
+  }
+ },
+ "countries": {
+  "中国": {
+   "language": {
+    "en": "Chinese",
+    "ja": "中国語",
+    "ko": "중국어"
+   },
+   "feature": {
+    "en": "Great Wall · fortifications running along mountain ridges",
+    "ja": "万里の長城 · 山の稜線に沿って延びる防御施設",
+    "ko": "만리장성 · 산등성이를 따라 이어진 방어 성벽"
+   }
+  },
+  "美国": {
+   "language": {
+    "en": "English",
+    "ja": "英語",
+    "ko": "영어"
+   },
+   "feature": {
+    "en": "Statue of Liberty · copper monument",
+    "ja": "自由の女神像 · 銅製の記念像",
+    "ko": "자유의 여신상 · 구리로 만든 기념 조각상"
+   }
+  },
+  "英国": {
+   "language": {
+    "en": "English",
+    "ja": "英語",
+    "ko": "영어"
+   },
+   "feature": {
+    "en": "Palace of Westminster · Gothic Revival architecture",
+    "ja": "ウェストミンスター宮殿 · ゴシック・リバイバル建築",
+    "ko": "웨스트민스터 궁전 · 고딕 리바이벌 건축"
+   }
+  },
+  "日本": {
+   "language": {
+    "en": "Japanese",
+    "ja": "日本語",
+    "ko": "일본어"
+   },
+   "feature": {
+    "en": "Historic Kyoto · wooden temples and gardens",
+    "ja": "古都京都 · 木造の寺院と庭園",
+    "ko": "고도 교토 · 목조 사찰과 정원"
+   }
+  },
+  "韩国": {
+   "language": {
+    "en": "Korean",
+    "ja": "韓国語",
+    "ko": "한국어"
+   },
+   "feature": {
+    "en": "Changdeokgung · palace garden shaped by the terrain",
+    "ja": "昌徳宮 · 地形に沿った宮苑",
+    "ko": "창덕궁 · 지형을 따라 조성된 궁궐 정원"
+   }
+  },
+  "瑞士": {
+   "language": {
+    "en": "German, French, Italian, Romansh",
+    "ja": "ドイツ語、フランス語、イタリア語、ロマンシュ語",
+    "ko": "독일어, 프랑스어, 이탈리아어, 로만슈어"
+   },
+   "feature": {
+    "en": "Old City of Bern · arcaded streets",
+    "ja": "ベルン旧市街 · アーケードのある街路",
+    "ko": "베른 구시가지 · 아케이드 거리"
+   }
+  },
+  "加拿大": {
+   "language": {
+    "en": "English, French",
+    "ja": "英語、フランス語",
+    "ko": "영어, 프랑스어"
+   },
+   "feature": {
+    "en": "Old Québec · walls and gates",
+    "ja": "ケベック旧市街 · 城壁と城門",
+    "ko": "퀘벡 구시가지 · 성벽과 성문"
+   }
+  },
+  "德国": {
+   "language": {
+    "en": "German",
+    "ja": "ドイツ語",
+    "ko": "독일어"
+   },
+   "feature": {
+    "en": "Cologne Cathedral · twin Gothic spires",
+    "ja": "ケルン大聖堂 · ゴシック様式の双塔",
+    "ko": "쾰른 대성당 · 고딕 양식의 쌍탑"
+   }
+  },
+  "新加坡": {
+   "language": {
+    "en": "English, Malay, Chinese, Tamil",
+    "ja": "英語、マレー語、中国語、タミル語",
+    "ko": "영어, 말레이어, 중국어, 타밀어"
+   },
+   "feature": {
+    "en": "Singapore Botanic Gardens · tropical plants and gardens",
+    "ja": "シンガポール植物園 · 熱帯植物と庭園",
+    "ko": "싱가포르 식물원 · 열대 식물과 정원"
+   }
+  },
+  "澳大利亚": {
+   "language": {
+    "en": "English",
+    "ja": "英語",
+    "ko": "영어"
+   },
+   "feature": {
+    "en": "Sydney Opera House · shell-shaped roofs",
+    "ja": "シドニー・オペラハウス · 貝殻状の屋根",
+    "ko": "시드니 오페라 하우스 · 조개 모양 지붕"
+   }
+  },
+  "新西兰": {
+   "language": {
+    "en": "English, Māori",
+    "ja": "英語、マオリ語",
+    "ko": "영어, 마오리어"
+   },
+   "feature": {
+    "en": "Tongariro · Māori cultural landscape",
+    "ja": "トンガリロ · マオリの文化的景観",
+    "ko": "통가리로 · 마오리 문화 경관"
+   }
+  },
+  "马来西亚": {
+   "language": {
+    "en": "Malay and others",
+    "ja": "マレー語など",
+    "ko": "말레이어 등"
+   },
+   "feature": {
+    "en": "Melaka and George Town · historic port towns and shophouses",
+    "ja": "マラッカとジョージタウン · 歴史的港町とショップハウス",
+    "ko": "믈라카와 조지타운 · 역사적 항구 도시와 숍하우스"
+   }
+  },
+  "墨西哥": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "UNAM central campus · architecture and murals",
+    "ja": "メキシコ国立自治大学中央キャンパスの建築と壁画",
+    "ko": "멕시코 국립 자치대 중앙 캠퍼스 건축과 벽화"
+   }
+  },
+  "法国": {
+   "language": {
+    "en": "French",
+    "ja": "フランス語",
+    "ko": "프랑스어"
+   },
+   "feature": {
+    "en": "Versailles · palace and geometric gardens",
+    "ja": "ヴェルサイユ宮殿と幾何学式庭園",
+    "ko": "베르사유 궁전과 기하학식 정원"
+   }
+  },
+  "荷兰": {
+   "language": {
+    "en": "Dutch",
+    "ja": "オランダ語",
+    "ko": "네덜란드어"
+   },
+   "feature": {
+    "en": "Amsterdam · canal ring",
+    "ja": "アムステルダムの環状運河地区",
+    "ko": "암스테르담 환상 운하 지구"
+   }
+  },
+  "印度": {
+   "language": {
+    "en": "Hindi, English, etc.",
+    "ja": "ヒンディー語・英語など",
+    "ko": "힌디어·영어 등"
+   },
+   "feature": {
+    "en": "Taj Mahal · white marble mausoleum",
+    "ja": "タージ・マハルの白大理石の霊廟",
+    "ko": "타지마할의 흰 대리석 영묘"
+   }
+  },
+  "南非": {
+   "language": {
+    "en": "Zulu, Xhosa, English, etc.",
+    "ja": "ズールー語・コサ語・英語など",
+    "ko": "줄루어·코사어·영어 등"
+   },
+   "feature": {
+    "en": "Robben Island · prison buildings",
+    "ja": "ロベン島の監獄建築",
+    "ko": "로벤섬 감옥 건축물"
+   }
+  },
+  "肯尼亚": {
+   "language": {
+    "en": "Swahili, English",
+    "ja": "スワヒリ語・英語",
+    "ko": "스와힐리어·영어"
+   },
+   "feature": {
+    "en": "Lamu Old Town · coral stone and mangrove timber",
+    "ja": "ラム旧市街のサンゴ石とマングローブ材",
+    "ko": "라무 구시가지의 산호석과 맹그로브 목재"
+   }
+  },
+  "巴西": {
+   "language": {
+    "en": "Portuguese",
+    "ja": "ポルトガル語",
+    "ko": "포르투갈어"
+   },
+   "feature": {
+    "en": "Brasília · modernist urban planning",
+    "ja": "ブラジリアのモダニズム都市計画",
+    "ko": "브라질리아 모더니즘 도시계획"
+   }
+  },
+  "阿根廷": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "Córdoba · Jesuit quarter and university buildings",
+    "ja": "コルドバのイエズス会地区と大学建築",
+    "ko": "코르도바 예수회 지구와 대학 건축물"
+   }
+  },
+  "智利": {
+   "language": {
+    "en": "Spanish",
+    "ja": "スペイン語",
+    "ko": "스페인어"
+   },
+   "feature": {
+    "en": "Valparaíso · hillside port city",
+    "ja": "バルパライソの丘陵に広がる港町",
+    "ko": "언덕에 자리한 항구 도시 발파라이소"
+   }
+  }
+ },
+ "labels": {
+  "kind": {
+   "motto": [
+    "校训",
+    "Motto",
+    "校訓",
+    "교훈"
+   ],
+   "founded": [
+    "校史",
+    "History",
+    "沿革",
+    "연혁"
+   ],
+   "style": [
+    "学风",
+    "Academic ethos",
+    "学風",
+    "학풍"
+   ],
+   "landmark": [
+    "校园地标",
+    "Campus landmark",
+    "キャンパスのランドマーク",
+    "캠퍼스 랜드마크"
+   ],
+   "campus": [
+    "校园",
+    "Campus",
+    "キャンパス",
+    "캠퍼스"
+   ],
+   "principle": [
+    "建学理念",
+    "Founding principles",
+    "建学の理念",
+    "건학 이념"
+   ]
+  },
+  "title": [
+   "校园一瞥",
+   "Campus at a glance",
+   "キャンパス一瞥",
+   "캠퍼스 한눈에"
+  ],
+  "photo": [
+   "图片资料",
+   "Photo credit",
+   "写真の出典",
+   "사진 출처"
+  ],
+  "local_time": [
+   "当地时间",
+   "Local time",
+   "現地時間",
+   "현지 시간"
+  ],
+  "country_feature": [
+   "国家文化地标",
+   "National cultural landmark",
+   "国の文化的ランドマーク",
+   "국가 문화 랜드마크"
+  ],
+  "ref_school": [
+   "学校资料",
+   "School source",
+   "学校の資料",
+   "학교 자료"
+  ],
+  "ref_lang": [
+   "语言",
+   "Language",
+   "言語",
+   "언어"
+  ],
+  "ref_feature": [
+   "文化地标",
+   "Landmark",
+   "文化的ランドマーク",
+   "문화 랜드마크"
+  ],
+  "ref_zone": [
+   "时区",
+   "Time zone",
+   "タイムゾーン",
+   "시간대"
+  ],
+  "gloss_note": [
+   "",
+   "Original text kept; the translation is ours, for reading help.",
+   "原文のまま掲載。翻訳は読みやすさのための当サイトによる訳です。",
+   "원문 유지. 번역은 이해를 돕기 위한 자체 번역입니다."
+  ],
+  "zh_only": [
+   "",
+   "This profile is currently available in Chinese only.",
+   "このプロフィールは現在、中国語のみです。",
+   "이 소개는 현재 중국어로만 제공됩니다."
+  ],
+  "unverified": [
+   "高校特色未核实",
+   "School profile not verified",
+   "学校の特色は未確認",
+   "학교 특색 미확인"
+  ]
+ }
+}

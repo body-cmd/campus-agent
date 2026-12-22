@@ -53,28 +53,49 @@ function art(school, country, photo, full) {
 }
 
 async function atlas() {
-  const [schools, profiles, countries, photos] = await Promise.all([
-    fetch('/campus/schools').then(r => r.json()), data('school-profiles'), data('countries'), data('school-photos')
+  const [schools, profiles, countries, photos, i18n] = await Promise.all([
+    fetch('/campus/schools').then(r => r.json()), data('school-profiles'), data('countries'), data('school-photos'),
+    data('school-profiles-i18n')
   ]);
+  const column = language.startsWith('zh') ? 0 : {ja: 2, ko: 3}[language.slice(0, 2)] ?? 1;
+  const label = key => i18n.labels[key][column];
+  const tongue = ['zh', 'en', 'ja', 'ko'][column];
   const country = s => countries[domestic(s) ? '中国' : s.area.name];
   if ($('school-profile')) {
     const s = schools.find(item => item.id === location.pathname.split('/').pop());
     const c = country(s);
     const profile = profiles[s.id];
+    const entry = i18n.schools[s.id];
+    const countryText = i18n.countries[domestic(s) ? '中国' : s.area.name];
     const info = make('div', '');
-    info.append(make('h2', '校园一瞥'), make('p', profile.fact || '高校特色未核实'));
-    if (photos[s.id]) info.append(source('图片资料 · ' + photos[s.id].caption, photos[s.id].page));
-    const place = placeLabel(s);
-    info.append(make('h3', place + ' · ' + c.language), make('p', '当地时间 ' +
-      new Intl.DateTimeFormat('zh-CN', {timeZone:s.area.zone,hour:'2-digit',minute:'2-digit'}).format(new Date()) +
-      ' · ' + s.area.zone), make('p', '国家文化地标 · ' + c.feature));
+    let fact = profile.fact || label('unverified');
+    let note = '';
+    if (tongue !== 'zh' && entry) {
+      fact = i18n.labels.kind[entry.kind][column] + ' · ' + (entry.kind === 'motto' || entry.kind === 'style' ?
+        (entry.original === entry[tongue] ? entry.original : entry.original + ' (' + entry[tongue] + ')') : entry[tongue]);
+      if (entry.kind === 'motto' || entry.kind === 'style') note = label('gloss_note');
+    } else if (tongue !== 'zh') {
+      fact = profile.fact || label('unverified');
+      note = label('zh_only');
+    }
+    info.append(make('h2', label('title')), make('p', fact));
+    if (note) info.append(make('small', note));
+    if (photos[s.id]) info.append(source(label('photo') + ' · ' + photos[s.id].caption, photos[s.id].page));
+    const place = tongue === 'zh' || !countryText ? placeLabel(s) : (s.region === '中国内地' ? 'China · ' : '') + areaName(s);
+    const spoken = tongue !== 'zh' && countryText ? countryText.language[tongue] : c.language;
+    const landmark = tongue !== 'zh' && countryText ? countryText.feature[tongue] : c.feature;
+    info.append(make('h3', place + ' · ' + spoken), make('p', label('local_time') + ' ' +
+      new Intl.DateTimeFormat(language, {timeZone:s.area.zone,hour:'2-digit',minute:'2-digit'}).format(new Date()) +
+      ' · ' + s.area.zone), make('p', label('country_feature') + ' · ' + landmark));
     const refs = make('nav','');
-    if (profile.source) refs.append(source('学校资料', profile.source));
-    refs.append(source('语言', c.reference), source('文化地标', c.source), source('时区', 'https://www.iana.org/time-zones'));
+    if (profile.source) refs.append(source(label('ref_school'), profile.source));
+    refs.append(source(label('ref_lang'), c.reference), source(label('ref_feature'), c.source), source(label('ref_zone'), 'https://www.iana.org/time-zones'));
     info.append(refs);
     $('school-profile').replaceChildren(art(s,c,photos[s.id],true),info);
     return;
   }
+  const translated = new Set(Object.keys(i18n.schools));
+  $("coverage").textContent = `中英日韩四语档案 ${translated.size} / ${schools.length} 所。图书馆时段与校历分别核实，缺少官方依据的项目标为“未核实”。`;
   const region = $('continent'), place = $('country'), query = $('lookup');
   const unique = values => [...new Set(values)];
   unique(schools.map(s=>s.region)).forEach(x=>region.add(new Option(x,x)));
@@ -102,7 +123,7 @@ async function atlas() {
         const link = make('a',s.name);
         link.href = '/campus/' + s.id + '?lang=' + encodeURIComponent(language);
         const text = make('div','');
-        text.append(make('small',s.area.name + ' · ' + s.id.toUpperCase()),link,make('p',s.english_name));
+        text.append(make('small',s.area.name + ' · ' + s.id.toUpperCase() + (translated.has(s.id) ? ' · 四语档案' : '')),link,make('p',s.english_name));
         card.append(art(s,country(s),photos[s.id],false),text);
         grid.append(card);
       }
