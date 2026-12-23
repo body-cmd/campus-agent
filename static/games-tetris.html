@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>俄罗斯方块 · campus-agent</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #f3ede1;
+      color: #292720;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .tet-bar {
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      background: #fbf8f0;
+      border-bottom: 1px solid #b6ab98;
+      font-size: 14px;
+    }
+    .tet-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tet-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: #292720;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .tet-bar a:hover { background: #ebddc3; }
+    .tet-bar strong { font-size: 15px; font-weight: 600; }
+    .tet-bar small { font-size: 12px; color: #595245; }
+    .tet-hint {
+      padding: 4px 8px;
+      border: 1px dashed #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #595245;
+      font-size: 12px;
+    }
+    .tet-main {
+      flex: 1 1 auto;
+      width: min(720px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 20px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .tet-layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      width: 100%;
+    }
+    .tet-board-wrap {
+      background: #fbf8f0;
+      border: 1px solid #62553c38;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    #tetris-canvas {
+      display: block;
+      width: min(300px, calc(100vw - 56px));
+      height: auto;
+      background: #fff;
+      border: 2px solid #292720;
+    }
+    .tet-side {
+      flex: 0 1 240px;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: #fbf8f0;
+      border: 1px solid #62553c38;
+      border-radius: 12px;
+    }
+    .tet-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tet-stat {
+      padding: 8px 12px;
+      background: #fffaf0;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+    }
+    .tet-stat span {
+      display: block;
+      font-size: 12px;
+      color: #595245;
+    }
+    .tet-stat strong {
+      font-size: 20px;
+      font-family: Georgia, serif;
+      color: #292720;
+    }
+    .tet-status {
+      padding: 8px 12px;
+      border: 1px dashed #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      font-size: 13px;
+      color: #292720;
+      text-align: center;
+    }
+    .tet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tet-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid #292720;
+      border-radius: 4px;
+      background: #292720;
+      color: #fffaf0;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tet-btn.secondary {
+      background: #fffaf0;
+      color: #292720;
+      border-color: #b6ab98;
+    }
+    .tet-btn.secondary:hover:not(:disabled) { background: #ebddc3; }
+    .tet-btn:disabled { opacity: 0.45; cursor: default; }
+    .tet-keys {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #595245;
+    }
+    .tet-touch {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      width: min(360px, 100%);
+    }
+    .tet-touch button {
+      min-height: 44px;
+      padding: 4px 8px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #292720;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .tet-touch button:hover { background: #ebddc3; }
+    .oneko-footer-wrap {
+      width: 100%;
+      flex: none;
+      padding: 8px 16px 12px !important;
+      border-top: 1px solid #b6ab9844;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="tet-bar">
+    <div class="tet-bar-left">
+      <a href="/">← 返回首页</a>
+      <strong>俄罗斯方块</strong>
+      <small>经典消除 · MIT · dionyziz/canvas-tetris</small>
+    </div>
+    <span class="tet-hint">方向键移动/旋转 · 空格速降 · P 暂停</span>
+  </header>
+  <main class="tet-main">
+    <div class="tet-layout">
+      <div class="tet-board-wrap">
+        <audio id="clearsound" src="/static/vendor/canvas-tetris/sound/pop.ogg" preload="auto"></audio>
+        <canvas id="tetris-canvas" width="300" height="600" aria-label="俄罗斯方块棋盘"></canvas>
+      </div>
+      <aside class="tet-side">
+        <div class="tet-stats">
+          <div class="tet-stat"><span>得分</span><strong id="tet-score">0</strong></div>
+          <div class="tet-stat"><span>消行</span><strong id="tet-lines">0</strong></div>
+          <div class="tet-stat"><span>等级</span><strong id="tet-level">1</strong></div>
+          <div class="tet-stat"><span>速度</span><strong id="tet-speed">400ms</strong></div>
+        </div>
+        <div id="tet-status" class="tet-status" role="status" aria-live="polite">点击「开始游戏」</div>
+        <div class="tet-actions">
+          <button type="button" id="playbutton" class="tet-btn">开始游戏</button>
+          <button type="button" id="tet-pause" class="tet-btn secondary" disabled>暂停 (P)</button>
+        </div>
+        <p class="tet-keys">
+          ← / → 左右移动<br>
+          ↑ 旋转方块<br>
+          ↓ 加速下落<br>
+          空格 直接落底<br>
+          P 暂停 / 继续
+        </p>
+      </aside>
+    </div>
+    <div class="tet-touch" aria-label="触屏控制">
+      <button type="button" data-act="left" aria-label="左移">←</button>
+      <button type="button" data-act="rotate" aria-label="旋转">↻</button>
+      <button type="button" data-act="right" aria-label="右移">→</button>
+      <button type="button" data-act="down" aria-label="下落">↓</button>
+      <button type="button" data-act="drop" aria-label="速降">速降</button>
+    </div>
+  </main>
+
+  <script src="/static/vendor/canvas-tetris/js/tetris.js"></script>
+  <script src="/static/vendor/canvas-tetris/js/controller.js"></script>
+  <script src="/static/vendor/canvas-tetris/js/render.js"></script>
+  <script>
+    (function enhanceTetris() {
+      var sound = document.getElementById('clearsound');
+      if (sound && typeof sound.play === 'function') {
+        var origPlay = sound.play.bind(sound);
+        sound.play = function () {
+          try {
+            var p = origPlay();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+            return p;
+          } catch (e) {
+            return undefined;
+          }
+        };
+      }
+
+      var score = 0;
+      var lines = 0;
+      var level = 1;
+      var started = false;
+      var paused = false;
+
+      var scoreEl = document.getElementById('tet-score');
+      var linesEl = document.getElementById('tet-lines');
+      var levelEl = document.getElementById('tet-level');
+      var speedEl = document.getElementById('tet-speed');
+      var statusEl = document.getElementById('tet-status');
+      var playBtn = document.getElementById('playbutton');
+      var pauseBtn = document.getElementById('tet-pause');
+
+      function tickMs() {
+        return Math.max(120, 400 - (level - 1) * 30);
+      }
+
+      function updateHud() {
+        scoreEl.textContent = String(score);
+        linesEl.textContent = String(lines);
+        levelEl.textContent = String(level);
+        speedEl.textContent = tickMs() + 'ms';
+        if (!started) {
+          statusEl.textContent = '点击「开始游戏」';
+        } else if (lose) {
+          statusEl.textContent = '游戏结束 · 可重新开始';
+          playBtn.disabled = false;
+          playBtn.textContent = '再来一局';
+          pauseBtn.disabled = true;
+          pauseBtn.textContent = '暂停 (P)';
+        } else if (paused) {
+          statusEl.textContent = '已暂停';
+          pauseBtn.textContent = '继续 (P)';
+        } else {
+          statusEl.textContent = '进行中';
+          pauseBtn.textContent = '暂停 (P)';
+        }
+      }
+
+      var origClearLines = window.clearLines;
+      window.clearLines = function () {
+        var filled = 0;
+        for (var y = ROWS - 1; y >= 0; --y) {
+          var rowFilled = true;
+          for (var x = 0; x < COLS; ++x) {
+            if (board[y][x] == 0) { rowFilled = false; break; }
+          }
+          if (rowFilled) filled += 1;
+        }
+        origClearLines();
+        if (filled > 0) {
+          var pts = [0, 100, 300, 500, 800][Math.min(4, filled)];
+          lines += filled;
+          score += pts * level;
+          var nextLevel = 1 + Math.floor(lines / 10);
+          if (nextLevel !== level) {
+            level = nextLevel;
+            if (!paused && !lose) {
+              clearInterval(interval);
+              interval = setInterval(window.tick, tickMs());
+            }
+          }
+          updateHud();
+        }
+      };
+
+      var origTick = window.tick;
+      window.tick = function () {
+        var out = origTick();
+        if (lose) updateHud();
+        return out;
+      };
+
+      window.playButtonClicked = function () {
+        score = 0;
+        lines = 0;
+        level = 1;
+        started = true;
+        paused = false;
+        window.newGame();
+        clearInterval(interval);
+        interval = setInterval(window.tick, tickMs());
+        playBtn.disabled = true;
+        playBtn.textContent = '进行中';
+        pauseBtn.disabled = false;
+        updateHud();
+      };
+
+      function togglePause() {
+        if (!started || lose) return;
+        paused = !paused;
+        if (paused) {
+          clearAllIntervals();
+        } else {
+          intervalRender = setInterval(render, 30);
+          interval = setInterval(window.tick, tickMs());
+        }
+        updateHud();
+      }
+
+      playBtn.addEventListener('click', window.playButtonClicked);
+      pauseBtn.addEventListener('click', togglePause);
+
+      var origKeyDown = document.body.onkeydown;
+      document.body.onkeydown = function (e) {
+        if (e.keyCode === 80) {
+          e.preventDefault();
+          togglePause();
+          return;
+        }
+        if ([32, 37, 38, 39, 40].indexOf(e.keyCode) !== -1) {
+          e.preventDefault();
+        }
+        if (!started || paused || lose) return;
+        if (typeof origKeyDown === 'function') origKeyDown(e);
+      };
+
+      document.querySelectorAll('.tet-touch button[data-act]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!started || paused || lose) return;
+          keyPress(btn.dataset.act);
+          render();
+          if (lose) updateHud();
+        });
+      });
+
+      // Draw initial empty grid border cleanly.
+      updateHud();
+    })();
+  </script>
+  <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script>
+</body>
+</html>

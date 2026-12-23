@@ -494,6 +494,27 @@ function numTileSvg() {
   return svg;
 }
 
+function tetrisSmallSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [x, y] of [[9, 4], [4, 10], [9, 10], [14, 10]]) {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', String(x)); r.setAttribute('y', String(y));
+    r.setAttribute('width', '5'); r.setAttribute('height', '5');
+    svg.append(r);
+  }
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -585,7 +606,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 数字合并' : 'MIT · Number puzzle',
     href: '/games/2048',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048);
+  const tileTetris = makeTile({
+    id: 'qa-fun-tetris',
+    svg: tetrisSmallSvg(),
+    label: zh ? '俄罗斯方块' : 'Tetris',
+    metric: zh ? 'MIT · 经典消除' : 'MIT · Classic blocks',
+    href: '/games/tetris',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {

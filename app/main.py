@@ -329,6 +329,11 @@ def game_2048() -> FileResponse:
     return FileResponse(STATIC_DIR / "games-2048.html")
 
 
+@app.get("/games/tetris", include_in_schema=False)
+def game_tetris() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-tetris.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")
