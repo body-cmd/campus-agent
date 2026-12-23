@@ -553,6 +553,26 @@ function lunarSmallSvg() {
   return svg;
 }
 
+function commitSmallSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '3.5');
+  const line = document.createElementNS(ns, 'path');
+  line.setAttribute('d', 'M3 12h5.5M15.5 12H21');
+  svg.append(c, line);
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -665,7 +685,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 农历抽签' : 'MIT · Lunar card',
     href: '/games/lunar',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper, tileLunar);
+  const tileCommitment = makeTile({
+    id: 'qa-fun-commitment',
+    svg: commitSmallSvg(),
+    label: zh ? 'Commit 老虎机' : 'Commit slot',
+    metric: zh ? 'MIT · 梗词库' : 'MIT · Joke commits',
+    href: '/games/commitment',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper, tileLunar, tileCommitment);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {
