@@ -237,3 +237,8 @@ body.aux-hidden #school-weather{display:none!important}
 .scut-food[hidden]{display:none!important}
 body.aux-hidden #scut-food{display:none!important}
 @media(prefers-reduced-motion:reduce){.scut-food{transition:none;animation:none}}
+/* Day 66: Static SYSU South Campus nearby food v3 section (reuses Day 62/64 paper-ink tokens) */
+.sysu-food{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
+.sysu-food[hidden]{display:none!important}
+body.aux-hidden #sysu-food{display:none!important}
+@media(prefers-reduced-motion:reduce){.sysu-food{transition:none;animation:none}}

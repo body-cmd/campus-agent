@@ -4,6 +4,7 @@
 
 export const GDUT_FOOD_DATA_URL = '/static/data/gdut-food.json';
 export const SCUT_FOOD_DATA_URL = '/static/data/scut-food.json';
+export const SYSU_FOOD_DATA_URL = '/static/data/sysu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -163,6 +164,18 @@ export async function mountScutFoodCard(container, options = {}) {
     title: '华工五山 · 附近吃什么',
     moreBtnId: 'scut-food-more',
     hubHref: '/campus/scut#hub-food-card',
+    ...options,
+  });
+}
+
+export async function mountSysuFoodCard(container, options = {}) {
+  return mountNearbyFoodCard(container, {
+    dataUrl: SYSU_FOOD_DATA_URL,
+    expectedSchoolId: 'sysu',
+    title: '中大南校园 · 附近吃什么',
+    moreBtnId: 'sysu-food-more',
+    hubHref: '/campus/sysu',
+    hubLabel: '学校主页 ↗',
     ...options,
   });
 }
