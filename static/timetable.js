@@ -7,6 +7,7 @@ import {
   CALENDAR_DAYS, MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, isTime, isWeekday,
   parseIcsText, parseTimetableImport, previewImportRows, scheduleOverlaps,
 } from "./timetable-import.js";
+import { courseDedupeKey, isDuplicateCourse, parseScheduleViaChat } from "./timetable-chat-parse.js";
 
 const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
 const WEEKDAYS = CALENDAR_DAYS.map((_, index) => weekdayFormat.format(Date.UTC(2024, 0, index + 1)));
@@ -208,6 +209,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
     placeholder: "例如：\n周一 08:30-10:05 物理实验（单周） @实验楼301\n周二 第1-2节 计算机网络 @理教201\n周三 19:00-21:35 软件工程 @教二101",
     inputLabel: "粘贴课表文本",
     parseBtn: "解析预览",
+    parseChatBtn: "用 /chat 模型解析",
     confirmBtn: "添加选中课程",
     cancelBtn: "取消预览",
     emptyText: "请先粘贴课表文本。",
@@ -216,6 +218,15 @@ function mountTimetableParse(root, store, persist, getEntries) {
     summary: "解析方式：{mode} · 候选 {c} 条 · 警告 {w} 条（未写入服务端）",
     modeLlm: "模型解析",
     modeRules: "规则解析",
+    dupBadge: "重复课程（已跳过）",
+    editName: "课程名",
+    editWeekday: "星期",
+    editStart: "开始",
+    editEnd: "结束",
+    editLocation: "地点",
+    editWeeks: "周次",
+    skippedDup: "（已跳过 {d} 门重复课程）",
+    invalidRow: "第 {n} 项修改后的时间或周次无效，请检查后再添加。",
     verified: "已核实",
     unverified: "未核实",
     source: "作息来源 ↗",
@@ -229,6 +240,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
     placeholder: "Example:\nMon 08:30-10:05 Physics Lab (odd) @Lab 301\nTue 19:00-21:35 Software Engineering @Room 101",
     inputLabel: "Schedule text",
     parseBtn: "Parse preview",
+    parseChatBtn: "Parse via /chat LLM",
     confirmBtn: "Add selected",
     cancelBtn: "Cancel preview",
     emptyText: "Paste schedule text first.",
@@ -237,6 +249,15 @@ function mountTimetableParse(root, store, persist, getEntries) {
     summary: "Mode: {mode} · {c} candidate(s) · {w} warning(s) (not persisted server-side)",
     modeLlm: "LLM",
     modeRules: "Rules",
+    dupBadge: "Duplicate (skipped)",
+    editName: "Course",
+    editWeekday: "Day",
+    editStart: "Start",
+    editEnd: "End",
+    editLocation: "Location",
+    editWeeks: "Weeks",
+    skippedDup: " ({d} duplicate skipped)",
+    invalidRow: "Row {n} has invalid time or weeks. Please fix before adding.",
     verified: "Verified",
     unverified: "Unverified",
     source: "Bell source ↗",
@@ -258,6 +279,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
       </label>
       <div class="toolbar">
         <button type="submit" data-action="parse-preview">${txt.parseBtn}</button>
+        <button type="button" class="secondary" data-action="parse-chat-preview">${txt.parseChatBtn}</button>
       </div>
     </form>
     <p class="status" data-parse-status role="status"></p>
@@ -282,6 +304,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
   const summary = root.querySelector("[data-parse-summary]");
   const warningList = root.querySelector("[data-parse-warnings]");
   const list = root.querySelector("[data-parse-list]");
+  const chatBtn = root.querySelector('[data-action="parse-chat-preview"]');
   const confirm = root.querySelector('[data-action="parse-confirm"]');
   const cancel = root.querySelector('[data-action="parse-cancel"]');
   let presets = {};
@@ -323,7 +346,105 @@ function mountTimetableParse(root, store, persist, getEntries) {
   }
 
   function updateConfirm() {
-    confirm.disabled = !list.querySelector("input:checked");
+    confirm.disabled = !list.querySelector('input[type="checkbox"]:checked:not(:disabled)');
+  }
+
+  function renderParsedPreview(data) {
+    candidates = data.candidates ?? [];
+    const warnings = data.warnings ?? [];
+    const existing = getEntries();
+    let dupCount = 0;
+
+    summary.textContent = txt.summary
+      .replace("{mode}", data.mode === "llm" ? txt.modeLlm : txt.modeRules)
+      .replace("{c}", String(candidates.length))
+      .replace("{w}", String(warnings.length));
+    warningList.replaceChildren(...warnings.map(w => {
+      const li = doc.createElement("li");
+      li.textContent = (w.line ? (zh ? `第 ${w.line} 行：` : `Line ${w.line}: `) : "") + w.message;
+      return li;
+    }));
+    list.replaceChildren(...candidates.map((course, index) => {
+      const dup = isDuplicateCourse(existing, course);
+      if (dup) dupCount += 1;
+      const li = doc.createElement("li");
+      li.className = "item tt-parse-row";
+      li.dataset.parseIndex = String(index);
+      li.dataset.parseState = dup ? "duplicate" : "addable";
+
+      const label = doc.createElement("label");
+      label.className = "import-choice";
+      const box = doc.createElement("input");
+      box.type = "checkbox";
+      box.value = String(index);
+      box.disabled = dup;
+      box.checked = !dup && !warnings.some(w => w.code === "conflict" && w.indices?.includes(index));
+      const name = doc.createElement("strong");
+      name.textContent = course.name;
+      label.append(box, name);
+      const pTag = parityBadge(course.parity);
+      if (pTag) {
+        const badge = doc.createElement("span");
+        badge.className = "tt-parity";
+        badge.textContent = pTag;
+        label.append(" ", badge);
+      }
+      if (dup) {
+        const dBadge = doc.createElement("span");
+        dBadge.className = "tt-dup-badge";
+        dBadge.textContent = txt.dupBadge;
+        label.append(" ", dBadge);
+      }
+      li.append(label);
+
+      if (dup) {
+        const detail = doc.createElement("div");
+        detail.className = "section-note";
+        detail.textContent = [slotLabel(course), course.location, course.weeks].filter(Boolean).join(" · ");
+        li.append(detail);
+      } else {
+        const grid = doc.createElement("div");
+        grid.className = "tt-parse-edit-grid";
+
+        const makeInput = (field, labelText, value, type = "text") => {
+          const wrap = doc.createElement("label");
+          wrap.className = "tt-parse-field";
+          wrap.textContent = labelText;
+          const input = doc.createElement("input");
+          input.type = type;
+          input.dataset.editField = field;
+          input.value = value ?? "";
+          wrap.append(input);
+          return wrap;
+        };
+
+        const dayWrap = doc.createElement("label");
+        dayWrap.className = "tt-parse-field";
+        dayWrap.textContent = txt.editWeekday;
+        const daySel = doc.createElement("select");
+        daySel.dataset.editField = "weekday";
+        WEEKDAYS.forEach((wdLabel, i) => daySel.append(new Option(wdLabel, String(i + 1))));
+        daySel.value = String(course.weekday);
+        dayWrap.append(daySel);
+
+        grid.append(
+          makeInput("name", txt.editName, course.name),
+          dayWrap,
+          makeInput("start", txt.editStart, course.start),
+          makeInput("end", txt.editEnd, course.end),
+          makeInput("location", txt.editLocation, course.location ?? ""),
+          makeInput("weeks", txt.editWeeks, course.weeks ?? ""),
+        );
+        li.append(grid);
+      }
+      return li;
+    }));
+    if (dupCount > 0) {
+      summary.textContent += txt.skippedDup.replace("{d}", String(dupCount));
+    }
+    panel.hidden = false;
+    updateConfirm();
+    showStatus(status, "");
   }
 
   form.addEventListener("submit", async event => {
@@ -357,47 +478,36 @@ function mountTimetableParse(root, store, persist, getEntries) {
       }
       if (!response.ok) throw new Error(String(response.status));
       const data = await response.json();
-      candidates = data.candidates ?? [];
-      const warnings = data.warnings ?? [];
-      summary.textContent = txt.summary
-        .replace("{mode}", data.mode === "llm" ? txt.modeLlm : txt.modeRules)
-        .replace("{c}", String(candidates.length))
-        .replace("{w}", String(warnings.length));
-      warningList.replaceChildren(...warnings.map(w => {
-        const li = doc.createElement("li");
-        li.textContent = (w.line ? (zh ? `第 ${w.line} 行：` : `Line ${w.line}: `) : "") + w.message;
-        return li;
-      }));
-      list.replaceChildren(...candidates.map((course, index) => {
-        const li = doc.createElement("li");
-        li.className = "item";
-        const label = doc.createElement("label");
-        label.className = "import-choice";
-        const box = doc.createElement("input");
-        box.type = "checkbox";
-        box.value = String(index);
-        box.checked = !warnings.some(w => w.code === "conflict" && w.indices?.includes(index));
-        const name = doc.createElement("strong");
-        name.textContent = course.name;
-        const pTag = parityBadge(course.parity);
-        if (pTag) {
-          const badge = doc.createElement("span");
-          badge.className = "tt-parity";
-          badge.textContent = pTag;
-          name.append(" ", badge);
-        }
-        label.append(box, name);
-        const detail = doc.createElement("div");
-        detail.className = "section-note";
-        detail.textContent = [slotLabel(course), course.location, course.weeks].filter(Boolean).join(" · ");
-        li.append(label, detail);
-        return li;
-      }));
-      panel.hidden = false;
-      updateConfirm();
-      showStatus(status, "");
+      renderParsedPreview(data);
     } catch {
       showStatus(status, txt.error, true);
+    }
+  });
+
+  chatBtn.addEventListener("click", async () => {
+    const raw = textField.value.trim();
+    hide();
+    if (!raw) {
+      showStatus(status, txt.emptyText, true);
+      textField.focus();
+      return;
+    }
+    showStatus(status, txt.parsing);
+    chatBtn.disabled = true;
+    try {
+      const result = await parseScheduleViaChat(raw, {
+        school: presetSelect.value || null,
+        language,
+      });
+      if (!result.ok) {
+        showStatus(status, result.error || txt.error, true);
+        return;
+      }
+      renderParsedPreview(result);
+    } catch (error) {
+      showStatus(status, error?.message || txt.error, true);
+    } finally {
+      chatBtn.disabled = false;
     }
   });
 
@@ -408,21 +518,64 @@ function mountTimetableParse(root, store, persist, getEntries) {
     textField.focus();
   });
   confirm.addEventListener("click", () => {
-    const picked = Array.from(list.querySelectorAll("input:checked"), box => candidates[Number(box.value)]).filter(Boolean);
-    if (!picked.length) {
+    const checkedBoxes = Array.from(list.querySelectorAll('input[type="checkbox"]:checked:not(:disabled)'));
+    if (!checkedBoxes.length) {
       showStatus(status, txt.noSelection, true);
       return;
     }
     const saved = store.read();
-    const additions = picked.map(c => {
-      const row = { id: newCourseId(), name: c.name, weekday: c.weekday, start: c.start, end: c.end, location: c.location ?? "" };
-      if (c.parity === "odd" || c.parity === "even") row.parity = c.parity;
-      return row;
-    });
+    const seenKeys = new Set(saved.map(courseDedupeKey));
+    const additions = [];
+    let skipped = 0;
+
+    for (const box of checkedBoxes) {
+      const idx = Number(box.value);
+      const base = candidates[idx];
+      if (!base) continue;
+      const li = box.closest("[data-parse-index]");
+      const readField = field => li?.querySelector(`[data-edit-field="${field}"]`)?.value;
+      const name = String(readField("name") ?? base.name).trim();
+      const weekday = Number(readField("weekday") ?? base.weekday);
+      const start = normalizeTimeInput(readField("start") ?? base.start);
+      const end = normalizeTimeInput(readField("end") ?? base.end);
+      const location = String(readField("location") ?? base.location ?? "").trim();
+      const rawWeeks = String(readField("weeks") ?? base.weeks ?? "").trim();
+
+      if (!name || !isWeekday(weekday) || !isTime(start) || !isTime(end) || start >= end) {
+        showStatus(status, txt.invalidRow.replace("{n}", String(idx + 1)), true);
+        return;
+      }
+      let parsedWeeks = null;
+      if (rawWeeks) {
+        try {
+          parsedWeeks = parseCourseWeeks(rawWeeks);
+        } catch {
+          showStatus(status, txt.invalidRow.replace("{n}", String(idx + 1)), true);
+          return;
+        }
+      }
+      const row = { id: newCourseId(), name, weekday, start, end, location };
+      if (parsedWeeks) row.weeks = parsedWeeks.label;
+      if (base.parity === "odd" || base.parity === "even") row.parity = base.parity;
+      const key = courseDedupeKey(row);
+      if (seenKeys.has(key)) {
+        skipped += 1;
+        continue;
+      }
+      seenKeys.add(key);
+      additions.push(row);
+    }
+
+    if (!additions.length) {
+      showStatus(status, txt.skippedDup.replace("{d}", String(skipped)).trim() || txt.noSelection, true);
+      return;
+    }
     if (!persist(saved.concat(additions), status)) return;
     hide();
     textField.value = "";
-    showStatus(status, txt.added.replace("{n}", String(additions.length)));
+    const msg = txt.added.replace("{n}", String(additions.length))
+      + (skipped > 0 ? txt.skippedDup.replace("{d}", String(skipped)) : "");
+    showStatus(status, msg);
   });
 }
 
