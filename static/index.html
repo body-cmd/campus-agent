@@ -284,6 +284,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <a href="/schools" style="color:inherit;text-underline-offset:5px" data-copy="directory">学校目录</a>
       <span class="entry-cite-note" id="entry-cite-note">回答附官方来源 · 查不到明确标「未核实」</span>
     </div>
+    <section class="qa-history" id="entry-history" hidden aria-label="最近提问"></section>
   </div>
   <div id="bento-root"></div>
 </section>
@@ -330,6 +331,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <p class="mode-note" id="mode-note" data-copy="modeCheckingNotice">正在确认服务模式。提问和近期对话可能会发送给已配置的模型服务。</p>
       <noscript><p class="mode-note">启用 JavaScript 后可使用校园问答。</p></noscript>
     </form>
+    <section class="qa-history qa-history-chat" id="chat-history" hidden aria-label="最近提问"></section>
   </section>
   <aside class="rail" id="rail" aria-label="高校目录和校园服务">
     <section class="card rail-panel books-home-card" aria-labelledby="books-home-title">
@@ -561,6 +563,16 @@ import {
   mountFeedbackBar,
   resolveDeepLinkSchool,
 } from "/static/qa-share-feedback.js";
+import { mountQaHistory, recordQaHistory } from "/static/qa-history.js";
+let qaHistoryWidgets = [];
+function renderQaHistoryWidgets() {
+  for (const w of qaHistoryWidgets) w.render();
+}
+function historySchoolLabel(schoolId, savedName) {
+  if (schoolId && schools.has(schoolId)) return schoolName(schools.get(schoolId));
+  if (schoolId) return savedName || schoolId;
+  return language.startsWith('zh') ? (language === 'zh-TW' ? '全部 100 校' : '全部 100 校') : t('allSchools');
+}
 function setupEntry() {
   const quick = byId('quick-school');
   const choice = byId('choose-school');
@@ -599,6 +611,21 @@ function setupEntry() {
   }
   wireCopyButton(byId('chat-copy-link'), () => chatSchool?.id ?? '');
   quick.onchange = () => switchTo(quick.value);
+  qaHistoryWidgets = [];
+  const chatHistoryWidget = mountQaHistory(byId('chat-history'), {
+    language,
+    storage: globalThis.localStorage,
+    clearBtnId: 'chat-history-clear',
+    getSchoolLabel: historySchoolLabel,
+    onSelect: (item) => {
+      const targetId = item.schoolId && schools.has(item.schoolId) ? item.schoolId : '';
+      if ((chatSchool?.id ?? '') !== targetId) switchTo(targetId);
+      input.value = item.question;
+      input.focus();
+    },
+    onClear: () => renderQaHistoryWidgets(),
+  });
+  qaHistoryWidgets.push(chatHistoryWidget);
   // Skip frontdoor only for explicit hash navigation, example launches, draft imports, or saved default without ?school= override.
   if (location.hash || params.has('example') || params.has('draft') || (!params.has('school') && requestedSchool)) return;
   const zh = language.startsWith('zh');
@@ -674,6 +701,21 @@ function setupEntry() {
   byId('entry-form').onsubmit = event => { event.preventDefault(); enter(); };
   byId('enter').onclick = event => { event.preventDefault(); enter(); };
   byId('open-chat').onclick = event => { event.preventDefault(); enter(); };
+  const entryHistoryWidget = mountQaHistory(byId('entry-history'), {
+    language,
+    storage: globalThis.localStorage,
+    clearBtnId: 'entry-history-clear',
+    getSchoolLabel: historySchoolLabel,
+    onSelect: (item) => {
+      const targetId = item.schoolId && schools.has(item.schoolId) ? item.schoolId : '';
+      choice.value = targetId;
+      choice.onchange();
+      questionInput.value = item.question;
+      questionInput.focus();
+    },
+    onClear: () => renderQaHistoryWidgets(),
+  });
+  qaHistoryWidgets.push(entryHistoryWidget);
   mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
   entry.hidden = false;
   document.body.classList.add('front');
@@ -1039,6 +1081,12 @@ async function ask(message) {
   schoolChoices.clear();
   log.querySelector('.school-choices')?.remove();
   addMessage('user', t('you'), message);
+  recordQaHistory(globalThis.localStorage, {
+    schoolId: chatSchool?.id ?? '',
+    schoolName: chatSchool ? schoolName(chatSchool) : '',
+    question: message,
+  });
+  renderQaHistoryWidgets();
   const reply = addMessage('assistant', t('assistant'), '');
   const draft = parseDraft(message);
   const local = lifeReply(message,chatSchool?.id) ?? studyReply(message, language);
