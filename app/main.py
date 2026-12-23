@@ -344,6 +344,11 @@ def game_lunar() -> FileResponse:
     return FileResponse(STATIC_DIR / "games-lunar.html")
 
 
+@app.get("/games/commitment", include_in_schema=False)
+def game_commitment() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-commitment.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")
