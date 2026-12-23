@@ -42,3 +42,27 @@
 .atlas-clear-btn{min-height:36px;padding:4px 16px;border:1px solid #b6ab98;border-radius:4px;background:#292720;color:#fffaf0;font:inherit;font-size:14px;cursor:pointer;transition:opacity 160ms ease}
 .atlas-clear-btn:hover{opacity:.88}
 @media(prefers-reduced-motion:reduce){.atlas-clear-btn{transition:none}}
+/* Day 65: Favorite schools ("我的学校") bar & ink-line star buttons */
+.my-schools{margin:0 0 20px;padding:12px 16px;border:1px solid #b6ab98;border-radius:8px;background:#fbf8f0;color:#292720}
+.my-schools-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+#atlas .my-schools-head h2{margin:0;font-size:20px;line-height:1.25;color:#292720}
+.my-schools-count{font-size:12px;color:#655d50;font-variant-numeric:tabular-nums}
+.my-schools-empty{margin:0;font-size:14px;line-height:1.5;color:#655d50}
+.my-schools-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.my-school-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 12px;border:1px solid #b6ab98;border-radius:4px;background:#fffaf0;color:#292720}
+.my-school-chip a{font-size:14px;line-height:1.3;text-decoration:none;color:#292720}
+.my-school-chip a:hover{text-decoration:underline;text-underline-offset:3px}
+.atlas-card-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.atlas-card-meta small{min-width:0;padding-top:4px}
+.fav-star-btn{position:relative;z-index:2;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#655d50;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}
+.fav-star-btn:hover{background:#ebddc3;border-color:#b6ab98;color:#292720}
+.fav-star-btn.is-favorited{color:#292720}
+.fav-star-btn:focus-visible,.fav-hub-btn:focus-visible{outline:2px solid #292720;outline-offset:2px}
+.my-school-unfav{width:24px;height:24px}
+.hub-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.fav-hub-btn{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 12px;border:1px solid #b6ab98;border-radius:4px;background:#fbf8f0;color:#655d50;font:inherit;font-size:13px;line-height:1.2;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}
+.fav-hub-btn[hidden]{display:none!important}
+.fav-hub-btn:hover{background:#ebddc3;border-color:#8c7459;color:#292720}
+.fav-hub-btn.is-favorited{background:#ebddc3;border-color:#292720;color:#292720}
+.fav-star-icon{display:block;flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){.fav-star-btn,.fav-hub-btn{transition:none}}
