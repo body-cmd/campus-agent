@@ -93,7 +93,16 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 单|Odd|奇|홀
 双|Even|偶|짝
 进行中|In progress|進行中|진행 중
-下一节|Next|次|다음`.split('\n')) {
+下一节|Next|次|다음
+校园晨报|Morning brief|朝の便り|아침 브리핑
+天气暂不可用|Weather unavailable|天気を取得できません|날씨를 불러올 수 없음
+动态未配置|News search not configured|ニュース検索未設定|뉴스 검색 미설정
+暂无最新动态|No recent campus items|最近の学内ニュースなし|최근 학내 소식 없음
+数据来源|Source|出典|출처
+更新于|Updated|更新|업데이트
+核对于|Checked|確認日|확인일
+微风|Wind|風速|바람
+未核实|Unverified|未確認|미확인`.split('\n')) {
   const fields = row.split('|');
   words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
 }
@@ -177,6 +186,97 @@ function readLocalPlanner(school, section) {
   }
 }
 
+function weatherSvg(condition) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '24');
+  svg.setAttribute('height', '24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, attrs) => {
+    const p = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) p.setAttribute(k, v);
+    svg.append(p);
+  };
+  if (condition === 'clear') {
+    add('circle', { cx: '12', cy: '12', r: '4' });
+    add('path', { d: 'M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1' });
+  } else if (condition === 'partly_cloudy') {
+    add('path', { d: 'M12 3v2M5.6 5.6L7 7M3 12h2M15.5 11.5a3.5 3.5 0 00-6.2-2.2' });
+    add('path', { d: 'M7 18h10a3 3 0 00.4-6A4.5 4.5 0 008.7 11 3 3 0 007 18z' });
+  } else if (condition === 'cloudy') {
+    add('path', { d: 'M6 18h12a3.5 3.5 0 00.4-7 5 5 0 00-9.6-1.4A3.5 3.5 0 006 18z' });
+  } else if (condition === 'fog') {
+    add('path', { d: 'M4 9h16M3 13h18M5 17h14' });
+  } else if (condition === 'rain') {
+    add('path', { d: 'M6 14h12a3 3 0 00.3-6 4.5 4.5 0 00-8.6-1.2A3 3 0 006 14z' });
+    add('path', { d: 'M9 17l-1 3M13 17l-1 3M17 17l-1 3' });
+  } else if (condition === 'snow') {
+    add('path', { d: 'M6 14h12a3 3 0 00.3-6 4.5 4.5 0 00-8.6-1.2A3 3 0 006 14z' });
+    add('path', { d: 'M9 18h.01M12 19h.01M15 18h.01' });
+  } else if (condition === 'storm') {
+    add('path', { d: 'M6 14h12a3 3 0 00.3-6 4.5 4.5 0 00-8.6-1.2A3 3 0 006 14z' });
+    add('path', { d: 'M13 14l-2.5 4h3L11.5 22' });
+  } else {
+    add('circle', { cx: '12', cy: '12', r: '8' });
+    add('path', { d: 'M9 12h6' });
+  }
+  return svg;
+}
+
+function renderMorningBrief(ctx) {
+  const root = el('morning-brief-body');
+  if (!root) return;
+  const w = ctx?.weather;
+  const weatherBox = document.createElement('div');
+  weatherBox.className = 'mb-weather';
+  weatherBox.append(weatherSvg(w?.condition));
+  const wText = document.createElement('div');
+  if (w?.status === 'ok' && typeof w.temperature_c === 'number') {
+    const label = zh ? w.label_zh : w.label_en;
+    const temp = node('strong', `${w.temperature_c.toFixed(1)}°C · ${label}`);
+    const wind = w.wind_speed_kmh !== null && w.wind_speed_kmh !== undefined
+      ? ` · ${t('微风')} ${w.wind_speed_kmh} km/h` : '';
+    const meta = node('small', `${w.attribution}${wind} · ${t('更新于')} ${(w.fetched_at || '').slice(11, 16)} UTC`);
+    wText.append(temp, meta);
+  } else {
+    wText.append(node('strong', t('天气暂不可用')), node('small', w?.attribution || ''));
+  }
+  weatherBox.append(wText);
+
+  const newsBox = document.createElement('div');
+  newsBox.className = 'mb-news';
+  const n = ctx?.news;
+  if (n?.status === 'ok' && n.items?.length) {
+    const ul = document.createElement('ul');
+    for (const item of n.items.slice(0, 2)) {
+      const li = document.createElement('li');
+      const a = Object.assign(node('a', item.title), { href: item.url, target: '_blank', rel: 'noopener' });
+      li.append(a);
+      if (item.date) li.append(node('small', ` · ${item.date}`));
+      ul.append(li);
+    }
+    newsBox.append(ul, node('small', `${t('数据来源')}: ${n.source || 'search'} · ${t('核对于')} ${(n.last_checked || '').slice(0, 10)}`));
+  } else {
+    const msg = n?.status === 'unconfigured' ? t('动态未配置') : t('暂无最新动态');
+    newsBox.append(node('small', `${msg} · ${t('核对于')} ${(n?.last_checked || '').slice(0, 10)}`));
+  }
+  root.replaceChildren(weatherBox, newsBox);
+
+  // Sync weather one-liner on Today seal card when live Open-Meteo succeeded.
+  const sealWeather = document.querySelector('.today-seal-dl dd[data-slot="weather"]');
+  if (sealWeather) {
+    sealWeather.textContent = w?.status === 'ok' && typeof w.temperature_c === 'number'
+      ? `${w.temperature_c.toFixed(1)}°C · ${zh ? w.label_zh : w.label_en}`
+      : t('天气暂不可用');
+  }
+}
+
 function renderTodayCards(data, school) {
   const timetableRoot = el('timetable-today-list');
   const sealRoot = el('today-seal-body');
@@ -215,11 +315,13 @@ function renderTodayCards(data, school) {
   const nextDue = deadlines[0];
   const dl = document.createElement('dl');
   dl.className = 'today-seal-dl';
-  const addRow = (label, value) => {
-    dl.append(node('dt', label), node('dd', value));
+  const addRow = (label, value, slot) => {
+    const dd = node('dd', value);
+    if (slot) dd.dataset.slot = slot;
+    dl.append(node('dt', label), dd);
   };
   addRow(t('校园当地时间'), `${data.clock} ${data.utc}`);
-  addRow(t('天气'), t('未接入实时天气'));
+  addRow(t('天气'), t('未接入实时天气'), 'weather');
   addRow(t('下一节课'), nextClass ? `${nextClass.course.start} ${nextClass.course.name}` : t('暂无'));
   addRow(t('最近截止'), nextDue ? `${nextDue.task.dueDate} ${nextDue.task.title}` : t('暂无'));
   const dateHead = node('strong', data.today);
@@ -232,6 +334,7 @@ function renderTodayCards(data, school) {
 export function mountBento(choice, enter) {
   el('bento-root').innerHTML = `  <div id="board" class="waiting">
     <button id="board-state">正在读取校历与时段…</button>
+    <section class="live morning-brief"><header><h3>校园晨报</h3><small id="mb-coords"></small></header><div id="morning-brief-body"></div></section>
     <section class="live"><header><h3 id="month">校历</h3><button id="prev-month" aria-label="上个月">‹</button><button id="next-month" aria-label="下个月">›</button></header><div id="days"></div><small id="dates"></small></section>
     <section class="live tea"><h3 id="until"></h3><strong id="remaining"></strong><div id="event-date"></div><a id="event-link" target="_blank" rel="noopener">查看校历 ↗</a></section>
     <section><header><h3>常见问题</h3><small>示例问题</small></header><div id="popular"></div></section>
@@ -300,6 +403,21 @@ export function mountBento(choice, enter) {
       }
       renderTodayCards(data, choice.value);
       el('board').classList.remove('waiting');
+      fetch('/campus/context/' + encodeURIComponent(choice.value), {signal: request.signal})
+        .then(res => (res.ok ? res.json() : null))
+        .then(ctx => {
+          if (!ctx) return;
+          const coordLabel = el('mb-coords');
+          if (coordLabel) {
+            if (ctx.coords?.verified && ctx.coords.source) {
+              coordLabel.replaceChildren(Object.assign(node('a', `${ctx.coords.lat.toFixed(2)}, ${ctx.coords.lon.toFixed(2)} ↗`), { href: ctx.coords.source, target: '_blank', rel: 'noopener' }));
+            } else {
+              coordLabel.textContent = t('未核实');
+            }
+          }
+          renderMorningBrief(ctx);
+        })
+        .catch(() => {});
     } catch (error) {
       if (error.name === 'AbortError') return;
       el('board').classList.add('waiting');

@@ -82,3 +82,12 @@
 @media(max-width:950px){.timetable-today{grid-column:auto}.today-seal-card{aspect-ratio:auto;min-height:240px}}
 @media(prefers-reduced-motion:no-preference){.today-seal-card,.timetable-today{animation:cardRise .28s ease-out both}@keyframes cardRise{from{opacity:.01;transform:translateY(8px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.today-seal-card,.timetable-today{animation:none}}
+.morning-brief{grid-column:1/-1;border-left:3px solid #a63224!important;padding:16px 20px!important}
+#morning-brief-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.mb-weather{display:flex;align-items:center;gap:12px;min-width:0}
+.mb-weather svg{flex:none}
+.mb-weather strong,.mb-weather small{display:block;line-height:1.4}
+.mb-news ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.mb-news a{font-size:14px}
+#mb-coords a{color:#595245;font-size:12px}
+@media(max-width:950px){#morning-brief-body{grid-template-columns:minmax(0,1fr);gap:8px}}
