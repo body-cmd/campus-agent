@@ -270,3 +270,17 @@ body.aux-hidden #sysu-food{display:none!important}
 body.aux-hidden #today-desk{display:none!important}
 @media(max-width:850px){.td-grid{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:reduce){.today-desk,.td-week-select{transition:none;animation:none}}
+/* Day 72: Today Desk v2 tomorrow preview & 7-day week overview strip */
+.td-subgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;margin-top:12px}
+.td-week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.td-week-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:8px 4px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}
+.td-week-day:hover{background:#ebddc3;border-color:#766d5c}
+.td-week-day.is-today{border-color:var(--dark);background:#f6f0e3}
+.td-week-day.is-selected{background:var(--dark);border-color:var(--dark);color:#fffaf0}
+.td-week-day.is-selected .td-wd-count{color:#ebe4d6}
+.td-wd-name{font-size:12px;font-weight:600;line-height:1.2}
+.td-wd-count{font-size:12px;color:#595245;font-variant-numeric:tabular-nums;line-height:1.2}
+.td-day-detail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule);display:flex;flex-direction:column;gap:4px}
+#entry .td-detail-title{margin:0;font-size:12px;font-weight:600;color:#595245;max-width:none;width:auto}
+@media(max-width:850px){.td-subgrid{grid-template-columns:1fr;gap:8px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.td-week-day{transition:none}}

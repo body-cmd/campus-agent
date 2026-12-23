@@ -13,7 +13,43 @@ import { parseCourseWeeks } from './timetable.js';
 export const CURRENT_WEEK_STORAGE_KEY = 'campus-agent:today-desk:current-week';
 const WEEKDAY_NAMES_ZH = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
 const WEEKDAY_NAMES_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const SHORT_DAYS_ZH = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+const SHORT_DAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const activeObservers = new WeakMap();
+
+export function getTomorrowTarget(now = new Date(), weekNumber = null, language = 'zh-CN') {
+  const todayWeekday = now.getDay() || 7;
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tomorrowWeekday = tomorrow.getDay() || 7;
+  const crossedWeek = todayWeekday === 7;
+  const validWeek = Number.isInteger(weekNumber) && weekNumber >= 1 ? weekNumber : null;
+  const tomorrowWeekNumber = validWeek === null ? null : (crossedWeek ? validWeek + 1 : validWeek);
+  return {
+    date: tomorrow,
+    weekday: tomorrowWeekday,
+    weekNumber: tomorrowWeekNumber,
+    crossedWeek,
+    heading: formatTodayHeading(tomorrow, language),
+  };
+}
+
+export function buildWeekOverview(entries, now = new Date(), weekNumber = null, language = 'zh-CN') {
+  const zh = String(language || 'zh-CN').toLowerCase().startsWith('zh');
+  const labels = zh ? SHORT_DAYS_ZH : SHORT_DAYS_EN;
+  const todayWeekday = now.getDay() || 7;
+  const validWeek = Number.isInteger(weekNumber) && weekNumber >= 1 ? weekNumber : null;
+  return labels.map((shortLabel, idx) => {
+    const weekday = idx + 1;
+    const courses = filterTodayCourses(entries, { weekday, weekNumber: validWeek });
+    return {
+      weekday,
+      shortLabel,
+      isToday: weekday === todayWeekday,
+      courses,
+      count: courses.length,
+    };
+  });
+}
 
 export function formatTodayHeading(now = new Date(), language = 'zh-CN') {
   const zh = String(language || 'zh-CN').toLowerCase().startsWith('zh');
@@ -173,6 +209,26 @@ export function mountTodayDesk(container, options = {}) {
   const weatherCol = el('div', 'td-col td-weather');
   const coursesCol = el('div', 'td-col td-courses');
   const datesCol = el('div', 'td-col td-dates');
+  const tomorrowBox = el('div', 'td-col td-tomorrow');
+  const weekBox = el('div', 'td-col td-week-overview');
+  let selectedWeekday = now.getDay() || 7;
+
+  function renderCourseList(listItems) {
+    const ul = el('ul', 'td-list');
+    ul.setAttribute('role', 'list');
+    for (const c of listItems) {
+      const li = el('li', 'td-item');
+      li.append(el('strong', 'td-item-name', c.name));
+      const meta = [
+        `${c.start}–${c.end}`,
+        c.location,
+        c.weeks,
+      ].filter(Boolean).join(' · ');
+      li.append(el('span', 'td-meta', meta));
+      ul.append(li);
+    }
+    return ul;
+  }
 
   function renderCourses() {
     const todayList = filterTodayCourses(entries, { now, weekNumber });
@@ -188,20 +244,70 @@ export function mountTodayDesk(container, options = {}) {
       return;
     }
 
-    const ul = el('ul', 'td-list');
-    ul.setAttribute('role', 'list');
-    for (const c of todayList) {
-      const li = el('li', 'td-item');
-      li.append(el('strong', 'td-item-name', c.name));
-      const meta = [
-        `${c.start}–${c.end}`,
-        c.location,
-        c.weeks,
-      ].filter(Boolean).join(' · ');
-      li.append(el('span', 'td-meta', meta));
-      ul.append(li);
+    coursesCol.replaceChildren(colHead, renderCourseList(todayList));
+  }
+
+  function renderTomorrow() {
+    const target = getTomorrowTarget(now, weekNumber, language);
+    const listItems = filterTodayCourses(entries, {
+      weekday: target.weekday,
+      weekNumber: target.weekNumber,
+    });
+    const colHead = el('div', 'td-col-head');
+    colHead.append(el('h4', 'td-col-title', zh ? '明天课程' : "Tomorrow's courses"));
+    const dateLabel = target.heading + (target.weekNumber ? (zh ? ` · 第 ${target.weekNumber} 周` : ` · W${target.weekNumber}`) : '');
+    colHead.append(el('span', 'td-meta', dateLabel));
+    if (!listItems.length) {
+      tomorrowBox.replaceChildren(colHead, el('p', 'td-empty', zh ? '明天没有课' : 'No classes tomorrow'));
+      return;
     }
-    coursesCol.replaceChildren(colHead, ul);
+    tomorrowBox.replaceChildren(colHead, renderCourseList(listItems));
+  }
+
+  function renderWeekOverview() {
+    const days = buildWeekOverview(entries, now, weekNumber, language);
+    const colHead = el('div', 'td-col-head');
+    colHead.append(el('h4', 'td-col-title', zh ? '本周一览' : 'This week'));
+    if (weekNumber) {
+      colHead.append(el('span', 'td-meta', zh ? `第 ${weekNumber} 周` : `Week ${weekNumber}`));
+    }
+    const strip = el('div', 'td-week-strip');
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', zh ? '本周每天课程数' : 'Course count by day');
+    const detail = el('div', 'td-day-detail');
+
+    function updateDetail() {
+      const active = days.find(d => d.weekday === selectedWeekday) || days[0];
+      const dayTitle = zh ? WEEKDAY_NAMES_ZH[active.weekday - 1] : WEEKDAY_NAMES_EN[active.weekday - 1];
+      const hdr = el('p', 'td-detail-title', zh ? `${dayTitle}课程` : `${dayTitle}`);
+      if (!active.courses.length) {
+        detail.replaceChildren(hdr, el('p', 'td-empty', zh ? '当天没有课' : 'No classes'));
+      } else {
+        detail.replaceChildren(hdr, renderCourseList(active.courses));
+      }
+      for (const btn of strip.querySelectorAll('button.td-week-day')) {
+        const isSel = Number(btn.dataset.weekday) === selectedWeekday;
+        btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        btn.classList.toggle('is-selected', isSel);
+      }
+    }
+
+    for (const day of days) {
+      const btn = el('button', 'td-week-day');
+      btn.type = 'button';
+      btn.dataset.weekday = String(day.weekday);
+      if (day.isToday) btn.classList.add('is-today');
+      const countText = day.count > 0 ? (zh ? `${day.count} 门` : `${day.count}`) : (zh ? '无课' : '0');
+      btn.append(el('span', 'td-wd-name', day.shortLabel), el('span', 'td-wd-count', countText));
+      btn.addEventListener('click', () => {
+        selectedWeekday = day.weekday;
+        updateDetail();
+      });
+      strip.append(btn);
+    }
+
+    weekBox.replaceChildren(colHead, strip, detail);
+    updateDetail();
   }
 
   function renderDates() {
@@ -229,15 +335,21 @@ export function mountTodayDesk(container, options = {}) {
   weekSel.addEventListener('change', () => {
     weekNumber = writeCurrentWeek(storage, weekSel.value);
     renderCourses();
+    renderTomorrow();
+    renderWeekOverview();
   });
 
   renderWeatherColumn(weatherCol, school, school?.id ? undefined : null, language, zh);
   renderCourses();
   renderDates();
+  renderTomorrow();
+  renderWeekOverview();
 
   grid.append(weatherCol, coursesCol, datesCol);
+  const subGrid = el('div', 'td-subgrid');
+  subGrid.append(tomorrowBox, weekBox);
   container.dataset.schoolId = school?.id || '';
-  container.replaceChildren(head, grid);
+  container.replaceChildren(head, grid, subGrid);
   container.hidden = false;
 
   if (school?.id) {
