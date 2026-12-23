@@ -1,4 +1,5 @@
 import { fillPicker } from "./school-atlas.js";
+import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
 import { recordStamp } from "./passport.js";
 import { mountFoodShelf } from "./food-shelf.js";
@@ -54,6 +55,20 @@ function renderHub(data) {
   const display = schoolName(data) || data.display_name || data.name || data.id;
   document.title = `${display} · ${t('titleSuffix')}`;
   $('hub-name').textContent = display;
+
+  const favBtn = $('hub-fav-btn');
+  if (favBtn) {
+    updateFavoriteButton(favBtn, {
+      schoolLabel: display,
+      favorited: isFavorite(globalThis.localStorage, data.id),
+      showText: true,
+    });
+    favBtn.onclick = () => {
+      const { favorited } = toggleFavorite(globalThis.localStorage, data.id);
+      updateFavoriteButton(favBtn, { schoolLabel: display, favorited, showText: true });
+    };
+    favBtn.hidden = false;
+  }
 
   const metaParts = [regionName(data.region)];
   if (data.area) {

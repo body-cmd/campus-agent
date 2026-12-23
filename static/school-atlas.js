@@ -1,5 +1,6 @@
 import { areaName, language, schoolName } from './i18n.js';
 import { filterAtlasSchools, listAtlasPlaces } from './school-atlas-filter.js';
+import { getFavoriteSchools, readFavorites, toggleFavorite, updateFavoriteButton } from './school-favorites.js';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
@@ -98,6 +99,65 @@ async function atlas() {
   const translated = new Set(Object.keys(i18n.schools));
   $("coverage").textContent = `中英日韩四语档案 ${translated.size} / ${schools.length} 所。图书馆时段与校历分别核实，缺少官方依据的项目标为“未核实”。`;
   const region = $('continent'), place = $('country'), query = $('lookup');
+  const mySchoolsEl = $('my-schools');
+  const favButtons = new Map();
+
+  function syncCardFavButtons(favIds) {
+    const activeSet = new Set(favIds);
+    for (const [id, entry] of favButtons.entries()) {
+      updateFavoriteButton(entry.btn, {
+        schoolLabel: entry.label,
+        favorited: activeSet.has(id.toLowerCase()),
+      });
+    }
+  }
+
+  function renderMySchools() {
+    if (!mySchoolsEl) return;
+    const favIds = readFavorites(globalThis.localStorage);
+    const saved = getFavoriteSchools(schools, favIds);
+
+    const head = make('div', '');
+    head.className = 'my-schools-head';
+    const title = make('h2', '我的学校');
+    title.id = 'my-schools-title';
+    const count = make('span', `${saved.length} 所`);
+    count.className = 'my-schools-count';
+    head.append(title, count);
+
+    if (!saved.length) {
+      const empty = make('p', '还没有收藏的学校，点击下方学校旁的星标即可加入。');
+      empty.className = 'my-schools-empty';
+      mySchoolsEl.replaceChildren(head, empty);
+      return;
+    }
+
+    const list = make('ul', '');
+    list.className = 'my-schools-list';
+    list.setAttribute('role', 'list');
+    for (const s of saved) {
+      const li = make('li', '');
+      li.className = 'my-school-chip';
+      const link = make('a', s.name);
+      link.href = '/campus/' + s.id + '?lang=' + encodeURIComponent(language);
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.className = 'fav-star-btn my-school-unfav';
+      rmBtn.dataset.schoolId = s.id;
+      updateFavoriteButton(rmBtn, { schoolLabel: s.name, favorited: true });
+      rmBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const { ids } = toggleFavorite(globalThis.localStorage, s.id);
+        syncCardFavButtons(ids);
+        renderMySchools();
+      };
+      li.append(link, rmBtn);
+      list.append(li);
+    }
+    mySchoolsEl.replaceChildren(head, list);
+  }
+
   const unique = values => [...new Set(values)];
   unique(schools.map(s=>s.region)).forEach(x=>region.add(new Option(x,x)));
   function updatePlaces() {
@@ -121,6 +181,8 @@ async function atlas() {
       region: region.value,
       place: place.value,
     });
+    const favSet = new Set(readFavorites(globalThis.localStorage));
+    favButtons.clear();
     $('total').textContent = list.length + ' / ' + schools.length + ' 所';
     const results = $('results');
     results.replaceChildren();
@@ -146,10 +208,31 @@ async function atlas() {
       results.append(make('h2', (i ? '海外高校' : '国内高校') + ' · ' + items.length),grid);
       for (const s of items) {
         const card = make('article','');
+        card.dataset.schoolId = s.id;
         const link = make('a',s.name);
         link.href = '/campus/' + s.id + '?lang=' + encodeURIComponent(language);
+        const metaRow = make('div', '');
+        metaRow.className = 'atlas-card-meta';
+        metaRow.append(make('small',s.area.name + ' · ' + s.id.toUpperCase() + (translated.has(s.id) ? ' · 四语档案' : '')));
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = 'fav-star-btn atlas-fav-btn';
+        favBtn.dataset.schoolId = s.id;
+        updateFavoriteButton(favBtn, {
+          schoolLabel: s.name,
+          favorited: favSet.has(s.id.toLowerCase()),
+        });
+        favBtn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const { ids } = toggleFavorite(globalThis.localStorage, s.id);
+          syncCardFavButtons(ids);
+          renderMySchools();
+        };
+        favButtons.set(s.id, { btn: favBtn, label: s.name });
+        metaRow.append(favBtn);
         const text = make('div','');
-        text.append(make('small',s.area.name + ' · ' + s.id.toUpperCase() + (translated.has(s.id) ? ' · 四语档案' : '')),link,make('p',s.english_name));
+        text.append(metaRow,link,make('p',s.english_name));
         card.append(art(s,country(s),photos[s.id],false),text);
         grid.append(card);
       }
@@ -159,6 +242,7 @@ async function atlas() {
   $('filters').onreset = () => setTimeout(updatePlaces);
   query.oninput = place.onchange = render;
   region.onchange = updatePlaces;
+  renderMySchools();
   updatePlaces();
 }
 
