@@ -192,3 +192,25 @@ body.aux-hidden .qa-history,body.aux-hidden .related-questions,body.aux-hidden #
 .answer-feedback .copy-answer-btn.is-copied{background:#dfe3d5;border-color:#766d5c;color:var(--dark)}
 .answer-feedback .copy-answer-btn.is-failed{background:#ebddc3;border-color:#766d5c;color:var(--dark)}
 @media(prefers-reduced-motion:reduce){.answer-feedback .copy-answer-btn{transition:none}}
+/* Day 62: Static GDUT University Town nearby food v1 section */
+.gdut-food{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
+.gdut-food[hidden]{display:none!important}
+.gf-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.gf-title-wrap{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gf-title{margin:0;font:400 22px/1.2 var(--display);color:var(--dark)}
+#entry .gf-meta{margin:0;font-size:12px;line-height:1.5;color:#595245;max-width:none;width:auto}
+.gf-head-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.gf-more-btn{min-height:32px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fffaf0;color:var(--dark);font:inherit;font-size:12px;line-height:1.2;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease}
+.gf-more-btn:hover{background:#ebddc3;border-color:#766d5c}
+.gf-hub-link{font-size:13px;color:var(--dark);text-underline-offset:4px;white-space:nowrap}
+.gf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gf-item{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--rule);border-radius:4px;background:#fffaf0;min-width:0}
+.gf-item-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gf-name{font-size:14px;font-weight:600;color:var(--dark);overflow-wrap:anywhere}
+.gf-cat{flex:0 0 auto;padding:2px 6px;border:1px solid #766d5c;border-radius:4px;background:#f6f0e3;color:#595245;font-size:12px;line-height:1.2}
+#entry .gf-dist{margin:0;font-size:12px;color:#595245;font-variant-numeric:tabular-nums;max-width:none;width:auto}
+.gf-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.gf-link{font-size:12px;color:var(--dark);text-underline-offset:3px;white-space:nowrap}
+body.aux-hidden #gdut-food{display:none!important}
+@media(max-width:850px){.gf-grid{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){.gf-more-btn{transition:none}}
