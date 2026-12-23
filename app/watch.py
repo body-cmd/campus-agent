@@ -15,7 +15,7 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlparse
 
 from .campus import SCHOOLS
 
@@ -54,12 +54,18 @@ def build_watch_url(provider: str, video_id: str) -> str:
 
 
 def is_allowed_embed_url(url: str) -> bool:
-    if url.startswith("https://player.bilibili.com/player.html?"):
-        m = re.search(r"[?&]bvid=(BV[0-9A-Za-z]{10})(?:&|$)", url)
-        return bool(m) and "autoplay=1" not in url
-    if url.startswith("https://www.youtube-nocookie.com/embed/"):
-        m = re.match(r"^https://www\.youtube-nocookie\.com/embed/([0-9A-Za-z_-]{11})(?:\?|$)", url)
-        return bool(m) and "autoplay=1" not in url
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return False
+    params = parse_qs(parsed.query, keep_blank_values=True)
+    if params.get("autoplay") == ["1"]:
+        return False
+    if parsed.hostname == "player.bilibili.com" and parsed.path == "/player.html":
+        bvid = params.get("bvid", [])
+        return len(bvid) == 1 and bool(BVID_RE.match(bvid[0]))
+    if parsed.hostname == "www.youtube-nocookie.com" and parsed.path.startswith("/embed/"):
+        vid = parsed.path[len("/embed/"):]
+        return bool(YT_ID_RE.match(vid))
     return False
 
 

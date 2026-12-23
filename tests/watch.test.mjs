@@ -10,6 +10,8 @@ test('embed whitelist allows only official Bilibili and YouTube-nocookie players
   assert.equal(isAllowedEmbedUrl('https://www.bilibili.com/video/BV1BK4y1X7yh/'), false);
   assert.equal(isAllowedEmbedUrl('https://www.youtube.com/embed/lUUte2o2Sn8'), false);
   assert.equal(isAllowedEmbedUrl('https://player.bilibili.com/player.html?bvid=BV1BK4y1X7yh&autoplay=1'), false);
+  assert.equal(isAllowedEmbedUrl('https://player.bilibili.com.evil.example/player.html?bvid=BV1BK4y1X7yh'), false);
+  assert.equal(isAllowedEmbedUrl('https://player.bilibili.com/player.html?bvid=BV1BK4y1X7yh&bvid=BV1BK4y1X7y2'), false);
   assert.equal(safeExternalUrl('https://www.bilibili.com/video/BV1BK4y1X7yh/'), 'https://www.bilibili.com/video/BV1BK4y1X7yh/');
   assert.equal(safeExternalUrl('javascript:alert(1)'), null);
 });
