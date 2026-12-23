@@ -334,8 +334,9 @@ def test_backoff_and_rate_limit(live_response, monkeypatch, caplog):
                               content=_answer("ok"))
 
     monkeypatch.setattr(llm.asyncio, "sleep", sleep)
+    monkeypatch.setattr(llm.random, "uniform", lambda lo, hi: 1.0)
     assert asyncio.run(_collect(live_response, handler, message="你好")) == [{"content": "ok"}, "[DONE]"]
-    assert delays == [0.25, 2]
+    assert delays == [0.5, 2.0]
     assert "reason=429" in caplog.text and "test-key" not in caplog.text
 
 
@@ -361,11 +362,12 @@ def test_timeout_backoff_fallback_then_cache(live_response, monkeypatch):
 
     async def handler(request):
         calls.append(request)
-        if len(calls) <= 3:
+        if len(calls) <= 4:
             raise httpx.ConnectTimeout(_PRIVATE)
         return httpx.Response(200, content=_answer("online"))
 
     monkeypatch.setattr(llm.asyncio, "sleep", sleep)
+    monkeypatch.setattr(llm.random, "uniform", lambda lo, hi: 1.0)
 
     async def run():
         return [await _collect(live_response, handler, message="你好") for _ in range(3)]
@@ -373,7 +375,7 @@ def test_timeout_backoff_fallback_then_cache(live_response, monkeypatch):
     first, second, third = asyncio.run(run())
     assert first[0]["content"] == llm.demo_reply("你好")
     assert second == third == [{"content": "online"}, "[DONE]"]
-    assert delays == [0.25, 0.5] and len(calls) == 4
+    assert delays == [0.5, 2.0, 8.0] and len(calls) == 5
 
 
 def test_total_deadline_falls_back(live_response, monkeypatch):

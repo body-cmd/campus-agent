@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from .chat_language import ChatLanguage
 from . import llm
+from .llm_guard import LLMGuardError, llm_guard
 
 logger = logging.getLogger(__name__)
 BELL_PATH = Path(__file__).resolve().parent.parent / "static" / "data" / "bell-schedules.json"
@@ -366,7 +367,8 @@ async def parse_schedule(req: ParseScheduleRequest, http_client: httpx.AsyncClie
 
     if llm.API_KEY:
         try:
-            candidates, warnings, bell_ok = await _parse_with_llm(req.text, req.school, req.existing, http_client)
+            async with llm_guard.slot():
+                candidates, warnings, bell_ok = await _parse_with_llm(req.text, req.school, req.existing, http_client)
             return ParseScheduleResponse(
                 candidates=candidates,
                 warnings=warnings,
@@ -374,7 +376,7 @@ async def parse_schedule(req: ParseScheduleRequest, http_client: httpx.AsyncClie
                 school=req.school,
                 bell_schedule_verified=bell_ok,
             )
-        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, IndexError, TypeError, ValidationError) as exc:
+        except (LLMGuardError, httpx.HTTPError, TimeoutError, ValueError, KeyError, IndexError, TypeError, ValidationError) as exc:
             logger.warning("schedule parse llm fallback=%s", type(exc).__name__)
             candidates, warnings, bell_ok = parse_schedule_rules(req.text, req.school, req.existing)
             warnings.insert(0, ParseWarning(code="fallback_rules", message="模型暂不可用，已切换本地规则解析。"))

@@ -41,6 +41,7 @@ from .campus import (  # noqa: E402
 from .chat_language import LANGUAGE_NAMES, ChatLanguage  # noqa: E402
 from .chat_cache import ResponseCache, cache_key  # noqa: E402
 from .llm import MODEL, _search, API_KEY, LLMError, chat_with_model, local_reply  # noqa: E402
+from .llm_guard import LLMGuardError, llm_guard  # noqa: E402
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 _COMMONS_RE = re.compile(r"^https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f]/[0-9a-f]{2})/([^/?#]+)$")
@@ -156,9 +157,62 @@ class _DisablePathSendForGzip:
         await self.app(scope, receive, send)
 
 
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; "
+    "base-uri 'self'; "
+    "object-src 'none'; "
+    "frame-ancestors 'self'; "
+    "frame-src 'none'; "
+    "form-action 'self'; "
+    "script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' data: https://fonts.gstatic.com; "
+    "img-src 'self' data: https://upload.wikimedia.org https://covers.openlibrary.org; "
+    "connect-src 'self' https://openlibrary.org https://gutendex.com"
+)
+
+
+class _SecurityHeadersMiddleware:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope.get("type") != "http":
+            await self.app(scope, receive, send)
+            return
+        req_headers = dict(scope.get("headers", []))
+        is_https = (
+            scope.get("scheme") == "https"
+            or req_headers.get(b"x-forwarded-proto", b"").split(b",")[0].strip().lower() == b"https"
+            or os.environ.get("FORCE_HSTS", "") == "1"
+        )
+
+        async def send_with_headers(message) -> None:
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                existing = {k.lower() for k, _ in headers}
+                additions = [
+                    (b"content-security-policy", CONTENT_SECURITY_POLICY.encode("latin-1")),
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+                    (b"x-frame-options", b"SAMEORIGIN"),
+                    (b"permissions-policy", b"camera=(), microphone=(), geolocation=()"),
+                ]
+                if is_https:
+                    additions.append((b"strict-transport-security", b"max-age=31536000; includeSubDomains"))
+                for name, value in additions:
+                    if name not in existing:
+                        headers.append((name, value))
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
 app = FastAPI(title="campus-agent", version="0.2.0", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(_DisablePathSendForGzip)
+app.add_middleware(_SecurityHeadersMiddleware)
 app.include_router(accounts_router)
 app.include_router(community_router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -386,7 +440,7 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
             size = 0
             started = False
             try:
-                async with asyncio.timeout(MODEL_TIMEOUT), aclosing(chat_with_model(
+                async with llm_guard.slot(), asyncio.timeout(MODEL_TIMEOUT), aclosing(chat_with_model(
                     req.message, app.state.http, history, school=school, language=req.language,
                 )) as events:
                     async for event in events:
@@ -399,6 +453,9 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
                             else:
                                 key = None
                         yield frame
+            except LLMGuardError as exc:
+                use_local = True
+                logger.warning("model fallback reason=guard:%s", exc.reason)
             except (TimeoutError, LLMError) as exc:
                 use_local = not started and (isinstance(exc, TimeoutError) or exc.can_fallback)
                 logger.warning("model stream failure=%s fallback=%s", type(exc).__name__, use_local)

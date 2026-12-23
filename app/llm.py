@@ -5,6 +5,7 @@ import asyncio
 import json
 import logging
 import os
+import random
 import re
 from collections import defaultdict
 from collections.abc import AsyncGenerator, Sequence
@@ -350,22 +351,29 @@ def _retry_after(value):
         return 0
 
 
+RETRY_BASE_DELAYS = (0.5, 2.0, 8.0)
+MAX_RETRY_DELAY = 10.0
+
+
 async def _send_with_retry(client, request):
-    """Retry the handshake only. Never replay SSE data or completed tool rounds."""
-    for attempt in range(3):
-        delay = 0.25 * 2**attempt
+    """Retry the handshake only with jittered 0.5/2/8s backoff. Never replay SSE data."""
+    total_attempts = len(RETRY_BASE_DELAYS) + 1
+    for attempt in range(total_attempts):
+        base = RETRY_BASE_DELAYS[attempt] if attempt < len(RETRY_BASE_DELAYS) else 0.0
+        jittered = base * random.uniform(0.8, 1.2)
         try:
             response = await asyncio.wait_for(client.send(request, stream=True), 12)
         except (httpx.TransportError, TimeoutError) as exc:
             reason = type(exc).__name__
+            delay = jittered
         else:
             status = response.status_code
             if status not in (408, 429) and status < 500:
                 return response
             reason = str(status)
-            delay = max(delay, _retry_after(response.headers.get("Retry-After")))
+            delay = max(jittered, _retry_after(response.headers.get("Retry-After")))
             await response.aclose()
-        retry = attempt < 2 and delay <= 8
+        retry = attempt < len(RETRY_BASE_DELAYS) and delay <= MAX_RETRY_DELAY
         logger.warning("model upstream reason=%s attempt=%d retry=%s delay=%.2fs",
                        reason, attempt + 1, retry, delay if retry else 0)
         if not retry:
