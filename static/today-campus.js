@@ -2,6 +2,8 @@
 // Uses only existing verified static JSON files (school-photos, school-profiles).
 // Zero backend changes, zero fabricated facts, zero external requests for local photos.
 
+import { createFoldButton, readUiPrefs } from './qa-prefs.js';
+
 export function localDateString(now = new Date()) {
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -157,7 +159,17 @@ export async function mountTodayCampus(container, schools, options = {}) {
   const dateEl = document.createElement('span');
   dateEl.className = 'today-campus-date';
   dateEl.textContent = data.date;
-  kicker.append(badge, dateEl);
+  const foldBtn = createFoldButton(document, 'todayCampusOpen', {
+    collapse: String(language).toLowerCase().startsWith('zh') ? '收起' : 'Collapse',
+    expand: String(language).toLowerCase().startsWith('zh') ? '展开' : 'Expand',
+  }, {
+    storage: options.storage ?? globalThis.localStorage,
+    className: 'today-campus-toggle',
+    onSync: (open) => {
+      container.classList.toggle('is-collapsed', !open);
+    },
+  });
+  kicker.append(badge, dateEl, foldBtn);
 
   const title = document.createElement('h3');
   title.className = 'today-campus-name';
@@ -197,6 +209,7 @@ export async function mountTodayCampus(container, schools, options = {}) {
   body.append(actions);
 
   container.replaceChildren(media, body);
+  container.classList.toggle('is-collapsed', !readUiPrefs(options.storage ?? globalThis.localStorage).todayCampusOpen);
   container.hidden = false;
   return data;
 }

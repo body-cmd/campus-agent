@@ -3,6 +3,8 @@
 // Unannounced next rounds are explicitly marked "待公布" (TBD) with rough month only — never fabricated dates.
 // Zero backend changes, zero external requests.
 
+import { createFoldButton, readUiPrefs } from './qa-prefs.js';
+
 export const VERIFIED_CHECKED_DATE = '2026-12-24';
 
 export const IMPORTANT_DATES = [
@@ -247,13 +249,26 @@ export async function mountImportantDates(container, options = {}) {
   const title = document.createElement('span');
   title.className = 'dates-title';
   title.textContent = copy.title;
+  const metaRight = document.createElement('div');
+  metaRight.className = 'dates-meta-right';
   const checked = document.createElement('span');
   checked.className = 'dates-checked';
   checked.textContent = `${copy.checked} · ${VERIFIED_CHECKED_DATE}`;
-  head.append(title, checked);
-
   const grid = document.createElement('div');
   grid.className = 'dates-grid';
+  const foldBtn = createFoldButton(document, 'importantDatesOpen', {
+    collapse: group === 'en' ? 'Collapse' : '收起',
+    expand: group === 'en' ? 'Expand' : '展开',
+  }, {
+    storage: options.storage ?? globalThis.localStorage,
+    className: 'dates-toggle',
+    onSync: (open) => {
+      grid.hidden = !open;
+      container.classList.toggle('is-collapsed', !open);
+    },
+  });
+  metaRight.append(checked, foldBtn);
+  head.append(title, metaRight);
 
   for (const item of items) {
     const card = document.createElement('article');
@@ -302,6 +317,8 @@ export async function mountImportantDates(container, options = {}) {
   }
 
   container.replaceChildren(head, grid);
+  grid.hidden = !readUiPrefs(options.storage ?? globalThis.localStorage).importantDatesOpen;
+  container.classList.toggle('is-collapsed', grid.hidden);
   container.hidden = false;
   return items;
 }
