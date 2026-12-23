@@ -9,8 +9,17 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -25,6 +34,14 @@ jobs:
         env:
           CAMPUS_RUST_BIN: target/debug/campus-agent
         run: python -m pytest -q
+      - name: Check RAG corpus and PDF integrity
+        run: python scripts/check_rag_integrity.py
+      - name: Dual-chain 77/77 eval gate (Shipmas v3)
+        env:
+          HF_HUB_OFFLINE: "1"
+          LLM_API_KEY: ""
+          DEEPSEEK_API_KEY: ""
+        run: python scripts/check_eval_gate.py
       - name: Run planner tests
         run: node --test "tests/*.test.mjs"
       - name: Test Rust directory and build the public preview
