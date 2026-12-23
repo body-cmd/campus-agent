@@ -232,3 +232,8 @@ body.aux-hidden #gdut-food{display:none!important}
 body.aux-hidden #school-weather{display:none!important}
 @media(max-width:640px){.sw-grid{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:reduce){.school-weather{transition:none;animation:none}}
+/* Day 64: Static SCUT Wushan nearby food v2 section (reuses Day 62 paper-ink tokens) */
+.scut-food{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
+.scut-food[hidden]{display:none!important}
+body.aux-hidden #scut-food{display:none!important}
+@media(prefers-reduced-motion:reduce){.scut-food{transition:none;animation:none}}
