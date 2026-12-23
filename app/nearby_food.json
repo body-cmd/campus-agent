@@ -1,0 +1,1353 @@
+{
+  "schema_version": 1,
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "walk_speed_m_per_min": 80,
+  "checked": "2026-12-23",
+  "schools": {
+    "gdut": {
+      "school_id": "gdut",
+      "lat": 23.039,
+      "lon": 113.396,
+      "radius_m": 1800,
+      "checked": "2026-12-23",
+      "source": "OpenStreetMap Overpass",
+      "license": "ODbL",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "categories": {
+        "canteen": [
+          {
+            "name": "第一饭堂",
+            "category": "canteen",
+            "distance_m": 1050,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 23.046436,
+            "lon": 113.389672,
+            "osm_url": "https://www.openstreetmap.org/way/316015566",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "第二饭堂",
+            "category": "canteen",
+            "distance_m": 1120,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.04464,
+            "lon": 113.386935,
+            "osm_url": "https://www.openstreetmap.org/way/316015568",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "T8第一饭堂",
+            "category": "canteen",
+            "distance_m": 1356,
+            "walk_minutes": 17,
+            "opening_hours": null,
+            "lat": 23.051135,
+            "lon": 113.397289,
+            "osm_url": "https://www.openstreetmap.org/way/308238885",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "广工西三食堂",
+            "category": "canteen",
+            "distance_m": 1506,
+            "walk_minutes": 19,
+            "opening_hours": null,
+            "lat": 23.044599,
+            "lon": 113.382598,
+            "osm_url": "https://www.openstreetmap.org/relation/18802514",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "T11第二饭堂",
+            "category": "canteen",
+            "distance_m": 1704,
+            "walk_minutes": 21,
+            "opening_hours": null,
+            "lat": 23.054215,
+            "lon": 113.397999,
+            "osm_url": "https://www.openstreetmap.org/way/308238905",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "食堂",
+            "category": "canteen",
+            "distance_m": 1740,
+            "walk_minutes": 22,
+            "opening_hours": null,
+            "lat": 23.047377,
+            "lon": 113.381641,
+            "osm_url": "https://www.openstreetmap.org/way/1366157564",
+            "checked": "2026-12-23"
+          }
+        ],
+        "off_campus": [
+          {
+            "name": "肯德基",
+            "category": "off_campus",
+            "distance_m": 1013,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 23.046244,
+            "lon": 113.39,
+            "osm_url": "https://www.openstreetmap.org/node/12623090879",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "海底捞火锅",
+            "category": "off_campus",
+            "distance_m": 1128,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.04481,
+            "lon": 113.386968,
+            "osm_url": "https://www.openstreetmap.org/node/13249405359",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "一品湘菜馆",
+            "category": "off_campus",
+            "distance_m": 1354,
+            "walk_minutes": 17,
+            "opening_hours": null,
+            "lat": 23.039653,
+            "lon": 113.382783,
+            "osm_url": "https://www.openstreetmap.org/node/14024451889",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "穗兴酒家",
+            "category": "off_campus",
+            "distance_m": 1362,
+            "walk_minutes": 17,
+            "opening_hours": null,
+            "lat": 23.039362,
+            "lon": 113.409301,
+            "osm_url": "https://www.openstreetmap.org/node/10837530836",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "麦当劳",
+            "category": "off_campus",
+            "distance_m": 1496,
+            "walk_minutes": 19,
+            "opening_hours": null,
+            "lat": 23.04478,
+            "lon": 113.382803,
+            "osm_url": "https://www.openstreetmap.org/node/12622998340",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "尊宝比萨",
+            "category": "off_campus",
+            "distance_m": 1588,
+            "walk_minutes": 20,
+            "opening_hours": null,
+            "lat": 23.03071,
+            "lon": 113.408632,
+            "osm_url": "https://www.openstreetmap.org/node/13927393960",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "1号码头江景茶楼",
+            "category": "off_campus",
+            "distance_m": 1758,
+            "walk_minutes": 22,
+            "opening_hours": null,
+            "lat": 23.043899,
+            "lon": 113.412331,
+            "osm_url": "https://www.openstreetmap.org/node/11058574378",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "疍家人·海鲜粥底火锅",
+            "category": "off_campus",
+            "distance_m": 1793,
+            "walk_minutes": 22,
+            "opening_hours": null,
+            "lat": 23.044203,
+            "lon": 113.412583,
+            "osm_url": "https://www.openstreetmap.org/node/11058574379",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cafe": [
+          {
+            "name": "益禾堂",
+            "category": "cafe",
+            "distance_m": 1023,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 23.04629,
+            "lon": 113.389896,
+            "osm_url": "https://www.openstreetmap.org/node/13249405361",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "瑞幸咖啡",
+            "category": "cafe",
+            "distance_m": 1037,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 23.04633,
+            "lon": 113.389728,
+            "osm_url": "https://www.openstreetmap.org/node/13249405360",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "古茗",
+            "category": "cafe",
+            "distance_m": 1085,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.044563,
+            "lon": 113.387283,
+            "osm_url": "https://www.openstreetmap.org/node/13837927774",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Cotti Coffee 库迪咖啡",
+            "category": "cafe",
+            "distance_m": 1137,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.044669,
+            "lon": 113.386755,
+            "osm_url": "https://www.openstreetmap.org/node/13329765704",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "蜜雪冰城",
+            "category": "cafe",
+            "distance_m": 1149,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.044863,
+            "lon": 113.386758,
+            "osm_url": "https://www.openstreetmap.org/node/13837927773",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "沪上阿姨",
+            "category": "cafe",
+            "distance_m": 1365,
+            "walk_minutes": 17,
+            "opening_hours": null,
+            "lat": 23.040159,
+            "lon": 113.382715,
+            "osm_url": "https://www.openstreetmap.org/node/13329728174",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "茶百道",
+            "category": "cafe",
+            "distance_m": 1586,
+            "walk_minutes": 20,
+            "opening_hours": null,
+            "lat": 23.045057,
+            "lon": 113.381972,
+            "osm_url": "https://www.openstreetmap.org/node/13229682200",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "scut": {
+      "school_id": "scut",
+      "lat": 23.1513,
+      "lon": 113.3446,
+      "radius_m": 1800,
+      "checked": "2026-12-23",
+      "source": "OpenStreetMap Overpass",
+      "license": "ODbL",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "categories": {
+        "canteen": [
+          {
+            "name": "南区饭堂（学生第三饭堂）",
+            "category": "canteen",
+            "distance_m": 644,
+            "walk_minutes": 8,
+            "opening_hours": null,
+            "lat": 23.152273,
+            "lon": 113.338389,
+            "osm_url": "https://www.openstreetmap.org/way/365995711",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "东区第一饭堂",
+            "category": "canteen",
+            "distance_m": 668,
+            "walk_minutes": 8,
+            "opening_hours": null,
+            "lat": 23.157192,
+            "lon": 113.345866,
+            "osm_url": "https://www.openstreetmap.org/way/365982000",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "清真饭堂",
+            "category": "canteen",
+            "distance_m": 668,
+            "walk_minutes": 8,
+            "opening_hours": null,
+            "lat": 23.157287,
+            "lon": 113.345139,
+            "osm_url": "https://www.openstreetmap.org/node/3699770993",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "东区第二饭堂",
+            "category": "canteen",
+            "distance_m": 669,
+            "walk_minutes": 8,
+            "opening_hours": null,
+            "lat": 23.157297,
+            "lon": 113.345178,
+            "osm_url": "https://www.openstreetmap.org/way/365981998",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "雍园",
+            "category": "canteen",
+            "distance_m": 768,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 23.144878,
+            "lon": 113.341846,
+            "osm_url": "https://www.openstreetmap.org/way/1221344175",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "食堂",
+            "category": "canteen",
+            "distance_m": 780,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 23.15182,
+            "lon": 113.352209,
+            "osm_url": "https://www.openstreetmap.org/way/995632089",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "中区饭堂（学生第五饭堂）",
+            "category": "canteen",
+            "distance_m": 790,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 23.155761,
+            "lon": 113.338584,
+            "osm_url": "https://www.openstreetmap.org/way/360056892",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "西区饭堂（学生第六饭堂）",
+            "category": "canteen",
+            "distance_m": 932,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 23.154909,
+            "lon": 113.33637,
+            "osm_url": "https://www.openstreetmap.org/way/315240591",
+            "checked": "2026-12-23"
+          }
+        ],
+        "off_campus": [
+          {
+            "name": "肯德基",
+            "category": "off_campus",
+            "distance_m": 458,
+            "walk_minutes": 6,
+            "opening_hours": "24/7",
+            "lat": 23.154902,
+            "lon": 113.34677,
+            "osm_url": "https://www.openstreetmap.org/node/8493527167",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Chongqing chicken hotpot",
+            "category": "off_campus",
+            "distance_m": 476,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.155299,
+            "lon": 113.34626,
+            "osm_url": "https://www.openstreetmap.org/node/12161816706",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "东川饭局",
+            "category": "off_campus",
+            "distance_m": 476,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.154619,
+            "lon": 113.347538,
+            "osm_url": "https://www.openstreetmap.org/node/9284692850",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Chaoshan Beef Kuey Teow",
+            "category": "off_campus",
+            "distance_m": 479,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.155328,
+            "lon": 113.346258,
+            "osm_url": "https://www.openstreetmap.org/node/12161816705",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "麦当劳",
+            "category": "off_campus",
+            "distance_m": 498,
+            "walk_minutes": 6,
+            "opening_hours": "Mo-Su 07:00-22:00",
+            "lat": 23.154419,
+            "lon": 113.348101,
+            "osm_url": "https://www.openstreetmap.org/node/5647978078",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "必胜客",
+            "category": "off_campus",
+            "distance_m": 508,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.153939,
+            "lon": 113.348662,
+            "osm_url": "https://www.openstreetmap.org/node/9284692849",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "西湖厅",
+            "category": "off_campus",
+            "distance_m": 829,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 23.15606,
+            "lon": 113.338361,
+            "osm_url": "https://www.openstreetmap.org/way/360056891",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "达美乐比萨",
+            "category": "off_campus",
+            "distance_m": 956,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 23.144412,
+            "lon": 113.338998,
+            "osm_url": "https://www.openstreetmap.org/node/9284692862",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cafe": [
+          {
+            "name": "广隆蛋挞王",
+            "category": "cafe",
+            "distance_m": 472,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.154631,
+            "lon": 113.347463,
+            "osm_url": "https://www.openstreetmap.org/node/9284692851",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "井益",
+            "category": "cafe",
+            "distance_m": 496,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.155354,
+            "lon": 113.346618,
+            "osm_url": "https://www.openstreetmap.org/node/9284692853",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "茶理宜世",
+            "category": "cafe",
+            "distance_m": 509,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 23.155492,
+            "lon": 113.346599,
+            "osm_url": "https://www.openstreetmap.org/node/9284692852",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "校园咖啡",
+            "category": "cafe",
+            "distance_m": 861,
+            "walk_minutes": 11,
+            "opening_hours": null,
+            "lat": 23.15758,
+            "lon": 113.339667,
+            "osm_url": "https://www.openstreetmap.org/node/3213479561",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "华南农业大学 西点屋 三角市店",
+            "category": "cafe",
+            "distance_m": 973,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 23.158865,
+            "lon": 113.349392,
+            "osm_url": "https://www.openstreetmap.org/node/8857415242",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "瑞幸咖啡",
+            "category": "cafe",
+            "distance_m": 1108,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 23.141682,
+            "lon": 113.347417,
+            "osm_url": "https://www.openstreetmap.org/node/1786140782",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "星巴克",
+            "category": "cafe",
+            "distance_m": 1291,
+            "walk_minutes": 16,
+            "opening_hours": null,
+            "lat": 23.144191,
+            "lon": 113.334617,
+            "osm_url": "https://www.openstreetmap.org/node/8430633706",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "华南农业大学 西点屋 华山店",
+            "category": "cafe",
+            "distance_m": 1304,
+            "walk_minutes": 16,
+            "opening_hours": null,
+            "lat": 23.162828,
+            "lon": 113.342249,
+            "osm_url": "https://www.openstreetmap.org/node/8857415243",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "tsinghua": {
+      "school_id": "tsinghua",
+      "lat": 40.0,
+      "lon": 116.326667,
+      "radius_m": 1800,
+      "checked": "2026-12-23",
+      "source": "OpenStreetMap Overpass",
+      "license": "ODbL",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "categories": {
+        "canteen": [
+          {
+            "name": "清芬园餐厅",
+            "category": "canteen",
+            "distance_m": 644,
+            "walk_minutes": 8,
+            "opening_hours": "Mo-Su 06:30-09:00,11:00-13:00,17:00-19:00",
+            "lat": 40.004589,
+            "lon": 116.322052,
+            "osm_url": "https://www.openstreetmap.org/way/544328791",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "澜园教工餐厅",
+            "category": "canteen",
+            "distance_m": 709,
+            "walk_minutes": 9,
+            "opening_hours": "Mo-Su 06:30-08:30,11:00-13:00,17:00-19:00",
+            "lat": 39.99728,
+            "lon": 116.319138,
+            "osm_url": "https://www.openstreetmap.org/node/941374337",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "南园教工食堂",
+            "category": "canteen",
+            "distance_m": 769,
+            "walk_minutes": 10,
+            "opening_hours": "Mo-Su 06:30-08:30,11:00-13:00,17:00-19:00",
+            "lat": 39.994566,
+            "lon": 116.321084,
+            "osm_url": "https://www.openstreetmap.org/way/226629272",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "二食堂",
+            "category": "canteen",
+            "distance_m": 777,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 40.001153,
+            "lon": 116.335662,
+            "osm_url": "https://www.openstreetmap.org/node/1561196463",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "丁香园餐厅",
+            "category": "canteen",
+            "distance_m": 933,
+            "walk_minutes": 12,
+            "opening_hours": "Mo-Su 06:30-09:00,11:00-13:00,17:00-19:00",
+            "lat": 40.007,
+            "lon": 116.320617,
+            "osm_url": "https://www.openstreetmap.org/way/80342091",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "荷园教工餐厅",
+            "category": "canteen",
+            "distance_m": 1002,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 40.001642,
+            "lon": 116.315095,
+            "osm_url": "https://www.openstreetmap.org/node/980098192",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "芝兰园餐厅",
+            "category": "canteen",
+            "distance_m": 1009,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 40.009042,
+            "lon": 116.327658,
+            "osm_url": "https://www.openstreetmap.org/node/4481447331",
+            "checked": "2026-12-23"
+          }
+        ],
+        "off_campus": [
+          {
+            "name": "沙县小吃",
+            "category": "off_campus",
+            "distance_m": 527,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.995681,
+            "lon": 116.329215,
+            "osm_url": "https://www.openstreetmap.org/node/2753174886",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "宏状元粥店",
+            "category": "off_campus",
+            "distance_m": 561,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.995185,
+            "lon": 116.328647,
+            "osm_url": "https://www.openstreetmap.org/node/6138927701",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "巴依老爷",
+            "category": "off_campus",
+            "distance_m": 573,
+            "walk_minutes": 7,
+            "opening_hours": "Mo-Su 09:00-21:00",
+            "lat": 39.995078,
+            "lon": 116.328655,
+            "osm_url": "https://www.openstreetmap.org/node/6297223786",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "逗思都吃韩国料理",
+            "category": "off_campus",
+            "distance_m": 576,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.998218,
+            "lon": 116.333014,
+            "osm_url": "https://www.openstreetmap.org/node/10707015725",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "穆沙西域主题餐厅",
+            "category": "off_campus",
+            "distance_m": 578,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.998166,
+            "lon": 116.333014,
+            "osm_url": "https://www.openstreetmap.org/node/10707015726",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "永和大王",
+            "category": "off_campus",
+            "distance_m": 580,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.995013,
+            "lon": 116.328655,
+            "osm_url": "https://www.openstreetmap.org/node/12536059008",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "宴铭园",
+            "category": "off_campus",
+            "distance_m": 586,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.9948,
+            "lon": 116.325543,
+            "osm_url": "https://www.openstreetmap.org/node/10707362346",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "肯德基",
+            "category": "off_campus",
+            "distance_m": 589,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.994849,
+            "lon": 116.328284,
+            "osm_url": "https://www.openstreetmap.org/node/2470664700",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cafe": [
+          {
+            "name": "79Bar",
+            "category": "cafe",
+            "distance_m": 196,
+            "walk_minutes": 2,
+            "opening_hours": null,
+            "lat": 39.998326,
+            "lon": 116.327379,
+            "osm_url": "https://www.openstreetmap.org/node/7072425643",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Paradiso Coffee",
+            "category": "cafe",
+            "distance_m": 214,
+            "walk_minutes": 3,
+            "opening_hours": null,
+            "lat": 39.998165,
+            "lon": 116.325908,
+            "osm_url": "https://www.openstreetmap.org/node/2623020519",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "艺博咖啡",
+            "category": "cafe",
+            "distance_m": 249,
+            "walk_minutes": 3,
+            "opening_hours": null,
+            "lat": 40.000387,
+            "lon": 116.329543,
+            "osm_url": "https://www.openstreetmap.org/node/10188911948",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Jazz Cafe",
+            "category": "cafe",
+            "distance_m": 255,
+            "walk_minutes": 3,
+            "opening_hours": null,
+            "lat": 39.998366,
+            "lon": 116.32457,
+            "osm_url": "https://www.openstreetmap.org/node/2623020520",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "蒙楼咖啡（新清华学堂店）",
+            "category": "cafe",
+            "distance_m": 306,
+            "walk_minutes": 4,
+            "opening_hours": null,
+            "lat": 40.000101,
+            "lon": 116.323076,
+            "osm_url": "https://www.openstreetmap.org/node/8639885943",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Hundred Years Cafe",
+            "category": "cafe",
+            "distance_m": 458,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.999171,
+            "lon": 116.3214,
+            "osm_url": "https://www.openstreetmap.org/node/4481648162",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "安家小厨",
+            "category": "cafe",
+            "distance_m": 531,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 40.003163,
+            "lon": 116.321997,
+            "osm_url": "https://www.openstreetmap.org/node/4457321802",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "iCenter创客咖啡",
+            "category": "cafe",
+            "distance_m": 535,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 39.995934,
+            "lon": 116.323307,
+            "osm_url": "https://www.openstreetmap.org/node/10198894135",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "pku": {
+      "school_id": "pku",
+      "lat": 39.99,
+      "lon": 116.301389,
+      "radius_m": 1800,
+      "checked": "2026-12-23",
+      "source": "OpenStreetMap Overpass",
+      "license": "ODbL",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "categories": {
+        "canteen": [
+          {
+            "name": "勺园食堂",
+            "category": "canteen",
+            "distance_m": 171,
+            "walk_minutes": 2,
+            "opening_hours": null,
+            "lat": 39.990394,
+            "lon": 116.299449,
+            "osm_url": "https://www.openstreetmap.org/way/445016203",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "燕南食堂",
+            "category": "canteen",
+            "distance_m": 248,
+            "walk_minutes": 3,
+            "opening_hours": null,
+            "lat": 39.98922,
+            "lon": 116.304121,
+            "osm_url": "https://www.openstreetmap.org/way/446944417",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "学五食堂",
+            "category": "canteen",
+            "distance_m": 267,
+            "walk_minutes": 3,
+            "opening_hours": null,
+            "lat": 39.987641,
+            "lon": 116.300782,
+            "osm_url": "https://www.openstreetmap.org/way/240832243",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "艺园餐厅",
+            "category": "canteen",
+            "distance_m": 324,
+            "walk_minutes": 4,
+            "opening_hours": null,
+            "lat": 39.987126,
+            "lon": 116.300738,
+            "osm_url": "https://www.openstreetmap.org/way/188712163",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "餐饮综合楼（家园食堂）",
+            "category": "canteen",
+            "distance_m": 333,
+            "walk_minutes": 4,
+            "opening_hours": null,
+            "lat": 39.987022,
+            "lon": 116.301745,
+            "osm_url": "https://www.openstreetmap.org/way/444894329",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "学一食堂",
+            "category": "canteen",
+            "distance_m": 417,
+            "walk_minutes": 5,
+            "opening_hours": null,
+            "lat": 39.986259,
+            "lon": 116.301696,
+            "osm_url": "https://www.openstreetmap.org/way/372945805",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "畅春园食堂",
+            "category": "canteen",
+            "distance_m": 432,
+            "walk_minutes": 5,
+            "opening_hours": null,
+            "lat": 39.992691,
+            "lon": 116.297726,
+            "osm_url": "https://www.openstreetmap.org/way/849765887",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "农园餐厅",
+            "category": "canteen",
+            "distance_m": 489,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.987531,
+            "lon": 116.306142,
+            "osm_url": "https://www.openstreetmap.org/relation/21822650",
+            "checked": "2026-12-23"
+          }
+        ],
+        "off_campus": [
+          {
+            "name": "佟园餐厅（清真）",
+            "category": "off_campus",
+            "distance_m": 63,
+            "walk_minutes": 1,
+            "opening_hours": null,
+            "lat": 39.989756,
+            "lon": 116.300725,
+            "osm_url": "https://www.openstreetmap.org/way/445016204",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "松林餐厅",
+            "category": "off_campus",
+            "distance_m": 395,
+            "walk_minutes": 5,
+            "opening_hours": null,
+            "lat": 39.986476,
+            "lon": 116.302006,
+            "osm_url": "https://www.openstreetmap.org/way/444894328",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "松林包子铺",
+            "category": "off_campus",
+            "distance_m": 397,
+            "walk_minutes": 5,
+            "opening_hours": null,
+            "lat": 39.986458,
+            "lon": 116.302007,
+            "osm_url": "https://www.openstreetmap.org/node/10289167329",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "何贤记",
+            "category": "off_campus",
+            "distance_m": 456,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.986099,
+            "lon": 116.299737,
+            "osm_url": "https://www.openstreetmap.org/node/4614028709",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "好适口小小鲜肉包",
+            "category": "off_campus",
+            "distance_m": 464,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.986308,
+            "lon": 116.298847,
+            "osm_url": "https://www.openstreetmap.org/node/10212224824",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "肯德基",
+            "category": "off_campus",
+            "distance_m": 477,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.986165,
+            "lon": 116.29888,
+            "osm_url": "https://www.openstreetmap.org/node/1162973533",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "鹤一烤肉（中关村店）",
+            "category": "off_campus",
+            "distance_m": 497,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.987999,
+            "lon": 116.296171,
+            "osm_url": "https://www.openstreetmap.org/node/9676341785",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "德克士",
+            "category": "off_campus",
+            "distance_m": 624,
+            "walk_minutes": 8,
+            "opening_hours": null,
+            "lat": 39.984869,
+            "lon": 116.304343,
+            "osm_url": "https://www.openstreetmap.org/node/12240729012",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cafe": [
+          {
+            "name": "泊星地咖啡馆",
+            "category": "cafe",
+            "distance_m": 369,
+            "walk_minutes": 5,
+            "opening_hours": null,
+            "lat": 39.986699,
+            "lon": 116.301863,
+            "osm_url": "https://www.openstreetmap.org/node/1993343157",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "瑞幸咖啡",
+            "category": "cafe",
+            "distance_m": 467,
+            "walk_minutes": 6,
+            "opening_hours": null,
+            "lat": 39.9911,
+            "lon": 116.306675,
+            "osm_url": "https://www.openstreetmap.org/node/10709405918",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "3W咖啡餐吧（北京大学店）",
+            "category": "cafe",
+            "distance_m": 559,
+            "walk_minutes": 7,
+            "opening_hours": "Mo-Su 08:30-01:30",
+            "lat": 39.988386,
+            "lon": 116.307606,
+            "osm_url": "https://www.openstreetmap.org/node/10187868925",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "咖啡书屋",
+            "category": "cafe",
+            "distance_m": 780,
+            "walk_minutes": 10,
+            "opening_hours": "24/7",
+            "lat": 39.983009,
+            "lon": 116.300627,
+            "osm_url": "https://www.openstreetmap.org/node/10316539738",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "龙可立咖",
+            "category": "cafe",
+            "distance_m": 830,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 39.994987,
+            "lon": 116.308631,
+            "osm_url": "https://www.openstreetmap.org/node/14041237396",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "巴厘岛咖啡",
+            "category": "cafe",
+            "distance_m": 918,
+            "walk_minutes": 11,
+            "opening_hours": null,
+            "lat": 39.981746,
+            "lon": 116.30162,
+            "osm_url": "https://www.openstreetmap.org/node/4453321106",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Peet's Coffee",
+            "category": "cafe",
+            "distance_m": 957,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 39.983006,
+            "lon": 116.307937,
+            "osm_url": "https://www.openstreetmap.org/node/1724026954",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "星巴克",
+            "category": "cafe",
+            "distance_m": 1008,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 39.981078,
+            "lon": 116.299265,
+            "osm_url": "https://www.openstreetmap.org/node/2180702209",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "fudan": {
+      "school_id": "fudan",
+      "lat": 31.298889,
+      "lon": 121.499167,
+      "radius_m": 1800,
+      "checked": "2026-12-23",
+      "source": "OpenStreetMap Overpass",
+      "license": "ODbL",
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "categories": {
+        "canteen": [
+          {
+            "name": "旦苑餐厅（本部食堂）",
+            "category": "canteen",
+            "distance_m": 532,
+            "walk_minutes": 7,
+            "opening_hours": null,
+            "lat": 31.303044,
+            "lon": 121.501934,
+            "osm_url": "https://www.openstreetmap.org/way/301674317",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "复旦南区食堂",
+            "category": "canteen",
+            "distance_m": 648,
+            "walk_minutes": 8,
+            "opening_hours": "PH,Mo-Su 06:00-20:00",
+            "lat": 31.29399,
+            "lon": 121.49547,
+            "osm_url": "https://www.openstreetmap.org/way/302928373",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "食堂",
+            "category": "canteen",
+            "distance_m": 726,
+            "walk_minutes": 9,
+            "opening_hours": null,
+            "lat": 31.293141,
+            "lon": 121.502789,
+            "osm_url": "https://www.openstreetmap.org/way/729110301",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "北区食堂（科文时光中心）",
+            "category": "canteen",
+            "distance_m": 786,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 31.303327,
+            "lon": 121.492723,
+            "osm_url": "https://www.openstreetmap.org/way/193057314",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "北苑食堂",
+            "category": "canteen",
+            "distance_m": 1144,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 31.288924,
+            "lon": 121.496183,
+            "osm_url": "https://www.openstreetmap.org/way/406761638",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "新北苑食堂",
+            "category": "canteen",
+            "distance_m": 1192,
+            "walk_minutes": 15,
+            "opening_hours": null,
+            "lat": 31.288444,
+            "lon": 121.496323,
+            "osm_url": "https://www.openstreetmap.org/way/183964066",
+            "checked": "2026-12-23"
+          }
+        ],
+        "off_campus": [
+          {
+            "name": "永昌烧味餐厅",
+            "category": "off_campus",
+            "distance_m": 536,
+            "walk_minutes": 7,
+            "opening_hours": "Mo-Su 09:30-22:00",
+            "lat": 31.29847,
+            "lon": 121.50479,
+            "osm_url": "https://www.openstreetmap.org/node/5311523825",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "和记菜馆",
+            "category": "off_campus",
+            "distance_m": 713,
+            "walk_minutes": 9,
+            "opening_hours": null,
+            "lat": 31.304686,
+            "lon": 121.502385,
+            "osm_url": "https://www.openstreetmap.org/node/8930599624",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "屿见面(大学路店)",
+            "category": "off_campus",
+            "distance_m": 796,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 31.305175,
+            "lon": 121.503187,
+            "osm_url": "https://www.openstreetmap.org/node/11913688322",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "煜北·西北小馆",
+            "category": "off_campus",
+            "distance_m": 822,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 31.305151,
+            "lon": 121.503761,
+            "osm_url": "https://www.openstreetmap.org/node/11913688324",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "乐蔬小辣烫",
+            "category": "off_campus",
+            "distance_m": 939,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 31.305775,
+            "lon": 121.504884,
+            "osm_url": "https://www.openstreetmap.org/node/11913688320",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "猫儿滩火锅",
+            "category": "off_campus",
+            "distance_m": 958,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 31.305841,
+            "lon": 121.505117,
+            "osm_url": "https://www.openstreetmap.org/node/11913688319",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "海底捞火锅",
+            "category": "off_campus",
+            "distance_m": 1031,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 31.303405,
+            "lon": 121.508642,
+            "osm_url": "https://www.openstreetmap.org/node/13096719133",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "藏珑云海（大学路店）",
+            "category": "off_campus",
+            "distance_m": 1049,
+            "walk_minutes": 13,
+            "opening_hours": null,
+            "lat": 31.306439,
+            "lon": 121.505788,
+            "osm_url": "https://www.openstreetmap.org/node/11913688317",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cafe": [
+          {
+            "name": "85度C",
+            "category": "cafe",
+            "distance_m": 539,
+            "walk_minutes": 7,
+            "opening_hours": "24/7",
+            "lat": 31.298815,
+            "lon": 121.504835,
+            "osm_url": "https://www.openstreetmap.org/node/5311531522",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "星巴克",
+            "category": "cafe",
+            "distance_m": 774,
+            "walk_minutes": 10,
+            "opening_hours": null,
+            "lat": 31.305032,
+            "lon": 121.502998,
+            "osm_url": "https://www.openstreetmap.org/node/7472809935",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "乐乐面包LELE Bakery",
+            "category": "cafe",
+            "distance_m": 970,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 31.306092,
+            "lon": 121.504917,
+            "osm_url": "https://www.openstreetmap.org/node/9427472791",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "白日梦奶茶",
+            "category": "cafe",
+            "distance_m": 970,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 31.30407,
+            "lon": 121.507379,
+            "osm_url": "https://www.openstreetmap.org/node/11913688323",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "81 Bakery",
+            "category": "cafe",
+            "distance_m": 994,
+            "walk_minutes": 12,
+            "opening_hours": null,
+            "lat": 31.306194,
+            "lon": 121.5052,
+            "osm_url": "https://www.openstreetmap.org/node/9439261147",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "瑞幸咖啡",
+            "category": "cafe",
+            "distance_m": 1137,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 31.288718,
+            "lon": 121.497929,
+            "osm_url": "https://www.openstreetmap.org/node/13357134678",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Häagen-Dazs",
+            "category": "cafe",
+            "distance_m": 1159,
+            "walk_minutes": 14,
+            "opening_hours": null,
+            "lat": 31.303344,
+            "lon": 121.510192,
+            "osm_url": "https://www.openstreetmap.org/node/476072602",
+            "checked": "2026-12-23"
+          },
+          {
+            "name": "Bajoo Dessert",
+            "category": "cafe",
+            "distance_m": 1277,
+            "walk_minutes": 16,
+            "opening_hours": null,
+            "lat": 31.304232,
+            "lon": 121.511062,
+            "osm_url": "https://www.openstreetmap.org/node/7074243485",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -346,6 +346,14 @@ def campus_compare(a: str, b: str, lang: ChatLanguage | None = None) -> dict:
     return compare_schools(a, b, lang)
 
 
+@app.get("/campus/food/{school_id}")
+def campus_food(school_id: str) -> dict:
+    from .nearby_food import nearby_food
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return nearby_food(school_id)
+
+
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)
