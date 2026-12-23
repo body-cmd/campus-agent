@@ -32,9 +32,20 @@ export function buildOpenMeteoUrl(lat, lon) {
     latitude: String(lat),
     longitude: String(lon),
     current: 'temperature_2m,weather_code,wind_speed_10m',
+    daily: 'temperature_2m_max,temperature_2m_min',
+    forecast_days: '2',
     timezone: 'auto',
   });
   return `${OPEN_METEO_URL}?${params}`;
+}
+
+export function beaufortLevel(kmh) {
+  if (typeof kmh !== 'number' || !Number.isFinite(kmh) || kmh < 0) return null;
+  const thresholds = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
+  for (let i = 0; i < thresholds.length; i += 1) {
+    if (kmh < thresholds[i]) return i;
+  }
+  return 12;
 }
 
 export function readCachedWeather(storage, schoolId, now = Date.now()) {
@@ -101,6 +112,10 @@ export async function fetchDirectWeather(
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const payload = await resp.json();
     const current = payload?.current || {};
+    const daily = payload?.daily || {};
+    const maxArr = Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max : [];
+    const minArr = Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min : [];
+    const numOrNull = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
     const code = typeof current.weather_code === 'number' ? current.weather_code : null;
     const { condition, label_zh, label_en } = wmoCondition(code);
     const result = {
@@ -108,6 +123,10 @@ export async function fetchDirectWeather(
       temperature_c: typeof current.temperature_2m === 'number' ? current.temperature_2m : null,
       weather_code: code,
       wind_speed_kmh: typeof current.wind_speed_10m === 'number' ? current.wind_speed_10m : null,
+      today_high_c: numOrNull(maxArr[0]),
+      today_low_c: numOrNull(minArr[0]),
+      tomorrow_high_c: numOrNull(maxArr[1]),
+      tomorrow_low_c: numOrNull(minArr[1]),
       condition,
       label_zh,
       label_en,

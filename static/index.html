@@ -288,6 +288,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
   </div>
   <section class="today-campus" id="today-campus" hidden aria-label="今日校园"></section>
   <section class="important-dates" id="important-dates" hidden aria-label="重要日期倒计时"></section>
+  <section class="school-weather" id="school-weather" hidden aria-label="今日天气"></section>
   <section class="gdut-food" id="gdut-food" hidden aria-label="广工大学城附近吃什么"></section>
   <div id="bento-root"></div>
 </section>
@@ -583,6 +584,7 @@ import { mountShareButton } from "/static/qa-share-card.js";
 import { mountTodayCampus } from "/static/today-campus.js";
 import { mountImportantDates } from "/static/important-dates.js";
 import { mountGdutFoodCard } from "/static/gdut-food.js";
+import { mountSchoolWeatherCard } from "/static/school-weather.js";
 import { applyAuxVisibility, readUiPrefs, setUiPref } from "/static/qa-prefs.js";
 (function wireDay58Prefs() {
   const auxBtn = byId('toggle-aux');
@@ -729,6 +731,9 @@ function setupEntry() {
     mountImportantDates(byId('important-dates'), {
       language,
       school: selected ? { id: selected.id, name: schoolName(selected) } : null,
+    });
+    mountSchoolWeatherCard(byId('school-weather'), selected ? { id: selected.id, name: schoolName(selected) } : null, {
+      language,
     });
   };
   choice.onchange();
