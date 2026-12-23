@@ -1,4 +1,5 @@
-import { areaName, language, normalizeSchoolQuery, schoolKeywords, schoolName } from './i18n.js';
+import { areaName, language, schoolName } from './i18n.js';
+import { filterAtlasSchools, listAtlasPlaces } from './school-atlas-filter.js';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
@@ -100,18 +101,43 @@ async function atlas() {
   const unique = values => [...new Set(values)];
   unique(schools.map(s=>s.region)).forEach(x=>region.add(new Option(x,x)));
   function updatePlaces() {
-    const entries = schools.filter(s=>!region.value || s.region === region.value);
+    const prevPlace = place.value;
+    const options = listAtlasPlaces(schools, region.value);
     place.length = 1;
-    unique(entries.map(s=>s.area.name)).forEach(x=>place.add(new Option(x,x)));
+    options.forEach(x => place.add(new Option(x, x)));
+    place.value = options.includes(prevPlace) ? prevPlace : '';
     render();
   }
+  function clearSearch() {
+    query.value = '';
+    region.value = '';
+    place.value = '';
+    updatePlaces();
+    query.focus();
+  }
   function render() {
-    const list = schools.filter(s=>(!region.value || s.region===region.value) &&
-      (!place.value || place.value===s.area.name) && schoolKeywords(s).includes(normalizeSchoolQuery(query.value)));
+    const list = filterAtlasSchools(schools, {
+      query: query.value,
+      region: region.value,
+      place: place.value,
+    });
     $('total').textContent = list.length + ' / ' + schools.length + ' 所';
     const results = $('results');
     results.replaceChildren();
-    if (!list.length) results.append(make('p','没有符合条件的学校，请调整筛选。'));
+    if (!list.length) {
+      const empty = make('div', '');
+      empty.className = 'atlas-empty';
+      empty.setAttribute('role', 'status');
+      const msg = make('p', '没有找到匹配的学校');
+      const btn = make('button', '清空搜索');
+      btn.type = 'button';
+      btn.id = 'atlas-clear-search';
+      btn.className = 'atlas-clear-btn';
+      btn.onclick = clearSearch;
+      empty.append(msg, btn);
+      results.append(empty);
+      return;
+    }
     groups.forEach((_,i)=>{
       const items = list.filter(s=>domestic(s)===!i);
       if (!items.length) return;
