@@ -1,6 +1,54 @@
 export const PASSPORT_KEY = 'campus-agent:passport:v1';
 export const POSTCARD_WIDTH = 1080;
 export const POSTCARD_HEIGHT = 1350;
+let _schoolPhotosPromise = null;
+
+export function isSameOriginPhoto(path) {
+  return (
+    typeof path === 'string'
+    && /^\/static\/campuses\/[a-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(path)
+  );
+}
+
+export function loadSchoolPhotos(fetchImpl = globalThis.fetch) {
+  if (_schoolPhotosPromise) return _schoolPhotosPromise;
+  if (typeof fetchImpl !== 'function') return Promise.resolve({});
+  _schoolPhotosPromise = fetchImpl('/static/data/school-photos.json')
+    .then(r => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
+  return _schoolPhotosPromise;
+}
+
+export function loadCampusPhotoElement(entry, ImageCtor = globalThis.Image) {
+  const localPath = entry?.local;
+  if (!isSameOriginPhoto(localPath) || typeof ImageCtor !== 'function') {
+    return Promise.resolve(null);
+  }
+  return new Promise(resolve => {
+    const img = new ImageCtor();
+    img.onload = () => resolve(img.naturalWidth > 0 ? img : null);
+    img.onerror = () => resolve(null);
+    img.src = localPath;
+  });
+}
+
+function drawCoverImage(ctx, img, x, y, w, h) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return false;
+  const targetRatio = w / h;
+  const imgRatio = iw / ih;
+  let sx = 0, sy = 0, sw = iw, sh = ih;
+  if (imgRatio > targetRatio) {
+    sw = ih * targetRatio;
+    sx = (iw - sw) / 2;
+  } else {
+    sh = iw / targetRatio;
+    sy = (ih - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  return true;
+}
 
 export function readPassport(storage) {
   try {
@@ -165,28 +213,55 @@ export function renderPostcardCanvas(canvas, info) {
     ctx.fillText(String(info.englishName).slice(0, 38), 112, title.length > 14 ? 516 : 430);
   }
 
-  // Minimal ink-line mountains & horizon art (zero external images -> never taints canvas).
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(112, 830);
-  ctx.lineTo(290, 670);
-  ctx.lineTo(430, 775);
-  ctx.lineTo(610, 610);
-  ctx.lineTo(800, 790);
-  ctx.lineTo(968, 830);
-  ctx.stroke();
+  // Framed campus art window: same-origin photo (never taints canvas) or ink-line fallback.
+  const artX = 112, artY = 516, artW = POSTCARD_WIDTH - 224, artH = 380;
+  let drewPhoto = false;
+  if (info.photoImage && typeof ctx.drawImage === 'function') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(artX, artY, artW, artH);
+    ctx.clip();
+    drewPhoto = drawCoverImage(ctx, info.photoImage, artX, artY, artW, artH);
+    if (drewPhoto) {
+      ctx.fillStyle = 'rgba(246, 240, 227, 0.08)';
+      ctx.fillRect(artX, artY, artW, artH);
+    }
+    ctx.restore();
+    if (drewPhoto) {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(artX, artY, artW, artH);
+      if (info.photoCredit) {
+        ctx.fillStyle = muted;
+        ctx.font = '400 18px system-ui, "Noto Serif SC", serif';
+        ctx.fillText(String(info.photoCredit).slice(0, 68), artX, artY + artH + 14);
+      }
+    }
+  }
+  if (!drewPhoto) {
+    // Minimal ink-line mountains & horizon art fallback.
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(112, 830);
+    ctx.lineTo(290, 670);
+    ctx.lineTo(430, 775);
+    ctx.lineTo(610, 610);
+    ctx.lineTo(800, 790);
+    ctx.lineTo(968, 830);
+    ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(41, 39, 32, 0.45)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(112, 864);
-  ctx.lineTo(968, 864);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(190, 892);
-  ctx.lineTo(880, 892);
-  ctx.stroke();
+    ctx.strokeStyle = 'rgba(41, 39, 32, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(112, 864);
+    ctx.lineTo(968, 864);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(190, 892);
+    ctx.lineTo(880, 892);
+    ctx.stroke();
+  }
 
   // Metadata lines.
   const rows = [
