@@ -564,6 +564,7 @@ import {
   resolveDeepLinkSchool,
 } from "/static/qa-share-feedback.js";
 import { mountQaHistory, recordQaHistory } from "/static/qa-history.js";
+import { mountRelatedQuestions } from "/static/qa-related.js";
 let qaHistoryWidgets = [];
 function renderQaHistoryWidgets() {
   for (const w of qaHistoryWidgets) w.render();
@@ -1058,6 +1059,17 @@ function finishTurn(turn, issue = '', stopped = false) {
         language,
         storage: globalThis.localStorage,
       });
+      if (turn.school) {
+        mountRelatedQuestions(turn.reply.item, turn.school, turn.message, {
+          language,
+          onSelect: (item) => {
+            if (activeTurn) return;
+            input.value = item.question;
+            input.focus({ preventScroll: true });
+            ask(item.question);
+          },
+        });
+      }
     }
     status.textContent = t('answerComplete');
   }
@@ -1100,7 +1112,13 @@ async function ask(message) {
     return;
   }
   reply.item.classList.add('pending');
-  const turn = { message, reply, controller: new AbortController(), sources: null };
+  const turn = {
+    message,
+    reply,
+    controller: new AbortController(),
+    sources: null,
+    school: chatSchool ? { id: chatSchool.id, name: schoolName(chatSchool) } : null,
+  };
   activeTurn = turn;
   status.textContent = t('waiting');
   updateControls();
