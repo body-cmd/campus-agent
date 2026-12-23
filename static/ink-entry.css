@@ -186,3 +186,9 @@ body .masthead a.brand{text-decoration:none;color:inherit}
 body.aux-hidden .qa-history,body.aux-hidden .related-questions,body.aux-hidden #today-campus,body.aux-hidden #important-dates{display:none!important}
 @media(max-width:850px){.prompts-drawer{padding:8px 12px}.prompts-drawer .suggestions{max-height:112px}}
 @media(prefers-reduced-motion:reduce){.fold-toggle,.aux-master-toggle{transition:none}}
+/* Day 59: Copy answer button inside .answer-feedback */
+.answer-feedback .copy-answer-btn{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;font-size:12px;line-height:1.3;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease}
+.answer-feedback .copy-answer-btn:hover{background:#ebddc3;border-color:#766d5c}
+.answer-feedback .copy-answer-btn.is-copied{background:#dfe3d5;border-color:#766d5c;color:var(--dark)}
+.answer-feedback .copy-answer-btn.is-failed{background:#ebddc3;border-color:#766d5c;color:var(--dark)}
+@media(prefers-reduced-motion:reduce){.answer-feedback .copy-answer-btn{transition:none}}
