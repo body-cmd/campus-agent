@@ -160,3 +160,9 @@ body .masthead a.brand{text-decoration:none;color:inherit}
 .date-source{color:var(--dark);text-underline-offset:4px;white-space:nowrap}
 @media(max-width:850px){.dates-grid{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:reduce){.date-card{transition:none;animation:none}}
+/* Day 57: Minimal paper-ink footer with changelog link */
+.site-footer{max-width:1180px;width:90%;margin:0 auto;padding:16px 0 32px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-size:13px;color:#595245}
+.site-footer a{color:var(--dark);text-underline-offset:4px}
+.site-footer a:hover{text-decoration:underline}
+.site-footer-note{margin-left:auto;font-size:12px;color:#595245}
+@media(max-width:540px){.site-footer-note{margin-left:0}}

@@ -236,6 +236,11 @@ def trust_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "trust.html")
 
 
+@app.get("/changelog", include_in_schema=False)
+def changelog_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "changelog.html")
+
+
 @app.get("/schools", include_in_schema=False)
 def schools_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "schools.html")
