@@ -453,6 +453,27 @@ function wheelSmallSvg() {
   return svg;
 }
 
+function pacmanSmallSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const mouth = document.createElementNS(ns, 'path');
+  mouth.setAttribute('d', 'M19.5 7.5a8.5 8.5 0 1 0 0 9L12 12l7.5-4.5Z');
+  const dot = document.createElementNS(ns, 'circle');
+  dot.setAttribute('cx', '18.5'); dot.setAttribute('cy', '12'); dot.setAttribute('r', '1');
+  dot.setAttribute('fill', '#292720');
+  svg.append(mouth, dot);
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -530,7 +551,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 转盘抽签' : 'MIT · Decision wheel',
     href: '/games/wheel',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel);
+  const tilePacman = makeTile({
+    id: 'qa-fun-pacman',
+    svg: pacmanSmallSvg(),
+    label: zh ? '吃豆人' : 'Pac-Man',
+    metric: zh ? 'MIT · 街机迷宫' : 'MIT · Arcade maze',
+    href: '/games/pacman',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吃豆人 · Pac-Man · campus-agent</title>
+  <link rel="shortcut icon" href="/static/vendor/pacman/favicon.png">
+  <link rel="stylesheet" href="/static/vendor/pacman/static/style/index.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #f3ede1;
+      color: #292720;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .pac-bar {
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      background: #fbf8f0;
+      border-bottom: 1px solid #b6ab98;
+      font-size: 14px;
+    }
+    .pac-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pac-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: #292720;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .pac-bar a:hover { background: #ebddc3; }
+    .pac-bar strong { font-size: 15px; font-weight: 600; }
+    .pac-bar small { font-size: 12px; color: #595245; }
+    .pac-hint {
+      padding: 4px 8px;
+      border: 1px dashed #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #595245;
+      font-size: 12px;
+    }
+    .pac-main {
+      flex: 1 1 auto;
+      width: min(1000px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 16px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .mod-panel {
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .mod-panel canvas {
+      display: block;
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+      margin: 0 auto;
+      background: #000;
+      border: 1px solid #292720;
+      border-radius: 8px;
+    }
+    .mod-panel .info {
+      padding: 8px 0 0;
+      margin-bottom: 0;
+      color: #595245;
+    }
+    .mod-panel .info p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #595245;
+    }
+    .pac-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding-top: 4px;
+    }
+    .pac-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 8px;
+      justify-content: center;
+    }
+    .pac-dpad button, .pac-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 16px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #292720;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pac-dpad button:hover, .pac-action-btn:hover { background: #ebddc3; }
+    .pac-dpad .up { grid-column: 2; grid-row: 1; }
+    .pac-dpad .left { grid-column: 1; grid-row: 2; }
+    .pac-dpad .down { grid-column: 2; grid-row: 2; }
+    .pac-dpad .right { grid-column: 3; grid-row: 2; }
+    .pac-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .oneko-footer-wrap {
+      width: 100%;
+      flex: none;
+      padding: 8px 16px 12px !important;
+      border-top: 1px solid #b6ab9844;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="pac-bar">
+    <div class="pac-bar-left">
+      <a href="/">← 返回首页</a>
+      <strong>吃豆人 · Pac-Man</strong>
+      <small>经典街机迷宫 · MIT · mumuy/pacman</small>
+    </div>
+    <span class="pac-hint">方向键 / WASD 移动 · 空格暂停 · 回车开始</span>
+  </header>
+  <main class="pac-main">
+    <div class="mod-panel">
+      <div class="bd">
+        <canvas id="canvas" width="960" height="640">当前浏览器不支持 Canvas 画布</canvas>
+      </div>
+      <div class="ft">
+        <div class="info">
+          <p>按 [回车] 开始游戏 · 按 [方向键 / WASD] 控制移动 · 按 [空格键] 暂停或继续（移动设备可用下方方向按钮）。</p>
+        </div>
+      </div>
+    </div>
+    <div class="pac-controls" aria-label="吃豆人触屏与快捷控制">
+      <div class="pac-dpad">
+        <button type="button" class="up" data-key="38" aria-label="向上">↑</button>
+        <button type="button" class="left" data-key="37" aria-label="向左">←</button>
+        <button type="button" class="down" data-key="40" aria-label="向下">↓</button>
+        <button type="button" class="right" data-key="39" aria-label="向右">→</button>
+      </div>
+      <div class="pac-actions">
+        <button type="button" class="pac-action-btn" data-key="13">开始 / 重开 (Enter)</button>
+        <button type="button" class="pac-action-btn" data-key="32">暂停 / 继续 (Space)</button>
+      </div>
+    </div>
+  </main>
+  <script src="/static/vendor/pacman/static/script/game.js"></script>
+  <script src="/static/vendor/pacman/static/script/index.js"></script>
+  <script>
+    (function () {
+      function sendKey(code) {
+        var evt = new KeyboardEvent('keydown', { keyCode: code, which: code, bubbles: true, cancelable: true });
+        window.dispatchEvent(evt);
+      }
+      document.querySelectorAll('[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sendKey(Number(btn.dataset.key));
+        });
+      });
+    })();
+  </script>
+  <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script>
+</body>
+</html>
