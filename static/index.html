@@ -291,6 +291,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
   <section class="school-weather" id="school-weather" hidden aria-label="今日天气"></section>
   <section class="gdut-food" id="gdut-food" hidden aria-label="广工大学城附近吃什么"></section>
   <section class="scut-food" id="scut-food" hidden aria-label="华工五山附近吃什么"></section>
+  <section class="sysu-food" id="sysu-food" hidden aria-label="中大南校园附近吃什么"></section>
   <div id="bento-root"></div>
 </section>
 <main class="workspace">
@@ -584,7 +585,7 @@ import { mountRelatedQuestions } from "/static/qa-related.js";
 import { mountShareButton } from "/static/qa-share-card.js";
 import { mountTodayCampus } from "/static/today-campus.js";
 import { mountImportantDates } from "/static/important-dates.js";
-import { mountGdutFoodCard, mountScutFoodCard } from "/static/gdut-food.js";
+import { mountGdutFoodCard, mountScutFoodCard, mountSysuFoodCard } from "/static/gdut-food.js";
 import { mountSchoolWeatherCard } from "/static/school-weather.js";
 import { applyAuxVisibility, readUiPrefs, setUiPref } from "/static/qa-prefs.js";
 (function wireDay58Prefs() {
@@ -794,6 +795,7 @@ function setupEntry() {
   });
   mountGdutFoodCard(byId('gdut-food'));
   mountScutFoodCard(byId('scut-food'));
+  mountSysuFoodCard(byId('sysu-food'));
   mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
   entry.hidden = false;
   document.body.classList.add('front');
