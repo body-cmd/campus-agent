@@ -287,6 +287,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
     <section class="qa-history" id="entry-history" hidden aria-label="最近提问"></section>
   </div>
   <section class="today-campus" id="today-campus" hidden aria-label="今日校园"></section>
+  <section class="important-dates" id="important-dates" hidden aria-label="重要日期倒计时"></section>
   <div id="bento-root"></div>
 </section>
 <main class="workspace">
@@ -568,6 +569,7 @@ import { mountQaHistory, recordQaHistory } from "/static/qa-history.js";
 import { mountRelatedQuestions } from "/static/qa-related.js";
 import { mountShareButton } from "/static/qa-share-card.js";
 import { mountTodayCampus } from "/static/today-campus.js";
+import { mountImportantDates } from "/static/important-dates.js";
 let qaHistoryWidgets = [];
 function renderQaHistoryWidgets() {
   for (const w of qaHistoryWidgets) w.render();
@@ -668,6 +670,10 @@ function setupEntry() {
     } else {
       detail.hidden = true;
     }
+    mountImportantDates(byId('important-dates'), {
+      language,
+      school: selected ? { id: selected.id, name: schoolName(selected) } : null,
+    });
   };
   choice.onchange();
   function enter(question) {
