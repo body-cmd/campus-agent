@@ -297,6 +297,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <div><h2 id="chat-title" data-copy="chat">校园问答</h2><p class="panel-scope" id="chat-scope">问答范围：所有学校</p></div>
       <select id="quick-school" hidden></select>
       <div class="panel-actions">
+        <button class="quiet-button aux-master-toggle" id="toggle-aux" type="button" aria-pressed="true">隐藏辅助区</button>
         <button class="quiet-button chat-copy-link" id="chat-copy-link" type="button">复制链接</button>
         <a class="directory-jump" href="#directory" data-copy="directory">学校目录</a>
         <button class="quiet-button" id="new-chat" type="button"><span aria-hidden="true">＋</span><span data-copy="newChat">新对话</span></button>
@@ -309,12 +310,15 @@ if (!document.documentElement.lang.startsWith('zh')) {
           <p data-copy="heroDescription">查找国内外高校的官网、图书馆和公开校园服务入口。</p>
         </div>
         <div class="shortcuts" id="shortcuts"></div>
-        <section class="suggestions" aria-labelledby="suggestions-title">
-          <h3 id="suggestions-title" data-copy="suggestions">常见问题</h3>
-          <div class="prompt-grid" id="prompts"></div>
-        </section>
       </div>
       <ol class="transcript" id="log" role="list"></ol>
+    </div>
+    <div class="prompts-drawer" id="prompts-drawer">
+      <button type="button" class="fold-toggle prompts-toggle" id="prompts-toggle" aria-expanded="false" aria-controls="suggestions">常见提示词 · 展开</button>
+      <section class="suggestions" id="suggestions" aria-labelledby="suggestions-title" hidden>
+        <h3 id="suggestions-title" data-copy="suggestions">常见问题</h3>
+        <div class="prompt-grid" id="prompts"></div>
+      </section>
     </div>
     <form class="composer" id="form" autocomplete="off">
       <div class="compose-status">
@@ -576,6 +580,49 @@ import { mountRelatedQuestions } from "/static/qa-related.js";
 import { mountShareButton } from "/static/qa-share-card.js";
 import { mountTodayCampus } from "/static/today-campus.js";
 import { mountImportantDates } from "/static/important-dates.js";
+import { applyAuxVisibility, readUiPrefs, setUiPref } from "/static/qa-prefs.js";
+(function wireDay58Prefs() {
+  const auxBtn = byId('toggle-aux');
+  const promptsBtn = byId('prompts-toggle');
+  const suggestions = byId('suggestions');
+  function syncAux() {
+    const prefs = applyAuxVisibility(document, globalThis.localStorage);
+    if (auxBtn) {
+      auxBtn.setAttribute('aria-pressed', prefs.auxVisible ? 'true' : 'false');
+      auxBtn.textContent = prefs.auxVisible ? '隐藏辅助区' : '显示辅助区';
+    }
+  }
+  function syncPrompts() {
+    const open = readUiPrefs(globalThis.localStorage).promptsOpen;
+    if (suggestions) suggestions.hidden = !open;
+    if (promptsBtn) {
+      promptsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      promptsBtn.textContent = open ? '常见提示词 · 收起' : '常见提示词 · 展开';
+    }
+  }
+  if (auxBtn) {
+    auxBtn.addEventListener('click', () => {
+      setUiPref('auxVisible', !readUiPrefs(globalThis.localStorage).auxVisible, globalThis.localStorage);
+      syncAux();
+    });
+  }
+  if (promptsBtn) {
+    promptsBtn.addEventListener('click', () => {
+      const next = !readUiPrefs(globalThis.localStorage).promptsOpen;
+      setUiPref('promptsOpen', next, globalThis.localStorage);
+      syncPrompts();
+      if (next) {
+        const bodies = log.querySelectorAll('.message.assistant .message-body');
+        const lastBody = bodies.length ? bodies[bodies.length - 1] : null;
+        if (lastBody && typeof lastBody.scrollIntoView === 'function') {
+          lastBody.scrollIntoView({ block: 'start', behavior: 'auto' });
+        }
+      }
+    });
+  }
+  syncAux();
+  syncPrompts();
+})();
 let qaHistoryWidgets = [];
 function renderQaHistoryWidgets() {
   for (const w of qaHistoryWidgets) w.render();

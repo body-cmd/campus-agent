@@ -166,3 +166,23 @@ body .masthead a.brand{text-decoration:none;color:inherit}
 .site-footer a:hover{text-decoration:underline}
 .site-footer-note{margin-left:auto;font-size:12px;color:#595245}
 @media(max-width:540px){.site-footer-note{margin-left:0}}
+/* Day 58: Collapsible auxiliary widgets & non-overlapping default prompts drawer */
+.fold-toggle{display:inline-flex;align-items:center;min-height:28px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;font-size:12px;line-height:1.1;cursor:pointer;box-shadow:none;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease}
+.fold-toggle:hover{background:#ebddc3;border-color:#766d5c}
+.aux-master-toggle{font-size:13px;padding:4px 8px;min-height:32px}
+.prompts-drawer{flex:none;padding:8px 20px;border-top:1px dashed var(--rule);background:#fbf8f0}
+.prompts-drawer .suggestions{margin-top:8px;max-height:160px;overflow-y:auto}
+.prompts-drawer .suggestions[hidden]{display:none!important}
+.rq-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rq-list[hidden],.qa-history-list[hidden],.dates-grid[hidden]{display:none!important}
+.dates-meta-right{display:flex;align-items:center;gap:8px}
+.today-campus-toggle{margin-left:auto}
+.today-campus.is-collapsed{grid-template-columns:1fr;padding:8px 12px}
+.today-campus.is-collapsed .today-campus-media,.today-campus.is-collapsed .today-campus-fact,.today-campus.is-collapsed .today-campus-actions{display:none!important}
+.today-campus.is-collapsed .today-campus-body{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+.today-campus.is-collapsed .today-campus-kicker{flex:1}
+.today-campus.is-collapsed .today-campus-name{font-size:18px;order:-1;margin-right:8px}
+.qa-history-head .qa-history-toggle{margin-left:auto}
+body.aux-hidden .qa-history,body.aux-hidden .related-questions,body.aux-hidden #today-campus,body.aux-hidden #important-dates{display:none!important}
+@media(max-width:850px){.prompts-drawer{padding:8px 12px}.prompts-drawer .suggestions{max-height:112px}}
+@media(prefers-reduced-motion:reduce){.fold-toggle,.aux-master-toggle{transition:none}}

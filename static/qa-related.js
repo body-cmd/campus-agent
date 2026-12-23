@@ -1,6 +1,8 @@
 // Client-only related follow-up questions generated strictly from verified per-school data (Day 52).
 // Zero backend changes, zero fabricated facts, zero external requests.
 
+import { createFoldButton, readUiPrefs } from './qa-prefs.js';
+
 export const MAX_RELATED_QUESTIONS = 3;
 
 const cache = new Map();
@@ -228,12 +230,29 @@ export async function mountRelatedQuestions(container, school, askedQuestion, op
   wrap.setAttribute('aria-label', text.aria);
   wrap.dataset.schoolId = school.id;
 
+  const head = document.createElement('div');
+  head.className = 'rq-head';
+
   const title = document.createElement('span');
   title.className = 'rq-title';
   title.textContent = text.title;
 
   const list = document.createElement('div');
   list.className = 'rq-list';
+
+  const foldBtn = createFoldButton(document, 'relatedOpen', {
+    collapse: text.group === 'en' ? 'Collapse' : '收起',
+    expand: text.group === 'en' ? 'Expand' : '展开',
+  }, {
+    storage: options.storage ?? globalThis.localStorage,
+    className: 'rq-toggle',
+    onSync: (open) => {
+      list.hidden = !open;
+      wrap.classList.toggle('is-collapsed', !open);
+    },
+  });
+  head.append(title, foldBtn);
+
   for (const item of items) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -254,7 +273,9 @@ export async function mountRelatedQuestions(container, school, askedQuestion, op
     list.append(btn);
   }
 
-  wrap.append(title, list);
+  wrap.append(head, list);
+  list.hidden = !readUiPrefs(options.storage ?? globalThis.localStorage).relatedOpen;
+  wrap.classList.toggle('is-collapsed', list.hidden);
   container.append(wrap);
   return wrap;
 }

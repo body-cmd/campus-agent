@@ -1,6 +1,8 @@
 // Client-only Q&A history stored in localStorage for Day 51.
 // Zero backend changes, zero data uploaded, zero external requests.
 
+import { createFoldButton, readUiPrefs } from './qa-prefs.js';
+
 export const QA_HISTORY_KEY = 'campus-agent:qa-history:v1';
 export const MAX_QA_HISTORY = 30;
 
@@ -158,11 +160,23 @@ export function mountQaHistory(container, options = {}) {
       onClear();
     });
 
-    head.append(title, clearBtn);
-
     const list = document.createElement('div');
     list.className = 'qa-history-list';
     list.setAttribute('role', 'list');
+
+    const foldBtn = createFoldButton(document, 'historyOpen', {
+      collapse: text.title === 'Recent questions' ? 'Collapse' : '收起',
+      expand: text.title === 'Recent questions' ? 'Expand' : '展开',
+    }, {
+      storage,
+      className: 'qa-history-toggle',
+      onSync: (open) => {
+        list.hidden = !open;
+        container.classList.toggle('is-collapsed', !open);
+      },
+    });
+
+    head.append(title, foldBtn, clearBtn);
 
     for (const item of items) {
       const btn = document.createElement('button');
@@ -186,6 +200,8 @@ export function mountQaHistory(container, options = {}) {
     }
 
     container.replaceChildren(head, list);
+    list.hidden = !readUiPrefs(storage).historyOpen;
+    container.classList.toggle('is-collapsed', list.hidden);
   }
 
   function showClearedToast() {
