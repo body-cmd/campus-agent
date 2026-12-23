@@ -4,6 +4,13 @@
 // and important dates (reusing Day 55 verified data) into one paper-ink overview card.
 // Zero backend API changes, zero edu-system credentials/cookies.
 
+import {
+  addCustomDate,
+  deleteCustomDate,
+  mergeImportantDates,
+  readCustomDates,
+  updateCustomDate,
+} from './custom-dates.js';
 import { computeAllImportantDates, localTodayIso } from './important-dates.js';
 import { fetchDirectWeather } from './morning-brief.js';
 import { plannerStore } from './planner-store.js';
@@ -310,26 +317,155 @@ export function mountTodayDesk(container, options = {}) {
     updateDetail();
   }
 
+  let editingDateId = null;
+  let dateFormOpen = false;
+  let dateError = '';
+  let dateDraft = { title: '', date: '', note: '' };
+
   function renderDates() {
-    const colHead = el('h4', 'td-col-title', zh ? '重要日子' : 'Key dates');
-    const items = options.dates ?? computeAllImportantDates(localTodayIso(now), language);
-    if (!Array.isArray(items) || !items.length) {
-      datesCol.replaceChildren(colHead, el('p', 'td-empty', zh ? '暂无重要日期' : 'No upcoming dates'));
+    const colHead = el('div', 'td-col-head');
+    colHead.append(el('h4', 'td-col-title', zh ? '重要日子' : 'Key dates'));
+    const addBtn = el('button', 'td-mini-btn', dateFormOpen ? (zh ? '收起' : 'Close') : (zh ? '添加重要日子' : 'Add date'));
+    addBtn.type = 'button';
+    addBtn.id = 'today-desk-add-date';
+    addBtn.addEventListener('click', () => {
+      if (dateFormOpen) {
+        dateFormOpen = false;
+        editingDateId = null;
+        dateError = '';
+        dateDraft = { title: '', date: '', note: '' };
+      } else {
+        dateFormOpen = true;
+        editingDateId = null;
+        dateError = '';
+        dateDraft = { title: '', date: '', note: '' };
+      }
+      renderDates();
+    });
+    colHead.append(addBtn);
+
+    const nodes = [colHead];
+
+    if (dateFormOpen) {
+      const form = el('form', 'td-date-form');
+      form.noValidate = true;
+
+      const titleInput = el('input', 'td-date-input');
+      titleInput.type = 'text';
+      titleInput.name = 'title';
+      titleInput.placeholder = zh ? '名称（如：高数期中）' : 'Title (e.g. Midterm)';
+      titleInput.setAttribute('aria-label', zh ? '重要日子名称' : 'Date title');
+      titleInput.value = dateDraft.title;
+
+      const dateInput = el('input', 'td-date-input');
+      dateInput.type = 'date';
+      dateInput.name = 'date';
+      dateInput.setAttribute('aria-label', zh ? '重要日子日期' : 'Date value');
+      dateInput.value = dateDraft.date;
+
+      const noteInput = el('input', 'td-date-input');
+      noteInput.type = 'text';
+      noteInput.name = 'note';
+      noteInput.placeholder = zh ? '备注（选填）' : 'Note (optional)';
+      noteInput.setAttribute('aria-label', zh ? '备注' : 'Note');
+      noteInput.value = dateDraft.note;
+
+      const errEl = el('p', 'td-date-error', dateError);
+      errEl.setAttribute('role', 'status');
+      errEl.hidden = !dateError;
+
+      const actions = el('div', 'td-date-actions');
+      const saveBtn = el('button', 'td-mini-btn td-mini-primary', editingDateId ? (zh ? '保存修改' : 'Save') : (zh ? '保存' : 'Save'));
+      saveBtn.type = 'submit';
+      const cancelBtn = el('button', 'td-mini-btn', zh ? '取消' : 'Cancel');
+      cancelBtn.type = 'button';
+      cancelBtn.addEventListener('click', () => {
+        dateFormOpen = false;
+        editingDateId = null;
+        dateError = '';
+        dateDraft = { title: '', date: '', note: '' };
+        renderDates();
+      });
+      actions.append(saveBtn, cancelBtn);
+
+      form.append(titleInput, dateInput, noteInput, errEl, actions);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        dateDraft = {
+          title: titleInput.value,
+          date: dateInput.value,
+          note: noteInput.value,
+        };
+        const res = editingDateId
+          ? updateCustomDate(storage, editingDateId, dateDraft, { language })
+          : addCustomDate(storage, dateDraft, { language });
+        if (!res.ok) {
+          dateError = res.error;
+          errEl.textContent = res.error;
+          errEl.hidden = false;
+          return;
+        }
+        dateFormOpen = false;
+        editingDateId = null;
+        dateError = '';
+        dateDraft = { title: '', date: '', note: '' };
+        renderDates();
+      });
+      nodes.push(form);
+    }
+
+    const presetItems = options.dates ?? computeAllImportantDates(localTodayIso(now), language);
+    const customItems = readCustomDates(storage);
+    const items = mergeImportantDates(presetItems, customItems, localTodayIso(now), language);
+    if (!items.length) {
+      nodes.push(el('p', 'td-empty', zh ? '暂无重要日期' : 'No upcoming dates'));
+      datesCol.replaceChildren(...nodes);
       return;
     }
+
     const ul = el('ul', 'td-list');
     ul.setAttribute('role', 'list');
-    for (const item of items.slice(0, 3)) {
-      const li = el('li', 'td-item');
-      const right = item.status === 'confirmed'
-        ? (item.daysLeft === 0 ? (zh ? '就是今天' : 'Today') : (zh ? `${item.daysLeft} 天` : `${item.daysLeft}d`))
-        : (zh ? '待公布' : 'TBD');
+    for (const item of items) {
+      const li = el('li', 'td-item' + (item.isCustom ? ' td-item-custom' : ''));
       const row = el('div', 'td-date-row');
-      row.append(el('strong', 'td-item-name', item.label), el('span', 'td-pill', right));
-      li.append(row, el('span', 'td-meta', item.displayDate || ''));
+      row.append(el('strong', 'td-item-name', item.label), el('span', 'td-pill', item.countdownText));
+      li.append(row);
+      const subParts = [item.displayDate];
+      if (item.isCustom && item.note) subParts.push(item.note);
+      li.append(el('span', 'td-meta', subParts.filter(Boolean).join(' · ')));
+
+      if (item.isCustom) {
+        const ops = el('div', 'td-item-ops');
+        const editBtn = el('button', 'td-mini-link', zh ? '编辑' : 'Edit');
+        editBtn.type = 'button';
+        editBtn.dataset.dateEdit = item.id;
+        editBtn.addEventListener('click', () => {
+          dateFormOpen = true;
+          editingDateId = item.id;
+          dateError = '';
+          dateDraft = { title: item.label, date: item.date, note: item.note || '' };
+          renderDates();
+        });
+        const delBtn = el('button', 'td-mini-link', zh ? '删除' : 'Delete');
+        delBtn.type = 'button';
+        delBtn.dataset.dateDelete = item.id;
+        delBtn.addEventListener('click', () => {
+          deleteCustomDate(storage, item.id);
+          if (editingDateId === item.id) {
+            dateFormOpen = false;
+            editingDateId = null;
+            dateError = '';
+            dateDraft = { title: '', date: '', note: '' };
+          }
+          renderDates();
+        });
+        ops.append(editBtn, delBtn);
+        li.append(ops);
+      }
       ul.append(li);
     }
-    datesCol.replaceChildren(colHead, ul);
+    nodes.push(ul);
+    datesCol.replaceChildren(...nodes);
   }
 
   weekSel.addEventListener('change', () => {
