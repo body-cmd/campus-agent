@@ -211,10 +211,28 @@ def compare_schools(school_a: str, school_b: str, language: ChatLanguage | None 
     verdict.append({"topic": "official_links", "winner": winner, "summary": text, "citations": link_cites})
 
     unverified_involved = [s["id"] for s in (a, b) if s["status"] == "none" or s["id"] in _DAY_WATCH]
+    note_parts_zh: list[str] = []
+    note_parts_en: list[str] = []
+    for s in (a, b):
+        if s["id"] not in unverified_involved:
+            continue
+        gaps_zh: list[str] = []
+        gaps_en: list[str] = []
+        if not s["library"]["verified"]:
+            gaps_zh.append("图书馆")
+            gaps_en.append("library hours")
+        if not s["calendar"]["verified"]:
+            gaps_zh.append("校历")
+            gaps_en.append("calendar")
+        if gaps_zh:
+            note_parts_zh.append(f"{s['name']}：{'、'.join(gaps_zh)}未核实")
+            note_parts_en.append(f"{s['name']}: {', '.join(gaps_en)} unverified")
     return {
         "a": a,
         "b": b,
         "verdict": verdict,
         "unverified_notice": bool(unverified_involved),
         "unverified_ids": unverified_involved,
+        "unverified_note_zh": "；".join(note_parts_zh) if note_parts_zh else None,
+        "unverified_note_en": "; ".join(note_parts_en) if note_parts_en else None,
     }

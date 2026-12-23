@@ -54,3 +54,22 @@ def test_compare_validation_and_overnight_span_math():
     assert compare._span_minutes("00:00–24:00") == 1440
     assert compare._span_minutes("08:00–02:00") == 1080
     assert compare._span_minutes("07:30–22:30") == 900
+
+
+def test_compare_no_scores_or_rankings_and_explicit_unverified_notes():
+    from pathlib import Path
+    forbidden = {"score", "scores", "rating", "ratings", "stars", "rank", "ranking"}
+    data = client.get("/campus/compare?a=gdut&b=cau").json()
+    assert not (forbidden & set(data.keys()))
+    assert "中国农业大学" in data["unverified_note_zh"]
+    assert "未核实" in data["unverified_note_zh"]
+    cqu_lzu = client.get("/campus/compare?a=cqu&b=lzu").json()
+    assert "重庆大学" in cqu_lzu["unverified_note_zh"]
+    assert "兰州大学" in cqu_lzu["unverified_note_zh"]
+    assert "图书馆" in cqu_lzu["unverified_note_zh"]
+
+    css = Path("static/bento.css").read_text(encoding="utf-8")
+    cmp_block = css[css.index(".compare-card"):]
+    assert "padding-left:24px" in cmp_block
+    assert "prefers-reduced-motion:reduce" in cmp_block
+    assert cmp_block.lower().count("#a63224") == 1
