@@ -8,6 +8,7 @@ import {
   parseIcsText, parseTimetableImport, previewImportRows, scheduleOverlaps,
 } from "./timetable-import.js";
 import { courseDedupeKey, isDuplicateCourse, parseScheduleViaChat } from "./timetable-chat-parse.js";
+import { mountMonthCalendar } from "./month-calendar.js";
 
 const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
 const WEEKDAYS = CALENDAR_DAYS.map((_, index) => weekdayFormat.format(Date.UTC(2024, 0, index + 1)));
@@ -864,6 +865,7 @@ export function mountTimetable(root, store) {
         <button type="button" class="secondary" data-action="cancel-clear">${copy("cancelClear")}</button>
       </div>
     </div>
+    <section data-timetable-month-root aria-labelledby="timetable-month-heading"></section>
     <section data-timetable-parse-root aria-labelledby="timetable-parse-heading"></section>
     <section data-timetable-import-root aria-labelledby="timetable-import-heading"></section>
     <h3>${copy("exportHeading")}</h3>
@@ -1092,6 +1094,7 @@ export function mountTimetable(root, store) {
     clearPrompt.hidden = true;
     showStatus(exportStatus, "");
     renderEntries();
+    monthCalendar?.refresh();
     return true;
   }
 
@@ -1204,6 +1207,10 @@ export function mountTimetable(root, store) {
     showStatus(exportStatus, copy("downloadedCalendar"));
   });
 
+  const monthCalendar = mountMonthCalendar(root.querySelector("[data-timetable-month-root]"), {
+    language,
+    getCourses: () => entries,
+  });
   mountTimetableParse(root.querySelector("[data-timetable-parse-root]"), store, persist, () => entries);
   mountTimetableImport(root.querySelector("[data-timetable-import-root]"), store, persist);
   renderEntries();
