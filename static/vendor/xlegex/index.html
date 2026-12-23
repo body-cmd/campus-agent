@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/static/vendor/xlegex/vite.svg" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>兔了个兔 · 三消小游戏 · campus-agent</title>
+  <script type="module" crossorigin src="/static/vendor/xlegex/assets/index.b2b973cb.js"></script>
+  <link rel="stylesheet" href="/static/vendor/xlegex/assets/index.338b321b.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      min-height: 100svh;
+      background: #f3ede1;
+      color: #292720;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .xlegex-bar {
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      background: #fbf8f0;
+      border-bottom: 1px solid #b6ab98;
+      font-size: 14px;
+    }
+    .xlegex-bar-left, .xlegex-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .xlegex-bar a, .xlegex-bar button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: #292720;
+      text-decoration: none;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .xlegex-bar a:hover, .xlegex-bar button:hover {
+      background: #ebddc3;
+    }
+    .xlegex-bar strong {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .xlegex-bar small {
+      color: #595245;
+      font-size: 12px;
+    }
+    #app {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .oneko-footer-wrap {
+      width: 100%;
+      flex: none;
+      padding: 8px 16px 12px !important;
+      border-top: 1px solid #b6ab9844;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="xlegex-bar">
+    <div class="xlegex-bar-left">
+      <a href="/">← 返回首页</a>
+      <strong>兔了个兔</strong>
+      <small>三消小游戏 · MIT · chenxch/xlegex</small>
+    </div>
+    <div class="xlegex-bar-right">
+      <button type="button" id="xlegex-shuffle">重新洗牌</button>
+    </div>
+  </header>
+  <div id="app"></div>
+  <script>
+    document.getElementById('xlegex-shuffle')?.addEventListener('click', function () {
+      window.location.reload();
+    });
+  </script>
+  <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script>
+</body>
+
+</html>

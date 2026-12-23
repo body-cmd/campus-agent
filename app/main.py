@@ -309,6 +309,11 @@ def books() -> FileResponse:
     return FileResponse(STATIC_DIR / "books.html")
 
 
+@app.get("/games/xlegex", include_in_schema=False)
+def game_xlegex() -> FileResponse:
+    return FileResponse(STATIC_DIR / "vendor" / "xlegex" / "index.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")

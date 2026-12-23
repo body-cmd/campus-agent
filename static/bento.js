@@ -409,6 +409,30 @@ function playSmallSvg() {
   return svg;
 }
 
+function tileGridSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [x, y] of [[4, 4], [13, 4], [4, 13], [13, 13]]) {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', String(x));
+    r.setAttribute('y', String(y));
+    r.setAttribute('width', '7');
+    r.setAttribute('height', '7');
+    r.setAttribute('rx', '1.5');
+    svg.append(r);
+  }
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -472,7 +496,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? '10 校 32 条官方播放器' : '10 schools · 32 videos',
     href: '/watch',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch);
+  const tileXlegex = makeTile({
+    id: 'qa-fun-xlegex',
+    svg: tileGridSvg(),
+    label: zh ? '兔了个兔' : 'Match-3',
+    metric: zh ? 'MIT · 三消小游戏' : 'MIT · Match-3 game',
+    href: '/games/xlegex',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {
