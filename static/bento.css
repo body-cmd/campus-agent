@@ -128,8 +128,13 @@
 .cmp-verdict ul{margin:8px 0 0;padding-left:24px;display:grid;gap:8px;font-size:14px}
 .cmp-cites{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:12px}
 .cmp-cites a{color:#595245}
-@media(max-width:950px){.cmp-grid{grid-template-columns:minmax(0,1fr)}.cmp-controls{grid-template-columns:minmax(0,1fr);gap:8px}.cmp-controls span{text-align:center}}
-@media(prefers-reduced-motion:reduce){.compare-card,.cmp-controls select,.cmp-verdict{transition:none;animation:none}}
+.cmp-head-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+#board header .cmp-copy-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-height:32px;padding:4px 12px;border:1px solid #b6ab98;border-radius:4px;background:#fbf8f0;color:#292720;font:inherit;font-size:12px;line-height:1.2;cursor:pointer;box-shadow:none;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease}
+#board header .cmp-copy-btn:hover{background:#ebddc3;border-color:#766d5c}
+#board header .cmp-copy-btn.is-copied{background:#dfe3d5;border-color:#766d5c;color:#292720}
+#board header .cmp-copy-btn.is-failed{background:#ebddc3;border-color:#766d5c;color:#292720}
+@media(max-width:950px){.cmp-grid{grid-template-columns:minmax(0,1fr)}.cmp-controls{grid-template-columns:minmax(0,1fr);gap:8px}.cmp-controls span{text-align:center}.compare-card>header{flex-wrap:wrap;gap:8px}.cmp-head-meta{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.compare-card,.cmp-controls select,.cmp-verdict,#board .cmp-copy-btn{transition:none;animation:none}}
 /* Day 39: Multi-school Q&A front door */
 #board.qa-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #board.qa-board section{padding:16px 24px;gap:8px}

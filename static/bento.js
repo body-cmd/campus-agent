@@ -4,6 +4,8 @@ import {
   buildFactQuestion, downloadPostcard, hasStamp, loadCampusPhotoElement,
   loadSchoolPhotos, readPassport, recordStamp, renderPostcardCanvas, stampCount,
 } from './passport.js';
+import { copyTextSafe } from './qa-share-feedback.js';
+import { buildCompareDeepLink, resolveComparePair } from './compare-deeplink.js';
 
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
@@ -805,7 +807,30 @@ function mountCompareCard(choice) {
   const selA = el('cmp-a');
   const selB = el('cmp-b');
   const body = el('compare-body');
+  const copyBtn = el('cmp-copy-link');
   if (!selA || !selB || !body) return;
+  const copyLabels = zh
+    ? { idle: '复制链接', copied: '已复制', fail: '复制失败，请手动复制' }
+    : { idle: 'Copy link', copied: 'Copied', fail: 'Copy failed' };
+  let copyTimer = 0;
+  if (copyBtn) {
+    copyBtn.textContent = copyLabels.idle;
+    copyBtn.onclick = async () => {
+      const url = buildCompareDeepLink(location.origin, location.pathname, selA.value, selB.value);
+      const ok = await copyTextSafe(url);
+      clearTimeout(copyTimer);
+      copyBtn.dataset.lastCopiedUrl = url;
+      copyBtn.dataset.copyState = ok ? 'copied' : 'failed';
+      copyBtn.classList.toggle('is-copied', ok);
+      copyBtn.classList.toggle('is-failed', !ok);
+      copyBtn.textContent = ok ? copyLabels.copied : copyLabels.fail;
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied', 'is-failed');
+        copyBtn.textContent = copyLabels.idle;
+        delete copyBtn.dataset.copyState;
+      }, ok ? 2000 : 3000);
+    };
+  }
   const statusLabels = {
     both: t('两项已核实'),
     library: t('仅图书馆'),
@@ -897,13 +922,18 @@ function mountCompareCard(choice) {
           selA.append(new Option(label, s.id));
           selB.append(new Option(label, s.id));
         }
-        selA.value = choice.value && schools.some(s => s.id === choice.value) ? choice.value : (schools[0]?.id || 'gdut');
-        selB.value = selA.value === 'scut' ? 'pku' : (schools.some(s => s.id === 'scut') ? 'scut' : (schools[1]?.id || 'tsinghua'));
+        const resolved = resolveComparePair(location.search, schools, choice.value);
+        selA.value = resolved.schoolA;
+        selB.value = resolved.schoolB;
         selA.onchange = selB.onchange = () => {
           if (selA.value === selB.value) return;
           runCompare();
         };
-        runCompare();
+        runCompare().then(() => {
+          if (resolved.fromDeepLink) {
+            el('compare-title')?.scrollIntoView({ block: 'start', behavior: 'auto' });
+          }
+        });
       })
       .catch(() => {});
   }
@@ -1091,7 +1121,7 @@ export function mountBento(choice, enter, options = {}) {
     <section class="live today-seal-card"><header><h3>今日</h3><span class="seal-mark" aria-hidden="true">今</span></header><div id="today-seal-body"></div></section>
     <section class="live timetable-today"><header><h3>今日课程</h3><a href="/planner#timetable">管理课表 ↗</a></header><div id="timetable-today-list"></div></section>
     <section class="live passport-card"><header><h3 id="passport-title">校园护照</h3><small id="passport-count"></small></header><div id="passport-body"></div></section>
-    <section class="live compare-card"><header><h3 id="compare-title">双校对决</h3><small>裁决仅基于已核实官方来源，未核实项不作臆测</small></header><div class="cmp-controls"><select id="cmp-a" aria-label="对比学校 A"></select><span aria-hidden="true">vs</span><select id="cmp-b" aria-label="对比学校 B"></select></div><div id="compare-body"></div></section>
+    <section class="live compare-card"><header><h3 id="compare-title">双校对决</h3><div class="cmp-head-meta"><small>裁决仅基于已核实官方来源，未核实项不作臆测</small><button type="button" id="cmp-copy-link" class="cmp-copy-btn">复制链接</button></div></header><div class="cmp-controls"><select id="cmp-a" aria-label="对比学校 A"></select><span aria-hidden="true">vs</span><select id="cmp-b" aria-label="对比学校 B"></select></div><div id="compare-body"></div></section>
   </div>`;
   const board = el('board');
   const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
