@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>emoji 扫雷 · campus-agent</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #f3ede1;
+      color: #292720;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .ms-bar {
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      background: #fbf8f0;
+      border-bottom: 1px solid #b6ab98;
+      font-size: 14px;
+    }
+    .ms-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ms-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: #292720;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .ms-bar a:hover { background: #ebddc3; }
+    .ms-bar strong { font-size: 15px; font-weight: 600; }
+    .ms-bar small { font-size: 12px; color: #595245; }
+    .ms-hint {
+      padding: 4px 8px;
+      border: 1px dashed #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #595245;
+      font-size: 12px;
+    }
+    .ms-main {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 32px;
+      gap: 12px;
+      text-align: center;
+    }
+    .wrapper {
+      padding: 12px;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      border-radius: 10px;
+      margin-top: 12px;
+      background: #fff;
+      border: 5px solid #f4f4f4;
+      display: inline-block;
+      min-width: 260px;
+      max-width: 100%;
+      overflow-x: auto;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif;
+    }
+    .btn, .input {
+      padding: 10px 12px;
+      font-size: 12px;
+      border-radius: 3px;
+      font-family: system-ui, sans-serif;
+      color: #4b4238;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .btn {
+      background: #f7f7f7;
+      border: 1px solid #e0e0e0;
+      cursor: pointer;
+    }
+    .flex { display: flex; }
+    .flex-cell { flex: 1 1 auto; }
+    .action-btn {
+      margin-bottom: 10px;
+      background-color: transparent;
+      width: 100%;
+      display: block;
+      font-size: 24px;
+      padding: 8px;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .action-btn:hover { background-color: #f4f4f4; }
+    .input { border: 1px solid #e0e0e0; background: #fff; }
+    .input-select { width: 100%; height: 40px; padding: 8px; font-size: 14px; margin-bottom: 10px; }
+    .divider { align-self: center; flex: 0; padding: 0 8px; color: #777; font-size: 12px; }
+    .prepend-input { padding: 8px; line-height: 1; position: absolute; }
+    .prepend-input + input { width: 100%; padding-left: 38px; margin-bottom: 10px; }
+    .cell {
+      -webkit-touch-callout: none;
+      width: 30px;
+      height: 30px;
+      font-size: 20px;
+      line-height: 1;
+      background-color: transparent;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    .unmasked { cursor: default; }
+    #map { white-space: nowrap; }
+    .won .default-emoji, .lost .default-emoji { display: none; }
+    .won #map, .lost #map { pointer-events: none; }
+    .lost { box-shadow: 0 0 0 2px #d9534f; }
+    .won { box-shadow: 0 0 0 2px #2ea44f; }
+    .bar { margin: 12px -12px -12px; background-color: #f4f4f4; }
+    .stat { width: 33.3%; font-size: 14px; padding: 8px 10px 6px; text-align: center; font-family: system-ui, sans-serif; color: #292720; }
+    .small-text { display: block; color: #666; margin-top: 4px; font-size: 10px; letter-spacing: 1px; }
+    .settings {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      top: 4px;
+      right: 4px;
+      background-color: #f4f4f4;
+      border-radius: 50%;
+      padding: 0;
+      border: 2px solid #fff;
+      cursor: pointer;
+      z-index: 2;
+      font-size: 15px;
+    }
+    .settings-popup {
+      display: none;
+      padding: 8px;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .settings-popup button { width: 100%; margin: 0; }
+    .settings-popup .flex { margin-bottom: 10px; gap: 6px; }
+    .settings-popup.show { display: block; }
+    .settings-popup.show ~ * { display: none; }
+    .feedback {
+      font-size: 1px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      left: -1px;
+      top: -1px;
+    }
+    .ms-help {
+      margin: 0;
+      font-size: 13px;
+      color: #595245;
+      line-height: 1.6;
+    }
+    .oneko-footer-wrap {
+      width: 100%;
+      flex: none;
+      padding: 8px 16px 12px !important;
+      border-top: 1px solid #b6ab9844;
+    }
+    @media (max-width: 540px) {
+      .cell { width: 28px; height: 28px; font-size: 18px; }
+      .settings { top: 4px; right: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="ms-bar">
+    <div class="ms-bar-left">
+      <a href="/">← 返回首页</a>
+      <strong>emoji 扫雷</strong>
+      <small>经典排雷 · MIT · muan/emoji-minesweeper</small>
+    </div>
+    <span class="ms-hint">左键揭开 · 右键插旗 · R 重开</span>
+  </header>
+  <main class="ms-main">
+    <div class="wrapper">
+      <button type="button" class="settings js-settings" aria-haspopup="true" aria-expanded="false" aria-label="设置"></button>
+      <div class="js-settings-popup settings-popup">
+        <div class="flex">
+          <input id="cols" class="input flex-cell" type="number" value="10" min="5" max="20" aria-label="列数">
+          <div class="flex-cell divider">&times;</div>
+          <input id="rows" class="input flex-cell" type="number" value="10" min="5" max="20" aria-label="行数">
+        </div>
+        <div style="position:relative">
+          <div class="prepend-input">💣</div>
+          <input id="bombs" class="input" type="number" value="10" min="1" max="100" aria-label="雷数">
+        </div>
+        <select id="emojiset" class="input input-select" aria-label="切换表情主题">
+          <option value="🐣 💣 🚧 ◻️">🐣 💣 🚧</option>
+          <option value="🍰 👾 📌 ◻️">🍰 👾 📌</option>
+          <option value="🌷 ⚡️ 🐞 ◻️">🌷 ⚡️ 🐞</option>
+          <option value="🌱 💥 🚩 ◻️">🌱 💥 🚩</option>
+          <option value="☀ ⚡ ☔ ☁️">☀ ⚡ ☔</option>
+        </select>
+        <button class="js-popup-new-game btn" type="button">保存并重开</button>
+      </div>
+      <button type="button" class="action-btn js-new-game" aria-label="新开一局">
+        <span class="default-emoji"></span>
+        <span id="result" class="result-emoji"></span>
+      </button>
+      <div id="map" role="grid" aria-label="扫雷棋盘"></div>
+      <div class="bar flex">
+        <div class="stat flex-cell"><div id="bombs-left">0</div><span class="small-text">剩余雷数</span></div>
+        <div class="stat flex-cell"><div id="moves"></div><span class="small-text">步数</span></div>
+        <div class="stat flex-cell"><div id="timer"></div><span class="small-text">计时</span></div>
+      </div>
+    </div>
+    <p class="ms-help">左键点击揭开格子 · 右键（或手机长按）插旗标记 · 双击已揭开数字可展开周围 8 格 · 点顶部笑脸或按 R 重开</p>
+    <div aria-live="assertive" class="feedback"></div>
+  </main>
+
+  <script src="/static/vendor/emoji-minesweeper/game.js"></script>
+  <script>
+    var emojiset = document.getElementById('emojiset').value.split(' ');
+    var cols = document.getElementById('cols');
+    var rows = document.getElementById('rows');
+    var bombs = document.getElementById('bombs');
+
+    // Use native emoji only (zero external Twemoji CDN requests).
+    var game = new Game(cols.value, rows.value, bombs.value, emojiset, false);
+
+    function restart() {
+      clearInterval(game.timer);
+      emojiset = document.getElementById('emojiset').value.split(' ');
+      game = new Game(cols.value, rows.value, bombs.value, emojiset, false);
+      document.querySelector('.js-settings-popup').classList.remove('show');
+      return false;
+    }
+
+    document.querySelector('.js-new-game').addEventListener('click', restart);
+    document.querySelector('.js-popup-new-game').addEventListener('click', restart);
+    document.querySelector('.js-settings').addEventListener('click', function () {
+      var list = document.querySelector('.js-settings-popup').classList;
+      list.toggle('show');
+      this.setAttribute('aria-expanded', list.contains('show'));
+    });
+  </script>
+  <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script>
+</body>
+</html>

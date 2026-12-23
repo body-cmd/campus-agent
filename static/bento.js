@@ -515,6 +515,26 @@ function tetrisSmallSvg() {
   return svg;
 }
 
+function mineSmallSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '5.5');
+  const rays = document.createElementNS(ns, 'path');
+  rays.setAttribute('d', 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1');
+  svg.append(c, rays);
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -613,7 +633,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 经典消除' : 'MIT · Classic blocks',
     href: '/games/tetris',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris);
+  const tileMinesweeper = makeTile({
+    id: 'qa-fun-minesweeper',
+    svg: mineSmallSvg(),
+    label: zh ? 'emoji 扫雷' : 'Minesweeper',
+    metric: zh ? 'MIT · 经典排雷' : 'MIT · Classic grid',
+    href: '/games/minesweeper',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {
