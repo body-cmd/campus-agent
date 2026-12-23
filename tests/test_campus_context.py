@@ -81,3 +81,52 @@ def test_campus_context_endpoint_handles_unknown_and_upstream_failure(monkeypatc
     assert data["weather"]["status"] == "unavailable"
     assert "CC BY 4.0" in data["weather"]["attribution"]
     assert data["coords"]["verified"] is True
+
+
+def test_campus_context_skip_weather_and_csp_direct_open_meteo(monkeypatch):
+    calls = []
+
+    def fail_if_called(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url)
+        raise AssertionError("Open-Meteo must not be called when include_weather=false")
+
+    monkeypatch.setattr(
+        app.state, "http",
+        httpx.AsyncClient(transport=httpx.MockTransport(fail_if_called)),
+        raising=False,
+    )
+    resp = client.get("/campus/context/gdut?include_weather=false")
+    assert resp.status_code == 200
+    assert calls == []
+    body = resp.json()
+    assert body["weather"] is None
+    assert body["coords"]["verified"] is True
+    assert "https://api.open-meteo.com" in resp.headers["content-security-policy"]
+    assert "connect-src 'self' https://openlibrary.org https://gutendex.com https://api.open-meteo.com" in resp.headers["content-security-policy"]
+
+
+def test_campus_news_snapshot_labeled_unverified(monkeypatch):
+    class FakeResult:
+        title = "Campus announcement"
+        url = "https://www.gdut.edu.cn/news/1"
+        published_date = "2026-12-22"
+        provider = "tavily"
+
+    class FakeOutcome:
+        ok = True
+        provider = "tavily"
+        results = [FakeResult()]
+
+    class FakeSearch:
+        providers = ["tavily"]
+
+        async def search(self, query):
+            return FakeOutcome()
+
+    monkeypatch.setattr(cc, "_search", FakeSearch())
+    news = asyncio.run(cc._fetch_news("gdut"))
+    assert news["status"] == "ok"
+    assert news["verified"] is False
+    assert news["notice_zh"] == "未核实快照，请核对来源"
+    assert news["source"] == "tavily"
+    assert news["last_checked"].endswith("Z")

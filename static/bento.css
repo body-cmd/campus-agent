@@ -82,8 +82,11 @@
 @media(max-width:950px){.timetable-today{grid-column:auto}.today-seal-card{aspect-ratio:auto;min-height:240px}}
 @media(prefers-reduced-motion:no-preference){.today-seal-card,.timetable-today{animation:cardRise .28s ease-out both}@keyframes cardRise{from{opacity:.01;transform:translateY(8px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.today-seal-card,.timetable-today{animation:none}}
-.morning-brief{grid-column:1/-1;border-left:3px solid #a63224!important;padding:16px 20px!important}
-#morning-brief-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.morning-brief{grid-column:1/-1;border-left:3px solid #a63224!important;padding:16px 24px!important}
+#morning-brief-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;min-height:64px}
+.mb-skeleton{height:48px;border-radius:4px;background:linear-gradient(90deg,#f0e8d8 25%,#fbf8f0 50%,#f0e8d8 75%);background-size:200% 100%}
+@media(prefers-reduced-motion:no-preference){.mb-skeleton{animation:mbShimmer 1.4s ease-in-out infinite}@keyframes mbShimmer{from{background-position:200% 0}to{background-position:-200% 0}}}
+@media(prefers-reduced-motion:reduce){.mb-skeleton{animation:none}}
 .mb-weather{display:flex;align-items:center;gap:12px;min-width:0}
 .mb-weather svg{flex:none}
 .mb-weather strong,.mb-weather small{display:block;line-height:1.4}
