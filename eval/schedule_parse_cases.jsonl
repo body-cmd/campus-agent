@@ -1,0 +1,8 @@
+{"id": "SP-01", "school": null, "text": "周一 08:30-10:05 物理实验（单周） @实验楼301\n周一 08:30-10:05 电子工艺（双周） @实验楼302", "existing": [], "expect_count": 2, "expect_parities": ["odd", "even"], "expect_warnings": ["parity_detected"], "forbid_warnings": ["conflict"]}
+{"id": "SP-02", "school": null, "text": "周二 11:20-14:00 综合设计工作坊 @设计楼204", "existing": [], "expect_count": 1, "expect_warnings": ["lunch_span"], "forbid_warnings": ["conflict"]}
+{"id": "SP-03", "school": null, "text": "周三 19:00-21:35 软件工程导论 @教二101", "existing": [], "expect_count": 1, "expect_warnings": ["evening_class"], "forbid_warnings": ["conflict"]}
+{"id": "SP-04", "school": null, "text": "周四 10:00-11:30 线性代数 @教一201\n周四 11:00-12:30 大学英语 @教三105", "existing": [], "expect_count": 2, "expect_warnings": ["conflict"], "forbid_warnings": []}
+{"id": "SP-05", "school": null, "text": "周五 09:00-10:30 高等数学 @主楼102", "existing": [{"name": "概率论", "weekday": 5, "start": "09:30", "end": "11:00", "parity": "all"}], "expect_count": 1, "expect_warnings": ["conflict"], "forbid_warnings": []}
+{"id": "SP-06", "school": "pku", "text": "周一 第1-2节 计算机网络 @理教201", "existing": [], "expect_count": 1, "expect_times": [["08:00", "09:50"]], "expect_warnings": [], "forbid_warnings": ["missing_bell_schedule"]}
+{"id": "SP-07", "school": "gdut", "text": "周二 第1-2节 操作系统", "existing": [], "expect_count": 0, "expect_warnings": ["missing_bell_schedule"], "forbid_warnings": []}
+{"id": "SP-08", "school": "cqu", "text": "周三 第10-12节 离散数学 @D1102", "existing": [], "expect_count": 1, "expect_times": [["19:00", "21:35"]], "expect_warnings": ["evening_class"], "forbid_warnings": []}

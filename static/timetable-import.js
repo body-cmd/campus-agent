@@ -14,9 +14,9 @@ const WEEKDAY_ALIASES = [
   "su sun sunday 周日 週日 星期日 周天 週天 星期天 日 天 日曜 日曜日 일 일요일 dom domingo dim dimanche",
 ].map(aliases => aliases.split(" "));
 const CSV_HEADERS = ["name", "weekday", "start", "end"];
-const EXCEPTION_PROPERTIES = ["RDATE", "EXDATE", "EXRULE", "RECURRENCE-ID"];
+const EXCEPTION_PROPERTIES = ["RDATE", "EXRULE", "RECURRENCE-ID"];
 const EVENT_PROPERTIES = new Set([
-  "SUMMARY", "LOCATION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", ...EXCEPTION_PROPERTIES,
+  "SUMMARY", "LOCATION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", "EXDATE", ...EXCEPTION_PROPERTIES,
 ]);
 const RULE_PARTS = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "WKST"]);
 
@@ -29,7 +29,9 @@ export function isTime(value) {
 }
 
 export function scheduleOverlaps(left, right) {
-  return left.weekday === right.weekday && left.start < right.end && right.start < left.end;
+  if (left.weekday !== right.weekday) return false;
+  if ((left.parity === "odd" && right.parity === "even") || (left.parity === "even" && right.parity === "odd")) return false;
+  return left.start < right.end && right.start < left.end;
 }
 
 function csvWeekday(value) {
@@ -196,8 +198,55 @@ function positiveInteger(value) {
   return /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
 }
 
-function recurrenceWeekdays(rule, weekday) {
-  if (!rule) return [weekday];
+function isoWeekNumber(dateText) {
+  const day = parseCalendarDate(dateText);
+  if (!day) return null;
+  const target = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate()));
+  const dayNum = target.getUTCDay() || 7;
+  target.setUTCDate(target.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+  return Math.ceil((((target - yearStart) / 86_400_000) + 1) / 7);
+}
+
+function parseDurationEnd(start, rawValue) {
+  const match = /^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i.exec(rawValue);
+  if (!match || rawValue.toUpperCase() === "P" || rawValue.toUpperCase() === "PT") return { error: "calendarTime" };
+  const [weeks, days, hours, minutes, seconds] = match.slice(1).map(part => Number(part ?? 0));
+  if (seconds) return { error: "calendarSeconds" };
+  if (weeks || days) return { error: "crossMidnight" };
+  const totalMinutes = hours * 60 + minutes;
+  if (totalMinutes <= 0) return { error: "calendarTime" };
+  const startMinutes = Number(start.time.slice(0, 2)) * 60 + Number(start.time.slice(3, 5));
+  const endMinutes = startMinutes + totalMinutes;
+  if (endMinutes >= 24 * 60) return { error: "crossMidnight" };
+  const endTime = `${String(Math.floor(endMinutes / 60)).padStart(2, "0")}:${String(endMinutes % 60).padStart(2, "0")}`;
+  return { date: start.date, weekday: start.weekday, time: endTime, seconds: 0 };
+}
+
+function parseExdates(exdateProperties) {
+  const dates = new Set();
+  for (const prop of exdateProperties) {
+    for (const token of prop.value.split(",")) {
+      const item = token.trim();
+      if (!item) return null;
+      if (prop.valueType === "DATE" || /^\d{8}$/.test(item)) {
+        const match = /^(\d{4})(\d{2})(\d{2})$/.exec(item);
+        if (!match) return null;
+        const iso = `${match[1]}-${match[2]}-${match[3]}`;
+        if (!parseCalendarDate(iso)) return null;
+        dates.add(iso);
+      } else {
+        const parsed = calendarDateTime(item);
+        if (!parsed) return null;
+        dates.add(parsed.date);
+      }
+    }
+  }
+  return [...dates].sort();
+}
+
+function recurrenceRule(rule, start) {
+  if (!rule) return { days: [start.weekday], interval: 1 };
   if (rule.valueType !== undefined && rule.valueType !== "RECUR") return null;
   const settings = new Map();
   for (const part of rule.value.toUpperCase().split(";")) {
@@ -206,26 +255,32 @@ function recurrenceWeekdays(rule, weekday) {
     if (equals < 1 || !RULE_PARTS.has(key) || settings.has(key)) return null;
     settings.set(key, part.slice(equals + 1));
   }
-  const interval = settings.get("INTERVAL");
+  const intervalRaw = settings.get("INTERVAL");
+  const interval = intervalRaw === undefined ? 1 : Number(intervalRaw);
   const count = settings.get("COUNT");
   const until = settings.get("UNTIL");
   const weekStart = settings.get("WKST");
-  if (settings.get("FREQ") !== "WEEKLY" || (interval !== undefined && (!positiveInteger(interval) || Number(interval) !== 1))
+  if (settings.get("FREQ") !== "WEEKLY"
+      || (intervalRaw !== undefined && (!positiveInteger(intervalRaw) || (interval !== 1 && interval !== 2)))
       || (count !== undefined && (!positiveInteger(count) || until !== undefined))
-      || (until !== undefined && !calendarDateTime(until)) || (weekStart !== undefined && !CALENDAR_DAYS.includes(weekStart))) return null;
+      || (until !== undefined && !calendarDateTime(until))
+      || (weekStart !== undefined && !CALENDAR_DAYS.includes(weekStart))) return null;
   const byDay = settings.get("BYDAY");
-  if (byDay === undefined) return [weekday];
+  if (byDay === undefined) return { days: [start.weekday], interval };
   const days = byDay.split(",").map(day => CALENDAR_DAYS.indexOf(day) + 1);
-  return days.includes(0) || !days.includes(weekday) || new Set(days).size !== days.length ? null : days;
+  if (days.includes(0) || !days.includes(start.weekday) || new Set(days).size !== days.length) return null;
+  return { days, interval };
 }
 
-function parseEvent({ number, properties, error, calendar }, overriddenIds) {
+function parseEvent({ number, properties, exdates: exdateProps, error, calendar }, overriddenIds) {
   const summary = properties.get("SUMMARY");
   const name = calendarTextValue(summary);
   const invalid = reason => [{ number, name, error: reason }];
   const rule = properties.get("RRULE");
   if (EXCEPTION_PROPERTIES.some(key => properties.has(key))
       || (rule && overriddenIds.has(properties.get("UID")?.value))) return invalid("recurrence");
+  const exdates = exdateProps.length ? parseExdates(exdateProps) : [];
+  if (exdates === null) return invalid("recurrence");
   if (error) return invalid(error);
   if (calendar.method === "CANCEL" || properties.get("STATUS")?.value.toUpperCase() === "CANCELLED") {
     return invalid("cancelledEvent");
@@ -235,21 +290,39 @@ function parseEvent({ number, properties, error, calendar }, overriddenIds) {
   if ([summary, location].some(property => property?.valueType !== undefined && property.valueType !== "TEXT")) return invalid("calendarEvent");
   const dateStart = properties.get("DTSTART");
   const dateEnd = properties.get("DTEND");
+  const duration = properties.get("DURATION");
   if ([dateStart, dateEnd].some(property => property?.valueType === "DATE" || /^\d{8}$/.test(property?.value ?? ""))) {
     return invalid("allDay");
   }
-  if (!dateStart || !dateEnd || properties.has("DURATION")
-      || [dateStart, dateEnd].some(({ valueType }) => valueType !== undefined && valueType !== "DATE-TIME")) return invalid("calendarTime");
+  if (!dateStart || Boolean(dateEnd) === Boolean(duration)
+      || [dateStart, dateEnd].some(prop => prop && prop.valueType !== undefined && prop.valueType !== "DATE-TIME")) {
+    return invalid("calendarTime");
+  }
   const start = calendarDateTime(dateStart.value);
-  const end = calendarDateTime(dateEnd.value);
-  if (!start || !end) return invalid("calendarTime");
-  if (start.date !== end.date) return invalid("crossMidnight");
-  if (start.seconds || end.seconds) return invalid("calendarSeconds");
-  if (start.time >= end.time) return invalid("calendarTime");
-  const days = recurrenceWeekdays(rule, start.weekday);
-  if (!days) return invalid("recurrence");
+  if (!start) return invalid("calendarTime");
+  if (start.seconds) return invalid("calendarSeconds");
+  let end;
+  if (duration) {
+    if (duration.valueType !== undefined && duration.valueType !== "DURATION") return invalid("calendarTime");
+    const computed = parseDurationEnd(start, duration.value.trim());
+    if (computed.error) return invalid(computed.error);
+    end = computed;
+  } else {
+    end = calendarDateTime(dateEnd.value);
+    if (!end) return invalid("calendarTime");
+    if (start.date !== end.date) return invalid("crossMidnight");
+    if (end.seconds) return invalid("calendarSeconds");
+    if (start.time >= end.time) return invalid("calendarTime");
+  }
+  const recurrence = recurrenceRule(rule, start);
+  if (!recurrence) return invalid("recurrence");
   const course = { name, start: start.time, end: end.time, location: calendarTextValue(location) };
-  return days.map(weekday => ({ number, course: { ...course, weekday } }));
+  if (recurrence.interval === 2) {
+    course.interval = 2;
+    course.parity = isoWeekNumber(start.date) % 2 === 1 ? "odd" : "even";
+  }
+  if (exdates.length) course.exdates = exdates;
+  return recurrence.days.map(weekday => ({ number, course: { ...course, weekday } }));
 }
 
 function parseCalendar(text) {
@@ -271,7 +344,7 @@ function parseCalendar(text) {
         } else if (name === "VEVENT") {
           if (components.length !== 1) return { error: "calendarStructure" };
           if (events.length === MAX_IMPORT_ROWS) return { error: "tooManyRows" };
-          event = { calendar, number: events.length + 1, properties: new Map() };
+          event = { calendar, number: events.length + 1, properties: new Map(), exdates: [] };
         }
         components.push(name);
       } else {
@@ -293,7 +366,8 @@ function parseCalendar(text) {
       const property = calendarProperty(line);
       if (!property) event.error ??= "calendarEvent";
       else if (EVENT_PROPERTIES.has(property.name)) {
-        if (event.properties.has(property.name)) event.error ??= property.name === "RRULE" ? "recurrence" : "calendarEvent";
+        if (property.name === "EXDATE") event.exdates.push(property);
+        else if (event.properties.has(property.name)) event.error ??= property.name === "RRULE" ? "recurrence" : "calendarEvent";
         else event.properties.set(property.name, property);
       }
     }
@@ -328,7 +402,7 @@ export function parseTimetableImport(filename, bytes) {
 }
 
 function courseKey(course) {
-  return JSON.stringify([course.weekday, course.start, course.end, course.name.normalize("NFC"), (course.location ?? "").normalize("NFC")]);
+  return JSON.stringify([course.weekday, course.start, course.end, course.name.normalize("NFC"), (course.location ?? "").normalize("NFC"), course.parity ?? "all"]);
 }
 
 export function previewImportRows(rows, existing) {

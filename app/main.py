@@ -322,6 +322,22 @@ _chat_requests: dict[str, deque[float]] = {}
 def reset_chat_rate_limit() -> None:
     """Clear rate-limit state (used by tests)."""
     _chat_requests.clear()
+    _parse_requests.clear()
+
+
+PARSE_RATE_LIMIT_PER_MINUTE = int(os.environ.get("PARSE_RATE_LIMIT_PER_MINUTE", "12"))
+_parse_requests: dict[str, deque[float]] = {}
+
+
+def _check_parse_rate_limit(request: Request) -> None:
+    now = time.monotonic()
+    ip = _client_ip(request)
+    seen = _parse_requests.setdefault(ip, deque())
+    while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
+        seen.popleft()
+    if len(seen) >= PARSE_RATE_LIMIT_PER_MINUTE:
+        raise HTTPException(status_code=429, headers={"Retry-After": "60"}, detail="解析请求太频繁，请稍后再试。")
+    seen.append(now)
 
 
 def _client_ip(request: Request) -> str:
@@ -414,6 +430,24 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
         stream(), media_type="text/event-stream",
         headers={"Cache-Control": "no-cache, no-store", "X-Accel-Buffering": "no"},
     )
+
+
+@app.post("/planner/parse-schedule")
+async def planner_parse_schedule(request: Request):
+    from .schedule_parse import ParseScheduleRequest, parse_schedule
+    _check_parse_rate_limit(request)
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="请求 JSON 无效。") from exc
+    try:
+        req = ParseScheduleRequest.model_validate(payload)
+    except Exception as exc:
+        from pydantic import ValidationError
+        if isinstance(exc, ValidationError):
+            raise HTTPException(status_code=422, detail=exc.errors(include_url=False)) from exc
+        raise
+    return (await parse_schedule(req, getattr(app.state, "http", None))).model_dump()
 
 
 if __name__ == "__main__":  # python -m app.main also works

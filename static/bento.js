@@ -1,3 +1,5 @@
+import { agendaFor } from './agenda.js';
+
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 
@@ -76,7 +78,22 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 学校官网在哪里？|Where is the official website?|公式サイトは？|공식 웹사이트는?
 这学期的校历在哪？|Where is the academic calendar?|学年暦はどこですか？|학사 일정은 어디에 있나요?
 图书馆周末几点闭馆？|Weekend library hours?|週末の図書館の開館時間は？|주말 도서관 운영 시간은?
-馆藏怎么查？|Library catalogue?|図書館の蔵書検索は？|도서관 소장 자료 검색은?`.split('\n')) {
+馆藏怎么查？|Library catalogue?|図書館の蔵書検索は？|도서관 소장 자료 검색은?
+今日课程|Today’s classes|今日の授業|오늘 수업
+管理课表 ↗|Manage timetable ↗|時間割を管理 ↗|시간표 관리 ↗
+今天暂无剩余课程|No remaining classes today|本日の残りの授業はありません|오늘 남은 수업이 없습니다
+今日|Today|今日|오늘
+今|今|今|오늘
+校园当地时间|Campus local time|現地時刻|캠퍼스 현지 시각
+天气|Weather|天気|날씨
+未接入实时天气|Live weather not connected|リアルタイム天気未連携|실시간 날씨 미연동
+下一节课|Next class|次の授業|다음 수업
+最近截止|Next deadline|直近の締め切り|가장 가까운 마감
+暂无|None|なし|없음
+单|Odd|奇|홀
+双|Even|偶|짝
+进行中|In progress|進行中|진행 중
+下一节|Next|次|다음`.split('\n')) {
   const fields = row.split('|');
   words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
 }
@@ -147,6 +164,71 @@ export function exampleQuestions() {
     .concat(quickQuestions().map(([,q]) => q));
 }
 
+function readLocalPlanner(school, section) {
+  try {
+    const read = scope => {
+      const parsed = JSON.parse(localStorage.getItem(`campus-agent:planner:v1:${scope}:${section}`) ?? '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    };
+    const scoped = school ? read(school) : [];
+    return scoped.length ? scoped : read('personal');
+  } catch {
+    return [];
+  }
+}
+
+function renderTodayCards(data, school) {
+  const timetableRoot = el('timetable-today-list');
+  const sealRoot = el('today-seal-body');
+  if (!timetableRoot || !sealRoot) return;
+  const courses = readLocalPlanner(school, 'timetable');
+  const tasks = readLocalPlanner(school, 'deadlines');
+  const now = new Date();
+  const { classes, deadlines } = agendaFor(courses, tasks, now);
+  const remaining = classes.filter(item => item.state !== 'ended').slice(0, 3);
+  timetableRoot.replaceChildren();
+  if (!remaining.length) {
+    timetableRoot.append(node('p', t('今天暂无剩余课程')));
+  } else {
+    for (const { course, state } of remaining) {
+      const row = document.createElement('div');
+      row.className = 'tt-row' + (state === 'next' || (state === 'current' && !remaining.some(x => x.state === 'next')) ? ' is-next' : '');
+      row.dataset.state = state;
+      const meta = node('div', `${course.start}–${course.end}` + (course.location ? ` · ${course.location}` : ''));
+      meta.className = 'tt-meta';
+      const title = node('strong', course.name);
+      if (course.parity === 'odd' || course.parity === 'even') {
+        title.append(Object.assign(node('span', t(course.parity === 'odd' ? '单' : '双')), { className: 'tt-parity' }));
+      }
+      row.append(title, meta);
+      if (state === 'current' || state === 'next') {
+        const badge = node('small', t(state === 'current' ? '进行中' : '下一节'));
+        badge.className = 'tt-state';
+        row.append(badge);
+      }
+      timetableRoot.append(row);
+    }
+  }
+  const dateObj = new Date(data.today + 'T12:00:00Z');
+  const weekdayLabel = dateObj.toLocaleDateString(language, { weekday: 'long', timeZone: 'UTC' });
+  const nextClass = remaining.find(x => x.state === 'next') ?? remaining[0];
+  const nextDue = deadlines[0];
+  const dl = document.createElement('dl');
+  dl.className = 'today-seal-dl';
+  const addRow = (label, value) => {
+    dl.append(node('dt', label), node('dd', value));
+  };
+  addRow(t('校园当地时间'), `${data.clock} ${data.utc}`);
+  addRow(t('天气'), t('未接入实时天气'));
+  addRow(t('下一节课'), nextClass ? `${nextClass.course.start} ${nextClass.course.name}` : t('暂无'));
+  addRow(t('最近截止'), nextDue ? `${nextDue.task.dueDate} ${nextDue.task.title}` : t('暂无'));
+  const dateHead = node('strong', data.today);
+  dateHead.className = 'today-seal-date';
+  const weekLine = node('small', weekdayLabel);
+  weekLine.className = 'today-seal-week';
+  sealRoot.replaceChildren(dateHead, weekLine, dl);
+}
+
 export function mountBento(choice, enter) {
   el('bento-root').innerHTML = `  <div id="board" class="waiting">
     <button id="board-state">正在读取校历与时段…</button>
@@ -156,6 +238,8 @@ export function mountBento(choice, enter) {
     <section class="clay"><h3>宿舍合买分摊</h3><div class="expenses"><label>总金额（元）<input id="amount" inputmode="decimal" placeholder="0.00"></label><label>人数<input id="people" inputmode="numeric" placeholder="几人"></label></div><output id="share" for="amount people"></output></section>
     <section class="live olive"><header><h3>图书馆</h3><small id="clock"></small></header><div id="hours"></div><small>按常规时段估算，假期及临时调整以公告为准。</small><a id="hours-link" target="_blank" rel="noopener">馆方安排 ↗</a></section>
     <section><h3>快捷提问</h3><div id="samples"></div></section>
+    <section class="live today-seal-card"><header><h3>今日</h3><span class="seal-mark" aria-hidden="true">今</span></header><div id="today-seal-body"></div></section>
+    <section class="live timetable-today"><header><h3>今日课程</h3><a href="/planner#timetable">管理课表 ↗</a></header><div id="timetable-today-list"></div></section>
   </div>`;
   const board = el('board');
   const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
@@ -214,6 +298,7 @@ export function mountBento(choice, enter) {
         el(id).hidden = !url;
         if (url) el(id).href = url;
       }
+      renderTodayCards(data, choice.value);
       el('board').classList.remove('waiting');
     } catch (error) {
       if (error.name === 'AbortError') return;
