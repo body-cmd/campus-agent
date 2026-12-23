@@ -319,6 +319,11 @@ def game_wheel() -> FileResponse:
     return FileResponse(STATIC_DIR / "games-wheel.html")
 
 
+@app.get("/games/pacman", include_in_schema=False)
+def game_pacman() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-pacman.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")
