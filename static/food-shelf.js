@@ -259,4 +259,5 @@ export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
   controls.append(chipGroup, randomBtn);
   container.replaceChildren(head, controls, list);
   render();
+  return data;
 }

@@ -1,0 +1,252 @@
+/* Day 37 FoodLot ("今日吃什么 · 校园签筒") — paper-and-ink, 4px scale, 1 vermilion accent. */
+.food-lot {
+  display: grid;
+  gap: 16px;
+}
+.fl-head {
+  display: grid;
+  gap: 4px;
+}
+.fl-title-wrap {
+  display: grid;
+  gap: 4px;
+}
+.fl-title {
+  margin: 0;
+}
+.fl-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cb-muted, #595245);
+}
+.fl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fl-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--cb-ink, #292720);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fl-chip:hover {
+  background: var(--cb-paper-deep, #f0e8d8);
+  border-color: var(--cb-ink, #292720);
+}
+.fl-chip[aria-pressed="true"] {
+  background: var(--cb-ink, #292720);
+  border-color: var(--cb-ink, #292720);
+  color: #fffaf0;
+}
+.fl-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+}
+.fl-tube-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fl-tube-svg {
+  color: var(--cb-ink, #292720);
+  flex: none;
+}
+.fl-draw-btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--cb-ink, #292720);
+  border-radius: 4px;
+  background: var(--cb-ink, #292720);
+  color: #fffaf0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 120ms ease;
+}
+.fl-draw-btn:hover:not(:disabled) {
+  opacity: .9;
+}
+.fl-draw-btn:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.fl-result {
+  min-width: 0;
+}
+.fl-ready,
+.fl-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cb-muted, #595245);
+}
+.fl-slip {
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-left: 4px solid #a63224;
+  border-radius: 4px;
+  background: #fdf6f0;
+}
+.fl-slip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.fl-slip-name {
+  font-size: 16px;
+  color: var(--cb-ink, #292720);
+  overflow-wrap: anywhere;
+}
+.fl-slip-badge {
+  font-size: 12px;
+  color: var(--cb-muted, #595245);
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  padding: 0 8px;
+  background: #fffaf0;
+}
+.fl-slip-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cb-muted, #595245);
+}
+.fl-slip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.fl-slip-links a {
+  color: var(--cb-muted, #595245);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.fl-slip-links a:hover {
+  color: var(--cb-ink, #292720);
+  border-bottom-color: var(--cb-ink, #292720);
+}
+.fl-osm {
+  font-weight: 600;
+}
+.fl-custom {
+  display: grid;
+  gap: 8px;
+}
+.fl-custom-head {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cb-muted, #595245);
+}
+.fl-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fl-form input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--cb-ink, #292720);
+  font: inherit;
+  font-size: 14px;
+}
+.fl-add-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cb-ink, #292720);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--cb-ink, #292720);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fl-custom-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fl-saved-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 12px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+  font-size: 13px;
+  color: var(--cb-ink, #292720);
+}
+#hub-lot-card .fl-del-btn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  color: var(--cb-muted, #595245);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .fl-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-tube-box {
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fl-tube-svg.is-shaking {
+    animation: flShake 320ms ease-in-out;
+  }
+  .fl-slip.is-revealed {
+    animation: flReveal 240ms ease-out;
+  }
+  @keyframes flShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-4deg); }
+  }
+  @keyframes flReveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-chip,
+  .fl-draw-btn,
+  .fl-tube-svg.is-shaking,
+  .fl-slip.is-revealed {
+    transition: none;
+    animation: none;
+  }
+}
