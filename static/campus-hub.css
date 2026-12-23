@@ -176,3 +176,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hub-grid > section {
+    animation: hubInkFadeIn 240ms ease-out both;
+  }
+  @keyframes hubInkFadeIn {
+    from { opacity: .01; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-grid > section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
