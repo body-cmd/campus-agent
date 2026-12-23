@@ -51,7 +51,10 @@ def test_food_shelf_not_loaded_on_homepage():
     home = client.get("/")
     assert home.status_code == 200
     assert "food-shelf" not in home.text
+    assert "food-lot" not in home.text
     hub = client.get("/campus/gdut")
     assert hub.status_code == 200
     assert "hub-food-card" in hub.text
     assert "food-shelf.css" in hub.text
+    assert "hub-lot-card" in hub.text
+    assert "food-lot.css" in hub.text
