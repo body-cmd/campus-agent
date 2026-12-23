@@ -1,8 +1,9 @@
-// Pure frontend "附近吃什么 v1" section for GDUT University Town Campus (Day 62).
-// Backed strictly by static/data/gdut-food.json (OpenStreetMap Overpass, ODbL).
+// Pure frontend "附近吃什么" module (Day 62 GDUT University Town, reused Day 64 SCUT Wushan).
+// Backed strictly by static JSON files (OpenStreetMap Overpass, ODbL).
 // Zero backend API requests, zero scraping, zero ratings/rankings/prices, zero user GPS.
 
 export const GDUT_FOOD_DATA_URL = '/static/data/gdut-food.json';
+export const SCUT_FOOD_DATA_URL = '/static/data/scut-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -45,13 +46,19 @@ function el(tag, className, text) {
   return node;
 }
 
-export async function mountGdutFoodCard(container, options = {}) {
+export async function mountNearbyFoodCard(container, options = {}) {
   if (!container) return null;
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
+  const dataUrl = options.dataUrl ?? GDUT_FOOD_DATA_URL;
+  const expectedSchoolId = options.expectedSchoolId ?? null;
+  const initialVisible = Number.isFinite(options.initialVisible) && options.initialVisible > 0
+    ? Math.floor(options.initialVisible)
+    : INITIAL_VISIBLE_COUNT;
+
   let data = options.data ?? null;
   if (!data && typeof fetchImpl === 'function') {
     try {
-      const res = await fetchImpl(GDUT_FOOD_DATA_URL);
+      const res = await fetchImpl(dataUrl);
       if (!res?.ok) return null;
       data = await res.json();
     } catch {
@@ -59,13 +66,15 @@ export async function mountGdutFoodCard(container, options = {}) {
     }
   }
   if (!data || !Array.isArray(data.items) || !data.items.length) return null;
+  if (expectedSchoolId && data.school_id !== expectedSchoolId) return null;
 
   const sorted = sortByDistanceAsc(data.items);
   let showAll = false;
 
+  const schoolId = String(data.school_id || '');
   const head = el('div', 'gf-head');
   const titleWrap = el('div', 'gf-title-wrap');
-  const title = el('h3', 'gf-title', '广工大学城 · 附近吃什么');
+  const title = el('h3', 'gf-title', options.title || `${data.campus || schoolId} · 附近吃什么`);
   const meta = el(
     'p',
     'gf-meta',
@@ -76,9 +85,9 @@ export async function mountGdutFoodCard(container, options = {}) {
   const actions = el('div', 'gf-head-actions');
   const moreBtn = el('button', 'gf-more-btn', `展开全部 ${sorted.length} 家`);
   moreBtn.type = 'button';
-  moreBtn.id = 'gdut-food-more';
-  const hubLink = el('a', 'gf-hub-link', '校情页签筒 ↗');
-  hubLink.href = '/campus/gdut#hub-food-card';
+  moreBtn.id = options.moreBtnId || `${schoolId}-food-more`;
+  const hubLink = el('a', 'gf-hub-link', options.hubLabel || '校情页签筒 ↗');
+  hubLink.href = options.hubHref || `/campus/${encodeURIComponent(schoolId)}#hub-food-card`;
   actions.append(moreBtn, hubLink);
   head.append(titleWrap, actions);
 
@@ -86,8 +95,8 @@ export async function mountGdutFoodCard(container, options = {}) {
   list.setAttribute('role', 'list');
 
   function render() {
-    const visible = showAll ? sorted : sorted.slice(0, INITIAL_VISIBLE_COUNT);
-    moreBtn.textContent = showAll ? '收起为前 6 家' : `展开全部 ${sorted.length} 家`;
+    const visible = showAll ? sorted : sorted.slice(0, initialVisible);
+    moreBtn.textContent = showAll ? `收起为前 ${initialVisible} 家` : `展开全部 ${sorted.length} 家`;
     moreBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
 
     const nodes = visible.map((item) => {
@@ -128,7 +137,32 @@ export async function mountGdutFoodCard(container, options = {}) {
   });
 
   render();
+  if (container.dataset && schoolId) {
+    container.dataset.schoolId = schoolId;
+  }
   container.replaceChildren(head, list);
   container.hidden = false;
   return data;
+}
+
+export async function mountGdutFoodCard(container, options = {}) {
+  return mountNearbyFoodCard(container, {
+    dataUrl: GDUT_FOOD_DATA_URL,
+    expectedSchoolId: 'gdut',
+    title: '广工大学城 · 附近吃什么',
+    moreBtnId: 'gdut-food-more',
+    hubHref: '/campus/gdut#hub-food-card',
+    ...options,
+  });
+}
+
+export async function mountScutFoodCard(container, options = {}) {
+  return mountNearbyFoodCard(container, {
+    dataUrl: SCUT_FOOD_DATA_URL,
+    expectedSchoolId: 'scut',
+    title: '华工五山 · 附近吃什么',
+    moreBtnId: 'scut-food-more',
+    hubHref: '/campus/scut#hub-food-card',
+    ...options,
+  });
 }
