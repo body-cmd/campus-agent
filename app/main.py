@@ -328,6 +328,14 @@ def campus_dashboard(school_id: str) -> dict:
     return dashboard(school_id)
 
 
+@app.get("/campus/context/{school_id}")
+async def campus_context_endpoint(school_id: str) -> dict:
+    from .campus_context import campus_context
+    if school_id not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return await campus_context(school_id, getattr(app.state, "http", None))
+
+
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)

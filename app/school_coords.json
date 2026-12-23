@@ -1,0 +1,702 @@
+{
+  "anu": {
+    "verified": true,
+    "lat": -35.2778,
+    "lon": 149.1205,
+    "source": "https://en.wikipedia.org/wiki/Australian_National_University",
+    "checked": "2026-12-23"
+  },
+  "berkeley": {
+    "verified": true,
+    "lat": 37.8719,
+    "lon": -122.2583,
+    "source": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley",
+    "checked": "2026-12-23"
+  },
+  "bit-cn": {
+    "verified": true,
+    "lat": 39.957778,
+    "lon": 116.308333,
+    "source": "https://en.wikipedia.org/wiki/Beijing_Institute_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "bnu": {
+    "verified": true,
+    "lat": 39.957222,
+    "lon": 116.3625,
+    "source": "https://en.wikipedia.org/wiki/Beijing_Normal_University",
+    "checked": "2026-12-23"
+  },
+  "brown": {
+    "verified": true,
+    "lat": 41.826,
+    "lon": -71.403,
+    "source": "https://en.wikipedia.org/wiki/Brown_University",
+    "checked": "2026-12-23"
+  },
+  "buaa": {
+    "verified": true,
+    "lat": 39.98,
+    "lon": 116.340833,
+    "source": "https://en.wikipedia.org/wiki/Beihang_University",
+    "checked": "2026-12-23"
+  },
+  "caltech": {
+    "verified": true,
+    "lat": 34.1375,
+    "lon": -118.125,
+    "source": "https://en.wikipedia.org/wiki/California_Institute_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "cambridge": {
+    "verified": true,
+    "lat": 52.205278,
+    "lon": 0.117222,
+    "source": "https://en.wikipedia.org/wiki/University_of_Cambridge",
+    "checked": "2026-12-23"
+  },
+  "cau": {
+    "verified": true,
+    "lat": 40.0025,
+    "lon": 116.352778,
+    "source": "https://en.wikipedia.org/wiki/China_Agricultural_University",
+    "checked": "2026-12-23"
+  },
+  "columbia": {
+    "verified": true,
+    "lat": 40.8075,
+    "lon": -73.961944,
+    "source": "https://en.wikipedia.org/wiki/Columbia_University",
+    "checked": "2026-12-23"
+  },
+  "cornell": {
+    "verified": true,
+    "lat": 42.4492,
+    "lon": -76.4839,
+    "source": "https://en.wikipedia.org/wiki/Cornell_University",
+    "checked": "2026-12-23"
+  },
+  "cqu": {
+    "verified": true,
+    "lat": 29.5649,
+    "lon": 106.4688,
+    "source": "https://en.wikipedia.org/wiki/Chongqing_University",
+    "checked": "2026-12-23"
+  },
+  "cuhk": {
+    "verified": true,
+    "lat": 22.419722,
+    "lon": 114.206792,
+    "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong",
+    "checked": "2026-12-23"
+  },
+  "dartmouth": {
+    "verified": true,
+    "lat": 43.703333,
+    "lon": -72.288333,
+    "source": "https://en.wikipedia.org/wiki/Dartmouth_College",
+    "checked": "2026-12-23"
+  },
+  "dlut": {
+    "verified": true,
+    "lat": 38.874444,
+    "lon": 121.533611,
+    "source": "https://en.wikipedia.org/wiki/Dalian_University_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "ecnu": {
+    "verified": true,
+    "lat": 31.228056,
+    "lon": 121.4,
+    "source": "https://en.wikipedia.org/wiki/East_China_Normal_University",
+    "checked": "2026-12-23"
+  },
+  "edinburgh": {
+    "verified": true,
+    "lat": 55.95,
+    "lon": -3.183333,
+    "source": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
+    "checked": "2026-12-23"
+  },
+  "epfl": {
+    "verified": true,
+    "lat": 46.520278,
+    "lon": 6.565556,
+    "source": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_F%C3%A9d%C3%A9rale_de_Lausanne",
+    "checked": "2026-12-23"
+  },
+  "eth-zurich": {
+    "verified": true,
+    "lat": 47.376389,
+    "lon": 8.548056,
+    "source": "https://en.wikipedia.org/wiki/ETH_Zurich",
+    "checked": "2026-12-23"
+  },
+  "fudan": {
+    "verified": true,
+    "lat": 31.298889,
+    "lon": 121.499167,
+    "source": "https://en.wikipedia.org/wiki/Fudan_University",
+    "checked": "2026-12-23"
+  },
+  "gdufs": {
+    "verified": true,
+    "lat": 23.2003,
+    "lon": 113.2892,
+    "source": "https://en.wikipedia.org/wiki/Guangdong_University_of_Foreign_Studies",
+    "checked": "2026-12-23"
+  },
+  "gdut": {
+    "verified": true,
+    "lat": 23.039,
+    "lon": 113.396,
+    "source": "https://en.wikipedia.org/wiki/Guangdong_University_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "gzhu": {
+    "verified": true,
+    "lat": 23.0388,
+    "lon": 113.3692,
+    "source": "https://en.wikipedia.org/wiki/Guangzhou_University",
+    "checked": "2026-12-23"
+  },
+  "harvard": {
+    "verified": true,
+    "lat": 42.374444,
+    "lon": -71.116944,
+    "source": "https://en.wikipedia.org/wiki/Harvard_University",
+    "checked": "2026-12-23"
+  },
+  "hit": {
+    "verified": true,
+    "lat": 45.7432,
+    "lon": 126.6324,
+    "source": "https://en.wikipedia.org/wiki/Harbin_Institute_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "hku": {
+    "verified": true,
+    "lat": 22.284167,
+    "lon": 114.137778,
+    "source": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
+    "checked": "2026-12-23"
+  },
+  "hkust": {
+    "verified": true,
+    "lat": 22.338,
+    "lon": 114.263,
+    "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+    "checked": "2026-12-23"
+  },
+  "hust": {
+    "verified": true,
+    "lat": 30.51,
+    "lon": 114.41,
+    "source": "https://en.wikipedia.org/wiki/Huazhong_University_of_Science_and_Technology",
+    "checked": "2026-12-23"
+  },
+  "iit-bombay": {
+    "verified": true,
+    "lat": 19.133636,
+    "lon": 72.915358,
+    "source": "https://en.wikipedia.org/wiki/IIT_Bombay",
+    "checked": "2026-12-23"
+  },
+  "imperial": {
+    "verified": true,
+    "lat": 51.498308,
+    "lon": -0.176882,
+    "source": "https://www.wikidata.org/wiki/Q189022",
+    "checked": "2026-12-23"
+  },
+  "jlu": {
+    "verified": true,
+    "lat": 43.88,
+    "lon": 125.301,
+    "source": "https://en.wikipedia.org/wiki/Jilin_University",
+    "checked": "2026-12-23"
+  },
+  "jnu": {
+    "verified": true,
+    "lat": 23.128,
+    "lon": 113.3477,
+    "source": "https://en.wikipedia.org/wiki/Jinan_University",
+    "checked": "2026-12-23"
+  },
+  "kaist": {
+    "verified": true,
+    "lat": 36.372,
+    "lon": 127.363,
+    "source": "https://en.wikipedia.org/wiki/KAIST",
+    "checked": "2026-12-23"
+  },
+  "kcl": {
+    "verified": true,
+    "lat": 51.511944,
+    "lon": -0.116111,
+    "source": "https://en.wikipedia.org/wiki/King's_College_London",
+    "checked": "2026-12-23"
+  },
+  "keio": {
+    "verified": true,
+    "lat": 35.649167,
+    "lon": 139.742778,
+    "source": "https://en.wikipedia.org/wiki/Keio_University",
+    "checked": "2026-12-23"
+  },
+  "kyoto-u": {
+    "verified": true,
+    "lat": 35.026212,
+    "lon": 135.780842,
+    "source": "https://en.wikipedia.org/wiki/Kyoto_University",
+    "checked": "2026-12-23"
+  },
+  "lse": {
+    "verified": true,
+    "lat": 51.513889,
+    "lon": -0.116667,
+    "source": "https://en.wikipedia.org/wiki/London_School_of_Economics",
+    "checked": "2026-12-23"
+  },
+  "lzu": {
+    "verified": true,
+    "lat": 36.046611,
+    "lon": 103.858056,
+    "source": "https://en.wikipedia.org/wiki/Lanzhou_University",
+    "checked": "2026-12-23"
+  },
+  "mcgill": {
+    "verified": true,
+    "lat": 45.505,
+    "lon": -73.5775,
+    "source": "https://en.wikipedia.org/wiki/McGill_University",
+    "checked": "2026-12-23"
+  },
+  "melbourne": {
+    "verified": true,
+    "lat": -37.7963,
+    "lon": 144.9614,
+    "source": "https://en.wikipedia.org/wiki/University_of_Melbourne",
+    "checked": "2026-12-23"
+  },
+  "mit": {
+    "verified": true,
+    "lat": 42.3597,
+    "lon": -71.0919,
+    "source": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "nankai": {
+    "verified": true,
+    "lat": 39.101111,
+    "lon": 117.164722,
+    "source": "https://en.wikipedia.org/wiki/Nankai_University",
+    "checked": "2026-12-23"
+  },
+  "nju": {
+    "verified": true,
+    "lat": 32.056111,
+    "lon": 118.775,
+    "source": "https://en.wikipedia.org/wiki/Nanjing_University",
+    "checked": "2026-12-23"
+  },
+  "ntu-sg": {
+    "verified": true,
+    "lat": 1.345833,
+    "lon": 103.68,
+    "source": "https://en.wikipedia.org/wiki/Nanyang_Technological_University",
+    "checked": "2026-12-23"
+  },
+  "ntu-taiwan": {
+    "verified": true,
+    "lat": 25.016667,
+    "lon": 121.533333,
+    "source": "https://en.wikipedia.org/wiki/National_Taiwan_University",
+    "checked": "2026-12-23"
+  },
+  "nus": {
+    "verified": true,
+    "lat": 1.295556,
+    "lon": 103.776667,
+    "source": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
+    "checked": "2026-12-23"
+  },
+  "nwpu": {
+    "verified": true,
+    "lat": 34.244722,
+    "lon": 108.911667,
+    "source": "https://en.wikipedia.org/wiki/Northwestern_Polytechnical_University",
+    "checked": "2026-12-23"
+  },
+  "nyu": {
+    "verified": true,
+    "lat": 40.73,
+    "lon": -73.995,
+    "source": "https://en.wikipedia.org/wiki/New_York_University",
+    "checked": "2026-12-23"
+  },
+  "oxford": {
+    "verified": true,
+    "lat": 51.755,
+    "lon": -1.255,
+    "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
+    "checked": "2026-12-23"
+  },
+  "pku": {
+    "verified": true,
+    "lat": 39.99,
+    "lon": 116.301389,
+    "source": "https://en.wikipedia.org/wiki/Peking_University",
+    "checked": "2026-12-23"
+  },
+  "polyu": {
+    "verified": true,
+    "lat": 22.305,
+    "lon": 114.18,
+    "source": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University",
+    "checked": "2026-12-23"
+  },
+  "princeton": {
+    "verified": true,
+    "lat": 40.345278,
+    "lon": -74.656111,
+    "source": "https://en.wikipedia.org/wiki/Princeton_University",
+    "checked": "2026-12-23"
+  },
+  "ruc": {
+    "verified": true,
+    "lat": 39.970278,
+    "lon": 116.317778,
+    "source": "https://en.wikipedia.org/wiki/Renmin_University_of_China",
+    "checked": "2026-12-23"
+  },
+  "scau": {
+    "verified": true,
+    "lat": 23.1582,
+    "lon": 113.3482,
+    "source": "https://en.wikipedia.org/wiki/South_China_Agricultural_University",
+    "checked": "2026-12-23"
+  },
+  "scnu": {
+    "verified": true,
+    "lat": 23.1365,
+    "lon": 113.3496,
+    "source": "https://en.wikipedia.org/wiki/South_China_Normal_University",
+    "checked": "2026-12-23"
+  },
+  "scu": {
+    "verified": true,
+    "lat": 30.63301,
+    "lon": 104.08772,
+    "source": "https://en.wikipedia.org/wiki/Sichuan_University",
+    "checked": "2026-12-23"
+  },
+  "scut": {
+    "verified": true,
+    "lat": 23.1513,
+    "lon": 113.3446,
+    "source": "https://en.wikipedia.org/wiki/South_China_University_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "sdu": {
+    "verified": true,
+    "lat": 36.673611,
+    "lon": 117.053889,
+    "source": "https://en.wikipedia.org/wiki/Shandong_University",
+    "checked": "2026-12-23"
+  },
+  "sjtu": {
+    "verified": true,
+    "lat": 31.200833,
+    "lon": 121.429722,
+    "source": "https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University",
+    "checked": "2026-12-23"
+  },
+  "snu": {
+    "verified": true,
+    "lat": 37.46,
+    "lon": 126.9525,
+    "source": "https://en.wikipedia.org/wiki/Seoul_National_University",
+    "checked": "2026-12-23"
+  },
+  "sorbonne": {
+    "verified": true,
+    "lat": 48.851111,
+    "lon": 2.340556,
+    "source": "https://en.wikipedia.org/wiki/Sorbonne_University",
+    "checked": "2026-12-23"
+  },
+  "stanford": {
+    "verified": true,
+    "lat": 37.4275,
+    "lon": -122.170278,
+    "source": "https://en.wikipedia.org/wiki/Stanford_University",
+    "checked": "2026-12-23"
+  },
+  "sustech": {
+    "verified": true,
+    "lat": 22.600556,
+    "lon": 113.994722,
+    "source": "https://en.wikipedia.org/wiki/Southern_University_of_Science_and_Technology",
+    "checked": "2026-12-23"
+  },
+  "sysu": {
+    "verified": true,
+    "lat": 23.098278,
+    "lon": 113.292714,
+    "source": "https://www.wikidata.org/wiki/Q178972",
+    "checked": "2026-12-23"
+  },
+  "szu": {
+    "verified": true,
+    "lat": 22.539256,
+    "lon": 113.933684,
+    "source": "https://en.wikipedia.org/wiki/Shenzhen_University",
+    "checked": "2026-12-23"
+  },
+  "tju": {
+    "verified": true,
+    "lat": 39.107,
+    "lon": 117.162,
+    "source": "https://en.wikipedia.org/wiki/Tianjin_University",
+    "checked": "2026-12-23"
+  },
+  "tokyo": {
+    "verified": true,
+    "lat": 35.713333,
+    "lon": 139.762222,
+    "source": "https://en.wikipedia.org/wiki/University_of_Tokyo",
+    "checked": "2026-12-23"
+  },
+  "tongji": {
+    "verified": true,
+    "lat": 31.2827,
+    "lon": 121.5066,
+    "source": "https://en.wikipedia.org/wiki/Tongji_University",
+    "checked": "2026-12-23"
+  },
+  "toronto": {
+    "verified": true,
+    "lat": 43.661667,
+    "lon": -79.395,
+    "source": "https://en.wikipedia.org/wiki/University_of_Toronto",
+    "checked": "2026-12-23"
+  },
+  "tsinghua": {
+    "verified": true,
+    "lat": 40.0,
+    "lon": 116.326667,
+    "source": "https://www.wikidata.org/wiki/Q16955",
+    "checked": "2026-12-23"
+  },
+  "tudelft": {
+    "verified": true,
+    "lat": 52.001667,
+    "lon": 4.3725,
+    "source": "https://en.wikipedia.org/wiki/Delft_University_of_Technology",
+    "checked": "2026-12-23"
+  },
+  "tum": {
+    "verified": true,
+    "lat": 48.148056,
+    "lon": 11.568056,
+    "source": "https://en.wikipedia.org/wiki/Technical_University_of_Munich",
+    "checked": "2026-12-23"
+  },
+  "uba": {
+    "verified": true,
+    "lat": -34.599722,
+    "lon": -58.373056,
+    "source": "https://en.wikipedia.org/wiki/University_of_Buenos_Aires",
+    "checked": "2026-12-23"
+  },
+  "ubc": {
+    "verified": true,
+    "lat": 49.2647,
+    "lon": -123.2528,
+    "source": "https://en.wikipedia.org/wiki/University_of_British_Columbia",
+    "checked": "2026-12-23"
+  },
+  "uchicago": {
+    "verified": true,
+    "lat": 41.789722,
+    "lon": -87.599722,
+    "source": "https://en.wikipedia.org/wiki/University_of_Chicago",
+    "checked": "2026-12-23"
+  },
+  "uchile": {
+    "verified": true,
+    "lat": -33.444549,
+    "lon": -70.650954,
+    "source": "https://www.wikidata.org/wiki/Q232141",
+    "checked": "2026-12-23"
+  },
+  "ucl": {
+    "verified": true,
+    "lat": 51.524722,
+    "lon": -0.133611,
+    "source": "https://en.wikipedia.org/wiki/University_College_London",
+    "checked": "2026-12-23"
+  },
+  "ucla": {
+    "verified": true,
+    "lat": 34.0722,
+    "lon": -118.4427,
+    "source": "https://en.wikipedia.org/wiki/University_of_California,_Los_Angeles",
+    "checked": "2026-12-23"
+  },
+  "uct": {
+    "verified": true,
+    "lat": -33.9575,
+    "lon": 18.460556,
+    "source": "https://en.wikipedia.org/wiki/University_of_Cape_Town",
+    "checked": "2026-12-23"
+  },
+  "uestc": {
+    "verified": true,
+    "lat": 30.752011,
+    "lon": 103.927507,
+    "source": "https://www.wikidata.org/wiki/Q5971900",
+    "checked": "2026-12-23"
+  },
+  "um-my": {
+    "verified": true,
+    "lat": 3.120833,
+    "lon": 101.656389,
+    "source": "https://en.wikipedia.org/wiki/University_of_Malaya",
+    "checked": "2026-12-23"
+  },
+  "umacau": {
+    "verified": true,
+    "lat": 22.0743,
+    "lon": 113.3244,
+    "source": "https://en.wikipedia.org/wiki/University_of_Macau",
+    "checked": "2026-12-23"
+  },
+  "umich": {
+    "verified": true,
+    "lat": 42.276944,
+    "lon": -83.738056,
+    "source": "https://en.wikipedia.org/wiki/University_of_Michigan",
+    "checked": "2026-12-23"
+  },
+  "unam": {
+    "verified": true,
+    "lat": 19.328889,
+    "lon": -99.187222,
+    "source": "https://en.wikipedia.org/wiki/National_Autonomous_University_of_Mexico",
+    "checked": "2026-12-23"
+  },
+  "unsw": {
+    "verified": true,
+    "lat": -33.916921,
+    "lon": 151.232514,
+    "source": "https://www.wikidata.org/wiki/Q734764",
+    "checked": "2026-12-23"
+  },
+  "uoa-nz": {
+    "verified": true,
+    "lat": -36.85,
+    "lon": 174.77,
+    "source": "https://en.wikipedia.org/wiki/University_of_Auckland",
+    "checked": "2026-12-23"
+  },
+  "uonbi": {
+    "verified": true,
+    "lat": -1.279722,
+    "lon": 36.816667,
+    "source": "https://en.wikipedia.org/wiki/University_of_Nairobi",
+    "checked": "2026-12-23"
+  },
+  "upenn": {
+    "verified": true,
+    "lat": 39.951944,
+    "lon": -75.193611,
+    "source": "https://en.wikipedia.org/wiki/University_of_Pennsylvania",
+    "checked": "2026-12-23"
+  },
+  "usp": {
+    "verified": true,
+    "lat": -23.559722,
+    "lon": -46.729167,
+    "source": "https://en.wikipedia.org/wiki/University_of_S%C3%A3o_Paulo",
+    "checked": "2026-12-23"
+  },
+  "ustc": {
+    "verified": true,
+    "lat": 31.841667,
+    "lon": 117.258889,
+    "source": "https://www.wikidata.org/wiki/Q1074103",
+    "checked": "2026-12-23"
+  },
+  "usyd": {
+    "verified": true,
+    "lat": -33.8875,
+    "lon": 151.19,
+    "source": "https://en.wikipedia.org/wiki/University_of_Sydney",
+    "checked": "2026-12-23"
+  },
+  "uwaterloo": {
+    "verified": true,
+    "lat": 43.476944,
+    "lon": -80.554722,
+    "source": "https://en.wikipedia.org/wiki/University_of_Waterloo",
+    "checked": "2026-12-23"
+  },
+  "waseda": {
+    "verified": true,
+    "lat": 35.709203,
+    "lon": 139.719333,
+    "source": "https://en.wikipedia.org/wiki/Waseda_University",
+    "checked": "2026-12-23"
+  },
+  "whu": {
+    "verified": true,
+    "lat": 30.540833,
+    "lon": 114.361111,
+    "source": "https://en.wikipedia.org/wiki/Wuhan_University",
+    "checked": "2026-12-23"
+  },
+  "wits": {
+    "verified": true,
+    "lat": -26.190833,
+    "lon": 28.030278,
+    "source": "https://en.wikipedia.org/wiki/University_of_the_Witwatersrand",
+    "checked": "2026-12-23"
+  },
+  "xjtu": {
+    "verified": true,
+    "lat": 34.247222,
+    "lon": 108.979167,
+    "source": "https://en.wikipedia.org/wiki/Xi'an_Jiaotong_University",
+    "checked": "2026-12-23"
+  },
+  "xmu": {
+    "verified": true,
+    "lat": 24.438259,
+    "lon": 118.093153,
+    "source": "https://en.wikipedia.org/wiki/Xiamen_University",
+    "checked": "2026-12-23"
+  },
+  "yale": {
+    "verified": true,
+    "lat": 41.316389,
+    "lon": -72.922222,
+    "source": "https://en.wikipedia.org/wiki/Yale_University",
+    "checked": "2026-12-23"
+  },
+  "yonsei": {
+    "verified": true,
+    "lat": 37.566398,
+    "lon": 126.938803,
+    "source": "https://en.wikipedia.org/wiki/Yonsei_University",
+    "checked": "2026-12-23"
+  },
+  "zju": {
+    "verified": true,
+    "lat": 30.263611,
+    "lon": 120.120833,
+    "source": "https://en.wikipedia.org/wiki/Zhejiang_University",
+    "checked": "2026-12-23"
+  }
+}
