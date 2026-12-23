@@ -57,6 +57,9 @@ def nearby_food(school_id: str) -> dict:
         return {
             "school_id": school_id,
             "verified": False,
+            "ratings_included": False,
+            "ranking_algorithm": None,
+            "uses_user_location": False,
             "source": data.get("source", "OpenStreetMap Overpass"),
             "license": data.get("license", "ODbL"),
             "checked": data.get("checked"),
@@ -85,6 +88,9 @@ def nearby_food(school_id: str) -> dict:
     return {
         "school_id": school_id,
         "verified": True,
+        "ratings_included": False,
+        "ranking_algorithm": None,
+        "uses_user_location": False,
         "source": record.get("source", "OpenStreetMap Overpass"),
         "license": record.get("license", "ODbL"),
         "radius_m": record.get("radius_m", 1800),

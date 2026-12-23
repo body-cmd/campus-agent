@@ -36,7 +36,10 @@ test('safeHttpsUrl rejects non-https URLs and food-shelf CSS honors 44px chips a
   assert.match(css, /\.fs-chip[\s\S]*?min-height:\s*44px/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.equal((css.match(/#a63224/gi) || []).length, 1);
+  assert.doesNotMatch(css, /color:\s*#a63224/i);
   const js = readFileSync(new URL('../static/food-shelf.js', import.meta.url), 'utf8');
   assert.doesNotMatch(js, /榜单/);
   assert.doesNotMatch(js, /[\u{1F300}-\u{1FAFF}]/u);
+  assert.match(js, /不采集用户定位/);
+  assert.match(js, /data\.pilot_schools/);
 });

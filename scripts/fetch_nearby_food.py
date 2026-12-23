@@ -33,6 +33,7 @@ RADIUS_M = 1800
 WALK_M_PER_MIN = 80
 MAX_PER_CATEGORY = 8
 CANTEEN_RE = re.compile(r"(食堂|饭堂|餐饮中心|学生餐厅|教工餐厅|膳堂|紫荆园|桃李园|清芬园|丁香园|芝兰园|学一|学五|农园餐厅|农园食堂|家园食堂|家园餐厅|艺园餐厅|艺园食堂|勺园食堂|旦苑)")
+GENERIC_NAMES = {"食堂", "饭堂", "餐厅", "餐饮", "小吃", "咖啡", "奶茶"}
 
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> int:
@@ -103,7 +104,7 @@ def main() -> None:
         for el in elements:
             tags = el.get("tags") or {}
             name = (tags.get("name") or "").strip()
-            if not name:
+            if not name or name in GENERIC_NAMES:
                 continue
             # Skip non-dining features caught by name regex (roads, stops, parks, housing)
             if (
