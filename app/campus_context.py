@@ -209,6 +209,9 @@ async def _fetch_news(school_id: str) -> dict:
             "last_checked": now_iso,
             "cached": False,
             "source": outcome.provider or None,
+            "verified": False,
+            "notice_zh": "未核实快照，请核对来源",
+            "notice_en": "Unverified snapshot — please check source",
         }
         _news_cache.put(school_id, result)
         return result
@@ -223,9 +226,14 @@ async def _fetch_news(school_id: str) -> dict:
         }
 
 
-async def campus_context(school_id: str, http_client: httpx.AsyncClient | None = None) -> dict:
+async def campus_context(
+    school_id: str,
+    http_client: httpx.AsyncClient | None = None,
+    *,
+    include_weather: bool = True,
+) -> dict:
     coords = SCHOOL_COORDS.get(school_id) or {"verified": False, "lat": None, "lon": None, "source": None, "checked": None}
-    weather = await _fetch_weather(school_id, http_client)
+    weather = await _fetch_weather(school_id, http_client) if include_weather else None
     news = await _fetch_news(school_id)
     return {
         "school_id": school_id,

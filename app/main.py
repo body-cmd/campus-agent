@@ -168,7 +168,7 @@ CONTENT_SECURITY_POLICY = (
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src 'self' data: https://fonts.gstatic.com; "
     "img-src 'self' data: https://upload.wikimedia.org https://covers.openlibrary.org; "
-    "connect-src 'self' https://openlibrary.org https://gutendex.com"
+    "connect-src 'self' https://openlibrary.org https://gutendex.com https://api.open-meteo.com"
 )
 # Only /watch permits official click-to-load video player iframes.
 WATCH_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
@@ -342,11 +342,15 @@ def campus_dashboard(school_id: str) -> dict:
 
 
 @app.get("/campus/context/{school_id}")
-async def campus_context_endpoint(school_id: str) -> dict:
+async def campus_context_endpoint(school_id: str, include_weather: bool = True) -> dict:
     from .campus_context import campus_context
     if school_id not in SCHOOLS:
         raise HTTPException(status_code=404, detail="学校未收录。")
-    return await campus_context(school_id, getattr(app.state, "http", None))
+    return await campus_context(
+        school_id,
+        getattr(app.state, "http", None),
+        include_weather=include_weather,
+    )
 
 
 @app.get("/campus/compare")

@@ -1,4 +1,5 @@
 import { agendaFor } from './agenda.js';
+import { fetchDirectWeather } from './morning-brief.js';
 import {
   buildFactQuestion, downloadPostcard, hasStamp, readPassport,
   recordStamp, renderPostcardCanvas, stampCount,
@@ -107,6 +108,8 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 核对于|Checked|確認日|확인일
 微风|Wind|風速|바람
 未核实|Unverified|未確認|미확인
+已核实校历|Verified calendar|確認済み学事暦|확인된 학사일정
+未核实快照，请核对来源|Unverified snapshot — please check source|未確認スナップショット・出典をご確認ください|미확인 스냅샷 — 출처를 확인하세요
 校园护照|Campus passport|キャンパスパスポート|캠퍼스 여권
 已集章|Collected|収集済み|수집 완료
 已盖章|Stamped|押印済み|스탬프 완료
@@ -251,7 +254,19 @@ function weatherSvg(condition) {
   return svg;
 }
 
-function renderMorningBrief(ctx) {
+function renderMorningBriefSkeleton() {
+  const root = el('morning-brief-body');
+  if (!root) return;
+  const s1 = document.createElement('div');
+  s1.className = 'mb-skeleton';
+  s1.setAttribute('aria-hidden', 'true');
+  const s2 = document.createElement('div');
+  s2.className = 'mb-skeleton';
+  s2.setAttribute('aria-hidden', 'true');
+  root.replaceChildren(s1, s2);
+}
+
+function renderMorningBrief(ctx, dashboardData = null) {
   const root = el('morning-brief-body');
   if (!root) return;
   const w = ctx?.weather;
@@ -273,18 +288,33 @@ function renderMorningBrief(ctx) {
 
   const newsBox = document.createElement('div');
   newsBox.className = 'mb-news';
+  const ul = document.createElement('ul');
+  const nextCal = dashboardData?.remaining;
+  if (nextCal) {
+    const li = document.createElement('li');
+    const calText = `${nextCal.date} ${t(nextCal.name)}`;
+    if (dashboardData.source) {
+      li.append(Object.assign(node('a', calText), { href: dashboardData.source, target: '_blank', rel: 'noopener' }));
+    } else {
+      li.append(node('span', calText));
+    }
+    li.append(node('small', ` · ${t('已核实校历')}`));
+    ul.append(li);
+  }
   const n = ctx?.news;
   if (n?.status === 'ok' && n.items?.length) {
-    const ul = document.createElement('ul');
-    for (const item of n.items.slice(0, 2)) {
+    for (const item of n.items.slice(0, nextCal ? 1 : 2)) {
       const li = document.createElement('li');
       const a = Object.assign(node('a', item.title), { href: item.url, target: '_blank', rel: 'noopener' });
       li.append(a);
       if (item.date) li.append(node('small', ` · ${item.date}`));
       ul.append(li);
     }
-    newsBox.append(ul, node('small', `${t('数据来源')}: ${n.source || 'search'} · ${t('核对于')} ${(n.last_checked || '').slice(0, 10)}`));
+    const notice = zh ? (n.notice_zh || '未核实快照，请核对来源') : (n.notice_en || t('未核实快照，请核对来源'));
+    if (ul.childElementCount) newsBox.append(ul);
+    newsBox.append(node('small', `${notice} · ${t('数据来源')}: ${n.source || 'search'} · ${t('核对于')} ${(n.last_checked || '').slice(0, 10)}`));
   } else {
+    if (ul.childElementCount) newsBox.append(ul);
     const msg = n?.status === 'unconfigured' ? t('动态未配置') : t('暂无最新动态');
     newsBox.append(node('small', `${msg} · ${t('核对于')} ${(n?.last_checked || '').slice(0, 10)}`));
   }
@@ -662,10 +692,11 @@ export function mountBento(choice, enter) {
       renderTodayCards(data, choice.value);
       renderPassportCard(choice, data, null);
       mountCompareCard(choice);
+      renderMorningBriefSkeleton();
       el('board').classList.remove('waiting');
-      fetch('/campus/context/' + encodeURIComponent(choice.value), {signal: request.signal})
+      fetch('/campus/context/' + encodeURIComponent(choice.value) + '?include_weather=false', {signal: request.signal})
         .then(res => (res.ok ? res.json() : null))
-        .then(ctx => {
+        .then(async ctx => {
           if (!ctx) return;
           const coordLabel = el('mb-coords');
           if (coordLabel) {
@@ -675,8 +706,13 @@ export function mountBento(choice, enter) {
               coordLabel.textContent = t('未核实');
             }
           }
-          renderMorningBrief(ctx);
           renderPassportCard(choice, data, ctx.coords);
+          // Fetch Open-Meteo directly from the browser (cached 45 min per school).
+          const weather = await fetchDirectWeather(choice.value, ctx.coords, {
+            storage: globalThis.localStorage,
+            signal: request.signal,
+          });
+          renderMorningBrief({ ...ctx, weather }, data);
         })
         .catch(() => {});
     } catch (error) {
