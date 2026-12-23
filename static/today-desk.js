@@ -1,7 +1,8 @@
-// Client-only "本校今日台 v1" section (Day 71).
-// Brings today's date/weekday, weather (reusing Day 63 Open-Meteo direct cache),
+// Client-only "本校今日台 v1–v3" section (Days 71, 72, 73, 76).
+// Brings today's date/weekday, favorite-school switcher (Day 65 localStorage favorites),
+// weather (reusing Day 63 Open-Meteo direct cache), nearby food (reusing Days 62/64/66/75 static JSONs),
 // today's courses (localStorage timetable filtered by weekday + optional week number),
-// and important dates (reusing Day 55 verified data) into one paper-ink overview card.
+// and important dates (reusing Day 55 verified data + Day 73 custom dates) into one paper-ink overview card.
 // Zero backend API changes, zero edu-system credentials/cookies.
 
 import {
@@ -11,13 +12,107 @@ import {
   readCustomDates,
   updateCustomDate,
 } from './custom-dates.js';
+import {
+  GDUT_FOOD_DATA_URL,
+  GZHU_FOOD_DATA_URL,
+  SCUT_FOOD_DATA_URL,
+  SYSU_FOOD_DATA_URL,
+  mountNearbyFoodCard,
+} from './gdut-food.js';
 import { computeAllImportantDates, localTodayIso } from './important-dates.js';
 import { fetchDirectWeather } from './morning-brief.js';
 import { plannerStore } from './planner-store.js';
+import { getFavoriteSchools, readFavorites } from './school-favorites.js';
 import { buildWeatherView, loadSchoolCoords } from './school-weather.js';
 import { parseCourseWeeks } from './timetable.js';
 
 export const CURRENT_WEEK_STORAGE_KEY = 'campus-agent:today-desk:current-week';
+export const ACTIVE_SCHOOL_STORAGE_KEY = 'campus-agent:today-desk:active-school';
+
+export const NEARBY_FOOD_CONFIG = Object.freeze({
+  gdut: Object.freeze({
+    url: GDUT_FOOD_DATA_URL,
+    titleZh: '广工大学城 · 附近吃什么',
+    titleEn: 'GDUT University Town · Nearby food',
+    hubHref: '/campus/gdut#hub-food-card',
+    hubLabelZh: '校情页签筒 ↗',
+    hubLabelEn: 'Campus hub ↗',
+  }),
+  scut: Object.freeze({
+    url: SCUT_FOOD_DATA_URL,
+    titleZh: '华工五山 · 附近吃什么',
+    titleEn: 'SCUT Wushan · Nearby food',
+    hubHref: '/campus/scut#hub-food-card',
+    hubLabelZh: '校情页签筒 ↗',
+    hubLabelEn: 'Campus hub ↗',
+  }),
+  sysu: Object.freeze({
+    url: SYSU_FOOD_DATA_URL,
+    titleZh: '中大南校园 · 附近吃什么',
+    titleEn: 'SYSU South Campus · Nearby food',
+    hubHref: '/campus/sysu',
+    hubLabelZh: '学校主页 ↗',
+    hubLabelEn: 'Campus hub ↗',
+  }),
+  gzhu: Object.freeze({
+    url: GZHU_FOOD_DATA_URL,
+    titleZh: '广大大学城 · 附近吃什么',
+    titleEn: 'GZHU University Town · Nearby food',
+    hubHref: '/campus/gzhu',
+    hubLabelZh: '学校主页 ↗',
+    hubLabelEn: 'Campus hub ↗',
+  }),
+});
+
+export function getNearbyFoodConfig(schoolId) {
+  const key = String(schoolId ?? '').trim().toLowerCase();
+  return key && Object.prototype.hasOwnProperty.call(NEARBY_FOOD_CONFIG, key)
+    ? NEARBY_FOOD_CONFIG[key]
+    : null;
+}
+
+export function readActiveSchool(storage) {
+  if (!storage || typeof storage.getItem !== 'function') return null;
+  try {
+    const raw = String(storage.getItem(ACTIVE_SCHOOL_STORAGE_KEY) ?? '').trim().toLowerCase();
+    return raw || null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeActiveSchool(storage, schoolId) {
+  if (!storage || typeof storage.setItem !== 'function') return null;
+  const clean = String(schoolId ?? '').trim().toLowerCase();
+  try {
+    if (!clean) {
+      if (typeof storage.removeItem === 'function') storage.removeItem(ACTIVE_SCHOOL_STORAGE_KEY);
+      return null;
+    }
+    storage.setItem(ACTIVE_SCHOOL_STORAGE_KEY, clean);
+    return clean;
+  } catch {
+    return null;
+  }
+}
+
+export function resolveDeskSchool(favoriteSchools, storedSchoolId, fallbackSchool = null) {
+  const favs = Array.isArray(favoriteSchools) ? favoriteSchools.filter(s => s?.id) : [];
+  const stored = String(storedSchoolId ?? '').trim().toLowerCase();
+  if (favs.length) {
+    if (stored) {
+      const hit = favs.find(s => String(s.id).toLowerCase() === stored);
+      if (hit) return hit;
+    }
+    if (fallbackSchool?.id) {
+      const fbHit = favs.find(s => String(s.id).toLowerCase() === String(fallbackSchool.id).toLowerCase());
+      if (fbHit) return fbHit;
+    }
+    return favs[0];
+  }
+  return fallbackSchool?.id ? fallbackSchool : null;
+}
+
 const WEEKDAY_NAMES_ZH = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
 const WEEKDAY_NAMES_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const SHORT_DAYS_ZH = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
@@ -183,20 +278,24 @@ export function mountTodayDesk(container, options = {}) {
   const language = options.language || 'zh-CN';
   const zh = String(language).toLowerCase().startsWith('zh');
   const now = options.now ?? new Date();
-  const school = options.school || null;
   const storage = options.storage ?? globalThis.localStorage;
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
-  const entries = options.entries ?? readTimetableEntries(storage, school?.id || null);
+  const allSchools = Array.isArray(options.schools) ? options.schools : [];
+  const favoriteIds = options.favoriteIds ?? readFavorites(storage);
+  const favoriteSchools = getFavoriteSchools(allSchools, favoriteIds);
+  const fallbackSchool = options.school || null;
+  let activeSchool = resolveDeskSchool(favoriteSchools, readActiveSchool(storage), fallbackSchool);
+  const initialTimetableScope = fallbackSchool?.id || activeSchool?.id || null;
+  const entries = options.entries ?? readTimetableEntries(storage, initialTimetableScope);
   let weekNumber = options.weekNumber !== undefined ? options.weekNumber : readCurrentWeek(storage);
+  let deskVisible = typeof globalThis.IntersectionObserver !== 'function' || options.lazy === false;
+  let weatherToken = 0;
+  let foodToken = 0;
 
   const head = el('div', 'td-head');
   const titleWrap = el('div', 'td-title-wrap');
   const title = el('h3', 'td-title', zh ? '本校今日台' : 'Today Desk');
-  const sub = el(
-    'p',
-    'td-date',
-    `${formatTodayHeading(now, language)}${school?.name ? ` · ${school.name}` : ''}`,
-  );
+  const sub = el('p', 'td-date', '');
   titleWrap.append(title, sub);
 
   const weekWrap = el('label', 'td-week-ctrl');
@@ -212,13 +311,62 @@ export function mountTodayDesk(container, options = {}) {
   weekWrap.append(weekSel);
   head.append(titleWrap, weekWrap);
 
+  const switcherRow = el('div', 'td-switcher');
+  switcherRow.id = 'today-desk-switcher';
+  switcherRow.setAttribute('aria-label', zh ? '我的学校切换' : 'Switch saved schools');
+
   const grid = el('div', 'td-grid');
   const weatherCol = el('div', 'td-col td-weather');
   const coursesCol = el('div', 'td-col td-courses');
   const datesCol = el('div', 'td-col td-dates');
   const tomorrowBox = el('div', 'td-col td-tomorrow');
   const weekBox = el('div', 'td-col td-week-overview');
+  const foodPanel = el('div', 'td-col td-food-panel');
+  foodPanel.id = 'today-desk-food';
   let selectedWeekday = now.getDay() || 7;
+
+  function renderSubtitle() {
+    sub.textContent = `${formatTodayHeading(now, language)}${activeSchool?.name ? ` · ${activeSchool.name}` : ''}`;
+  }
+
+  function renderSwitcher() {
+    if (!favoriteSchools.length) {
+      const hint = el(
+        'p',
+        'td-empty td-switcher-empty',
+        zh ? '还没有收藏的学校，去' : 'No saved schools yet. Star schools in ',
+      );
+      const dirLink = el('a', 'td-link', zh ? '学校名录' : 'the directory');
+      dirLink.href = '/schools';
+      hint.append(dirLink, zh ? '收藏后可在此一键切换' : ' to switch here.');
+      switcherRow.replaceChildren(hint);
+      return;
+    }
+
+    const label = el('span', 'td-switcher-label', zh ? '我的学校' : 'Saved schools');
+    const group = el('div', 'td-switcher-group');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', zh ? '切换收藏的学校' : 'Switch favorite school');
+
+    const activeId = String(activeSchool?.id || '').toLowerCase();
+    for (const fav of favoriteSchools) {
+      const btn = el('button', 'td-school-chip', fav.name || fav.id);
+      btn.type = 'button';
+      btn.dataset.schoolSwitch = fav.id;
+      const isActive = String(fav.id).toLowerCase() === activeId;
+      btn.classList.toggle('is-selected', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        if (String(activeSchool?.id || '').toLowerCase() === String(fav.id).toLowerCase()) return;
+        activeSchool = fav;
+        writeActiveSchool(storage, fav.id);
+        deskVisible = true;
+        applyActiveSchool();
+      });
+      group.append(btn);
+    }
+    switcherRow.replaceChildren(label, group);
+  }
 
   function renderCourseList(listItems) {
     const ul = el('ul', 'td-list');
@@ -242,7 +390,7 @@ export function mountTodayDesk(container, options = {}) {
     const colHead = el('div', 'td-col-head');
     colHead.append(el('h4', 'td-col-title', zh ? '今日课程' : "Today's courses"));
     const manage = el('a', 'td-link', zh ? '课表 ↗' : 'Timetable ↗');
-    manage.href = school?.id ? `/planner?school=${encodeURIComponent(school.id)}#timetable` : '/planner#timetable';
+    manage.href = initialTimetableScope ? `/planner?school=${encodeURIComponent(initialTimetableScope)}#timetable` : '/planner#timetable';
     colHead.append(manage);
 
     if (!todayList.length) {
@@ -468,6 +616,89 @@ export function mountTodayDesk(container, options = {}) {
     datesCol.replaceChildren(...nodes);
   }
 
+  function renderFoodEmpty(targetSchool, message) {
+    const label = targetSchool?.name || targetSchool?.id || '';
+    const headEl = el('div', 'td-col-head');
+    headEl.append(
+      el('h4', 'td-col-title', label ? (zh ? `附近吃什么 · ${label}` : `Nearby food · ${label}`) : (zh ? '附近吃什么' : 'Nearby food')),
+    );
+    const empty = el('p', 'td-empty', message);
+    empty.setAttribute('role', 'status');
+    foodPanel.dataset.schoolId = targetSchool?.id || '';
+    foodPanel.replaceChildren(headEl, empty);
+    foodPanel.hidden = false;
+  }
+
+  async function loadNearbyFood(targetSchool) {
+    const myToken = ++foodToken;
+    if (!targetSchool?.id) {
+      renderFoodEmpty(null, zh ? '选择学校后显示附近吃什么' : 'Select a school to see nearby food');
+      return;
+    }
+    const cfg = getNearbyFoodConfig(targetSchool.id);
+    if (!cfg) {
+      renderFoodEmpty(targetSchool, zh ? '该校暂无附近吃什么数据' : 'No nearby food data for this school yet');
+      return;
+    }
+    renderFoodEmpty(targetSchool, zh ? '正在加载附近吃什么…' : 'Loading nearby food…');
+    try {
+      let data = null;
+      if (typeof options.foodDataMap === 'object' && options.foodDataMap !== null) {
+        data = options.foodDataMap[targetSchool.id] ?? null;
+      } else if (typeof fetchImpl === 'function') {
+        const res = await fetchImpl(cfg.url);
+        if (!res?.ok) throw new Error(`HTTP ${res?.status || 0}`);
+        data = await res.json();
+      }
+      if (myToken !== foodToken || container.dataset.schoolId !== targetSchool.id) return;
+      if (!data || data.school_id !== targetSchool.id || !Array.isArray(data.items) || !data.items.length) {
+        renderFoodEmpty(targetSchool, zh ? '该校暂无附近吃什么数据' : 'No nearby food data for this school yet');
+        return;
+      }
+      const mounted = await mountNearbyFoodCard(foodPanel, {
+        data,
+        expectedSchoolId: targetSchool.id,
+        initialVisible: 3,
+        title: zh ? cfg.titleZh : cfg.titleEn,
+        moreBtnId: 'today-desk-food-more',
+        hubHref: cfg.hubHref,
+        hubLabel: zh ? cfg.hubLabelZh : cfg.hubLabelEn,
+      });
+      if (!mounted && myToken === foodToken && container.dataset.schoolId === targetSchool.id) {
+        renderFoodEmpty(targetSchool, zh ? '该校暂无附近吃什么数据' : 'No nearby food data for this school yet');
+      }
+    } catch {
+      if (myToken !== foodToken || container.dataset.schoolId !== targetSchool.id) return;
+      renderFoodEmpty(targetSchool, zh ? '该校暂无附近吃什么数据' : 'No nearby food data for this school yet');
+    }
+  }
+
+  async function loadWeather(targetSchool) {
+    const myToken = ++weatherToken;
+    if (!targetSchool?.id) {
+      renderWeatherColumn(weatherCol, null, null, language, zh);
+      return;
+    }
+    renderWeatherColumn(weatherCol, targetSchool, undefined, language, zh);
+    const coordsMap = options.coordsMap ?? await loadSchoolCoords(fetchImpl);
+    const coords = coordsMap?.[targetSchool.id] || null;
+    const data = await fetchDirectWeather(targetSchool.id, coords, { storage, fetchImpl });
+    if (myToken !== weatherToken || container.dataset.schoolId !== targetSchool.id) return;
+    renderWeatherColumn(weatherCol, targetSchool, data, language, zh);
+  }
+
+  function applyActiveSchool() {
+    container.dataset.schoolId = activeSchool?.id || '';
+    renderSubtitle();
+    renderSwitcher();
+    loadNearbyFood(activeSchool);
+    if (deskVisible) {
+      loadWeather(activeSchool);
+    } else {
+      renderWeatherColumn(weatherCol, activeSchool, activeSchool?.id ? undefined : null, language, zh);
+    }
+  }
+
   weekSel.addEventListener('change', () => {
     weekNumber = writeCurrentWeek(storage, weekSel.value);
     renderCourses();
@@ -475,7 +706,6 @@ export function mountTodayDesk(container, options = {}) {
     renderWeekOverview();
   });
 
-  renderWeatherColumn(weatherCol, school, school?.id ? undefined : null, language, zh);
   renderCourses();
   renderDates();
   renderTomorrow();
@@ -484,35 +714,28 @@ export function mountTodayDesk(container, options = {}) {
   grid.append(weatherCol, coursesCol, datesCol);
   const subGrid = el('div', 'td-subgrid');
   subGrid.append(tomorrowBox, weekBox);
-  container.dataset.schoolId = school?.id || '';
-  container.replaceChildren(head, grid, subGrid);
+  container.replaceChildren(head, switcherRow, grid, subGrid, foodPanel);
   container.hidden = false;
 
-  if (school?.id) {
-    let loaded = false;
-    const loadWeather = async () => {
-      if (loaded) return;
-      loaded = true;
-      const coordsMap = options.coordsMap ?? await loadSchoolCoords(fetchImpl);
-      const coords = coordsMap?.[school.id] || null;
-      const data = await fetchDirectWeather(school.id, coords, { storage, fetchImpl });
-      if (container.dataset.schoolId !== school.id) return;
-      renderWeatherColumn(weatherCol, school, data, language, zh);
-    };
-    if (typeof globalThis.IntersectionObserver === 'function' && options.lazy !== false) {
-      const obs = new globalThis.IntersectionObserver((records) => {
-        if (records.some(r => r.isIntersecting)) {
-          obs.disconnect();
-          activeObservers.delete(container);
-          loadWeather();
-        }
-      }, { rootMargin: '80px' });
-      activeObservers.set(container, obs);
-      obs.observe(container);
-    } else {
-      loadWeather();
-    }
+  applyActiveSchool();
+
+  if (activeSchool?.id && !deskVisible && typeof globalThis.IntersectionObserver === 'function') {
+    const obs = new globalThis.IntersectionObserver((records) => {
+      if (records.some(r => r.isIntersecting)) {
+        obs.disconnect();
+        activeObservers.delete(container);
+        deskVisible = true;
+        loadWeather(activeSchool);
+      }
+    }, { rootMargin: '80px' });
+    activeObservers.set(container, obs);
+    obs.observe(container);
   }
 
-  return { schoolId: school?.id || null, weekNumber, todayCoursesCount: filterTodayCourses(entries, { now, weekNumber }).length };
+  return {
+    schoolId: activeSchool?.id || null,
+    favoriteIds: favoriteSchools.map(s => s.id),
+    weekNumber,
+    todayCoursesCount: filterTodayCourses(entries, { now, weekNumber }).length,
+  };
 }
