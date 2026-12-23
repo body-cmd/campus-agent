@@ -22,6 +22,7 @@ def build(output: Path):
     for source, target in (("campus.html", "index.html"), ("learn.html", "learn.html"), ("life.html", "life.html"), ("studio.html", "studio.html")):
         html = (STATIC / source).read_text(encoding="utf-8")
         html = html.replace('<body>', '<body data-demo>').replace('"/static/', '"./static/')
+        html = html.replace('<script src="./static/oneko-toggle.js" data-oneko-src="./static/vendor/oneko/oneko.js" data-cat="./static/vendor/oneko/oneko.gif" defer></script>\n', '')
         html = html.replace('href="/"', 'href="./index.html"')
         html = html.replace('href="/campus"', 'href="./index.html"').replace('href="/learn"', 'href="./learn.html"')
         html = html.replace('href="/life"', 'href="./life.html"')

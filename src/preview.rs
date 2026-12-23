@@ -8,6 +8,7 @@ fn page(source: &str) -> String {
     source
         .replace("<body>", "<body data-demo>")
         .replace("\"/static/", "\"./static/")
+        .replace("<script src=\"./static/oneko-toggle.js\" data-oneko-src=\"./static/vendor/oneko/oneko.js\" data-cat=\"./static/vendor/oneko/oneko.gif\" defer></script>\n", "")
         .replace("href=\"/\"", "href=\"./index.html\"")
         .replace("href=\"/campus\"", "href=\"./index.html\"")
         .replace("href=\"/learn\"", "href=\"./learn.html\"")
