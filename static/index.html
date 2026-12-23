@@ -280,6 +280,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
     <div class="entry-meta">
       <a class="entry-trust-badge" id="entry-trust-badge" href="/trust">100 校已核实数据</a>
       <a id="detail" hidden></a>
+      <button type="button" class="entry-copy-link" id="entry-copy-link">复制链接</button>
       <a href="/schools" style="color:inherit;text-underline-offset:5px" data-copy="directory">学校目录</a>
       <span class="entry-cite-note" id="entry-cite-note">回答附官方来源 · 查不到明确标「未核实」</span>
     </div>
@@ -293,6 +294,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <div><h2 id="chat-title" data-copy="chat">校园问答</h2><p class="panel-scope" id="chat-scope">问答范围：所有学校</p></div>
       <select id="quick-school" hidden></select>
       <div class="panel-actions">
+        <button class="quiet-button chat-copy-link" id="chat-copy-link" type="button">复制链接</button>
         <a class="directory-jump" href="#directory" data-copy="directory">学校目录</a>
         <button class="quiet-button" id="new-chat" type="button"><span aria-hidden="true">＋</span><span data-copy="newChat">新对话</span></button>
       </div>
@@ -552,6 +554,13 @@ function schoolContext(school) {
 
 import { fillPicker } from "/static/school-atlas.js";
 import { mountBento, exampleQuestions } from "/static/bento.js";
+import {
+  buildSchoolDeepLink,
+  copyTextSafe,
+  hashAnswerId,
+  mountFeedbackBar,
+  resolveDeepLinkSchool,
+} from "/static/qa-share-feedback.js";
 function setupEntry() {
   const quick = byId('quick-school');
   const choice = byId('choose-school');
@@ -564,16 +573,34 @@ function setupEntry() {
   function zhLabel() { return language.startsWith('zh'); }
   quick.prepend(new Option(t('allSchools'), ''));
   choice.prepend(new Option(allLabel, ''));
-  quick.value = chatSchool?.id ?? '';
-  choice.value = '';
+  const params = new URLSearchParams(location.search);
+  const deepLinkedSchool = params.has('school') ? resolveDeepLinkSchool(location.search, schools) : '';
+  quick.value = deepLinkedSchool || chatSchool?.id || '';
+  choice.value = deepLinkedSchool || '';
   quick.hidden = false;
   function switchTo(id) {
     schoolSearch.value = regionPicker.value = '';
     filterSchools(id);
     applySchool.click();
   }
+  function wireCopyButton(btn, getSchoolId) {
+    if (!btn) return;
+    const baseLabel = language.startsWith('zh') ? (language === 'zh-TW' ? '複製連結' : '复制链接') : 'Copy link';
+    const doneLabel = language.startsWith('zh') ? (language === 'zh-TW' ? '已複製' : '已复制') : 'Copied';
+    const failLabel = language.startsWith('zh') ? (language === 'zh-TW' ? '請手動複製' : '请手动复制') : 'Copy URL';
+    btn.textContent = baseLabel;
+    btn.onclick = async () => {
+      const url = buildSchoolDeepLink(location.origin, getSchoolId());
+      const ok = await copyTextSafe(url);
+      btn.textContent = ok ? doneLabel : failLabel;
+      btn.dataset.lastCopiedUrl = url;
+      setTimeout(() => { btn.textContent = baseLabel; }, 1600);
+    };
+  }
+  wireCopyButton(byId('chat-copy-link'), () => chatSchool?.id ?? '');
   quick.onchange = () => switchTo(quick.value);
-  if (requestedSchool || location.hash || new URLSearchParams(location.search).has('school')) return;
+  // Skip frontdoor only for explicit hash navigation, example launches, draft imports, or saved default without ?school= override.
+  if (location.hash || params.has('example') || params.has('draft') || (!params.has('school') && requestedSchool)) return;
   const zh = language.startsWith('zh');
   const en = language === 'en';
   const entry = byId('entry');
@@ -599,6 +626,7 @@ function setupEntry() {
     questionInput.placeholder = 'Ask about calendars, library hours, links or compare…';
   }
   byId('enter').textContent = zh ? '提问 →' : en ? 'Ask →' : t('chat') + ' →';
+  wireCopyButton(byId('entry-copy-link'), () => choice.value);
   const detail = byId('detail');
   choice.onchange = () => {
     const selected = choice.value && schools.get(choice.value);
@@ -983,6 +1011,12 @@ function finishTurn(turn, issue = '', stopped = false) {
     });
   } else {
     if (turn.schoolChoices) schoolChoices.offer(turn.schoolChoices, turn.reply.item, schools);
+    if (turn.reply.content.data.trim()) {
+      mountFeedbackBar(turn.reply.item, hashAnswerId(turn.message, turn.reply.content.data), {
+        language,
+        storage: globalThis.localStorage,
+      });
+    }
     status.textContent = t('answerComplete');
   }
   updateControls();
