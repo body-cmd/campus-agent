@@ -110,6 +110,8 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 未核实|Unverified|未確認|미확인
 已核实校历|Verified calendar|確認済み学事暦|확인된 학사일정
 未核实快照，请核对来源|Unverified snapshot — please check source|未確認スナップショット・出典をご確認ください|미확인 스냅샷 — 출처를 확인하세요
+暂无已核实来源（未核实）|No verified source yet (unverified)|確認済み出典なし（未確認）|확인된 출처 없음 (미확인)
+未核实提醒|Unverified notice|未確認の注意|미확인 안내
 校园护照|Campus passport|キャンパスパスポート|캠퍼스 여권
 已集章|Collected|収集済み|수집 완료
 已盖章|Stamped|押印済み|스탬프 완료
@@ -380,7 +382,6 @@ function mountCompareCard(choice) {
     calendar: t('仅校历'),
     none: t('未核实'),
   };
-  let initialized = false;
 
   async function runCompare() {
     const a = selA.value;
@@ -433,11 +434,23 @@ function mountCompareCard(choice) {
             cites.append(Object.assign(node('a', `${c.label} ↗`), { href: c.url, target: '_blank', rel: 'noopener' }));
           }
           li.append(cites);
+        } else {
+          const emptyCite = node('small', t('暂无已核实来源（未核实）'));
+          emptyCite.className = 'cmp-cites';
+          li.append(emptyCite);
         }
         ul.append(li);
       }
       verdictBox.append(ul);
-      body.replaceChildren(grid, verdictBox);
+      const parts = [];
+      if (data.unverified_notice) {
+        const noteText = zh ? data.unverified_note_zh : data.unverified_note_en;
+        const notice = node('p', `${t('未核实提醒')}：${noteText || t('未核实')}`);
+        notice.className = 'cmp-notice';
+        parts.push(notice);
+      }
+      parts.push(grid, verdictBox);
+      body.replaceChildren(...parts);
     } catch {
       body.replaceChildren(node('small', t('未核实')));
     }
