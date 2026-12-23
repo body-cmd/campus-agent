@@ -314,6 +314,11 @@ def game_xlegex() -> FileResponse:
     return FileResponse(STATIC_DIR / "vendor" / "xlegex" / "index.html")
 
 
+@app.get("/games/wheel", include_in_schema=False)
+def game_wheel() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-wheel.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")
