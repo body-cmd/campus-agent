@@ -219,7 +219,7 @@ test('homepage campus photos copy and Studio nav labels are localized in all 7 l
   const navDef = indexHtml.indexOf('const navWords =');
   const localizeFn = indexHtml.indexOf('function localizePage()');
   assert.ok(navDef > 0 && navDef < localizeFn, 'navWords must be hoisted out of localizePage()');
-  assert.match(indexHtml, /\.campus-photos-home \.photo-placeholder/);
+  assert.doesNotMatch(indexHtml, /\.campus-photos-home \.photo-placeholder/);
 
   for (const page of ['campus.html', 'learn.html', 'planner.html', 'life.html', 'studio.html']) {
     const html = await readFile(new URL(`../static/${page}`, import.meta.url), 'utf8');

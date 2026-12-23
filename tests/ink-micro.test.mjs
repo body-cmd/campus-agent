@@ -23,8 +23,8 @@ test('Day 38 moment 2: bento and hub card ink-fade entrance uses 240ms transform
 
 test('Day 38 keeps vermilion count strictly unchanged and zero layout props in keyframes', () => {
   const bentoCss = readFileSync(new URL('../static/bento.css', import.meta.url), 'utf8');
-  // Existing 5 vermilion occurrences: #days current, #popular counter, today-seal mark, tt-row.is-next, morning-brief, cmp-verdict (6 total)
-  assert.equal((bentoCss.match(/#a63224/gi) || []).length, 6);
+  // Existing 6 vermilion occurrences + Day 39 .qa-fun-card left border (7 total)
+  assert.equal((bentoCss.match(/#a63224/gi) || []).length, 7);
   const kf = bentoCss.match(/@keyframes inkFadeIn\{[^}]*\{[^}]*\}[^}]*\{[^}]*\}\}/)?.[0] || '';
   assert.ok(kf);
   assert.doesNotMatch(kf, /\b(width|height|padding|margin|top|left|right|bottom)\s*:/);

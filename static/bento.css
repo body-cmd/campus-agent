@@ -130,3 +130,25 @@
 .cmp-cites a{color:#595245}
 @media(max-width:950px){.cmp-grid{grid-template-columns:minmax(0,1fr)}.cmp-controls{grid-template-columns:minmax(0,1fr);gap:8px}.cmp-controls span{text-align:center}}
 @media(prefers-reduced-motion:reduce){.compare-card,.cmp-controls select,.cmp-verdict{transition:none;animation:none}}
+/* Day 39: Multi-school Q&A front door */
+#board.qa-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#board.qa-board section{padding:16px 24px;gap:8px}
+#board .qa-fun-card{grid-column:1/-1;border-left:3px solid #a63224}
+#board .qa-fun-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#board .qa-fun-tile{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:1px solid #62553c38;border-radius:8px;background:#fffaf0;color:#292720;text-decoration:none;margin-top:0;transition:background 160ms ease,border-color 160ms ease}
+#board .qa-fun-tile:hover{background:#f3eee2;border-color:#766d5c}
+#board .qa-fun-tile svg{flex:none}
+#board .qa-fun-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#board .qa-fun-text strong{font-size:15px;line-height:1.3;font-weight:600}
+#board .qa-fun-text small{font-size:12px;line-height:1.3;color:#595245}
+#board .qa-fun-arrow{font-size:14px;color:#595245;flex:none}
+#board .qa-stat{font:400 32px/1.2 Georgia,serif;color:#292720}
+#board .qa-stat-sm{font:400 20px/1.3 var(--display);color:#292720}
+#board .qa-desc{margin:0;font-size:14px;line-height:1.5;color:#4b4238}
+#board .qa-inline-cta{margin-top:auto;width:fit-content;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#board .qa-school-picks{display:flex;flex-wrap:wrap;gap:8px}
+#board .qa-school-chip{margin-top:0;padding:4px 12px;border:1px solid #b6ab98;border-radius:4px;background:#fffaf0;font-size:13px;text-decoration:none;line-height:1.5}
+#board .qa-school-chip:hover{background:#ebddc3;border-color:#766d5c}
+@media(max-width:950px){#board.qa-board{grid-template-columns:minmax(0,1fr)}#board .qa-fun-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#board .qa-fun-row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#board .qa-fun-tile{transition:none}}
