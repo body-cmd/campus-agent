@@ -29,35 +29,155 @@ function slotLabel({ weekday, start, end }) {
   return `${WEEKDAYS[weekday - 1]} · ${start}–${end}`;
 }
 
+const MAX_WEEK = 52;
+
+function weeksCopy() {
+  if (language.startsWith("zh")) {
+    return {
+      label: "周次（选填）",
+      placeholder: "如 1-16、1-16单 或 1,3,5",
+      invalid: "周次格式无效，请输入如 1-16、1-16单 或 1,3,5（1–52 周）。",
+      manualPrivacy: "仅手动录入并保存在浏览器 localStorage，不索要教务系统密码或 Cookie。",
+      descPrefix: "周次：",
+    };
+  }
+  return {
+    label: "Weeks (optional)",
+    placeholder: "e.g. 1-16, 1-16 odd, or 1,3,5",
+    invalid: "Enter valid weeks (1–52), e.g. 1-16, 1-16 odd, or 1,3,5.",
+    manualPrivacy: "Manual localStorage entry only — never asks for university portal passwords or cookies.",
+    descPrefix: "Weeks: ",
+  };
+}
+
+export function parseCourseWeeks(raw) {
+  const input = String(raw ?? "").trim();
+  if (!input) return null;
+
+  let text = input.replace(/^第/, "").trim();
+
+  // Check optional odd/even suffix FIRST so normalized labels like "1-8周（单）" round-trip cleanly.
+  let parity = null;
+  const parityMatch = /\s*(?:[（(]\s*(单周?|双周?|odd|even)\s*[）)]|\s*(单周?|双周?|odd|even))\s*$/i.exec(text);
+  if (parityMatch) {
+    const token = (parityMatch[1] || parityMatch[2]).toLowerCase();
+    parity = token.startsWith("单") || token === "odd" ? "odd" : "even";
+    text = text.slice(0, parityMatch.index).trim();
+  }
+  text = text.replace(/周次?$/, "").trim();
+
+  const weekSet = new Set();
+  const segments = text.split(/[,，、]+/).map(s => s.trim()).filter(Boolean);
+  if (!segments.length) throw new Error(weeksCopy().invalid);
+
+  for (const seg of segments) {
+    const rangeMatch = /^(\d+)\s*[-–~至到]\s*(\d+)$/.exec(seg);
+    if (rangeMatch) {
+      const a = Number(rangeMatch[1]);
+      const b = Number(rangeMatch[2]);
+      if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || a < 1 || b > MAX_WEEK || a > b) {
+        throw new Error(weeksCopy().invalid);
+      }
+      for (let w = a; w <= b; w++) {
+        if (parity === "odd" && w % 2 === 0) continue;
+        if (parity === "even" && w % 2 === 1) continue;
+        weekSet.add(w);
+      }
+      continue;
+    }
+    if (/^\d+$/.test(seg)) {
+      const w = Number(seg);
+      if (!Number.isSafeInteger(w) || w < 1 || w > MAX_WEEK) {
+        throw new Error(weeksCopy().invalid);
+      }
+      if (parity === "odd" && w % 2 === 0) continue;
+      if (parity === "even" && w % 2 === 1) continue;
+      weekSet.add(w);
+      continue;
+    }
+    throw new Error(weeksCopy().invalid);
+  }
+
+  const weeks = [...weekSet].sort((a, b) => a - b);
+  if (!weeks.length) throw new Error(weeksCopy().invalid);
+
+  let step = null;
+  if (weeks.length === 1) {
+    step = 1;
+  } else {
+    const diff = weeks[1] - weeks[0];
+    if ((diff === 1 || diff === 2) && weeks.every((w, i) => i === 0 || w - weeks[i - 1] === diff)) {
+      step = diff;
+    }
+  }
+
+  const zh = language.startsWith("zh");
+  let label;
+  if (segments.length === 1 && /^\d+$/.test(segments[0]) && !parity) {
+    label = zh ? `第${weeks[0]}周` : `W${weeks[0]}`;
+  } else if (parity) {
+    const suffix = zh ? (parity === "odd" ? "单" : "双") : ` ${parity}`;
+    label = zh ? `${text.replace(/[–~至到]/g, "-")}周（${suffix}）` : `${text.replace(/[–~至到]/g, "-")}${suffix}`;
+  } else {
+    label = zh ? `${text.replace(/[，、]/g, ",").replace(/[–~至到]/g, "-")}周` : `W${text.replace(/[，、]/g, ",").replace(/[–~至到]/g, "-")}`;
+  }
+
+  return { weeks, step, parity, label };
+}
+
 export function calendarFile(entries, startDate, weeks) {
   const date = parseCalendarDate(startDate);
   if (!date) throw new Error(copy("rangeDate"));
   if (!Number.isSafeInteger(weeks) || weeks < 1) throw new Error(copy("weeksError"));
 
   const timestamp = calendarTimestamp();
+  const wkText = weeksCopy();
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Campus Agent//Weekly Timetable//ZH", "CALSCALE:GREGORIAN"];
   for (const course of entries) {
     if (!isWeekday(course.weekday) || !isTime(course.start) || !isTime(course.end) || course.start >= course.end) {
       throw new Error(copy("invalidSchedule"));
     }
     const daysAhead = (course.weekday % 7 - date.getUTCDay() + 7) % 7;
-    const first = date.getTime() + daysAhead * DAY_MS;
-    if (first + (weeks - 1) * 7 * DAY_MS > LAST_CALENDAR_DAY) {
+    const baseFirst = date.getTime() + daysAhead * DAY_MS;
+    const parsedWeeks = parseCourseWeeks(course.weeks);
+    const first = parsedWeeks ? baseFirst + (parsedWeeks.weeks[0] - 1) * 7 * DAY_MS : baseFirst;
+    const last = parsedWeeks
+      ? baseFirst + (parsedWeeks.weeks[parsedWeeks.weeks.length - 1] - 1) * 7 * DAY_MS
+      : baseFirst + (weeks - 1) * 7 * DAY_MS;
+    if (last > LAST_CALENDAR_DAY) {
       throw new Error(copy("dateRange"));
     }
     const day = new Date(first).toISOString().slice(0, 10).replace(/-/g, "");
+    const startCompact = course.start.replace(":", "");
+    const endCompact = course.end.replace(":", "");
     // Encode every non-token UTF-16 unit so restored IDs remain stable and cannot add properties.
     const id = course.id.replace(/[^a-zA-Z0-9-]/g, char => `%${char.charCodeAt(0).toString(16).padStart(4, "0")}`);
+    const byDay = CALENDAR_DAYS[course.weekday - 1];
     lines.push(
       "BEGIN:VEVENT",
       `UID:${id}@timetable.campus-agent.local`,
       `DTSTAMP:${timestamp}`,
-      `DTSTART:${day}T${course.start.replace(":", "")}00`,
-      `DTEND:${day}T${course.end.replace(":", "")}00`,
-      `RRULE:FREQ=WEEKLY;COUNT=${weeks};BYDAY=${CALENDAR_DAYS[course.weekday - 1]}`,
-      `SUMMARY:${calendarText(course.name)}`,
+      `DTSTART:${day}T${startCompact}00`,
+      `DTEND:${day}T${endCompact}00`,
     );
+    if (!parsedWeeks) {
+      lines.push(`RRULE:FREQ=WEEKLY;COUNT=${weeks};BYDAY=${byDay}`);
+    } else if (parsedWeeks.weeks.length === 1) {
+      // Single week occurrence: DTSTART/DTEND already pin the exact date.
+    } else if (parsedWeeks.step === 1) {
+      lines.push(`RRULE:FREQ=WEEKLY;COUNT=${parsedWeeks.weeks.length};BYDAY=${byDay}`);
+    } else if (parsedWeeks.step === 2) {
+      lines.push(`RRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=${parsedWeeks.weeks.length};BYDAY=${byDay}`);
+    } else {
+      const rdates = parsedWeeks.weeks.slice(1).map(w => {
+        const dStr = new Date(baseFirst + (w - 1) * 7 * DAY_MS).toISOString().slice(0, 10).replace(/-/g, "");
+        return `${dStr}T${startCompact}00`;
+      });
+      lines.push(`RDATE;VALUE=DATE-TIME:${rdates.join(",")}`);
+    }
+    lines.push(`SUMMARY:${calendarText(course.name)}`);
     if (course.location) lines.push(`LOCATION:${calendarText(course.location)}`);
+    if (parsedWeeks) lines.push(`DESCRIPTION:${calendarText(wkText.descPrefix + parsedWeeks.label)}`);
     lines.push("END:VEVENT");
   }
   lines.push("END:VCALENDAR");
@@ -512,9 +632,10 @@ function mountTimetableImport(root, store, persist) {
 export function mountTimetable(root, store) {
   let entries = [...store.read()].sort(bySchedule);
   let editingId = null;
+  const wkText = weeksCopy();
   root.innerHTML = `
     <h2 class="panel-heading" id="timetable-heading">${copy("heading")}</h2>
-    <p class="section-note">${copy("manualNote")}</p>
+    <p class="section-note">${copy("manualNote")} ${wkText.manualPrivacy}</p>
     <form class="planner-form" data-timetable-form novalidate>
       <label class="field">${copy("courseName")} <input name="name" type="text" required></label>
       <label class="field">${copy("weekday")} <select name="weekday">
@@ -523,6 +644,7 @@ export function mountTimetable(root, store) {
       <label class="field">${copy("start")} <input name="start" type="text" inputmode="numeric" required placeholder="${copy("timePlaceholder")}" data-enhanced="time"></label>
       <label class="field">${copy("end")} <input name="end" type="text" inputmode="numeric" required placeholder="${copy("timePlaceholder")}" data-enhanced="time"></label>
       <label class="field">${copy("location")} <input name="location" type="text"></label>
+      <label class="field">${wkText.label} <input name="weeks" type="text" placeholder="${wkText.placeholder}"></label>
       <div class="toolbar">
         <button type="submit" data-action="save">${copy("add")}</button>
         <button type="button" class="secondary" data-action="cancel" hidden>${copy("cancelEdit")}</button>
@@ -561,6 +683,7 @@ export function mountTimetable(root, store) {
   const startField = fields.namedItem("start");
   const endField = fields.namedItem("end");
   const locationField = fields.namedItem("location");
+  const weeksField = fields.namedItem("weeks");
   const save = form.querySelector('[data-action="save"]');
   const cancel = form.querySelector('[data-action="cancel"]');
   const status = root.querySelector("[data-timetable-status]");
@@ -671,7 +794,7 @@ export function mountTimetable(root, store) {
         }
         const meta = doc.createElement("div");
         meta.className = "tt-block-meta";
-        meta.textContent = `${course.start}–${course.end}` + (course.location ? ` · ${course.location}` : "");
+        meta.textContent = [`${course.start}–${course.end}`, course.location, course.weeks].filter(Boolean).join(" · ");
         block.append(title, meta, buildCourseActions(course));
         col.append(block);
       }
@@ -725,10 +848,10 @@ export function mountTimetable(root, store) {
         const slot = doc.createElement("div");
         slot.textContent = slotLabel(course);
         details.append(name, slot);
-        if (course.location) {
+        if (course.location || course.weeks) {
           const location = doc.createElement("div");
           location.className = "section-note";
-          location.textContent = course.location;
+          location.textContent = [course.location, course.weeks].filter(Boolean).join(" · ");
           details.append(location);
         }
         item.append(details, buildCourseActions(course));
@@ -779,6 +902,7 @@ export function mountTimetable(root, store) {
     const start = normalizeTimeInput(startField.value);
     const end = normalizeTimeInput(endField.value);
     const location = locationField.value.trim();
+    const rawWeeks = weeksField.value.trim();
     if (!name) {
       showStatus(status, copy("nameRequired"), true);
       nameField.focus();
@@ -789,8 +913,19 @@ export function mountTimetable(root, store) {
       (isTime(start) ? endField : startField).focus();
       return;
     }
+    let parsedWeeks = null;
+    if (rawWeeks) {
+      try {
+        parsedWeeks = parseCourseWeeks(rawWeeks);
+      } catch (error) {
+        showStatus(status, error.message, true);
+        weeksField.focus();
+        return;
+      }
+    }
     const prior = editingId === null ? null : entries.find(entry => entry.id === editingId);
     const course = { name, weekday, start, end, location };
+    if (parsedWeeks) course.weeks = parsedWeeks.label;
     if (prior?.parity) course.parity = prior.parity;
     if (prior?.interval) course.interval = prior.interval;
     if (prior?.exdates) course.exdates = prior.exdates;
@@ -828,6 +963,7 @@ export function mountTimetable(root, store) {
       startField.value = course.start;
       endField.value = course.end;
       locationField.value = course.location ?? "";
+      weeksField.value = course.weeks ?? "";
       save.textContent = copy("saveChanges");
       cancel.hidden = false;
       showStatus(status, copy("editing", course));
