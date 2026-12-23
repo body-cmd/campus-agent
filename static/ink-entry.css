@@ -116,3 +116,12 @@ body .masthead a.brand{text-decoration:none;color:inherit}
 .related-questions .rq-topic{flex:0 0 auto;font-size:12px;color:#595245;padding-right:8px;border-right:1px solid var(--rule)}
 .related-questions .rq-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.related-questions .rq-btn{transition:none}}
+/* Day 53: Answer share card button & lazy preview */
+.answer-feedback .share-card-btn,.share-card-action{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;font-size:12px;line-height:1.3;cursor:pointer;box-shadow:none;transition:background 160ms ease,border-color 160ms ease}
+.answer-feedback .share-card-btn:hover,.share-card-action:hover{background:#ebddc3;border-color:#766d5c}
+.share-card-preview{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-top:8px;padding:12px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0}
+.share-card-img{width:min(100%,240px);height:auto;border:1px solid var(--rule);border-radius:4px;display:block}
+.share-card-meta{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.share-card-filename{font-size:12px;color:#595245;word-break:break-all}
+.share-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){.answer-feedback .share-card-btn,.share-card-action{transition:none}}

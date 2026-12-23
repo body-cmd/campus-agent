@@ -565,6 +565,7 @@ import {
 } from "/static/qa-share-feedback.js";
 import { mountQaHistory, recordQaHistory } from "/static/qa-history.js";
 import { mountRelatedQuestions } from "/static/qa-related.js";
+import { mountShareButton } from "/static/qa-share-card.js";
 let qaHistoryWidgets = [];
 function renderQaHistoryWidgets() {
   for (const w of qaHistoryWidgets) w.render();
@@ -1055,10 +1056,16 @@ function finishTurn(turn, issue = '', stopped = false) {
   } else {
     if (turn.schoolChoices) schoolChoices.offer(turn.schoolChoices, turn.reply.item, schools);
     if (turn.reply.content.data.trim()) {
-      mountFeedbackBar(turn.reply.item, hashAnswerId(turn.message, turn.reply.content.data), {
+      const answerText = turn.reply.content.data.trim();
+      const feedbackBar = mountFeedbackBar(turn.reply.item, hashAnswerId(turn.message, turn.reply.content.data), {
         language,
         storage: globalThis.localStorage,
       });
+      mountShareButton(feedbackBar, turn.reply.item, {
+        schoolName: turn.school?.name || '',
+        question: turn.message,
+        answer: answerText,
+      }, { language });
       if (turn.school) {
         mountRelatedQuestions(turn.reply.item, turn.school, turn.message, {
           language,
