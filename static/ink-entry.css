@@ -125,3 +125,20 @@ body .masthead a.brand{text-decoration:none;color:inherit}
 .share-card-filename{font-size:12px;color:#595245;word-break:break-all}
 .share-card-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:reduce){.answer-feedback .share-card-btn,.share-card-action{transition:none}}
+/* Day 54: Today's Campus deterministic spotlight card */
+.today-campus{display:grid;grid-template-columns:224px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
+.today-campus[hidden]{display:none!important}
+.today-campus-media{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--rule);border-radius:4px;background:#f6f0e3}
+.today-campus-media img{width:100%;height:100%;object-fit:cover;display:block}
+.today-campus-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.today-campus-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.today-campus-badge{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #766d5c;border-radius:4px;background:#dfe3d5;color:var(--dark);font-size:12px;line-height:1.2}
+.today-campus-date{font-size:12px;color:#595245;font-variant-numeric:tabular-nums}
+.today-campus-name{margin:0;font:400 28px/1.2 var(--display);color:var(--dark)}
+#entry .today-campus-fact{margin:0;font-size:14px;line-height:1.6;color:#595245;max-width:none;width:auto}
+.today-campus-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.today-campus-cta{display:inline-flex;align-items:center;min-height:36px;padding:4px 16px;border-radius:4px;background:var(--dark);color:#fffaf0;text-decoration:none;font-size:14px;line-height:1.2;transition:opacity 160ms ease}
+.today-campus-cta:hover{opacity:.88}
+.today-campus-link{font-size:13px;color:var(--dark);text-underline-offset:4px}
+@media(max-width:850px){.today-campus{grid-template-columns:1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.today-campus-cta{transition:none}}
