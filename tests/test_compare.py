@@ -69,7 +69,7 @@ def test_compare_no_scores_or_rankings_and_explicit_unverified_notes():
     assert "图书馆" in cqu_lzu["unverified_note_zh"]
 
     css = Path("static/bento.css").read_text(encoding="utf-8")
-    cmp_block = css[css.index(".compare-card"):]
+    cmp_block = css[css.index(".compare-card"):css.index("/* Day 39")]
     assert "padding-left:24px" in cmp_block
     assert "prefers-reduced-motion:reduce" in cmp_block
     assert cmp_block.lower().count("#a63224") == 1

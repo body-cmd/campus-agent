@@ -271,8 +271,18 @@ if (!document.documentElement.lang.startsWith('zh')) {
     <img src="/static/ink-campus.svg" alt="">
     <h2 id="headline"></h2>
     <p id="summary"></p>
-    <div class="choose"><select id="choose-school"></select><button id="enter" type="button"></button></div>
-    <a id="detail"></a>　<a href="/schools" style="color:inherit;text-underline-offset:5px" data-copy="directory">学校目录</a>　<a href="/trust" style="color:inherit;text-underline-offset:5px" data-copy="trust">数据可信度</a>
+    <form class="choose qa-frontdoor" id="entry-form" autocomplete="off">
+      <select id="choose-school"></select>
+      <input id="entry-question" type="search" maxlength="4000" autocomplete="off" placeholder="问 100 所高校的校历、图书馆、官网或对比…">
+      <button id="enter" type="submit"></button>
+    </form>
+    <div class="entry-chips" id="entry-chips" aria-label="示例问题"></div>
+    <div class="entry-meta">
+      <a class="entry-trust-badge" id="entry-trust-badge" href="/trust">100 校已核实数据</a>
+      <a id="detail" hidden></a>
+      <a href="/schools" style="color:inherit;text-underline-offset:5px" data-copy="directory">学校目录</a>
+      <span class="entry-cite-note" id="entry-cite-note">回答附官方来源 · 查不到明确标「未核实」</span>
+    </div>
   </div>
   <div id="bento-root"></div>
 </section>
@@ -326,7 +336,6 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <a class="books-home-link" href="/books"><span data-copy="booksHomeAction">打开找书</span><span aria-hidden="true">→</span></a>
     </section>
     <script>(function(){var c={"zh-TW":["找書","按書名、作者、ISBN 或主題搜尋，並從 Open Library、Internet Archive 與 Project Gutenberg 合法閱讀。","打開找書"],"en":["Find books","Search by title, author, ISBN, or subject and read legally through Open Library, Internet Archive, and Project Gutenberg.","Open books"],"ja":["本を探す","書名、著者、ISBN、テーマで検索し、Open Library・Internet Archive・Project Gutenberg で合法的に読めます。","本を探す"],"ko":["책 찾기","제목, 저자, ISBN 또는 주제로 검색하고 Open Library, Internet Archive, Project Gutenberg에서 합법적으로 읽으세요.","책 찾기 열기"],"es":["Buscar libros","Busca por título, autor, ISBN o materia y lee legalmente con Open Library, Internet Archive y Project Gutenberg.","Abrir libros"],"fr":["Trouver des livres","Recherchez par titre, auteur, ISBN ou sujet et lisez légalement avec Open Library, Internet Archive et Project Gutenberg.","Ouvrir les livres"]}[document.documentElement.lang];if(!c)return;var k=["booksHomeTitle","booksHomeText","booksHomeAction"];for(var i=0;i<k.length;i++){var n=document.querySelector('.books-home-card [data-copy="'+k[i]+'"]');if(n)n.textContent=c[i];}})();</script>
-    <section class="card rail-panel campus-photos-home" aria-labelledby="campus-photos-title"><h2 id="campus-photos-title" data-copy="campusPhotos">校园照片</h2><div class="photo-placeholder" role="img" aria-label="暂无经核实校园照片">水墨占位图<br>暂无经核实校园照片</div></section>
     <section class="card rail-panel" id="directory" aria-labelledby="directory-title" tabindex="-1">
       <header class="rail-head">
         <h2 id="directory-title" data-copy="directory">学校目录</h2>
@@ -454,11 +463,6 @@ function localizePage() {
   byId('open-planner').textContent = navText('Planner');
   byId('open-degree').textContent = navText('Credits');
   byId('open-books').textContent = navText('Books');
-  const photoPlaceholder = document.querySelector('.campus-photos-home .photo-placeholder');
-  if (photoPlaceholder) {
-    photoPlaceholder.setAttribute('aria-label', t('noVerifiedPhoto'));
-    photoPlaceholder.replaceChildren(t('photoPlaceholderLabel'), document.createElement('br'), t('noVerifiedPhoto'));
-  }
   timeline.setAttribute('aria-label', t('transcript'));
   byId('rail').setAttribute('aria-label', t('rail'));
   input.placeholder = t('questionPlaceholder');
@@ -556,8 +560,12 @@ function setupEntry() {
     select.setAttribute('aria-label', t('schoolPicker'));
     fillPicker(select, ordered.map(id => schools.get(id)));
   }
+  const allLabel = zhLabel() ? '全部 100 校' : t('allSchools');
+  function zhLabel() { return language.startsWith('zh'); }
   quick.prepend(new Option(t('allSchools'), ''));
+  choice.prepend(new Option(allLabel, ''));
   quick.value = chatSchool?.id ?? '';
+  choice.value = '';
   quick.hidden = false;
   function switchTo(id) {
     schoolSearch.value = regionPicker.value = '';
@@ -569,29 +577,76 @@ function setupEntry() {
   const zh = language.startsWith('zh');
   const en = language === 'en';
   const entry = byId('entry');
-  byId('headline').textContent = zh ? '校园事，随时问' : en ? 'Ask about campus' : t('heroTitle');
-  byId('summary').textContent = zh ? '查广工、华工等高校的官网、教务入口、图书馆开放时间和校历，回答附学校官方链接。' : en ? 'Find university websites, course portals, library hours and academic calendars with official links.' : t('heroDescription');
+  const questionInput = byId('entry-question');
+  const chipsRoot = byId('entry-chips');
+  const trustBadge = byId('entry-trust-badge');
+  const citeNote = byId('entry-cite-note');
+  byId('headline').textContent = zh ? '多校问答，一问直达' : en ? 'Ask across 100 campuses' : t('heroTitle');
+  byId('summary').textContent = zh
+    ? '覆盖 100 所国内外高校的校历、图书馆、官方入口与跨校对比。'
+    : en
+      ? 'Calendars, library hours, official links and comparisons across 100 universities.'
+      : t('heroDescription');
   if (language === 'zh-TW') {
-    byId('headline').textContent = '校園事，隨時問';
-    byId('summary').textContent = '查廣工、華工等高校的官網、教務入口、圖書館開放時間和校曆，回答附學校官方連結。';
+    byId('headline').textContent = '多校問答，一問直達';
+    byId('summary').textContent = '涵蓋 100 所國內外高校的校曆、圖書館、官方入口與跨校對比。';
+    trustBadge.textContent = '100 校已核實數據';
+    citeNote.textContent = '回答附官方來源 · 查不到明確標「未核實」';
+    questionInput.placeholder = '問 100 所高校的校曆、圖書館、官網或對比…';
+  } else if (en) {
+    trustBadge.textContent = '100 schools · verified data';
+    citeNote.textContent = 'Official sources cited · Unverified items stated explicitly';
+    questionInput.placeholder = 'Ask about calendars, library hours, links or compare…';
   }
-  byId('enter').textContent = t('chat') + ' →';
+  byId('enter').textContent = zh ? '提问 →' : en ? 'Ask →' : t('chat') + ' →';
   const detail = byId('detail');
   choice.onchange = () => {
-    detail.href = '/campus/' + choice.value;
-    detail.textContent = schoolName(schools.get(choice.value)) + ' ↗';
+    const selected = choice.value && schools.get(choice.value);
+    if (selected) {
+      detail.href = '/campus/' + encodeURIComponent(selected.id);
+      detail.textContent = schoolName(selected) + ' ↗';
+      detail.hidden = false;
+    } else {
+      detail.hidden = true;
+    }
   };
   choice.onchange();
   function enter(question) {
+    const q = (typeof question === 'string' ? question : questionInput.value).trim();
     entry.hidden = true;
     byId('open-chat').onclick = null;
     document.body.classList.remove('front');
     switchTo(choice.value);
-    if (question) ask(question);
+    if (q) ask(q);
   }
-  byId('enter').onclick = () => enter();
+  const starterChips = zh
+    ? [
+        [language === 'zh-TW' ? '對比' : '对比', language === 'zh-TW' ? '對比清華大學和北京大學的圖書館開放時間' : '对比清华大学和北京大学的图书馆开放时间'],
+        [language === 'zh-TW' ? '圖書館' : '图书馆', language === 'zh-TW' ? '浙江大學圖書館幾點閉館？' : '浙江大学图书馆几点闭馆？'],
+        [language === 'zh-TW' ? '校曆' : '校历', language === 'zh-TW' ? '復旦大學這學期什麼時候放寒假？' : '复旦大学这学期什么时候放寒假？'],
+        [language === 'zh-TW' ? '吃飯' : '吃饭', language === 'zh-TW' ? '廣工和華工哪個食堂更好吃？' : '广工和华工哪个食堂更好吃？'],
+      ]
+    : [
+        ['Compare', 'Compare Tsinghua and Peking University library hours'],
+        ['Library', 'When does Zhejiang University library close?'],
+        ['Calendar', 'When does winter break start at Fudan University?'],
+        ['Food', 'Which canteen is better: GDUT or SCUT?'],
+      ];
+  chipsRoot.replaceChildren(...starterChips.map(([tag, prompt]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'entry-chip';
+    const tagEl = document.createElement('span');
+    tagEl.className = 'entry-chip-tag';
+    tagEl.textContent = tag;
+    btn.append(tagEl, document.createTextNode(prompt));
+    btn.onclick = () => enter(prompt);
+    return btn;
+  }));
+  byId('entry-form').onsubmit = event => { event.preventDefault(); enter(); };
+  byId('enter').onclick = event => { event.preventDefault(); enter(); };
   byId('open-chat').onclick = event => { event.preventDefault(); enter(); };
-  mountBento(choice, enter);
+  mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
   entry.hidden = false;
   document.body.classList.add('front');
 }
