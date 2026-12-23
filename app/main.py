@@ -170,6 +170,12 @@ CONTENT_SECURITY_POLICY = (
     "img-src 'self' data: https://upload.wikimedia.org https://covers.openlibrary.org; "
     "connect-src 'self' https://openlibrary.org https://gutendex.com"
 )
+# Only /watch permits official click-to-load video player iframes.
+WATCH_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
+    "frame-src 'none';",
+    "frame-src https://player.bilibili.com https://www.youtube-nocookie.com;",
+    1,
+)
 
 
 class _SecurityHeadersMiddleware:
@@ -187,12 +193,14 @@ class _SecurityHeadersMiddleware:
             or os.environ.get("FORCE_HSTS", "") == "1"
         )
 
+        csp = WATCH_CONTENT_SECURITY_POLICY if scope.get("path") == "/watch" else CONTENT_SECURITY_POLICY
+
         async def send_with_headers(message) -> None:
             if message["type"] == "http.response.start":
                 headers = list(message.get("headers", []))
                 existing = {k.lower() for k, _ in headers}
                 additions = [
-                    (b"content-security-policy", CONTENT_SECURITY_POLICY.encode("latin-1")),
+                    (b"content-security-policy", csp.encode("latin-1")),
                     (b"x-content-type-options", b"nosniff"),
                     (b"referrer-policy", b"strict-origin-when-cross-origin"),
                     (b"x-frame-options", b"SAMEORIGIN"),
@@ -301,6 +309,11 @@ def books() -> FileResponse:
     return FileResponse(STATIC_DIR / "books.html")
 
 
+@app.get("/watch", include_in_schema=False)
+def watch_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "watch.html")
+
+
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> Response:
     return Response(status_code=204)
@@ -352,6 +365,15 @@ def campus_food(school_id: str) -> dict:
     if school_id not in SCHOOLS:
         raise HTTPException(status_code=404, detail="学校未收录。")
     return nearby_food(school_id)
+
+
+@app.get("/campus/videos")
+def campus_videos(school: str | None = None) -> dict:
+    from .watch import list_videos
+    try:
+        return list_videos(school)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="学校未收录。") from exc
 
 
 @app.get("/campus/schools")

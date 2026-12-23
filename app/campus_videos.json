@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-23",
+  "note": "All Bilibili entries verified live via api.bilibili.com/x/web-interface/view?bvid=... (code=0); YouTube entries verified via web search exact-title lookup because youtube.com oEmbed is unreachable directly from this mainland network. Zero full-site frames, zero autoplay.",
+  "schools": {
+    "gdut": {
+      "provider": "bilibili",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1BK4y1X7yh", "title": "【4K】广东工业大学2021年招生宣传片《你好，广工》 | 来广工，探索你的可能性！", "author": "广东工业大学", "tag": "promo", "duration": 361, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV14F7a65E3L", "title": "更好广工 不止一面丨来广工，成就更好的自己！", "author": "广东工业大学", "tag": "promo", "duration": 134, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1ro4y1Q7hz", "title": "「下一站，广东工业大学。」", "author": "广东工业大学", "tag": "campus", "duration": 68, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1mG411S7WF", "title": "吃遍广州高校食堂第2期｜广东工业大学（大学城校区）", "author": "牛仔熊儿", "tag": "dining", "duration": 277, "official_account": false, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "scut": {
+      "provider": "bilibili",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1DRLC6EEtF", "title": "华南理工大学2026版英文宣传片上线！Welcome to SCUT！", "author": "华南理工大学", "tag": "promo", "duration": 200, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1gu4y1o7Ce", "title": "华南理工大学，相信你的一切可能！", "author": "华南理工大学", "tag": "promo", "duration": 233, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV16z7569ETx", "title": "华南理工大学百步梯创新学院2026年招生宣传片", "author": "华南理工大学招生办", "tag": "promo", "duration": 136, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "tsinghua": {
+      "provider": "bilibili",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1ev7P62Enr", "title": "清华大学2026年招生宣传片发布！", "author": "清华大学", "tag": "promo", "duration": 357, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1XnKxzxE1n", "title": "清华大学2025年招生宣传片发布！", "author": "清华大学", "tag": "promo", "duration": 407, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV19u411s7pM", "title": "清华大学招生宣传片《1001天》", "author": "清华大学", "tag": "promo", "duration": 656, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1j4411h7sR", "title": "【清华MV】《学堂往事》——清华大学108周年校庆献礼MV", "author": "清华大学", "tag": "campus", "duration": 259, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "pku": {
+      "provider": "bilibili",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1SSoiYeEbQ", "title": "解密北大｜北大的校训是什么？", "author": "北京大学", "tag": "campus", "duration": 164, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV17oCKz6Et2", "title": "此刻，北大下雪了❄️", "author": "北京大学", "tag": "campus", "duration": 68, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1qx411R7xG", "title": "【北京大学医学部】招生宣传片", "author": "新疆五十行", "tag": "promo", "duration": 384, "official_account": false, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "fudan": {
+      "provider": "bilibili",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1kf7S6oEsD", "title": "复旦大学2026年本科生招生宣传片《无用之用》发布！", "author": "复旦大学", "tag": "promo", "duration": 329, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1jK411J7aA", "title": "复旦，你的选择 | 2020复旦招生宣传片来了！", "author": "复旦大学", "tag": "promo", "duration": 178, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV134411M7s2", "title": "三分钟带你走近复旦大学", "author": "复旦大学", "tag": "campus", "duration": 190, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "mit": {
+      "provider": "youtube",
+      "videos": [
+        {"provider": "youtube", "id": "lUUte2o2Sn8", "title": "Gil Strang's Final 18.06 Linear Algebra Lecture", "author": "MIT OpenCourseWare", "tag": "lecture", "duration": null, "official_account": true, "verify_method": "official_site_embed", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "ZA-tUyM_y7s", "title": "1. Algorithms and Computation (MIT 6.006, Spring 2020)", "author": "MIT OpenCourseWare", "tag": "lecture", "duration": null, "official_account": true, "verify_method": "official_site_embed", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "HtSuA80QTyo", "title": "Lecture 1: Algorithmic Thinking, Peak Finding (MIT 6.006, Fall 2011)", "author": "MIT OpenCourseWare", "tag": "lecture", "duration": null, "official_account": true, "verify_method": "official_site_embed", "checked": "2026-12-23"}
+      ]
+    },
+    "stanford": {
+      "provider": "youtube",
+      "videos": [
+        {"provider": "youtube", "id": "Z05jgHx58TE", "title": "Tour Stanford University by bike", "author": "Stanford University", "tag": "tour", "duration": null, "official_account": true, "verify_method": "official_site_embed", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "_Nq4Z5i7lcs", "title": "Stanford University Campus Tour", "author": "Stanford Campus Tour", "tag": "tour", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "jGwO_UgTS7I", "title": "Stanford CS229: Machine Learning Lecture 1 - Andrew Ng (Autumn 2018)", "author": "Stanford Online", "tag": "lecture", "duration": null, "official_account": true, "verify_method": "web_search_verified", "checked": "2026-12-23"}
+      ]
+    },
+    "harvard": {
+      "provider": "youtube",
+      "videos": [
+        {"provider": "youtube", "id": "vXgw63Zc4yQ", "title": "Harvard Campus Tour: #1 University In the World", "author": "YouTube Campus Tour", "tag": "tour", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "LfaMVlDaQ24", "title": "Harvard CS50 (2023) – Full Computer Science University Course", "author": "freeCodeCamp / Harvard CS50", "tag": "lecture", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "8mAITcNfnPI", "title": "Harvard CS50 – Full Computer Science University Course", "author": "freeCodeCamp / Harvard CS50", "tag": "lecture", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"}
+      ]
+    },
+    "oxford": {
+      "provider": "mixed",
+      "videos": [
+        {"provider": "youtube", "id": "M8EJ61gcqE8", "title": "Oxford- Full Tour", "author": "YouTube Tour", "tag": "tour", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1SPrxYhEsG", "title": "[QS排名第3] 牛津大学航拍 | 世界名校之牛津大学校园风景航拍", "author": "新视界研究院", "tag": "campus", "duration": 263, "official_account": false, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV1fu411d7aT", "title": "牛津大学（University of Oxford）官方宣传片", "author": "苌菮official", "tag": "promo", "duration": 86, "official_account": false, "verify_method": "bilibili_view_api", "checked": "2026-12-23"}
+      ]
+    },
+    "nus": {
+      "provider": "mixed",
+      "videos": [
+        {"provider": "bilibili", "id": "BV1444y1M7kW", "title": "NUS【新加坡国立大学】官方宣传视频", "author": "NUS授课型硕士官方号", "tag": "promo", "duration": 219, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "bilibili", "id": "BV18B4MePEE9", "title": "【新加坡国立大学NUS】一起游览新国大！肯特岗校区", "author": "NUS授课型硕士官方号", "tag": "tour", "duration": 689, "official_account": true, "verify_method": "bilibili_view_api", "checked": "2026-12-23"},
+        {"provider": "youtube", "id": "SVQAkBBNhNE", "title": "4K UHD Walking Tour - NUS (National University of Singapore) Campus Tour - 新加坡国立大学", "author": "YouTube Walking Tour", "tag": "tour", "duration": null, "official_account": false, "verify_method": "web_search_verified", "checked": "2026-12-23"}
+      ]
+    }
+  }
+}
