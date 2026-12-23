@@ -6,14 +6,22 @@ const YT_ID_RE = /^[0-9A-Za-z_-]{11}$/;
 
 export function isAllowedEmbedUrl(url) {
   if (typeof url !== 'string') return false;
-  if (url.includes('autoplay=1')) return false;
-  if (url.startsWith('https://player.bilibili.com/player.html?')) {
-    return /[?&]bvid=BV[0-9A-Za-z]{10}(?:&|$)/.test(url);
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return false;
+    if (parsed.searchParams.get('autoplay') === '1') return false;
+    if (parsed.hostname === 'player.bilibili.com' && parsed.pathname === '/player.html') {
+      const bvids = parsed.searchParams.getAll('bvid');
+      return bvids.length === 1 && BVID_RE.test(bvids[0]);
+    }
+    if (parsed.hostname === 'www.youtube-nocookie.com' && parsed.pathname.startsWith('/embed/')) {
+      const vid = parsed.pathname.slice('/embed/'.length);
+      return YT_ID_RE.test(vid);
+    }
+    return false;
+  } catch {
+    return false;
   }
-  if (url.startsWith('https://www.youtube-nocookie.com/embed/')) {
-    return /^https:\/\/www\.youtube-nocookie\.com\/embed\/[0-9A-Za-z_-]{11}(?:\?|$)/.test(url);
-  }
-  return false;
 }
 
 export function safeExternalUrl(value) {
@@ -175,7 +183,13 @@ async function init() {
     }
     const filtered = activeSchool ? allVideos.filter(v => v.school_id === activeSchool) : allVideos;
     if (statusEl) {
-      statusEl.textContent = `已核实 ${schools.length} 所重点校 · 共 ${filtered.length} 条视频（点击封面后才加载第三方播放器）`;
+      statusEl.textContent = filtered.length
+        ? `已核实 ${schools.length} 所重点校 · 共 ${filtered.length} 条视频（点击封面后才加载第三方播放器）`
+        : `该校视频暂未核实（当前覆盖 ${schools.length} 所重点校）`;
+    }
+    if (!filtered.length) {
+      gridEl.replaceChildren(makeEl('p', 'ws-empty', '该校暂未收录已核实视频（未核实），请切换到上方重点校或直接前往官方频道检索。'));
+      return;
     }
     gridEl.replaceChildren(...filtered.map(renderPosterCard));
   }

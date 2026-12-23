@@ -17,8 +17,10 @@ def test_watch_page_and_scoped_csp():
     watch = client.get("/watch")
     assert watch.status_code == 200
     csp = watch.headers["content-security-policy"]
+    assert "frame-ancestors 'self'" in csp
     assert "frame-src https://player.bilibili.com https://www.youtube-nocookie.com" in csp
     assert "www.bilibili.com" not in csp
+    assert watch.headers["x-frame-options"] == "SAMEORIGIN"
     assert "watch-grid" in watch.text
     # Masthead keeps strictly 8 nav links (no 9th nav link added)
     nav_section = watch.text.split("<nav", 1)[1].split("</nav>", 1)[0]
@@ -53,5 +55,7 @@ def test_embed_whitelist_rejects_full_sites_and_autoplay():
     assert not is_allowed_embed_url("https://www.bilibili.com/video/BV1BK4y1X7yh/")
     assert not is_allowed_embed_url("https://www.youtube.com/embed/lUUte2o2Sn8")
     assert not is_allowed_embed_url("https://player.bilibili.com/player.html?bvid=BV1BK4y1X7yh&autoplay=1")
+    assert not is_allowed_embed_url("https://player.bilibili.com.evil.example/player.html?bvid=BV1BK4y1X7yh")
+    assert not is_allowed_embed_url("https://player.bilibili.com/player.html?bvid=BV1BK4y1X7yh&bvid=BV1BK4y1X7y2")
     assert not is_allowed_embed_url("https://evil.example/player.html?bvid=BV1BK4y1X7yh")
     assert len(list_videos("gdut")["videos"]) >= 3

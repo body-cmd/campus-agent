@@ -79,12 +79,14 @@ function renderHub(data) {
   chatLink.href = `/?school=${encoded}`;
   actions.replaceChildren(campusLink, plannerLink, degreeLink, chatLink);
 
-  // Sync top nav links to preserve the school scope
+  // Sync top nav links and /watch link to preserve the school scope
   for (const link of document.querySelectorAll('header nav a')) {
     if (['/campus', '/planner', '/degree', '/books', '/life', '/learn', '/studio', '/'].includes(link.pathname)) {
       link.href = `${link.pathname}?school=${encoded}`;
     }
   }
+  const watchLink = document.querySelector('#hub-content a[href="/watch"]');
+  if (watchLink) watchLink.href = `/watch?school=${encoded}`;
 
   // Library hours (verified only)
   const hoursBody = $('hub-hours-body');
