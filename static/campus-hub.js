@@ -1,6 +1,7 @@
 import { fillPicker } from "./school-atlas.js";
 import { mountBento, exampleQuestions } from "./bento.js";
 import { recordStamp } from "./passport.js";
+import { mountFoodShelf } from "./food-shelf.js";
 import { hubCopy, hubTopicLabel } from './campus-hub-copy.js';
 import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
 import { plannerCopy } from './planner-copy.js';
@@ -180,6 +181,7 @@ async function init() {
       const query = new URLSearchParams({school: id, lang: language, example: exampleQuestions().indexOf(question)});
       location.assign('/?' + query);
     });
+    mountFoodShelf($('hub-food-card'), id, language);
   } catch {
     loadingEl.hidden = true;
     statusEl.setAttribute('data-error', '');

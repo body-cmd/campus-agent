@@ -1,0 +1,183 @@
+/* Day 30 FoodShelf ("附近吃什么") — paper-and-ink, 4px scale, 1 vermilion accent. */
+.food-shelf {
+  display: grid;
+  gap: 16px;
+}
+.fs-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+.fs-title-wrap {
+  display: grid;
+  gap: 4px;
+}
+.fs-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.fs-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cb-muted, #595245);
+}
+.fs-meta {
+  font-size: 12px;
+  color: var(--cb-muted, #595245);
+}
+.fs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.fs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fs-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--cb-ink, #292720);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fs-chip:hover {
+  background: var(--cb-paper-deep, #f0e8d8);
+  border-color: var(--cb-ink, #292720);
+}
+.fs-chip[aria-pressed="true"] {
+  background: var(--cb-ink, #292720);
+  border-color: var(--cb-ink, #292720);
+  color: #fffaf0;
+}
+.fs-random {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cb-ink, #292720);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--cb-ink, #292720);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.fs-random:hover:not(:disabled) {
+  background: var(--cb-paper-deep, #f0e8d8);
+}
+.fs-random:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.fs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fs-row {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  background: #fffaf0;
+  min-width: 0;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.fs-row.is-picked {
+  border-left: 4px solid #a63224;
+  background: #fdf6f0;
+}
+.fs-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.fs-name-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.fs-name {
+  font-size: 15px;
+  color: var(--cb-ink, #292720);
+  overflow-wrap: anywhere;
+}
+.fs-picked-tag {
+  font-size: 12px;
+  color: var(--cb-muted, #595245);
+  border: 1px solid var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  padding: 0 8px;
+}
+.fs-walk {
+  font-size: 13px;
+  color: var(--cb-muted, #595245);
+  white-space: nowrap;
+}
+.fs-hours {
+  font-size: 12px;
+  color: var(--cb-muted, #595245);
+}
+.fs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.fs-links a {
+  color: var(--cb-muted, #595245);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.fs-links a:hover {
+  color: var(--cb-ink, #292720);
+  border-bottom-color: var(--cb-ink, #292720);
+}
+.fs-osm {
+  font-weight: 600;
+}
+.fs-empty {
+  padding: 12px 16px;
+  border: 1px dashed var(--cb-line, #b6ab98);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--cb-muted, #595245);
+}
+@media (max-width: 540px) {
+  .fs-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fs-random {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-chip,
+  .fs-random,
+  .fs-row {
+    transition: none;
+  }
+}
