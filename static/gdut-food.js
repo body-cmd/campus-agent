@@ -5,6 +5,7 @@
 export const GDUT_FOOD_DATA_URL = '/static/data/gdut-food.json';
 export const SCUT_FOOD_DATA_URL = '/static/data/scut-food.json';
 export const SYSU_FOOD_DATA_URL = '/static/data/sysu-food.json';
+export const GZHU_FOOD_DATA_URL = '/static/data/gzhu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -175,6 +176,18 @@ export async function mountSysuFoodCard(container, options = {}) {
     title: '中大南校园 · 附近吃什么',
     moreBtnId: 'sysu-food-more',
     hubHref: '/campus/sysu',
+    hubLabel: '学校主页 ↗',
+    ...options,
+  });
+}
+
+export async function mountGzhuFoodCard(container, options = {}) {
+  return mountNearbyFoodCard(container, {
+    dataUrl: GZHU_FOOD_DATA_URL,
+    expectedSchoolId: 'gzhu',
+    title: '广大大学城 · 附近吃什么',
+    moreBtnId: 'gzhu-food-more',
+    hubHref: '/campus/gzhu',
     hubLabel: '学校主页 ↗',
     ...options,
   });

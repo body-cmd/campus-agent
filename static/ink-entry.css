@@ -242,6 +242,11 @@ body.aux-hidden #scut-food{display:none!important}
 .sysu-food[hidden]{display:none!important}
 body.aux-hidden #sysu-food{display:none!important}
 @media(prefers-reduced-motion:reduce){.sysu-food{transition:none;animation:none}}
+/* Day 75: Static GZHU University Town nearby food v4 section (reuses Day 62/64/66 paper-ink tokens) */
+.gzhu-food{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
+.gzhu-food[hidden]{display:none!important}
+body.aux-hidden #gzhu-food{display:none!important}
+@media(prefers-reduced-motion:reduce){.gzhu-food{transition:none;animation:none}}
 /* Day 71: Today Desk v1 ("本校今日台") overview card */
 .today-desk{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
 .today-desk[hidden]{display:none!important}
