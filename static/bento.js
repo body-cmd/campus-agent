@@ -1,8 +1,8 @@
 import { agendaFor } from './agenda.js';
 import { fetchDirectWeather } from './morning-brief.js';
 import {
-  buildFactQuestion, downloadPostcard, hasStamp, readPassport,
-  recordStamp, renderPostcardCanvas, stampCount,
+  buildFactQuestion, downloadPostcard, hasStamp, loadCampusPhotoElement,
+  loadSchoolPhotos, readPassport, recordStamp, renderPostcardCanvas, stampCount,
 } from './passport.js';
 
 const el = id => document.getElementById(id);
@@ -494,19 +494,34 @@ function renderPassportCard(choice, data, coords) {
   const canvas = document.createElement('canvas');
   canvas.className = 'pp-canvas';
   canvas.setAttribute('aria-label', `${schoolLabel} postcard preview`);
-  const draw = (curStamped, curStamp, curCount) => {
+  let curState = { stamped, stamp, count, photoImage: null, photoCredit: '' };
+  const draw = () => {
     renderPostcardCanvas(canvas, {
       schoolId,
       name: schoolLabel,
-      englishName: curStamp?.englishName || '',
-      stamped: curStamped,
-      stampedAt: curStamp?.stampedAt || data.today,
-      via: curStamp?.via || 'hub',
-      totalStamps: curCount,
+      englishName: curState.stamp?.englishName || '',
+      stamped: curState.stamped,
+      stampedAt: curState.stamp?.stampedAt || data.today,
+      via: curState.stamp?.via || 'hub',
+      totalStamps: curState.count,
       coordsText: coords?.verified ? `${coords.lat.toFixed(2)}, ${coords.lon.toFixed(2)}` : '',
+      photoImage: curState.photoImage,
+      photoCredit: curState.photoCredit,
     });
   };
-  draw(stamped, stamp, count);
+  draw();
+  loadSchoolPhotos().then(async photos => {
+    const entry = photos?.[schoolId];
+    if (!entry) return;
+    const img = await loadCampusPhotoElement(entry);
+    if (!img || !canvas.isConnected || choice.value !== schoolId) return;
+    const creditParts = [];
+    if (entry.author) creditParts.push(entry.author);
+    if (entry.license) creditParts.push(entry.license);
+    curState.photoImage = img;
+    curState.photoCredit = creditParts.length ? `Photo: ${creditParts.join(' · ')}` : '';
+    draw();
+  });
 
   const downloadBtn = node('button', t('下载明信片 PNG'));
   downloadBtn.type = 'button';
@@ -539,7 +554,8 @@ function renderPassportCard(choice, data, coords) {
             feedback.textContent = t('答对了，已盖章');
             downloadBtn.disabled = false;
             quiz.remove();
-            draw(true, res.passport.stamps[schoolId], nextCount);
+            curState = { ...curState, stamped: true, stamp: res.passport.stamps[schoolId], count: nextCount };
+            draw();
           } else {
             feedback.textContent = t('再试一次');
           }
