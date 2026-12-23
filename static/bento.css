@@ -80,8 +80,8 @@
 .tt-state{grid-column:2;grid-row:1/span 2;font-size:12px;color:#595245;white-space:nowrap}
 .tt-parity{font:12px/1.4 system-ui,sans-serif;padding:0 8px;border:1px solid #b6ab98;border-radius:4px;color:#292720;background:#f3eee2}
 @media(max-width:950px){.timetable-today{grid-column:auto}.today-seal-card{aspect-ratio:auto;min-height:240px}}
-@media(prefers-reduced-motion:no-preference){.today-seal-card,.timetable-today{animation:cardRise .28s ease-out both}@keyframes cardRise{from{opacity:.01;transform:translateY(8px)}to{opacity:1;transform:none}}}
-@media(prefers-reduced-motion:reduce){.today-seal-card,.timetable-today{animation:none}}
+@media(prefers-reduced-motion:no-preference){#board>section{animation:inkFadeIn 240ms ease-out both}@keyframes inkFadeIn{from{opacity:.01;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){#board>section,.today-seal-card,.timetable-today{animation:none;opacity:1;transform:none}}
 .morning-brief{grid-column:1/-1;border-left:3px solid #a63224!important;padding:16px 24px!important}
 #morning-brief-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;min-height:64px}
 .mb-skeleton{height:48px;border-radius:4px;background:linear-gradient(90deg,#f0e8d8 25%,#fbf8f0 50%,#f0e8d8 75%);background-size:200% 100%}
@@ -110,7 +110,8 @@
 .pp-feedback{color:#595245}
 .pp-canvas{width:168px;height:auto;aspect-ratio:4/5;border-radius:4px;border:1px solid #b6ab98;display:block}
 @media(max-width:950px){#passport-body{grid-template-columns:minmax(0,1fr);gap:16px}.pp-canvas{width:100%;max-width:240px;margin:auto}}
-@media(prefers-reduced-motion:reduce){.passport-card,.pp-opt,.pp-download{transition:none;animation:none}}
+@media(prefers-reduced-motion:no-preference){#board .pp-opt,#board .pp-download,.pp-canvas{transition:transform 180ms cubic-bezier(.22,1,.36,1),opacity 180ms ease}#board .pp-opt:active:not(:disabled),#board .pp-download:active:not(:disabled),.pp-canvas:active{transform:scale(.96);opacity:.88}}
+@media(prefers-reduced-motion:reduce){.passport-card,#board .pp-opt,#board .pp-download,.pp-canvas{transition:none;animation:none;transform:none}}
 .compare-card{grid-column:1/-1}
 #compare-title{display:inline-flex;align-items:center;gap:8px}
 .cmp-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
