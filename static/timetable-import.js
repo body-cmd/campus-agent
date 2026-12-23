@@ -16,7 +16,7 @@ const WEEKDAY_ALIASES = [
 const CSV_HEADERS = ["name", "weekday", "start", "end"];
 const EXCEPTION_PROPERTIES = ["RDATE", "EXRULE", "RECURRENCE-ID"];
 const EVENT_PROPERTIES = new Set([
-  "SUMMARY", "LOCATION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", "EXDATE", ...EXCEPTION_PROPERTIES,
+  "SUMMARY", "LOCATION", "DESCRIPTION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", "EXDATE", ...EXCEPTION_PROPERTIES,
 ]);
 const RULE_PARTS = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "WKST"]);
 
@@ -317,6 +317,9 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
   const recurrence = recurrenceRule(rule, start);
   if (!recurrence) return invalid("recurrence");
   const course = { name, start: start.time, end: end.time, location: calendarTextValue(location) };
+  const descText = calendarTextValue(properties.get("DESCRIPTION"));
+  const weeksMatch = /(?:周次|Weeks)\s*[：:]\s*([^\r\n;]{1,40})/i.exec(descText);
+  if (weeksMatch) course.weeks = weeksMatch[1].trim();
   if (recurrence.interval === 2) {
     course.interval = 2;
     course.parity = isoWeekNumber(start.date) % 2 === 1 ? "odd" : "even";
@@ -399,6 +402,12 @@ export function parseTimetableImport(filename, bytes) {
   const result = format === "csv" ? parseCsv(text) : parseCalendar(text);
   if (result.error) return result;
   return result.rows.length ? { format, rows: result.rows } : { error: "emptyImport" };
+}
+
+export function parseIcsText(rawText) {
+  const text = String(rawText ?? "");
+  if (!text.trim()) return { error: "emptyImport" };
+  return parseTimetableImport("pasted.ics", new TextEncoder().encode(text));
 }
 
 function courseKey(course) {

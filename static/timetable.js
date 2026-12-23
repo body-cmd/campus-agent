@@ -5,7 +5,7 @@ import { undoCopy } from "./planner-copy.js";
 import { deletionUndo, checkSnapshot } from "./planner-store.js";
 import {
   CALENDAR_DAYS, MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, isTime, isWeekday,
-  parseTimetableImport, previewImportRows, scheduleOverlaps,
+  parseIcsText, parseTimetableImport, previewImportRows, scheduleOverlaps,
 } from "./timetable-import.js";
 
 const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
@@ -427,8 +427,23 @@ function mountTimetableParse(root, store, persist, getEntries) {
 }
 
 function mountTimetableImport(root, store, persist) {
+  const zh = language.startsWith("zh");
+  const pasteTxt = zh ? {
+    label: "或直接粘贴 ICS 文本",
+    placeholder: "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:高等数学\nDTSTART:20260921T083000\nDTEND:20260921T100500\nRRULE:FREQ=WEEKLY;COUNT=10;BYDAY=MO\nLOCATION:教一201\nDESCRIPTION:周次：3-12周\nEND:VEVENT\nEND:VCALENDAR",
+    btn: "预览粘贴的 ICS",
+    privacy: "仅在浏览器本地解析用户提供的 .ics 文件或文本，不索要教务系统密码或 Cookie。",
+    emptyPaste: "请先粘贴 ICS 文本。",
+  } : {
+    label: "Or paste ICS text directly",
+    placeholder: "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Calculus\nDTSTART:20260921T083000\nDTEND:20260921T100500\nRRULE:FREQ=WEEKLY;COUNT=10;BYDAY=MO\nLOCATION:Room 201\nDESCRIPTION:Weeks: 3-12\nEND:VEVENT\nEND:VCALENDAR",
+    btn: "Preview pasted ICS",
+    privacy: "Parsed locally in your browser only — never asks for university portal passwords or cookies.",
+    emptyPaste: "Paste ICS text first.",
+  };
   root.innerHTML = `
     <h3 id="timetable-import-heading">${copy("importHeading")}</h3>
+    <p class="section-note">${pasteTxt.privacy}</p>
     <details class="timetable-import-help"><summary>${copy("importNote", IMPORT_LIMITS)}</summary><p class="section-note" id="timetable-import-note">${copy("importNote", IMPORT_LIMITS)}</p></details>
     <form class="planner-form" data-timetable-import aria-describedby="timetable-import-note" novalidate>
       <div class="field import-file">
@@ -442,6 +457,14 @@ function mountTimetableImport(root, store, persist) {
       <div class="toolbar">
         <button type="submit" data-action="import-preview">${copy("previewAction")}</button>
         <button type="button" class="secondary" data-action="csv-template">${copy("downloadCsv")}</button>
+      </div>
+    </form>
+    <form class="planner-form" data-timetable-ics-paste novalidate>
+      <label class="field">${pasteTxt.label}
+        <textarea name="icsText" rows="5" placeholder="${pasteTxt.placeholder}"></textarea>
+      </label>
+      <div class="toolbar">
+        <button type="submit" class="secondary" data-action="paste-ics-preview">${pasteTxt.btn}</button>
       </div>
     </form>
     <p class="status" data-timetable-import-status role="status"></p>
@@ -458,6 +481,8 @@ function mountTimetableImport(root, store, persist) {
 
   const doc = root.ownerDocument;
   const form = root.querySelector("[data-timetable-import]");
+  const pasteForm = root.querySelector("[data-timetable-ics-paste]");
+  const pasteField = pasteForm.elements.namedItem("icsText");
   const fileField = form.elements.namedItem("file");
   const chooseFile = form.querySelector('[data-action="choose-file"]');
   const fileName = form.querySelector("[data-file-name]");
@@ -532,7 +557,7 @@ function mountTimetableImport(root, store, persist) {
         description.className = "section-note";
         description.id = `timetable-import-slot-${index}`;
         description.textContent = row.course
-          ? [source, slotLabel(row.course), row.course.location].filter(Boolean).join(" · ") : source;
+          ? [source, slotLabel(row.course), row.course.location, row.course.weeks].filter(Boolean).join(" · ") : source;
         details.append(description);
       }
       const note = doc.createElement("div");
@@ -604,6 +629,27 @@ function mountTimetableImport(root, store, persist) {
   });
 
   list.addEventListener("change", updateConfirm);
+  pasteForm.addEventListener("submit", event => {
+    event.preventDefault();
+    request++;
+    hidePreview();
+    showStatus(status, "");
+    const raw = pasteField.value;
+    if (!raw.trim()) {
+      showStatus(status, pasteTxt.emptyPaste, true);
+      pasteField.focus();
+      return;
+    }
+    const result = parseIcsText(raw);
+    if (result.error) {
+      reportError(result.error);
+      return;
+    }
+    const saved = readSaved();
+    if (!saved) return;
+    renderPreview(result, saved);
+  });
+
   cancel.addEventListener("click", () => {
     hidePreview();
     form.reset();
@@ -624,6 +670,7 @@ function mountTimetableImport(root, store, persist) {
     if (!persist(saved.entries.concat(additions), status)) return;
     hidePreview();
     form.reset();
+    pasteForm.reset();
     showStatus(status, copy("imported", { count: additions.length }));
     chooseFile.focus();
   });
