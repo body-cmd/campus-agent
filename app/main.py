@@ -336,6 +336,16 @@ async def campus_context_endpoint(school_id: str) -> dict:
     return await campus_context(school_id, getattr(app.state, "http", None))
 
 
+@app.get("/campus/compare")
+def campus_compare(a: str, b: str, lang: ChatLanguage | None = None) -> dict:
+    from .compare import compare_schools
+    if a == b:
+        raise HTTPException(status_code=400, detail="请选择两所不同的学校。")
+    if a not in SCHOOLS or b not in SCHOOLS:
+        raise HTTPException(status_code=404, detail="学校未收录。")
+    return compare_schools(a, b, lang)
+
+
 @app.get("/campus/schools")
 def campus_schools(lang: ChatLanguage | None = None) -> list[dict]:
     return school_directory(lang)

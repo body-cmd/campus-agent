@@ -115,7 +115,16 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 答题解锁|Unlock via quiz|クイズで解放|퀴즈로 잠금 해제
 答对了，已盖章|Correct — stamped!|正解！押印しました|정답! 스탬프 완료
 再试一次|Try another option|別の選択肢をお試しください|다시 선택해 보세요
-当前学校暂无已核实事实题，访问学校主页即可盖章|No verified quiz fact yet — visit the school hub to stamp|確認済み問題が未掲載のため、大学ページ訪問で押印できます|확인된 퀴즈 정보가 없어 학교 허브 방문으로 스탬프 가능`.split('\n')) {
+当前学校暂无已核实事实题，访问学校主页即可盖章|No verified quiz fact yet — visit the school hub to stamp|確認済み問題が未掲載のため、大学ページ訪問で押印できます|확인된 퀴즈 정보가 없어 학교 허브 방문으로 스탬프 가능
+双校对决|Head-to-head|2校比較|두 대학 비교
+Agent 裁决|Cited verdict|根拠付き判定|출처 기반 판정
+对比学校 A|School A|学校 A|학교 A
+对比学校 B|School B|学校 B|학교 B
+官方入口|Official links|公式リンク|공식 링크
+两项已核实|Hours & calendar verified|開館・暦とも確認済|운영시간·일정 확인
+仅图书馆|Library only|図書館のみ|도서관만 확인
+仅校历|Calendar only|暦のみ|일정만 확인
+裁决仅基于已核实官方来源，未核实项不作臆测|Verdicts cite verified official sources only; unverified items are never guessed.|確認済みの公式情報のみを根拠とし、未確認項目は推測しません。|검증된 공식 출처만 인용하며 미확인 항목은 추측하지 않습니다.`.split('\n')) {
   const fields = row.split('|');
   words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
 }
@@ -312,6 +321,123 @@ function passportSvg() {
   return svg;
 }
 
+function compareSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', 'M12 4v16M5 8h14M7 8l-3 6h6l-3-6zM17 8l-3 6h6l-3-6zM8 20h8');
+  svg.append(p);
+  return svg;
+}
+
+function mountCompareCard(choice) {
+  const selA = el('cmp-a');
+  const selB = el('cmp-b');
+  const body = el('compare-body');
+  if (!selA || !selB || !body) return;
+  const statusLabels = {
+    both: t('两项已核实'),
+    library: t('仅图书馆'),
+    calendar: t('仅校历'),
+    none: t('未核实'),
+  };
+  let initialized = false;
+
+  async function runCompare() {
+    const a = selA.value;
+    const b = selB.value;
+    if (!a || !b || a === b) return;
+    try {
+      const res = await fetch(`/campus/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}&lang=${encodeURIComponent(language)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const grid = document.createElement('div');
+      grid.className = 'cmp-grid';
+      for (const side of [data.a, data.b]) {
+        const col = document.createElement('article');
+        col.className = 'cmp-col';
+        const head = document.createElement('header');
+        head.append(node('strong', side.name), node('small', statusLabels[side.status] || statusLabels.none));
+        const dl = document.createElement('dl');
+        const add = (label, value, url) => {
+          const dd = document.createElement('dd');
+          if (url) {
+            dd.append(Object.assign(node('a', `${value} ↗`), { href: url, target: '_blank', rel: 'noopener' }));
+          } else {
+            dd.textContent = value;
+          }
+          dl.append(node('dt', label), dd);
+        };
+        add(t('图书馆'), side.library.verified
+          ? (side.library.span || t('今日时段未列出'))
+          : t('未核实'), side.library.url);
+        add(t('校历'), side.calendar.next_event
+          ? `${side.calendar.next_event.date} ${t(side.calendar.next_event.name)}`
+          : t('未核实'), side.calendar.url);
+        add(t('当地时间'), `${side.clock} ${side.utc}`, null);
+        add(t('官方入口'), `${side.resource_count}`, side.homepage_url);
+        col.append(head, dl);
+        grid.append(col);
+      }
+
+      const verdictBox = document.createElement('div');
+      verdictBox.className = 'cmp-verdict';
+      verdictBox.append(node('strong', t('Agent 裁决')));
+      const ul = document.createElement('ul');
+      for (const item of data.verdict) {
+        const li = document.createElement('li');
+        li.append(node('span', item.summary));
+        if (item.citations?.length) {
+          const cites = document.createElement('div');
+          cites.className = 'cmp-cites';
+          for (const c of item.citations) {
+            cites.append(Object.assign(node('a', `${c.label} ↗`), { href: c.url, target: '_blank', rel: 'noopener' }));
+          }
+          li.append(cites);
+        }
+        ul.append(li);
+      }
+      verdictBox.append(ul);
+      body.replaceChildren(grid, verdictBox);
+    } catch {
+      body.replaceChildren(node('small', t('未核实')));
+    }
+  }
+
+  function populate() {
+    if (selA.dataset.ready) return;
+    selA.dataset.ready = '1';
+    fetch(`/campus/schools?lang=${encodeURIComponent(language)}`)
+      .then(r => (r.ok ? r.json() : []))
+      .then(schools => {
+        for (const s of schools) {
+          const label = zh ? s.name : (s.english_name || s.name);
+          selA.append(new Option(label, s.id));
+          selB.append(new Option(label, s.id));
+        }
+        selA.value = choice.value && schools.some(s => s.id === choice.value) ? choice.value : (schools[0]?.id || 'gdut');
+        selB.value = selA.value === 'scut' ? 'pku' : (schools.some(s => s.id === 'scut') ? 'scut' : (schools[1]?.id || 'tsinghua'));
+        selA.onchange = selB.onchange = () => {
+          if (selA.value === selB.value) return;
+          runCompare();
+        };
+        runCompare();
+      })
+      .catch(() => {});
+  }
+
+  populate();
+}
+
 function renderPassportCard(choice, data, coords) {
   const body = el('passport-body');
   const countEl = el('passport-count');
@@ -472,11 +598,13 @@ export function mountBento(choice, enter) {
     <section class="live today-seal-card"><header><h3>今日</h3><span class="seal-mark" aria-hidden="true">今</span></header><div id="today-seal-body"></div></section>
     <section class="live timetable-today"><header><h3>今日课程</h3><a href="/planner#timetable">管理课表 ↗</a></header><div id="timetable-today-list"></div></section>
     <section class="live passport-card"><header><h3 id="passport-title">校园护照</h3><small id="passport-count"></small></header><div id="passport-body"></div></section>
+    <section class="live compare-card"><header><h3 id="compare-title">双校对决</h3><small>裁决仅基于已核实官方来源，未核实项不作臆测</small></header><div class="cmp-controls"><select id="cmp-a" aria-label="对比学校 A"></select><span aria-hidden="true">vs</span><select id="cmp-b" aria-label="对比学校 B"></select></div><div id="compare-body"></div></section>
   </div>`;
   const board = el('board');
   const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) walker.currentNode.data = t(walker.currentNode.data);
   el('passport-title')?.prepend(passportSvg(), ' ');
+  el('compare-title')?.prepend(compareSvg(), ' ');
   for (const button of board.querySelectorAll('[aria-label]')) button.ariaLabel = t(button.ariaLabel);
   el('people').placeholder = t('几人');
   const examples = quickQuestions();
@@ -533,6 +661,7 @@ export function mountBento(choice, enter) {
       }
       renderTodayCards(data, choice.value);
       renderPassportCard(choice, data, null);
+      mountCompareCard(choice);
       el('board').classList.remove('waiting');
       fetch('/campus/context/' + encodeURIComponent(choice.value), {signal: request.signal})
         .then(res => (res.ok ? res.json() : null))
