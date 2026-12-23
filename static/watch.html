@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园画卷 · 视频架</title>
+  <link rel="stylesheet" href="/static/planner.css">
+  <link rel="stylesheet" href="/static/glass.css">
+  <link rel="stylesheet" href="/static/i18n-polish.css">
+  <link rel="stylesheet" href="/static/watch.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/static/watch.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span>高校校园助手</span></a>
+      <div class="masthead-tools">
+        <nav aria-label="主导航">
+          <a href="/">校园问答</a>
+          <a href="/campus" id="open-campus">校园广场</a>
+          <a href="/life" id="open-life">生活工具</a>
+          <a href="/learn" id="open-learn">学习中心</a>
+          <a href="/studio" id="open-studio">学习工坊</a>
+          <a href="/planner" id="open-planner">学生工作台</a>
+          <a href="/degree" id="open-degree">学分追踪</a>
+          <a href="/books" id="open-books">找书</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="workspace watch-page">
+    <header class="watch-header">
+      <div>
+        <p class="watch-eyebrow">校园画卷 · 点击加载官方播放器</p>
+        <h1 class="watch-heading">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M10 9l5 3-5 3V9z"></path>
+          </svg>
+          <span>校园视频架</span>
+        </h1>
+        <p class="watch-subtitle">仅使用 B 站与 YouTube 无 Cookie 官方嵌入播放器，首屏零第三方请求、不自动播放、不内嵌整站；点击封面后才加载视频。</p>
+      </div>
+      <div class="watch-sublinks">
+        <a href="/schools">高校目录 ↗</a>
+        <a href="/trust">数据可信度 ↗</a>
+      </div>
+    </header>
+    <p id="watch-status" class="watch-status" role="status"></p>
+    <div id="watch-chips" class="watch-chips" role="group" aria-label="按学校筛选"></div>
+    <section id="watch-grid" class="watch-grid" aria-label="校园视频列表"></section>
+  </main>
+</body>
+</html>
