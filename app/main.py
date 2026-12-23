@@ -324,6 +324,11 @@ def game_pacman() -> FileResponse:
     return FileResponse(STATIC_DIR / "games-pacman.html")
 
 
+@app.get("/games/2048", include_in_schema=False)
+def game_2048() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-2048.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")
