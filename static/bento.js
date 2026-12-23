@@ -535,6 +535,24 @@ function mineSmallSvg() {
   return svg;
 }
 
+function lunarSmallSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', 'M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z');
+  svg.append(p);
+  return svg;
+}
+
 const FOOD_PILOT_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan']);
 const VIDEO_SCHOOL_IDS = new Set(['gdut', 'scut', 'tsinghua', 'pku', 'fudan', 'zju', 'sjtu', 'sysu', 'oxford', 'harvard']);
 
@@ -640,7 +658,14 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 经典排雷' : 'MIT · Classic grid',
     href: '/games/minesweeper',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper);
+  const tileLunar = makeTile({
+    id: 'qa-fun-lunar',
+    svg: lunarSmallSvg(),
+    label: zh ? '今日宜忌' : 'Daily almanac',
+    metric: zh ? 'MIT · 农历抽签' : 'MIT · Lunar card',
+    href: '/games/lunar',
+  });
+  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper, tileLunar);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {

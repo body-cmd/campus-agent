@@ -339,6 +339,11 @@ def game_minesweeper() -> FileResponse:
     return FileResponse(STATIC_DIR / "games-minesweeper.html")
 
 
+@app.get("/games/lunar", include_in_schema=False)
+def game_lunar() -> FileResponse:
+    return FileResponse(STATIC_DIR / "games-lunar.html")
+
+
 @app.get("/watch", include_in_schema=False)
 def watch_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "watch.html")

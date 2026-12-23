@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日宜忌 · campus-agent</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #f3ede1;
+      color: #292720;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .lunar-bar {
+      width: 100%;
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 16px;
+      background: #fbf8f0;
+      border-bottom: 1px solid #b6ab98;
+      font-size: 14px;
+    }
+    .lunar-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lunar-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 1px solid #b6ab98;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: #292720;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .lunar-bar a:hover { background: #ebddc3; }
+    .lunar-bar strong { font-size: 15px; font-weight: 600; }
+    .lunar-bar small { font-size: 12px; color: #595245; }
+    .lunar-note {
+      padding: 4px 8px;
+      border: 1px dashed #b6ab98;
+      border-radius: 4px;
+      background: #fbf8f0;
+      color: #595245;
+      font-size: 12px;
+    }
+    .lunar-main {
+      flex: 1 1 auto;
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lunar-card {
+      background: #fbf8f0;
+      border: 1px solid #62553c38;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .almanac-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #b6ab9866;
+      padding-bottom: 16px;
+    }
+    .almanac-date {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .almanac-date small { font-size: 13px; color: #595245; }
+    .almanac-date h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 400;
+      font-family: "Noto Serif SC", Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+    .almanac-seal {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: #a63224;
+      color: #fffaf0;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: 22px;
+      flex: none;
+    }
+    .yi-ji-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .yi-ji-col {
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #62553c2e;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .yi-ji-col.yi { background: #dfe3d5; }
+    .yi-ji-col.ji { background: #f0dfd6; }
+    .yi-ji-col h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #292720;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tag-list li {
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: #fffaf0;
+      border: 1px solid #b6ab98;
+      font-size: 13px;
+      color: #292720;
+    }
+    .almanac-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: #595245;
+      border-top: 1px dashed #b6ab98;
+      padding-top: 12px;
+    }
+    .lot-card {
+      background: #ebddc3;
+      border: 1px solid #62553c38;
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lot-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 400;
+      font-family: "Noto Serif SC", Georgia, serif;
+    }
+    .lot-head small { font-size: 12px; color: #595245; }
+    .lot-body {
+      padding: 16px;
+      background: #fffaf0;
+      border: 1px solid #b6ab98;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 180ms ease;
+    }
+    .lot-body.is-fade { opacity: 0.35; }
+    .lot-num { font-size: 12px; color: #595245; letter-spacing: 0.06em; }
+    .lot-lines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .lot-tip { margin: 0; font-size: 14px; color: #4b4238; line-height: 1.5; }
+    .lot-actions { display: flex; align-items: center; gap: 12px; }
+    .lot-btn {
+      min-height: 44px;
+      padding: 8px 20px;
+      border: 1px solid #292720;
+      border-radius: 4px;
+      background: #292720;
+      color: #fffaf0;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .lot-btn:hover { opacity: 0.9; }
+    .oneko-footer-wrap {
+      width: 100%;
+      flex: none;
+      padding: 8px 16px 12px !important;
+      border-top: 1px solid #b6ab9844;
+    }
+    @media (max-width: 540px) {
+      .lunar-card, .lot-card { padding: 16px; }
+      .yi-ji-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="lunar-bar">
+    <div class="lunar-bar-left">
+      <a href="/">← 返回首页</a>
+      <strong>今日宜忌</strong>
+      <small>农历黄历与校园签 · MIT · 6tail/lunar-javascript</small>
+    </div>
+    <span class="lunar-note">娱乐，不作准</span>
+  </header>
+  <main class="lunar-main">
+    <section class="lunar-card" aria-labelledby="lunar-title">
+      <div class="almanac-head">
+        <div class="almanac-date">
+          <small id="solar-line">公历加载中…</small>
+          <h1 id="lunar-title">农历加载中…</h1>
+          <small id="ganzhi-line"></small>
+        </div>
+        <div class="almanac-seal" aria-hidden="true">历</div>
+      </div>
+      <div class="yi-ji-grid">
+        <div class="yi-ji-col yi">
+          <h2>宜</h2>
+          <ul id="yi-list" class="tag-list"></ul>
+        </div>
+        <div class="yi-ji-col ji">
+          <h2>忌</h2>
+          <ul id="ji-list" class="tag-list"></ul>
+        </div>
+      </div>
+      <div class="almanac-meta">
+        <span id="jieqi-line"></span>
+        <span id="chong-line"></span>
+        <span>传统黄历原文由 6tail/lunar-javascript 本地离线计算 · 仅供民俗娱乐，不作准</span>
+      </div>
+    </section>
+
+    <section class="lot-card" aria-labelledby="lot-heading">
+      <div class="lot-head">
+        <h2 id="lot-heading">校园今日一签</h2>
+        <small>轻松梗文案，与上方黄历原文分区展示 · 娱乐，不作准</small>
+      </div>
+      <div id="lot-body" class="lot-body" role="status" aria-live="polite">
+        <span id="lot-num" class="lot-num">第 1 签</span>
+        <div class="lot-lines">
+          <span id="lot-do"></span>
+          <span id="lot-avoid"></span>
+        </div>
+        <p id="lot-tip" class="lot-tip"></p>
+      </div>
+      <div class="lot-actions">
+        <button type="button" id="lot-draw" class="lot-btn">换一签</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/vendor/lunar-javascript/lunar.js"></script>
+  <script src="/static/games-lunar.js" defer></script>
+  <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script>
+</body>
+</html>
