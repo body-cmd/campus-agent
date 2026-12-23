@@ -1,4 +1,8 @@
 import { agendaFor } from './agenda.js';
+import {
+  buildFactQuestion, downloadPostcard, hasStamp, readPassport,
+  recordStamp, renderPostcardCanvas, stampCount,
+} from './passport.js';
 
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
@@ -102,7 +106,16 @@ for (const row of `校历|Calendar|学年暦|학사 일정
 更新于|Updated|更新|업데이트
 核对于|Checked|確認日|확인일
 微风|Wind|風速|바람
-未核实|Unverified|未確認|미확인`.split('\n')) {
+未核实|Unverified|未確認|미확인
+校园护照|Campus passport|キャンパスパスポート|캠퍼스 여권
+已集章|Collected|収集済み|수집 완료
+已盖章|Stamped|押印済み|스탬프 완료
+未盖章：访问学校主页或答对 1 道事实题即可解锁|Not stamped yet: visit the school hub or answer 1 verified fact question|未押印：大学ページ訪問または確認済み事実クイズ1問で解放|미발급: 학교 허브 방문 또는 사실 퀴즈 1문제로 잠금 해제
+下载明信片 PNG|Download postcard PNG|ポストカード PNG を保存|엽서 PNG 저장
+答题解锁|Unlock via quiz|クイズで解放|퀴즈로 잠금 해제
+答对了，已盖章|Correct — stamped!|正解！押印しました|정답! 스탬프 완료
+再试一次|Try another option|別の選択肢をお試しください|다시 선택해 보세요
+当前学校暂无已核实事实题，访问学校主页即可盖章|No verified quiz fact yet — visit the school hub to stamp|確認済み問題が未掲載のため、大学ページ訪問で押印できます|확인된 퀴즈 정보가 없어 학교 허브 방문으로 스탬프 가능`.split('\n')) {
   const fields = row.split('|');
   words.set(fields[0], fields[({zh:0, en:1, ja:2, ko:3})[lang] ?? 1]);
 }
@@ -277,6 +290,121 @@ function renderMorningBrief(ctx) {
   }
 }
 
+function passportSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', '#292720');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', '4'); rect.setAttribute('y', '3'); rect.setAttribute('width', '16'); rect.setAttribute('height', '18'); rect.setAttribute('rx', '2');
+  const circle = document.createElementNS(ns, 'circle');
+  circle.setAttribute('cx', '12'); circle.setAttribute('cy', '11'); circle.setAttribute('r', '3.5');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M8 17h8');
+  svg.append(rect, circle, path);
+  return svg;
+}
+
+function renderPassportCard(choice, data, coords) {
+  const body = el('passport-body');
+  const countEl = el('passport-count');
+  if (!body || !countEl) return;
+  const schoolId = choice.value;
+  const passport = readPassport(localStorage);
+  const count = stampCount(passport);
+  const stamped = hasStamp(passport, schoolId);
+  const stamp = passport.stamps[schoolId];
+  const schoolLabel = choice.selectedOptions?.[0]?.textContent || stamp?.name || schoolId;
+  countEl.textContent = `${t('已集章')} ${count} / 100`;
+
+  const left = document.createElement('div');
+  left.className = 'pp-info';
+  const statusLine = node('p', stamped
+    ? `${t('已盖章')} · ${stamp.stampedAt} (${stamp.via === 'quiz' ? t('答题解锁') : schoolId.toUpperCase()})`
+    : t('未盖章：访问学校主页或答对 1 道事实题即可解锁'));
+  statusLine.className = 'pp-status';
+  left.append(statusLine);
+
+  const feedback = node('small', '');
+  feedback.className = 'pp-feedback';
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'pp-canvas';
+  canvas.setAttribute('aria-label', `${schoolLabel} postcard preview`);
+  const draw = (curStamped, curStamp, curCount) => {
+    renderPostcardCanvas(canvas, {
+      schoolId,
+      name: schoolLabel,
+      englishName: curStamp?.englishName || '',
+      stamped: curStamped,
+      stampedAt: curStamp?.stampedAt || data.today,
+      via: curStamp?.via || 'hub',
+      totalStamps: curCount,
+      coordsText: coords?.verified ? `${coords.lat.toFixed(2)}, ${coords.lon.toFixed(2)}` : '',
+    });
+  };
+  draw(stamped, stamp, count);
+
+  const downloadBtn = node('button', t('下载明信片 PNG'));
+  downloadBtn.type = 'button';
+  downloadBtn.className = 'pp-download';
+  downloadBtn.disabled = !stamped;
+  downloadBtn.onclick = () => downloadPostcard(canvas, schoolId);
+
+  if (!stamped) {
+    const q = buildFactQuestion(schoolLabel, data, language);
+    if (q) {
+      const quiz = document.createElement('div');
+      quiz.className = 'pp-quiz';
+      quiz.append(node('strong', q.prompt));
+      const opts = document.createElement('div');
+      opts.className = 'pp-opts';
+      for (const option of q.options) {
+        const btn = node('button', option);
+        btn.type = 'button';
+        btn.className = 'pp-opt';
+        btn.onclick = () => {
+          if (option === q.answer) {
+            const res = recordStamp(localStorage, schoolId, {
+              via: 'quiz',
+              name: schoolLabel,
+              date: data.today,
+            });
+            const nextCount = stampCount(res.passport);
+            countEl.textContent = `${t('已集章')} ${nextCount} / 100`;
+            statusLine.textContent = `${t('已盖章')} · ${data.today} (${t('答题解锁')})`;
+            feedback.textContent = t('答对了，已盖章');
+            downloadBtn.disabled = false;
+            quiz.remove();
+            draw(true, res.passport.stamps[schoolId], nextCount);
+          } else {
+            feedback.textContent = t('再试一次');
+          }
+        };
+        opts.append(btn);
+      }
+      quiz.append(opts);
+      left.append(quiz);
+    } else {
+      left.append(node('small', t('当前学校暂无已核实事实题，访问学校主页即可盖章')));
+    }
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'pp-actions';
+  actions.append(downloadBtn, Object.assign(node('a', `${schoolLabel} ↗`), { href: `/campus/${encodeURIComponent(schoolId)}` }));
+  left.append(feedback, actions);
+
+  body.replaceChildren(left, canvas);
+}
+
 function renderTodayCards(data, school) {
   const timetableRoot = el('timetable-today-list');
   const sealRoot = el('today-seal-body');
@@ -343,10 +471,12 @@ export function mountBento(choice, enter) {
     <section><h3>快捷提问</h3><div id="samples"></div></section>
     <section class="live today-seal-card"><header><h3>今日</h3><span class="seal-mark" aria-hidden="true">今</span></header><div id="today-seal-body"></div></section>
     <section class="live timetable-today"><header><h3>今日课程</h3><a href="/planner#timetable">管理课表 ↗</a></header><div id="timetable-today-list"></div></section>
+    <section class="live passport-card"><header><h3 id="passport-title">校园护照</h3><small id="passport-count"></small></header><div id="passport-body"></div></section>
   </div>`;
   const board = el('board');
   const walker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) walker.currentNode.data = t(walker.currentNode.data);
+  el('passport-title')?.prepend(passportSvg(), ' ');
   for (const button of board.querySelectorAll('[aria-label]')) button.ariaLabel = t(button.ariaLabel);
   el('people').placeholder = t('几人');
   const examples = quickQuestions();
@@ -402,6 +532,7 @@ export function mountBento(choice, enter) {
         if (url) el(id).href = url;
       }
       renderTodayCards(data, choice.value);
+      renderPassportCard(choice, data, null);
       el('board').classList.remove('waiting');
       fetch('/campus/context/' + encodeURIComponent(choice.value), {signal: request.signal})
         .then(res => (res.ok ? res.json() : null))
@@ -416,6 +547,7 @@ export function mountBento(choice, enter) {
             }
           }
           renderMorningBrief(ctx);
+          renderPassportCard(choice, data, ctx.coords);
         })
         .catch(() => {});
     } catch (error) {

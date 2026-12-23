@@ -1,5 +1,6 @@
 import { fillPicker } from "./school-atlas.js";
 import { mountBento, exampleQuestions } from "./bento.js";
+import { recordStamp } from "./passport.js";
 import { hubCopy, hubTopicLabel } from './campus-hub-copy.js';
 import { areaName, installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
 import { plannerCopy } from './planner-copy.js';
@@ -170,6 +171,11 @@ async function init() {
     const data = await response.json();
     statusEl.textContent = '';
     renderHub(data);
+    recordStamp(localStorage, id, {
+      via: 'hub',
+      name: schoolName(data) || data.display_name || data.name || id,
+      englishName: data.english_name || '',
+    });
     mountBento({value: id}, question => {
       const query = new URLSearchParams({school: id, lang: language, example: exampleQuestions().indexOf(question)});
       location.assign('/?' + query);

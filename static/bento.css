@@ -91,3 +91,19 @@
 .mb-news a{font-size:14px}
 #mb-coords a{color:#595245;font-size:12px}
 @media(max-width:950px){#morning-brief-body{grid-template-columns:minmax(0,1fr);gap:8px}}
+.passport-card{grid-column:1/-1}
+#passport-title{display:inline-flex;align-items:center;gap:8px}
+#passport-body{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:20px;align-items:center}
+.pp-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pp-status{margin:0;font-size:14px;color:#292720}
+.pp-quiz{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed #77634966;border-radius:8px;background:#fffaf0}
+.pp-opts{display:flex;flex-wrap:wrap;gap:8px}
+#board .pp-opt{border:1px solid #b6ab98;background:#fbf8f0;padding:4px 12px;border-radius:4px;font-size:13px;min-height:32px}
+#board .pp-opt:hover{text-decoration:none;border-color:#292720}
+.pp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#board .pp-download{background:#292720;color:#fffaf0;padding:8px 16px;border-radius:4px;font-size:14px;min-height:36px}
+#board .pp-download:hover{text-decoration:none;opacity:.92}
+#board .pp-download:disabled{opacity:.45;cursor:default}
+.pp-feedback{color:#595245}
+.pp-canvas{width:168px;height:auto;aspect-ratio:4/5;border-radius:4px;border:1px solid #b6ab98;display:block}
+@media(max-width:950px){#passport-body{grid-template-columns:minmax(0,1fr);gap:16px}.pp-canvas{width:100%;max-width:240px;margin:auto}}
