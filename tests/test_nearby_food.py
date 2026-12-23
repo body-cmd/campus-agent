@@ -16,6 +16,9 @@ def test_pilot_schools_have_verified_distance_sorted_osm_venues():
         assert resp.status_code == 200
         data = resp.json()
         assert data["verified"] is True
+        assert data["ratings_included"] is False
+        assert data["ranking_algorithm"] is None
+        assert data["uses_user_location"] is False
         assert data["source"] == "OpenStreetMap Overpass"
         assert data["license"] == "ODbL"
         assert data["checked"]
@@ -26,6 +29,7 @@ def test_pilot_schools_have_verified_distance_sorted_osm_venues():
             assert dists == sorted(dists), f"{sid}.{cat} not sorted by distance"
             for item in items:
                 assert not (FORBIDDEN_KEYS & set(item.keys()))
+                assert item["name"] not in {"食堂", "饭堂", "餐厅"}
                 assert item["walk_minutes"] >= 1
                 assert item["osm_url"].startswith("https://www.openstreetmap.org/")
                 assert item["checked"]

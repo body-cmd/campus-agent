@@ -70,17 +70,6 @@
             "lon": 113.397999,
             "osm_url": "https://www.openstreetmap.org/way/308238905",
             "checked": "2026-12-23"
-          },
-          {
-            "name": "食堂",
-            "category": "canteen",
-            "distance_m": 1740,
-            "walk_minutes": 22,
-            "opening_hours": null,
-            "lat": 23.047377,
-            "lon": 113.381641,
-            "osm_url": "https://www.openstreetmap.org/way/1366157564",
-            "checked": "2026-12-23"
           }
         ],
         "off_campus": [
@@ -318,17 +307,6 @@
             "lat": 23.144878,
             "lon": 113.341846,
             "osm_url": "https://www.openstreetmap.org/way/1221344175",
-            "checked": "2026-12-23"
-          },
-          {
-            "name": "食堂",
-            "category": "canteen",
-            "distance_m": 780,
-            "walk_minutes": 10,
-            "opening_hours": null,
-            "lat": 23.15182,
-            "lon": 113.352209,
-            "osm_url": "https://www.openstreetmap.org/way/995632089",
             "checked": "2026-12-23"
           },
           {
@@ -1120,17 +1098,6 @@
             "lat": 31.29399,
             "lon": 121.49547,
             "osm_url": "https://www.openstreetmap.org/way/302928373",
-            "checked": "2026-12-23"
-          },
-          {
-            "name": "食堂",
-            "category": "canteen",
-            "distance_m": 726,
-            "walk_minutes": 9,
-            "opening_hours": null,
-            "lat": 31.293141,
-            "lon": 121.502789,
-            "osm_url": "https://www.openstreetmap.org/way/729110301",
             "checked": "2026-12-23"
           },
           {

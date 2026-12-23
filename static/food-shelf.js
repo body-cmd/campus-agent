@@ -5,7 +5,7 @@ export const MAX_VISIBLE_ROWS = 5;
 const LABELS = {
   zh: {
     title: '附近吃什么',
-    note: '按学校固定坐标与步行距离排序，无评分无排名；点外链查看真实评价。',
+    note: '按学校固定坐标与步行距离排序（不采集用户定位），无评分无排名；点外链查看真实评价。',
     canteen: '食堂',
     off_campus: '校外',
     cafe: '咖啡甜品',
@@ -14,7 +14,7 @@ const LABELS = {
     walkPrefix: '步行约 ',
     walkSuffix: ' 分钟',
     empty: '该分类暂未在 OSM 检索到已核实地点',
-    unverified: '该校暂未纳入试点（当前覆盖 5 所高校真实 OSM 数据）',
+    unverified: '该校暂未纳入试点（当前覆盖 {n} 所高校真实 OSM 数据）',
     sourcePrefix: '来源：',
     checkedPrefix: '核实于 ',
     hoursPrefix: '常规时段：',
@@ -31,7 +31,7 @@ const LABELS = {
     walkPrefix: '~',
     walkSuffix: ' min walk',
     empty: 'No verified OSM venues in this category yet',
-    unverified: 'Not yet in the 5-school OSM pilot.',
+    unverified: 'Not yet in the {n}-school OSM pilot.',
     sourcePrefix: 'Source: ',
     checkedPrefix: 'Checked ',
     hoursPrefix: 'Hours: ',
@@ -48,7 +48,7 @@ const LABELS = {
     walkPrefix: '徒歩約 ',
     walkSuffix: ' 分',
     empty: 'このカテゴリの確認済み地点はありません',
-    unverified: '試験導入5校以外の大学です。',
+    unverified: '試験導入{n}校以外の大学です。',
     sourcePrefix: '出典：',
     checkedPrefix: '確認日 ',
     hoursPrefix: '営業時間：',
@@ -65,7 +65,7 @@ const LABELS = {
     walkPrefix: '도보 약 ',
     walkSuffix: ' 분',
     empty: '이 분류의 확인된 장소가 아직 없습니다',
-    unverified: '시범 5개 대학 외 학교입니다.',
+    unverified: '시범 {n}개 대학 외 학교입니다.',
     sourcePrefix: '출처: ',
     checkedPrefix: '확인일 ',
     hoursPrefix: '운영시간: ',
@@ -177,7 +177,8 @@ export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
   head.append(meta);
 
   if (!data.verified) {
-    container.replaceChildren(head, makeEl('p', 'empty', copy.unverified));
+    const pilotCount = Array.isArray(data.pilot_schools) ? data.pilot_schools.length : 5;
+    container.replaceChildren(head, makeEl('p', 'empty', copy.unverified.replace('{n}', String(pilotCount))));
     return;
   }
 
@@ -215,6 +216,7 @@ export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
       nameWrap.append(makeEl('strong', 'fs-name', item.name));
       if (isPicked) nameWrap.append(makeEl('span', 'fs-picked-tag', copy.picked));
       const walk = makeEl('span', 'fs-walk', `${copy.walkPrefix}${item.walk_minutes}${copy.walkSuffix}`);
+      walk.title = `${item.distance_m} m`;
       top.append(nameWrap, walk);
       li.append(top);
 
