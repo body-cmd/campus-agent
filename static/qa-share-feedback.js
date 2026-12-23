@@ -158,3 +158,63 @@ export function mountFeedbackBar(container, answerId, options = {}) {
   container.append(wrap);
   return wrap;
 }
+
+export function extractAnswerPlainText(answerItem, fallbackText = '') {
+  const bodyEl = answerItem?.querySelector?.('.message-body');
+  const raw = typeof bodyEl?.innerText === 'string' && bodyEl.innerText.trim()
+    ? bodyEl.innerText
+    : (typeof bodyEl?.textContent === 'string' && bodyEl.textContent.trim() ? bodyEl.textContent : fallbackText);
+  return String(raw || '').trim();
+}
+
+export function mountCopyAnswerButton(feedbackBar, answerText, options = {}) {
+  if (!feedbackBar) return null;
+  const doc = options.document ?? globalThis.document;
+  const nav = options.navigator ?? globalThis.navigator;
+  const lang = String(options.language || 'zh-CN').toLowerCase();
+  const labels = lang === 'zh-tw'
+    ? { idle: '複製', copied: '已複製', fail: '複製失敗，請手動複製', failTitle: '無法存取剪貼簿，請手動選取回答文字複製' }
+    : lang.startsWith('zh')
+      ? { idle: '复制', copied: '已复制', fail: '复制失败，请手动复制', failTitle: '无法访问剪贴板，请手动选中回答文字复制' }
+      : { idle: 'Copy', copied: 'Copied', fail: 'Copy failed — select manually', failTitle: 'Clipboard unavailable; select answer text to copy manually' };
+
+  const btn = doc.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-answer-btn';
+  btn.textContent = labels.idle;
+  btn.setAttribute('aria-live', 'polite');
+
+  let resetTimer = 0;
+  btn.addEventListener('click', async () => {
+    const text = extractAnswerPlainText(options.answerItem, answerText);
+    const ok = text ? await copyTextSafe(text, nav) : false;
+    clearTimeout(resetTimer);
+    btn.classList.toggle('is-copied', ok);
+    btn.classList.toggle('is-failed', !ok);
+    btn.dataset.copyState = ok ? 'copied' : 'failed';
+    if (ok) {
+      btn.dataset.lastCopiedText = text;
+      btn.textContent = labels.copied;
+      btn.removeAttribute?.('title');
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-copied', 'is-failed');
+        btn.textContent = labels.idle;
+        delete btn.dataset.copyState;
+      }, 2200);
+    } else {
+      btn.textContent = labels.fail;
+      btn.setAttribute('title', labels.failTitle);
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-copied', 'is-failed');
+        btn.textContent = labels.idle;
+        btn.removeAttribute?.('title');
+        delete btn.dataset.copyState;
+      }, 3200);
+    }
+  });
+
+  const note = feedbackBar.querySelector('.fb-note');
+  if (note) feedbackBar.insertBefore(btn, note);
+  else feedbackBar.append(btn);
+  return btn;
+}
