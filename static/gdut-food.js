@@ -8,6 +8,7 @@ export const SYSU_FOOD_DATA_URL = '/static/data/sysu-food.json';
 export const GZHU_FOOD_DATA_URL = '/static/data/gzhu-food.json';
 export const GDUFS_FOOD_DATA_URL = '/static/data/gdufs-food.json';
 export const JNU_FOOD_DATA_URL = '/static/data/jnu-food.json';
+export const SCNU_FOOD_DATA_URL = '/static/data/scnu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -236,6 +237,21 @@ export async function mountJnuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '暨大石牌附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountScnuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'scnu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: SCNU_FOOD_DATA_URL,
+    expectedSchoolId: 'scnu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '华师石牌附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
