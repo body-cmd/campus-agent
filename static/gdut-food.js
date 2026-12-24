@@ -31,6 +31,7 @@ export const XJTU_FOOD_DATA_URL = '/static/data/xjtu-food.json';
 export const HIT_FOOD_DATA_URL = '/static/data/hit-food.json';
 export const NANKAI_FOOD_DATA_URL = '/static/data/nankai-food.json';
 export const TJU_FOOD_DATA_URL = '/static/data/tju-food.json';
+export const XMU_FOOD_DATA_URL = '/static/data/xmu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -604,6 +605,21 @@ export async function mountTjuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '天大卫津路附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountXmuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'xmu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: XMU_FOOD_DATA_URL,
+    expectedSchoolId: 'xmu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '厦大思明附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
