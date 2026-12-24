@@ -42,6 +42,7 @@ export const NWPU_FOOD_DATA_URL = '/static/data/nwpu-food.json';
 export const UESTC_FOOD_DATA_URL = '/static/data/uestc-food.json';
 export const CUHK_FOOD_DATA_URL = '/static/data/cuhk-food.json';
 export const HKU_FOOD_DATA_URL = '/static/data/hku-food.json';
+export const HKUST_FOOD_DATA_URL = '/static/data/hkust-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -780,6 +781,21 @@ export async function mountHkuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '港大薄扶林附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountHkustFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'hkust') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: HKUST_FOOD_DATA_URL,
+    expectedSchoolId: 'hkust',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '港科大清水湾附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
