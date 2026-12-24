@@ -25,6 +25,7 @@ export const TSINGHUA_FOOD_DATA_URL = '/static/data/tsinghua-food.json';
 export const RUC_FOOD_DATA_URL = '/static/data/ruc-food.json';
 export const BUAA_FOOD_DATA_URL = '/static/data/buaa-food.json';
 export const BNU_FOOD_DATA_URL = '/static/data/bnu-food.json';
+export const BIT_CN_FOOD_DATA_URL = '/static/data/bit-cn-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -508,6 +509,21 @@ export async function mountBnuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '北师大附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountBitCnFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'bit-cn') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: BIT_CN_FOOD_DATA_URL,
+    expectedSchoolId: 'bit-cn',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '北理工中关村附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
