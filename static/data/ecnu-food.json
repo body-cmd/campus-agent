@@ -1,0 +1,689 @@
+{
+  "school_id": "ecnu",
+  "campus": "华东师范大学（中山北路校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-24",
+  "origin_lat": 31.228056,
+  "origin_lon": 121.4,
+  "radius_m": 3000,
+  "distance_method": "中山北路校区中心（31.228056, 121.4）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "丽娃餐厅",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 31.2264098,
+      "lon": 121.4004637,
+      "distance_m": 188,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/114518338",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E4%B8%BD%E5%A8%83%E9%A4%90%E5%8E%85"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E4%B8%BD%E5%A8%83%E9%A4%90%E5%8E%85/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E4%B8%BD%E5%A8%83%E9%A4%90%E5%8E%85&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "家味螺蛳粉",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 31.2281514,
+      "lon": 121.4046676,
+      "distance_m": 444,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1693987774",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%AE%B6%E5%91%B3%E8%9E%BA%E8%9B%B3%E7%B2%89"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%AE%B6%E5%91%B3%E8%9E%BA%E8%9B%B3%E7%B2%89/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%AE%B6%E5%91%B3%E8%9E%BA%E8%9B%B3%E7%B2%89&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "河东餐厅",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 31.2310601,
+      "lon": 121.4038447,
+      "distance_m": 495,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/116940021",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%B2%B3%E4%B8%9C%E9%A4%90%E5%8E%85"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%B2%B3%E4%B8%9C%E9%A4%90%E5%8E%85/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B2%B3%E4%B8%9C%E9%A4%90%E5%8E%85&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "河西餐厅",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 31.2323861,
+      "lon": 121.3982654,
+      "distance_m": 509,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/116941150",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%B2%B3%E8%A5%BF%E9%A4%90%E5%8E%85"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%B2%B3%E8%A5%BF%E9%A4%90%E5%8E%85/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B2%B3%E8%A5%BF%E9%A4%90%E5%8E%85&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "兰州拉面",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.233021,
+      "lon": 121.4035681,
+      "distance_m": 648,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/5938116187",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%85%B0%E5%B7%9E%E6%8B%89%E9%9D%A2"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%85%B0%E5%B7%9E%E6%8B%89%E9%9D%A2/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%85%B0%E5%B7%9E%E6%8B%89%E9%9D%A2&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "酸菜红烧牛肉面",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2329775,
+      "lon": 121.4043535,
+      "distance_m": 686,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/11331308647",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E9%85%B8%E8%8F%9C%E7%BA%A2%E7%83%A7%E7%89%9B%E8%82%89%E9%9D%A2"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E9%85%B8%E8%8F%9C%E7%BA%A2%E7%83%A7%E7%89%9B%E8%82%89%E9%9D%A2/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%85%B8%E8%8F%9C%E7%BA%A2%E7%83%A7%E7%89%9B%E8%82%89%E9%9D%A2&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "张记烧烤",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2285602,
+      "lon": 121.40725,
+      "distance_m": 692,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/1543945055",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%BC%A0%E8%AE%B0%E7%83%A7%E7%83%A4"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%BC%A0%E8%AE%B0%E7%83%A7%E7%83%A4/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%BC%A0%E8%AE%B0%E7%83%A7%E7%83%A4&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "香酥鸡蛋灌饼",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 31.2328381,
+      "lon": 121.4047826,
+      "distance_m": 700,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/11332516711",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E9%A6%99%E9%85%A5%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E9%A6%99%E9%85%A5%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%A6%99%E9%85%A5%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "十里香馄饨王",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2340499,
+      "lon": 121.3944509,
+      "distance_m": 850,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/11288904594",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%8D%81%E9%87%8C%E9%A6%99%E9%A6%84%E9%A5%A8%E7%8E%8B"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%8D%81%E9%87%8C%E9%A6%99%E9%A6%84%E9%A5%A8%E7%8E%8B/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%8D%81%E9%87%8C%E9%A6%99%E9%A6%84%E9%A5%A8%E7%8E%8B&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "山东水饺",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2359147,
+      "lon": 121.397206,
+      "distance_m": 913,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/11288904590",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%B1%B1%E4%B8%9C%E6%B0%B4%E9%A5%BA"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%B1%B1%E4%B8%9C%E6%B0%B4%E9%A5%BA/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B1%B1%E4%B8%9C%E6%B0%B4%E9%A5%BA&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "肯德基",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 31.2245386,
+      "lon": 121.3912225,
+      "distance_m": 922,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/4674879793",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E8%82%AF%E5%BE%B7%E5%9F%BA"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E8%82%AF%E5%BE%B7%E5%9F%BA/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%82%AF%E5%BE%B7%E5%9F%BA&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "INCHHUB",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 31.2213052,
+      "lon": 121.3920385,
+      "distance_m": 1066,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/way/390581034",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_INCHHUB"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/INCHHUB/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=INCHHUB&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "星巴克",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 31.2352821,
+      "lon": 121.4082376,
+      "distance_m": 1122,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/5933728887",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%98%9F%E5%B7%B4%E5%85%8B"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%98%9F%E5%B7%B4%E5%85%8B/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%98%9F%E5%B7%B4%E5%85%8B&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "NINE O NINE",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 31.2247754,
+      "lon": 121.4115217,
+      "distance_m": 1155,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/12645028801",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_NINE%20O%20NINE"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/NINE%20O%20NINE/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=NINE%20O%20NINE&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "顺风港湾环球港店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2363888,
+      "lon": 121.4084809,
+      "distance_m": 1228,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4458869191",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E9%A1%BA%E9%A3%8E%E6%B8%AF%E6%B9%BE%E7%8E%AF%E7%90%83%E6%B8%AF%E5%BA%97"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E9%A1%BA%E9%A3%8E%E6%B8%AF%E6%B9%BE%E7%8E%AF%E7%90%83%E6%B8%AF%E5%BA%97/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%A1%BA%E9%A3%8E%E6%B8%AF%E6%B9%BE%E7%8E%AF%E7%90%83%E6%B8%AF%E5%BA%97&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "舞渔",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2208782,
+      "lon": 121.4113358,
+      "distance_m": 1341,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/6915239686",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E8%88%9E%E6%B8%94"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E8%88%9E%E6%B8%94/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%88%9E%E6%B8%94&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "荷唐",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2182543,
+      "lon": 121.4089004,
+      "distance_m": 1380,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/9044997518",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E8%8D%B7%E5%94%90"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E8%8D%B7%E5%94%90/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%8D%B7%E5%94%90&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "港丽餐厅",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2207909,
+      "lon": 121.4119193,
+      "distance_m": 1392,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/8080972817",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%B8%AF%E4%B8%BD%E9%A4%90%E5%8E%85"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%B8%AF%E4%B8%BD%E9%A4%90%E5%8E%85/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B8%AF%E4%B8%BD%E9%A4%90%E5%8E%85&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Tairyo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2205886,
+      "lon": 121.411908,
+      "distance_m": 1404,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/4402959796",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_Tairyo"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/Tairyo/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Tairyo&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "映水芙蓉",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2189894,
+      "lon": 121.4105808,
+      "distance_m": 1424,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/9042624217",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%98%A0%E6%B0%B4%E8%8A%99%E8%93%89"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%98%A0%E6%B0%B4%E8%8A%99%E8%93%89/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%98%A0%E6%B0%B4%E8%8A%99%E8%93%89&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "天辣",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2213337,
+      "lon": 121.4127948,
+      "distance_m": 1428,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/6640057685",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%A4%A9%E8%BE%A3"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%A4%A9%E8%BE%A3/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A4%A9%E8%BE%A3&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "红楼宴",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2182472,
+      "lon": 121.4098619,
+      "distance_m": 1438,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/9026014419",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E7%BA%A2%E6%A5%BC%E5%AE%B4"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E7%BA%A2%E6%A5%BC%E5%AE%B4/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%BA%A2%E6%A5%BC%E5%AE%B4&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "海底捞火锅",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2209853,
+      "lon": 121.4126711,
+      "distance_m": 1439,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/6534783589",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%B5%B7%E5%BA%95%E6%8D%9E%E7%81%AB%E9%94%85"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%B5%B7%E5%BA%95%E6%8D%9E%E7%81%AB%E9%94%85/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B5%B7%E5%BA%95%E6%8D%9E%E7%81%AB%E9%94%85&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Ramen满吉",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2187511,
+      "lon": 121.4106034,
+      "distance_m": 1445,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/13810172812",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_Ramen%E6%BB%A1%E5%90%89"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/Ramen%E6%BB%A1%E5%90%89/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Ramen%E6%BB%A1%E5%90%89&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "皖荟",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2178305,
+      "lon": 121.4095733,
+      "distance_m": 1457,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/8949986517",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E7%9A%96%E8%8D%9F"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E7%9A%96%E8%8D%9F/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%9A%96%E8%8D%9F&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "春在·上海",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2174415,
+      "lon": 121.4090131,
+      "distance_m": 1459,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/8850118417",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E6%98%A5%E5%9C%A8%C2%B7%E4%B8%8A%E6%B5%B7"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E6%98%A5%E5%9C%A8%C2%B7%E4%B8%8A%E6%B5%B7/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%98%A5%E5%9C%A8%C2%B7%E4%B8%8A%E6%B5%B7&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "外婆家",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 31.2184111,
+      "lon": 121.410691,
+      "distance_m": 1478,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/8848121017",
+      "checked": "2026-12-24",
+      "links": [
+        {
+          "label": "大众点评",
+          "url": "https://www.dianping.com/search/keyword/1/0_%E5%A4%96%E5%A9%86%E5%AE%B6"
+        },
+        {
+          "label": "美团",
+          "url": "https://www.meituan.com/s/%E5%A4%96%E5%A9%86%E5%AE%B6/"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A4%96%E5%A9%86%E5%AE%B6&city=%E4%B8%8A%E6%B5%B7&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}

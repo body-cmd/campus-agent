@@ -19,6 +19,7 @@ export const HUST_FOOD_DATA_URL = '/static/data/hust-food.json';
 export const FUDAN_FOOD_DATA_URL = '/static/data/fudan-food.json';
 export const SJTU_FOOD_DATA_URL = '/static/data/sjtu-food.json';
 export const TONGJI_FOOD_DATA_URL = '/static/data/tongji-food.json';
+export const ECNU_FOOD_DATA_URL = '/static/data/ecnu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -412,6 +413,21 @@ export async function mountTongjiFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '同济四平路附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountEcnuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'ecnu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: ECNU_FOOD_DATA_URL,
+    expectedSchoolId: 'ecnu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '华东师大中山北路附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
