@@ -1,4 +1,4 @@
-import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard } from './gdut-food.js';
+import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -227,6 +227,7 @@ async function init() {
     if (id === 'nwpu') mountNwpuFoodCard($('nwpu-food'));
     if (id === 'uestc') mountUestcFoodCard($('uestc-food'));
     if (id === 'cuhk') mountCuhkFoodCard($('cuhk-food'));
+    if (id === 'hku') mountHkuFoodCard($('hku-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
