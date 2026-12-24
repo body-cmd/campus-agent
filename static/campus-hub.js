@@ -1,4 +1,4 @@
-import { mountScauFoodCard } from './gdut-food.js';
+import { mountScauFoodCard, mountGdufsFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -192,6 +192,7 @@ async function init() {
     statusEl.textContent = '';
     renderHub(data);
     if (id === 'scau') mountScauFoodCard($('scau-food'));
+    if (id === 'gdufs') mountGdufsFoodCard($('gdufs-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
