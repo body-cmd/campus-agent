@@ -1,3 +1,4 @@
+import { mountScauFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -190,6 +191,7 @@ async function init() {
     const data = await response.json();
     statusEl.textContent = '';
     renderHub(data);
+    if (id === 'scau') mountScauFoodCard($('scau-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
