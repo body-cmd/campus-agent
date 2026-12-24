@@ -6,6 +6,7 @@ export const GDUT_FOOD_DATA_URL = '/static/data/gdut-food.json';
 export const SCUT_FOOD_DATA_URL = '/static/data/scut-food.json';
 export const SYSU_FOOD_DATA_URL = '/static/data/sysu-food.json';
 export const GZHU_FOOD_DATA_URL = '/static/data/gzhu-food.json';
+export const GDUFS_FOOD_DATA_URL = '/static/data/gdufs-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -204,6 +205,21 @@ export async function mountScauFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '华农五山附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountGdufsFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'gdufs') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: GDUFS_FOOD_DATA_URL,
+    expectedSchoolId: 'gdufs',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '广外白云山附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
