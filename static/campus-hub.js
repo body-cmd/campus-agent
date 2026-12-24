@@ -1,4 +1,4 @@
-import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard } from './gdut-food.js';
+import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -221,6 +221,7 @@ async function init() {
     if (id === 'scu') mountScuFoodCard($('scu-food'));
     if (id === 'sdu') mountSduFoodCard($('sdu-food'));
     if (id === 'jlu') mountJluFoodCard($('jlu-food'));
+    if (id === 'lzu') mountLzuFoodCard($('lzu-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
