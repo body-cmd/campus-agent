@@ -3,6 +3,9 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { calendarFile, parseCourseWeeks } from '../static/timetable.js';
 import { plannerStore } from '../static/planner-store.js';
+import { language } from '../static/i18n.js';
+
+const zh = language.startsWith('zh');
 
 function makeStorage() {
   const map = new Map();
@@ -23,7 +26,7 @@ test('Day 68 parseCourseWeeks parses contiguous, odd/even, discrete, and rejects
   assert.equal(full.weeks[0], 1);
   assert.equal(full.weeks[15], 16);
   assert.equal(full.step, 1);
-  assert.equal(full.label, '1-16周');
+  assert.equal(full.label, zh ? '1-16周' : 'W1-16');
 
   const sub = parseCourseWeeks('第3-12周');
   assert.deepEqual(sub.weeks, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
@@ -82,7 +85,7 @@ test('Day 68 calendarFile exports valid RFC 5545 ICS honoring per-course weeks, 
   assert.match(events[0], /RRULE:FREQ=WEEKLY;COUNT=8;BYDAY=MO\r\n/);
   assert.match(events[0], /SUMMARY:高等数学\r\n/);
   assert.match(events[0], /LOCATION:教学楼A201\r\n/);
-  assert.match(events[0], /DESCRIPTION:周次：3-10周\r\n/);
+  assert.match(events[0], zh ? /DESCRIPTION:周次：3-10周\r\n/ : /DESCRIPTION:Weeks: W3-10\r\n/);
 
   // c2: starts week 1 Wednesday = 2026-09-09, odd weeks 1,3,5,7 -> INTERVAL=2;COUNT=4
   assert.match(events[1], /DTSTART:20260909T140000\r\n/);

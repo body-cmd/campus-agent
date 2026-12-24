@@ -56,7 +56,7 @@ export function parseCourseWeeks(raw) {
   const input = String(raw ?? "").trim();
   if (!input) return null;
 
-  let text = input.replace(/^第/, "").trim();
+  let text = input.replace(/^(?:第|W(?=\s*\d))/i, "").trim();
 
   // Check optional odd/even suffix FIRST so normalized labels like "1-8周（单）" round-trip cleanly.
   let parity = null;
