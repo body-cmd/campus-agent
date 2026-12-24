@@ -35,6 +35,7 @@ export const XMU_FOOD_DATA_URL = '/static/data/xmu-food.json';
 export const SCU_FOOD_DATA_URL = '/static/data/scu-food.json';
 export const SDU_FOOD_DATA_URL = '/static/data/sdu-food.json';
 export const JLU_FOOD_DATA_URL = '/static/data/jlu-food.json';
+export const LZU_FOOD_DATA_URL = '/static/data/lzu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -668,6 +669,21 @@ export async function mountJluFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '吉大前卫北区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountLzuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'lzu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: LZU_FOOD_DATA_URL,
+    expectedSchoolId: 'lzu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '兰大城关附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
