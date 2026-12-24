@@ -33,6 +33,7 @@ export const NANKAI_FOOD_DATA_URL = '/static/data/nankai-food.json';
 export const TJU_FOOD_DATA_URL = '/static/data/tju-food.json';
 export const XMU_FOOD_DATA_URL = '/static/data/xmu-food.json';
 export const SCU_FOOD_DATA_URL = '/static/data/scu-food.json';
+export const SDU_FOOD_DATA_URL = '/static/data/sdu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -636,6 +637,21 @@ export async function mountScuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '川大望江附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountSduFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'sdu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: SDU_FOOD_DATA_URL,
+    expectedSchoolId: 'sdu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '山大中心校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
