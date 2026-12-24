@@ -27,6 +27,7 @@ export const BUAA_FOOD_DATA_URL = '/static/data/buaa-food.json';
 export const BNU_FOOD_DATA_URL = '/static/data/bnu-food.json';
 export const BIT_CN_FOOD_DATA_URL = '/static/data/bit-cn-food.json';
 export const CAU_FOOD_DATA_URL = '/static/data/cau-food.json';
+export const XJTU_FOOD_DATA_URL = '/static/data/xjtu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -540,6 +541,21 @@ export async function mountCauFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '农大东校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountXjtuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'xjtu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: XJTU_FOOD_DATA_URL,
+    expectedSchoolId: 'xjtu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '西交兴庆附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
