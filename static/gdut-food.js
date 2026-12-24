@@ -20,6 +20,7 @@ export const FUDAN_FOOD_DATA_URL = '/static/data/fudan-food.json';
 export const SJTU_FOOD_DATA_URL = '/static/data/sjtu-food.json';
 export const TONGJI_FOOD_DATA_URL = '/static/data/tongji-food.json';
 export const ECNU_FOOD_DATA_URL = '/static/data/ecnu-food.json';
+export const PKU_FOOD_DATA_URL = '/static/data/pku-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -428,6 +429,21 @@ export async function mountEcnuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '华东师大中山北路附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountPkuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'pku') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: PKU_FOOD_DATA_URL,
+    expectedSchoolId: 'pku',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '北大燕园附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
