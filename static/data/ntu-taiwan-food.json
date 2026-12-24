@@ -1,0 +1,689 @@
+{
+  "school_id": "ntu-taiwan",
+  "campus": "台湾大学（公馆校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 25.016667,
+  "origin_lon": 121.533333,
+  "radius_m": 3000,
+  "distance_method": "公馆校区（25.016667, 121.533333）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "吉天元拉麵",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0168725,
+      "lon": 121.5329476,
+      "distance_m": 45,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2180238473",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%90%89%E5%A4%A9%E5%85%83%E6%8B%89%E9%BA%B5"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E5%A4%A9%E5%85%83%E6%8B%89%E9%BA%B5%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%90%89%E5%A4%A9%E5%85%83%E6%8B%89%E9%BA%B5&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "雲香亭",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.016841,
+      "lon": 121.5328786,
+      "distance_m": 50,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3856962810",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%9B%B2%E9%A6%99%E4%BA%AD"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%9B%B2%E9%A6%99%E4%BA%AD%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%9B%B2%E9%A6%99%E4%BA%AD&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "銅樂咖啡",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 25.0170957,
+      "lon": 121.5331381,
+      "distance_m": 52,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/740378986",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%8A%85%E6%A8%82%E5%92%96%E5%95%A1"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%8A%85%E6%A8%82%E5%92%96%E5%95%A1%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%8A%85%E6%A8%82%E5%92%96%E5%95%A1&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Rice & Roux（濃湯飯＆飯盒）",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0167716,
+      "lon": 121.5325293,
+      "distance_m": 82,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/5109347788",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=Rice%20%26%20Roux%EF%BC%88%E6%BF%83%E6%B9%AF%E9%A3%AF%EF%BC%86%E9%A3%AF%E7%9B%92%EF%BC%89"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rice%20%26%20Roux%EF%BC%88%E6%BF%83%E6%B9%AF%E9%A3%AF%EF%BC%86%E9%A3%AF%E7%9B%92%EF%BC%89%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Rice%20%26%20Roux%EF%BC%88%E6%BF%83%E6%B9%AF%E9%A3%AF%EF%BC%86%E9%A3%AF%E7%9B%92%EF%BC%89&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "大學口胡椒餅",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0169995,
+      "lon": 121.5325542,
+      "distance_m": 87,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3777737232",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%A4%A7%E5%AD%B8%E5%8F%A3%E8%83%A1%E6%A4%92%E9%A4%85"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%AD%B8%E5%8F%A3%E8%83%A1%E6%A4%92%E9%A4%85%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A4%A7%E5%AD%B8%E5%8F%A3%E8%83%A1%E6%A4%92%E9%A4%85&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Chillken",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0173525,
+      "lon": 121.5328991,
+      "distance_m": 88,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2456823958",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=Chillken"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chillken%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Chillken&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "La Soto Indonesia Food",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0173542,
+      "lon": 121.5328181,
+      "distance_m": 92,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3873152066",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=La%20Soto%20Indonesia%20Food"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Soto%20Indonesia%20Food%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=La%20Soto%20Indonesia%20Food&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "小林阿盛壽司生魚片",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0170979,
+      "lon": 121.5325178,
+      "distance_m": 95,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13532081133",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%B0%8F%E6%9E%97%E9%98%BF%E7%9B%9B%E5%A3%BD%E5%8F%B8%E7%94%9F%E9%AD%9A%E7%89%87"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%9E%97%E9%98%BF%E7%9B%9B%E5%A3%BD%E5%8F%B8%E7%94%9F%E9%AD%9A%E7%89%87%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B0%8F%E6%9E%97%E9%98%BF%E7%9B%9B%E5%A3%BD%E5%8F%B8%E7%94%9F%E9%AD%9A%E7%89%87&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "小飯廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0171742,
+      "lon": 121.5325554,
+      "distance_m": 97,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2341947845",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%B0%8F%E9%A3%AF%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E9%A3%AF%E5%BB%B3%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B0%8F%E9%A3%AF%E5%BB%B3&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Dari's Italian Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0170511,
+      "lon": 121.5324607,
+      "distance_m": 98,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3786348249",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=Dari%27s%20Italian%20Kitchen"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dari%27s%20Italian%20Kitchen%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Dari%27s%20Italian%20Kitchen&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "摩斯漢堡",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 25.0162515,
+      "lon": 121.5324629,
+      "distance_m": 99,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2473808471",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E6%91%A9%E6%96%AF%E6%BC%A2%E5%A0%A1"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%91%A9%E6%96%AF%E6%BC%A2%E5%A0%A1%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%91%A9%E6%96%AF%E6%BC%A2%E5%A0%A1&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "七里亭",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0172722,
+      "lon": 121.5325635,
+      "distance_m": 103,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3786348254",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E4%B8%83%E9%87%8C%E4%BA%AD"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%83%E9%87%8C%E4%BA%AD%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E4%B8%83%E9%87%8C%E4%BA%AD&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "八方雲集",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 25.0174841,
+      "lon": 121.5327945,
+      "distance_m": 106,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3323032697",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Popeyes",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 25.0169947,
+      "lon": 121.5323227,
+      "distance_m": 108,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3777736256",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=Popeyes"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Popeyes%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Popeyes&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "一沐日",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 25.0157279,
+      "lon": 121.5330003,
+      "distance_m": 110,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/5109347783",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E4%B8%80%E6%B2%90%E6%97%A5"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B2%90%E6%97%A5%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E4%B8%80%E6%B2%90%E6%97%A5&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "魚雷起司三明治&薯條",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0161708,
+      "lon": 121.5323774,
+      "distance_m": 111,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6513457986",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%AD%9A%E9%9B%B7%E8%B5%B7%E5%8F%B8%E4%B8%89%E6%98%8E%E6%B2%BB%26%E8%96%AF%E6%A2%9D"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E9%9B%B7%E8%B5%B7%E5%8F%B8%E4%B8%89%E6%98%8E%E6%B2%BB%26%E8%96%AF%E6%A2%9D%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%AD%9A%E9%9B%B7%E8%B5%B7%E5%8F%B8%E4%B8%89%E6%98%8E%E6%B2%BB%26%E8%96%AF%E6%A2%9D&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "清心福全",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 25.0159441,
+      "lon": 121.532562,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/8438864269",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E6%B8%85%E5%BF%83%E7%A6%8F%E5%85%A8"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%85%E5%BF%83%E7%A6%8F%E5%85%A8%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B8%85%E5%BF%83%E7%A6%8F%E5%85%A8&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "台南小吃",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0162162,
+      "lon": 121.5323238,
+      "distance_m": 113,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4149564841",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%8F%B0%E5%8D%97%E5%B0%8F%E5%90%83"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B0%8F%E5%90%83%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%8F%B0%E5%8D%97%E5%B0%8F%E5%90%83&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "戀茶荳",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 25.0160734,
+      "lon": 121.5324073,
+      "distance_m": 114,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4149564850",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E6%88%80%E8%8C%B6%E8%8D%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%88%80%E8%8C%B6%E8%8D%B3%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%88%80%E8%8C%B6%E8%8D%B3&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "酒釀湯圓",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 25.0157568,
+      "lon": 121.5327704,
+      "distance_m": 116,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3467740550",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%85%92%E9%87%80%E6%B9%AF%E5%9C%93"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%85%92%E9%87%80%E6%B9%AF%E5%9C%93%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%85%92%E9%87%80%E6%B9%AF%E5%9C%93&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "公館阿姨加熱滷味",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0161159,
+      "lon": 121.5322758,
+      "distance_m": 123,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6542562821",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%85%AC%E9%A4%A8%E9%98%BF%E5%A7%A8%E5%8A%A0%E7%86%B1%E6%BB%B7%E5%91%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AC%E9%A4%A8%E9%98%BF%E5%A7%A8%E5%8A%A0%E7%86%B1%E6%BB%B7%E5%91%B3%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%85%AC%E9%A4%A8%E9%98%BF%E5%A7%A8%E5%8A%A0%E7%86%B1%E6%BB%B7%E5%91%B3&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "埃及沙威瑪王",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0171141,
+      "lon": 121.5322016,
+      "distance_m": 124,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3777737233",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%9F%83%E5%8F%8A%E6%B2%99%E5%A8%81%E7%91%AA%E7%8E%8B"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%9F%83%E5%8F%8A%E6%B2%99%E5%A8%81%E7%91%AA%E7%8E%8B%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%9F%83%E5%8F%8A%E6%B2%99%E5%A8%81%E7%91%AA%E7%8E%8B&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "潭鮮台南虱目魚店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0164574,
+      "lon": 121.5321162,
+      "distance_m": 125,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12415372195",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E6%BD%AD%E9%AE%AE%E5%8F%B0%E5%8D%97%E8%99%B1%E7%9B%AE%E9%AD%9A%E5%BA%97"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%BD%AD%E9%AE%AE%E5%8F%B0%E5%8D%97%E8%99%B1%E7%9B%AE%E9%AD%9A%E5%BA%97%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%BD%AD%E9%AE%AE%E5%8F%B0%E5%8D%97%E8%99%B1%E7%9B%AE%E9%AD%9A%E5%BA%97&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "池記燒臘茶餐廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0160255,
+      "lon": 121.5322837,
+      "distance_m": 128,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4149564879",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E6%B1%A0%E8%A8%98%E7%87%92%E8%87%98%E8%8C%B6%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E8%A8%98%E7%87%92%E8%87%98%E8%8C%B6%E9%A4%90%E5%BB%B3%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B1%A0%E8%A8%98%E7%87%92%E8%87%98%E8%8C%B6%E9%A4%90%E5%BB%B3&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "集客人間茶館",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0176067,
+      "lon": 121.5325862,
+      "distance_m": 129,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3786347646",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%9B%86%E5%AE%A2%E4%BA%BA%E9%96%93%E8%8C%B6%E9%A4%A8"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%9B%86%E5%AE%A2%E4%BA%BA%E9%96%93%E8%8C%B6%E9%A4%A8%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%9B%86%E5%AE%A2%E4%BA%BA%E9%96%93%E8%8C%B6%E9%A4%A8&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "大福利排骨大王",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.015965,
+      "lon": 121.5323004,
+      "distance_m": 130,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4149564845",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E5%A4%A7%E7%A6%8F%E5%88%A9%E6%8E%92%E9%AA%A8%E5%A4%A7%E7%8E%8B"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%A6%8F%E5%88%A9%E6%8E%92%E9%AA%A8%E5%A4%A7%E7%8E%8B%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A4%A7%E7%A6%8F%E5%88%A9%E6%8E%92%E9%AA%A8%E5%A4%A7%E7%8E%8B&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "醉紅小酌",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 25.0159282,
+      "lon": 121.5323226,
+      "distance_m": 131,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12839118391",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://tw.openrice.com/zh/taipei/restaurants?what=%E9%86%89%E7%B4%85%E5%B0%8F%E9%85%8C"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%86%89%E7%B4%85%E5%B0%8F%E9%85%8C%20%E5%8F%B0%E5%8C%97"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%86%89%E7%B4%85%E5%B0%8F%E9%85%8C&city=%E5%8F%B0%E5%8C%97&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}
