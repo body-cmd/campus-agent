@@ -18,6 +18,7 @@ export const USTC_FOOD_DATA_URL = '/static/data/ustc-food.json';
 export const HUST_FOOD_DATA_URL = '/static/data/hust-food.json';
 export const FUDAN_FOOD_DATA_URL = '/static/data/fudan-food.json';
 export const SJTU_FOOD_DATA_URL = '/static/data/sjtu-food.json';
+export const TONGJI_FOOD_DATA_URL = '/static/data/tongji-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -396,6 +397,21 @@ export async function mountSjtuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '交大闵行附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountTongjiFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'tongji') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: TONGJI_FOOD_DATA_URL,
+    expectedSchoolId: 'tongji',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '同济四平路附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
