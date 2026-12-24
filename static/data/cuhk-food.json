@@ -1,0 +1,689 @@
+{
+  "school_id": "cuhk",
+  "campus": "香港中文大学（沙田校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 22.419722,
+  "origin_lon": 114.206792,
+  "radius_m": 3000,
+  "distance_method": "沙田校区中心（22.419722, 114.206792）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "聯合書院學生膳堂",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4209865,
+      "lon": 114.2059737,
+      "distance_m": 164,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2036864525",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "聯合書院咖啡廊",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 22.421088,
+      "lon": 114.2060891,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2036864522",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E5%BB%8A"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E5%BB%8A%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%81%AF%E5%90%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E5%BB%8A&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4195458,
+      "lon": 114.2085514,
+      "distance_m": 182,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2036810031",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=Subway"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Subway&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "范克廉樓教職員餐廳",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4185689,
+      "lon": 114.2054025,
+      "distance_m": 192,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2036810038",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E6%95%99%E8%81%B7%E5%93%A1%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E6%95%99%E8%81%B7%E5%93%A1%E9%A4%90%E5%BB%B3%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E6%95%99%E8%81%B7%E5%93%A1%E9%A4%90%E5%BB%B3&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "女工合作社",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4182763,
+      "lon": 114.2055581,
+      "distance_m": 205,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2036810050",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%A5%B3%E5%B7%A5%E5%90%88%E4%BD%9C%E7%A4%BE"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A5%B3%E5%B7%A5%E5%90%88%E4%BD%9C%E7%A4%BE%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A5%B3%E5%B7%A5%E5%90%88%E4%BD%9C%E7%A4%BE&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "范克廉樓學生膳堂",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4183606,
+      "lon": 114.2049787,
+      "distance_m": 240,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2036810035",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%8C%83%E5%85%8B%E5%BB%89%E6%A8%93%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "池畔軒",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4182763,
+      "lon": 114.2048714,
+      "distance_m": 255,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2036810049",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%B1%A0%E7%95%94%E8%BB%92"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E7%95%94%E8%BB%92%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B1%A0%E7%95%94%E8%BB%92&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "新亞書院學生餐廳",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4209566,
+      "lon": 114.2091229,
+      "distance_m": 276,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2036864519",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A4%90%E5%BB%B3%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A4%90%E5%BB%B3&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "新亞書院雲起軒",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4208476,
+      "lon": 114.2093026,
+      "distance_m": 287,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2036864521",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E9%9B%B2%E8%B5%B7%E8%BB%92"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E9%9B%B2%E8%B5%B7%E8%BB%92%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%96%B0%E4%BA%9E%E6%9B%B8%E9%99%A2%E9%9B%B2%E8%B5%B7%E8%BB%92&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "龐萬倫學生中心咖啡室",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 22.4171519,
+      "lon": 114.2088266,
+      "distance_m": 354,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5995002268",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E9%BE%90%E8%90%AC%E5%80%AB%E5%AD%B8%E7%94%9F%E4%B8%AD%E5%BF%83%E5%92%96%E5%95%A1%E5%AE%A4"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%90%E8%90%AC%E5%80%AB%E5%AD%B8%E7%94%9F%E4%B8%AD%E5%BF%83%E5%92%96%E5%95%A1%E5%AE%A4%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%BE%90%E8%90%AC%E5%80%AB%E5%AD%B8%E7%94%9F%E4%B8%AD%E5%BF%83%E5%92%96%E5%95%A1%E5%AE%A4&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "晨興書院咖啡閣",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 22.4188431,
+      "lon": 114.210322,
+      "distance_m": 376,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2036916810",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%99%A8%E8%88%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E9%96%A3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%99%A8%E8%88%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E9%96%A3%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%99%A8%E8%88%88%E6%9B%B8%E9%99%A2%E5%92%96%E5%95%A1%E9%96%A3&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "善衡書院餐廳",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.418284,
+      "lon": 114.2101746,
+      "distance_m": 383,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2036916798",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%96%84%E8%A1%A1%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%96%84%E8%A1%A1%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%96%84%E8%A1%A1%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "和聲滬軒",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.422403,
+      "lon": 114.2041217,
+      "distance_m": 405,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4594605803",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%92%8C%E8%81%B2%E6%BB%AC%E8%BB%92"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E8%81%B2%E6%BB%AC%E8%BB%92%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%92%8C%E8%81%B2%E6%BB%AC%E8%BB%92&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "崇基學院學生膳堂",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4166722,
+      "lon": 114.209873,
+      "distance_m": 464,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2036810042",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%B4%87%E5%9F%BA%E5%AD%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B4%87%E5%9F%BA%E5%AD%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B4%87%E5%9F%BA%E5%AD%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E8%86%B3%E5%A0%82&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "蘭苑",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4155448,
+      "lon": 114.2077034,
+      "distance_m": 474,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/696387736",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%98%AD%E8%8B%91"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%98%AD%E8%8B%91%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%98%AD%E8%8B%91&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Ebeneezer's Kebabs & Pizzeria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4150196,
+      "lon": 114.2071348,
+      "distance_m": 524,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/4216753725",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=Ebeneezer%27s%20Kebabs%20%26%20Pizzeria"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ebeneezer%27s%20Kebabs%20%26%20Pizzeria%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Ebeneezer%27s%20Kebabs%20%26%20Pizzeria&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "李慧珍樓咖啡室",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 22.4148751,
+      "lon": 114.2072388,
+      "distance_m": 541,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/1515253685",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%9D%8E%E6%85%A7%E7%8F%8D%E6%A8%93%E5%92%96%E5%95%A1%E5%AE%A4"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%8E%E6%85%A7%E7%8F%8D%E6%A8%93%E5%92%96%E5%95%A1%E5%AE%A4%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%9D%8E%E6%85%A7%E7%8F%8D%E6%A8%93%E5%92%96%E5%95%A1%E5%AE%A4&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "敬文書院餐廳",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4253261,
+      "lon": 114.2062892,
+      "distance_m": 625,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4287034145",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E6%95%AC%E6%96%87%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%95%AC%E6%96%87%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%95%AC%E6%96%87%E6%9B%B8%E9%99%A2%E9%A4%90%E5%BB%B3&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "逸夫小廚",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4223798,
+      "lon": 114.2008722,
+      "distance_m": 676,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/2036916789",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E9%80%B8%E5%A4%AB%E5%B0%8F%E5%BB%9A"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%80%B8%E5%A4%AB%E5%B0%8F%E5%BB%9A%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%80%B8%E5%A4%AB%E5%B0%8F%E5%BB%9A&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "逸夫書院學生飯堂",
+      "category": "canteen",
+      "category_label": "校内食堂",
+      "lat": 22.4223128,
+      "lon": 114.2007864,
+      "distance_m": 681,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/2036916780",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E9%80%B8%E5%A4%AB%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A3%AF%E5%A0%82"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%80%B8%E5%A4%AB%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A3%AF%E5%A0%82%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%80%B8%E5%A4%AB%E6%9B%B8%E9%99%A2%E5%AD%B8%E7%94%9F%E9%A3%AF%E5%A0%82&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "美心MX",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4136586,
+      "lon": 114.2104255,
+      "distance_m": 771,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/2118748410",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E7%BE%8E%E5%BF%83MX"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E5%BF%83MX%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%BE%8E%E5%BF%83MX&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "鴻福堂",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4135279,
+      "lon": 114.2103974,
+      "distance_m": 782,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/5418802853",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E9%B4%BB%E7%A6%8F%E5%A0%82"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%B4%BB%E7%A6%8F%E5%A0%82%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%B4%BB%E7%A6%8F%E5%A0%82&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "唐記包點",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4131198,
+      "lon": 114.2102804,
+      "distance_m": 817,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/5418802855",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%94%90%E8%A8%98%E5%8C%85%E9%BB%9E"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E8%A8%98%E5%8C%85%E9%BB%9E%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%94%90%E8%A8%98%E5%8C%85%E9%BB%9E&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Pret A Manger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4255776,
+      "lon": 114.2121023,
+      "distance_m": 850,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/12449704775",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=Pret%20A%20Manger"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pret%20A%20Manger%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Pret%20A%20Manger&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "大快活",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4253011,
+      "lon": 114.2125786,
+      "distance_m": 859,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/14017630873",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E5%A4%A7%E5%BF%AB%E6%B4%BB"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%BF%AB%E6%B4%BB%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%A4%A7%E5%BF%AB%E6%B4%BB&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "譚仔雲南米線",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.4252214,
+      "lon": 114.2126977,
+      "distance_m": 862,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/14017630872",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E8%AD%9A%E4%BB%94%E9%9B%B2%E5%8D%97%E7%B1%B3%E7%B7%9A"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%AD%9A%E4%BB%94%E9%9B%B2%E5%8D%97%E7%B1%B3%E7%B7%9A%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%AD%9A%E4%BB%94%E9%9B%B2%E5%8D%97%E7%B1%B3%E7%B7%9A&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "麥當勞",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.4263323,
+      "lon": 114.2115681,
+      "distance_m": 884,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/12448770924",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/hongkong/restaurants?what=%E9%BA%A5%E7%95%B6%E5%8B%9E"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%A5%E7%95%B6%E5%8B%9E%20%E9%A6%99%E6%B8%AF"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%BA%A5%E7%95%B6%E5%8B%9E&city=%E9%A6%99%E6%B8%AF&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}
