@@ -1,0 +1,689 @@
+{
+  "school_id": "umacau",
+  "campus": "澳门大学（横琴校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 22.1283495,
+  "origin_lon": 113.5437931,
+  "radius_m": 3000,
+  "distance_method": "横琴校区中心（22.1283495, 113.5437931）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "時光屋",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.128045,
+      "lon": 113.5451277,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2948030377",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%99%82%E5%85%89%E5%B1%8B"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%99%82%E5%85%89%E5%B1%8B%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%99%82%E5%85%89%E5%B1%8B&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "玫瑰園",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.130596,
+      "lon": 113.5450764,
+      "distance_m": 283,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2931448635",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E7%8E%AB%E7%91%B0%E5%9C%92"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%8E%AB%E7%91%B0%E5%9C%92%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%8E%AB%E7%91%B0%E5%9C%92&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "麥當勞",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1250957,
+      "lon": 113.5454495,
+      "distance_m": 400,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12780222126",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E9%BA%A5%E7%95%B6%E5%8B%9E"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%A5%E7%95%B6%E5%8B%9E%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%BA%A5%E7%95%B6%E5%8B%9E&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "賽百味",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1244462,
+      "lon": 113.5445273,
+      "distance_m": 441,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/10920886495",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E8%B3%BD%E7%99%BE%E5%91%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%B3%BD%E7%99%BE%E5%91%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%B3%BD%E7%99%BE%E5%91%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "意茶舍",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1243935,
+      "lon": 113.5445263,
+      "distance_m": 446,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/13003480451",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%84%8F%E8%8C%B6%E8%88%8D"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%84%8F%E8%8C%B6%E8%88%8D%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%84%8F%E8%8C%B6%E8%88%8D&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "庫迪咖啡",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1243128,
+      "lon": 113.5442714,
+      "distance_m": 452,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/13081996909",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%BA%AB%E8%BF%AA%E5%92%96%E5%95%A1"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%BA%AB%E8%BF%AA%E5%92%96%E5%95%A1%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%BA%AB%E8%BF%AA%E5%92%96%E5%95%A1&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "東望洋餅店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1242756,
+      "lon": 113.5442718,
+      "distance_m": 456,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2931447451",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%9D%B1%E6%9C%9B%E6%B4%8B%E9%A4%85%E5%BA%97"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%9C%9B%E6%B4%8B%E9%A4%85%E5%BA%97%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%9D%B1%E6%9C%9B%E6%B4%8B%E9%A4%85%E5%BA%97&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "口福美食廣場",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 22.1242646,
+      "lon": 113.5445801,
+      "distance_m": 461,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/11372891127",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%8F%A3%E7%A6%8F%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%A3%E7%A6%8F%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%8F%A3%E7%A6%8F%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "小郡肝",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1242117,
+      "lon": 113.5442731,
+      "distance_m": 463,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/11372920671",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%B0%8F%E9%83%A1%E8%82%9D"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E9%83%A1%E8%82%9D%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B0%8F%E9%83%A1%E8%82%9D&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "萬豪軒",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1335289,
+      "lon": 113.545715,
+      "distance_m": 609,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/3048670121",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E8%90%AC%E8%B1%AA%E8%BB%92"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%90%AC%E8%B1%AA%E8%BB%92%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%90%AC%E8%B1%AA%E8%BB%92&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "香榭里法式餐廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1337317,
+      "lon": 113.5458206,
+      "distance_m": 634,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/11295472303",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E9%A6%99%E6%A6%AD%E9%87%8C%E6%B3%95%E5%BC%8F%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%A6%AD%E9%87%8C%E6%B3%95%E5%BC%8F%E9%A4%90%E5%BB%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%A6%99%E6%A6%AD%E9%87%8C%E6%B3%95%E5%BC%8F%E9%A4%90%E5%BB%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "糖主",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1352028,
+      "lon": 113.5455417,
+      "distance_m": 783,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/10556610977",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E7%B3%96%E4%B8%BB"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%B3%96%E4%B8%BB%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%B3%96%E4%B8%BB&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "漢記咖啡",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 22.1212534,
+      "lon": 113.5523954,
+      "distance_m": 1186,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4733669121",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%BC%A2%E8%A8%98%E5%92%96%E5%95%A1"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%BC%A2%E8%A8%98%E5%92%96%E5%95%A1%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%BC%A2%E8%A8%98%E5%92%96%E5%95%A1&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "安德魯花園咖啡",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.1187296,
+      "lon": 113.5510277,
+      "distance_m": 1304,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/4284350789",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%AE%89%E5%BE%B7%E9%AD%AF%E8%8A%B1%E5%9C%92%E5%92%96%E5%95%A1"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%89%E5%BE%B7%E9%AD%AF%E8%8A%B1%E5%9C%92%E5%92%96%E5%95%A1%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%AE%89%E5%BE%B7%E9%AD%AF%E8%8A%B1%E5%9C%92%E5%92%96%E5%95%A1&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Café Nga Tim 雅憩花園餐廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1170521,
+      "lon": 113.5512368,
+      "distance_m": 1472,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/4450165193",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=Caf%C3%A9%20Nga%20Tim%20%E9%9B%85%E6%86%A9%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Nga%20Tim%20%E9%9B%85%E6%86%A9%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Caf%C3%A9%20Nga%20Tim%20%E9%9B%85%E6%86%A9%E8%8A%B1%E5%9C%92%E9%A4%90%E5%BB%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "德川日本料理",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1293293,
+      "lon": 113.55827,
+      "distance_m": 1495,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/14257726441",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%BE%B7%E5%B7%9D%E6%97%A5%E6%9C%AC%E6%96%99%E7%90%86"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%BE%B7%E5%B7%9D%E6%97%A5%E6%9C%AC%E6%96%99%E7%90%86%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%BE%B7%E5%B7%9D%E6%97%A5%E6%9C%AC%E6%96%99%E7%90%86&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "晶瑩廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1294097,
+      "lon": 113.5582948,
+      "distance_m": 1498,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/14257726440",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%99%B6%E7%91%A9%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%99%B6%E7%91%A9%E5%BB%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%99%B6%E7%91%A9%E5%BB%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "陳勝記 (陳皮鴨)",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1167984,
+      "lon": 113.5513357,
+      "distance_m": 1501,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/4733805125",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E9%99%B3%E5%8B%9D%E8%A8%98%20%28%E9%99%B3%E7%9A%AE%E9%B4%A8%29"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%99%B3%E5%8B%9D%E8%A8%98%20%28%E9%99%B3%E7%9A%AE%E9%B4%A8%29%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%99%B3%E5%8B%9D%E8%A8%98%20%28%E9%99%B3%E7%9A%AE%E9%B4%A8%29&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "橋記咖啡美食",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1166184,
+      "lon": 113.5516664,
+      "distance_m": 1536,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/4733805123",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E6%A9%8B%E8%A8%98%E5%92%96%E5%95%A1%E7%BE%8E%E9%A3%9F"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%A9%8B%E8%A8%98%E5%92%96%E5%95%A1%E7%BE%8E%E9%A3%9F%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%A9%8B%E8%A8%98%E5%92%96%E5%95%A1%E7%BE%8E%E9%A3%9F&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "小泉居",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1295656,
+      "lon": 113.5623064,
+      "distance_m": 1912,
+      "walk_minutes": 24,
+      "osm_url": "https://www.openstreetmap.org/node/2950690410",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%B0%8F%E6%B3%89%E5%B1%85"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%B3%89%E5%B1%85%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B0%8F%E6%B3%89%E5%B1%85&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "飯飯佳茶餐廳",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1295617,
+      "lon": 113.5624724,
+      "distance_m": 1929,
+      "walk_minutes": 24,
+      "osm_url": "https://www.openstreetmap.org/node/2950694039",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E9%A3%AF%E9%A3%AF%E4%BD%B3%E8%8C%B6%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%A3%AF%E9%A3%AF%E4%BD%B3%E8%8C%B6%E9%A4%90%E5%BB%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%A3%AF%E9%A3%AF%E4%BD%B3%E8%8C%B6%E9%A4%90%E5%BB%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "石排灣餐飲店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1299776,
+      "lon": 113.5638584,
+      "distance_m": 2075,
+      "walk_minutes": 26,
+      "osm_url": "https://www.openstreetmap.org/node/2950690413",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E7%9F%B3%E6%8E%92%E7%81%A3%E9%A4%90%E9%A3%B2%E5%BA%97"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E6%8E%92%E7%81%A3%E9%A4%90%E9%A3%B2%E5%BA%97%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%9F%B3%E6%8E%92%E7%81%A3%E9%A4%90%E9%A3%B2%E5%BA%97&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "百老匯美食街",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 22.1465608,
+      "lon": 113.5515732,
+      "distance_m": 2178,
+      "walk_minutes": 27,
+      "osm_url": "https://www.openstreetmap.org/node/5161254723",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E7%99%BE%E8%80%81%E5%8C%AF%E7%BE%8E%E9%A3%9F%E8%A1%97"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E8%80%81%E5%8C%AF%E7%BE%8E%E9%A3%9F%E8%A1%97%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%99%BE%E8%80%81%E5%8C%AF%E7%BE%8E%E9%A3%9F%E8%A1%97&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "翠華餐廳",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 22.1472734,
+      "lon": 113.5521541,
+      "distance_m": 2274,
+      "walk_minutes": 28,
+      "osm_url": "https://www.openstreetmap.org/node/11617858008",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E7%BF%A0%E8%8F%AF%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%BF%A0%E8%8F%AF%E9%A4%90%E5%BB%B3%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E7%BF%A0%E8%8F%AF%E9%A4%90%E5%BB%B3&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "八方美食廣場",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 22.1420565,
+      "lon": 113.5607243,
+      "distance_m": 2316,
+      "walk_minutes": 29,
+      "osm_url": "https://www.openstreetmap.org/node/13176213525",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%85%AB%E6%96%B9%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%96%B9%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%85%AB%E6%96%B9%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "名廚都匯",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 22.1468891,
+      "lon": 113.555765,
+      "distance_m": 2402,
+      "walk_minutes": 30,
+      "osm_url": "https://www.openstreetmap.org/node/5295862021",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%90%8D%E5%BB%9A%E9%83%BD%E5%8C%AF"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%BB%9A%E9%83%BD%E5%8C%AF%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%90%8D%E5%BB%9A%E9%83%BD%E5%8C%AF&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "巴黎人美食廣場",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 22.1438739,
+      "lon": 113.5606756,
+      "distance_m": 2450,
+      "walk_minutes": 31,
+      "osm_url": "https://www.openstreetmap.org/node/13176235481",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://www.openrice.com/zh/macau/restaurants?what=%E5%B7%B4%E9%BB%8E%E4%BA%BA%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B7%B4%E9%BB%8E%E4%BA%BA%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4%20%E6%BE%B3%E9%97%A8"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%B7%B4%E9%BB%8E%E4%BA%BA%E7%BE%8E%E9%A3%9F%E5%BB%A3%E5%A0%B4&city=%E6%BE%B3%E9%97%A8&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}
