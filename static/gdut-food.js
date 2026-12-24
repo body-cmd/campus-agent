@@ -43,6 +43,7 @@ export const UESTC_FOOD_DATA_URL = '/static/data/uestc-food.json';
 export const CUHK_FOOD_DATA_URL = '/static/data/cuhk-food.json';
 export const HKU_FOOD_DATA_URL = '/static/data/hku-food.json';
 export const HKUST_FOOD_DATA_URL = '/static/data/hkust-food.json';
+export const POLYU_FOOD_DATA_URL = '/static/data/polyu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -796,6 +797,21 @@ export async function mountHkustFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '港科大清水湾附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountPolyuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'polyu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: POLYU_FOOD_DATA_URL,
+    expectedSchoolId: 'polyu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '港理工红磡附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
