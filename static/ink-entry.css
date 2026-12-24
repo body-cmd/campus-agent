@@ -302,3 +302,14 @@ body.aux-hidden #today-desk{display:none!important}
 .td-mini-link:hover{color:var(--dark)}
 .td-item-custom{padding-bottom:6px;border-bottom:1px dashed var(--rule)}
 @media(prefers-reduced-motion:reduce){.td-mini-btn{transition:none}}
+/* Day 76: Today Desk v3 saved-school switcher & school-scoped nearby food panel */
+.td-switcher{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;border:1px solid var(--rule);border-radius:4px;background:#fffaf0}
+.td-switcher-label{font-size:12px;font-weight:600;color:#595245;white-space:nowrap}
+.td-switcher-group{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.td-school-chip{min-height:32px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;font-size:12px;line-height:1.2;cursor:pointer;box-shadow:none;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}
+.td-school-chip:hover{background:#ebddc3;border-color:#766d5c}
+.td-school-chip.is-selected{background:var(--dark);border-color:var(--dark);color:#fffaf0}
+.td-switcher-empty{display:inline}
+.td-food-panel{margin-top:12px}
+@media(max-width:850px){.td-switcher{padding:8px}.td-food-panel{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.td-school-chip{transition:none}}

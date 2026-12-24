@@ -743,6 +743,7 @@ function setupEntry() {
     mountTodayDesk(byId('today-desk'), {
       language,
       school: selected ? { id: selected.id, name: schoolName(selected) } : null,
+      schools: [...schools.values()].map(s => ({ id: s.id, name: schoolName(s) })),
     });
   };
   choice.onchange();
