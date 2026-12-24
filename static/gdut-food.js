@@ -37,6 +37,7 @@ export const SDU_FOOD_DATA_URL = '/static/data/sdu-food.json';
 export const JLU_FOOD_DATA_URL = '/static/data/jlu-food.json';
 export const LZU_FOOD_DATA_URL = '/static/data/lzu-food.json';
 export const CQU_FOOD_DATA_URL = '/static/data/cqu-food.json';
+export const DLUT_FOOD_DATA_URL = '/static/data/dlut-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -700,6 +701,21 @@ export async function mountCquFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '重大虎溪附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountDlutFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'dlut') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: DLUT_FOOD_DATA_URL,
+    expectedSchoolId: 'dlut',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '大工凌水附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
