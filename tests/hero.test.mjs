@@ -197,7 +197,7 @@ test('hero renders localized placeholder for no-photo school across all 7 langua
 
 test('static/school-photos.js is intact and syntactically valid', async () => {
   const path = new URL('../static/school-photos.js', import.meta.url);
-  execFileSync(process.execPath, ['--check', path.pathname]);
+  execFileSync(process.execPath, ['--check', decodeURIComponent(path.pathname)]);
   const src = await readFile(path, 'utf8');
   assert.match(src, /via Wikimedia Commons/);
   assert.match(src, /role','img'/);

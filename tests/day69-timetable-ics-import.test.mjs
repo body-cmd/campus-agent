@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { calendarFile } from '../static/timetable.js';
 import { parseIcsText, previewImportRows } from '../static/timetable-import.js';
 import { plannerStore } from '../static/planner-store.js';
+import { language } from '../static/i18n.js';
+
+const zh = language.startsWith('zh');
 
 function makeStorage() {
   const map = new Map();
@@ -29,14 +32,14 @@ test('Day 69 parseIcsText round-trips Day 68 calendarFile output including weeks
   assert.equal(parsed.rows[0].course.start, '08:30');
   assert.equal(parsed.rows[0].course.end, '10:05');
   assert.equal(parsed.rows[0].course.location, '教一201');
-  assert.equal(parsed.rows[0].course.weeks, '3-12周');
+  assert.equal(parsed.rows[0].course.weeks, zh ? '3-12周' : 'W3-12');
 
   assert.equal(parsed.rows[1].course.name, '物理实验');
   assert.equal(parsed.rows[1].course.weekday, 3);
   assert.equal(parsed.rows[1].course.start, '14:00');
   assert.equal(parsed.rows[1].course.end, '16:00');
   assert.equal(parsed.rows[1].course.location, '实验楼301');
-  assert.equal(parsed.rows[1].course.weeks, '1-8周（单）');
+  assert.equal(parsed.rows[1].course.weeks, zh ? '1-8周（单）' : '1-8 odd');
   assert.equal(parsed.rows[1].course.interval, 2);
 });
 
