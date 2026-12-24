@@ -90,7 +90,8 @@ export async function mountNearbyFoodCard(container, options = {}) {
   moreBtn.id = options.moreBtnId || `${schoolId}-food-more`;
   const hubLink = el('a', 'gf-hub-link', options.hubLabel || '校情页签筒 ↗');
   hubLink.href = options.hubHref || `/campus/${encodeURIComponent(schoolId)}#hub-food-card`;
-  actions.append(moreBtn, hubLink);
+  actions.append(moreBtn);
+  if (options.showHubLink !== false) actions.append(hubLink);
   head.append(titleWrap, actions);
 
   const list = el('ul', 'gf-grid');
@@ -191,4 +192,19 @@ export async function mountGzhuFoodCard(container, options = {}) {
     hubLabel: '学校主页 ↗',
     ...options,
   });
+}
+
+export async function mountScauFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'scau') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: '/static/data/scau-food.json',
+    expectedSchoolId: 'scau',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '华农五山附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
 }
