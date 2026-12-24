@@ -16,6 +16,7 @@ export const NJU_FOOD_DATA_URL = '/static/data/nju-food.json';
 export const WHU_FOOD_DATA_URL = '/static/data/whu-food.json';
 export const USTC_FOOD_DATA_URL = '/static/data/ustc-food.json';
 export const HUST_FOOD_DATA_URL = '/static/data/hust-food.json';
+export const FUDAN_FOOD_DATA_URL = '/static/data/fudan-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -364,6 +365,21 @@ export async function mountHustFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '华科主校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountFudanFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'fudan') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: FUDAN_FOOD_DATA_URL,
+    expectedSchoolId: 'fudan',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '复旦邯郸附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
