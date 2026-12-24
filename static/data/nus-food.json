@@ -1,0 +1,689 @@
+{
+  "school_id": "nus",
+  "campus": "新加坡国立大学（肯特岗校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 1.295556,
+  "origin_lon": 103.776667,
+  "radius_m": 3000,
+  "distance_method": "肯特岗校区中心（1.295556, 103.776667）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Nami Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2943392,
+      "lon": 103.775718,
+      "distance_m": 172,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9781243796",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Nami%20Caf%C3%A9"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nami%20Caf%C3%A9%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Nami%20Caf%C3%A9&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Spinelli",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2971068,
+      "lon": 103.7776255,
+      "distance_m": 203,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4018093552",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Spinelli"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Spinelli%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Spinelli&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Makan Boleh",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2947392,
+      "lon": 103.7747275,
+      "distance_m": 234,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13578771901",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Makan%20Boleh"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Makan%20Boleh%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Makan%20Boleh&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Coffee Bean & Tea Leaf",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2946824,
+      "lon": 103.7746761,
+      "distance_m": 242,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11252774986",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Coffee%20Bean%20%26%20Tea%20Leaf"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Coffee%20Bean%20%26%20Tea%20Leaf%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Coffee%20Bean%20%26%20Tea%20Leaf&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Terrace",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2945229,
+      "lon": 103.7744754,
+      "distance_m": 269,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/687602970",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Terrace"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Terrace%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Terrace&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "星巴克",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2960529,
+      "lon": 103.7799816,
+      "distance_m": 373,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/9166775235",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E6%98%9F%E5%B7%B4%E5%85%8B"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%98%9F%E5%B7%B4%E5%85%8B&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Pasta Express",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2963088,
+      "lon": 103.780013,
+      "distance_m": 381,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11025729418",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Pasta%20Express"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pasta%20Express%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Pasta%20Express&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Li Ji Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2963034,
+      "lon": 103.7800389,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11025729419",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Li%20Ji%20Coffee"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Li%20Ji%20Coffee%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Li%20Ji%20Coffee&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Frontier Phase 1 (air-con)",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.2963045,
+      "lon": 103.7800684,
+      "distance_m": 387,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/1186359926",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Frontier%20Phase%201%20%28air-con%29"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Frontier%20Phase%201%20%28air-con%29%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Frontier%20Phase%201%20%28air-con%29&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Central Square Canteen",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.2986046,
+      "lon": 103.7749675,
+      "distance_m": 388,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6938838859",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Central%20Square%20Canteen"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Central%20Square%20Canteen%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Central%20Square%20Canteen&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Chagee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2986524,
+      "lon": 103.7747763,
+      "distance_m": 403,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/8002821814",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Chagee"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chagee%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Chagee&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Spread",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2925203,
+      "lon": 103.774387,
+      "distance_m": 422,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11137500570",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Spread"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Spread%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Spread&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "辣椒香娘惹餐厅",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2917442,
+      "lon": 103.7777219,
+      "distance_m": 440,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/118374584",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E8%BE%A3%E6%A4%92%E9%A6%99%E5%A8%98%E6%83%B9%E9%A4%90%E5%8E%85"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%BE%A3%E6%A4%92%E9%A6%99%E5%A8%98%E6%83%B9%E9%A4%90%E5%8E%85%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%BE%A3%E6%A4%92%E9%A6%99%E5%A8%98%E6%83%B9%E9%A4%90%E5%8E%85&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Eighteen Chefs",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2967572,
+      "lon": 103.7805098,
+      "distance_m": 448,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/11190454684",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Eighteen%20Chefs"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Eighteen%20Chefs%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Eighteen%20Chefs&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Platypus",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2967574,
+      "lon": 103.7805305,
+      "distance_m": 450,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4379291982",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Platypus"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Platypus%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Platypus&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Frontier Phase 2",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.2964749,
+      "lon": 103.7806658,
+      "distance_m": 456,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/141910213",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Frontier%20Phase%202"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Frontier%20Phase%202%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Frontier%20Phase%202&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Tea Party",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2994266,
+      "lon": 103.7752657,
+      "distance_m": 458,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/687602963",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Tea%20Party"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Tea%20Party%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Tea%20Party&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Arise & Shine",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2968168,
+      "lon": 103.7806649,
+      "distance_m": 466,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5088429578",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Arise%20%26%20Shine"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arise%20%26%20Shine%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Arise%20%26%20Shine&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "貢茶",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2965441,
+      "lon": 103.7807725,
+      "distance_m": 469,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/8666521694",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E8%B2%A2%E8%8C%B6"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%B2%A2%E8%8C%B6%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%B2%A2%E8%8C%B6&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "涼拌功夫",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.2947051,
+      "lon": 103.7725044,
+      "distance_m": 472,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/11243901180",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E6%B6%BC%E6%8B%8C%E5%8A%9F%E5%A4%AB"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B6%BC%E6%8B%8C%E5%8A%9F%E5%A4%AB%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E6%B6%BC%E6%8B%8C%E5%8A%9F%E5%A4%AB&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Deck",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.294671,
+      "lon": 103.7724925,
+      "distance_m": 474,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/140087193",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Deck"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Deck%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Deck&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "九鲜台湾甜品店",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2965347,
+      "lon": 103.7809593,
+      "distance_m": 489,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/9956523136",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E4%B9%9D%E9%B2%9C%E5%8F%B0%E6%B9%BE%E7%94%9C%E5%93%81%E5%BA%97"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E9%B2%9C%E5%8F%B0%E6%B9%BE%E7%94%9C%E5%93%81%E5%BA%97%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E4%B9%9D%E9%B2%9C%E5%8F%B0%E6%B9%BE%E7%94%9C%E5%93%81%E5%BA%97&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Coffee Roaster",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2960682,
+      "lon": 103.7720085,
+      "distance_m": 521,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5128589589",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Coffee%20Roaster"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Coffee%20Roaster%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Coffee%20Roaster&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Jewel Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.2958221,
+      "lon": 103.7817053,
+      "distance_m": 561,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5393400835",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Jewel%20Coffee"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jewel%20Coffee%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Jewel%20Coffee&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Techno Edge Canteen",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.2979465,
+      "lon": 103.7715153,
+      "distance_m": 631,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/9857399898",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Techno%20Edge%20Canteen"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Techno%20Edge%20Canteen%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Techno%20Edge%20Canteen&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Super Snacks",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 1.2911649,
+      "lon": 103.7803239,
+      "distance_m": 635,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/1697793226",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Super%20Snacks"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Super%20Snacks%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Super%20Snacks&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "里喝茶",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.298126,
+      "lon": 103.771437,
+      "distance_m": 648,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/6938838857",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E9%87%8C%E5%96%9D%E8%8C%B6"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%87%8C%E5%96%9D%E8%8C%B6%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%87%8C%E5%96%9D%E8%8C%B6&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}
