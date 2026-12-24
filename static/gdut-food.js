@@ -15,6 +15,7 @@ export const ZJU_FOOD_DATA_URL = '/static/data/zju-food.json';
 export const NJU_FOOD_DATA_URL = '/static/data/nju-food.json';
 export const WHU_FOOD_DATA_URL = '/static/data/whu-food.json';
 export const USTC_FOOD_DATA_URL = '/static/data/ustc-food.json';
+export const HUST_FOOD_DATA_URL = '/static/data/hust-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -348,6 +349,21 @@ export async function mountUstcFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '中科大合肥附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountHustFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'hust') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: HUST_FOOD_DATA_URL,
+    expectedSchoolId: 'hust',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '华科主校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
