@@ -10,6 +10,7 @@ export const GDUFS_FOOD_DATA_URL = '/static/data/gdufs-food.json';
 export const JNU_FOOD_DATA_URL = '/static/data/jnu-food.json';
 export const SCNU_FOOD_DATA_URL = '/static/data/scnu-food.json';
 export const SZU_FOOD_DATA_URL = '/static/data/szu-food.json';
+export const SUSTECH_FOOD_DATA_URL = '/static/data/sustech-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -268,6 +269,21 @@ export async function mountSzuFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '深大沧海附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountSustechFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'sustech') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: SUSTECH_FOOD_DATA_URL,
+    expectedSchoolId: 'sustech',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '南科大附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
