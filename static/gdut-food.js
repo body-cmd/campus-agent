@@ -30,6 +30,7 @@ export const CAU_FOOD_DATA_URL = '/static/data/cau-food.json';
 export const XJTU_FOOD_DATA_URL = '/static/data/xjtu-food.json';
 export const HIT_FOOD_DATA_URL = '/static/data/hit-food.json';
 export const NANKAI_FOOD_DATA_URL = '/static/data/nankai-food.json';
+export const TJU_FOOD_DATA_URL = '/static/data/tju-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -588,6 +589,21 @@ export async function mountNankaiFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '南开八里台附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountTjuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'tju') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: TJU_FOOD_DATA_URL,
+    expectedSchoolId: 'tju',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '天大卫津路附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
