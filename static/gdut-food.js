@@ -70,6 +70,7 @@ export const UPENN_FOOD_DATA_URL = '/static/data/upenn-food.json';
 export const TORONTO_FOOD_DATA_URL = '/static/data/toronto-food.json';
 export const UBC_FOOD_DATA_URL = '/static/data/ubc-food.json';
 export const MCGILL_FOOD_DATA_URL = '/static/data/mcgill-food.json';
+export const UWATERLOO_FOOD_DATA_URL = '/static/data/uwaterloo-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1228,6 +1229,21 @@ export async function mountMcGillFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '麦吉尔市中心附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUWaterlooFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'uwaterloo') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UWATERLOO_FOOD_DATA_URL,
+    expectedSchoolId: 'uwaterloo',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '滑铁卢主校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

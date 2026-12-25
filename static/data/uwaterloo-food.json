@@ -1,0 +1,689 @@
+{
+  "school_id": "uwaterloo",
+  "campus": "滑铁卢大学（主校区 Main Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 43.472018,
+  "origin_lon": -80.545072,
+  "radius_m": 3000,
+  "distance_method": "滑铁卢主校区 Student Life Centre 一带（43.472018, -80.545072，OSM way/43250627；注册表坐标偏西北至科技园约 952 米，按 Day 90 做法取主校区中心）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.472094,
+      "lon": -80.5452043,
+      "distance_m": 14,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/626125008",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Quesada",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4720744,
+      "lon": -80.5452528,
+      "distance_m": 16,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/9160824002",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Quesada%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Quesada%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Quesada&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Shawarma Hub",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4720442,
+      "lon": -80.5453042,
+      "distance_m": 19,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/9160824004",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Hub%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shawarma%20Hub%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shawarma%20Hub&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Brubakers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4720044,
+      "lon": -80.5453572,
+      "distance_m": 23,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/626125011",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Brubakers%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Brubakers%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Brubakers&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Smokehouse",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4721922,
+      "lon": -80.545237,
+      "distance_m": 24,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/9160824001",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Smokehouse%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Smokehouse%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Smokehouse&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Wasabi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.4717314,
+      "lon": -80.5449437,
+      "distance_m": 34,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/983650900",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wasabi%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Wasabi%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Wasabi&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Jugo Juice",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4724084,
+      "lon": -80.5453447,
+      "distance_m": 49,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/9091683395",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jugo%20Juice%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jugo%20Juice%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jugo%20Juice&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Tim Hortons",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4712821,
+      "lon": -80.5451992,
+      "distance_m": 82,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/513826412",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tim%20Hortons%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tim%20Hortons%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tim%20Hortons&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Math CnD",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4718958,
+      "lon": -80.5435624,
+      "distance_m": 123,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/702776031",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Math%20CnD%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Math%20CnD%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Math%20CnD&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4734105,
+      "lon": -80.546098,
+      "distance_m": 176,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4624616785",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "DC BYTES",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4728396,
+      "lon": -80.5430994,
+      "distance_m": 184,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2714958195",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=DC%20BYTES%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=DC%20BYTES%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=DC%20BYTES&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Science C&D",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4710194,
+      "lon": -80.5430459,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2017454866",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Science%20C%26D%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Science%20C%26D%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Science%20C%26D&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "CEIT Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4714532,
+      "lon": -80.542134,
+      "distance_m": 245,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4624404968",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=CEIT%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=CEIT%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=CEIT%20Caf%C3%A9&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "St. Jeromes Caf",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.4694079,
+      "lon": -80.5454591,
+      "distance_m": 292,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1551340175",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=St.%20Jeromes%20Caf%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=St.%20Jeromes%20Caf%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=St.%20Jeromes%20Caf&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "The Funken Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4689768,
+      "lon": -80.5457416,
+      "distance_m": 342,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4381169048",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Funken%20Cafe%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Funken%20Cafe%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Funken%20Cafe&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Browsers Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4697022,
+      "lon": -80.5420583,
+      "distance_m": 354,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/983650904",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Browsers%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Browsers%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Browsers%20Caf%C3%A9&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Eye Opener Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4754643,
+      "lon": -80.5455798,
+      "distance_m": 385,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4624404969",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Eye%20Opener%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Eye%20Opener%20Caf%C3%A9%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Eye%20Opener%20Caf%C3%A9&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "ML's Diner",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4688622,
+      "lon": -80.5427237,
+      "distance_m": 399,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/983650907",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ML%27s%20Diner%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=ML%27s%20Diner%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=ML%27s%20Diner&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Mudie's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4717021,
+      "lon": -80.5500078,
+      "distance_m": 400,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1666625122",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mudie%27s%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mudie%27s%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mudie%27s&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Pastry Plus",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4691367,
+      "lon": -80.5414183,
+      "distance_m": 435,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4624616783",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pastry%20Plus%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pastry%20Plus%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pastry%20Plus&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Ev3rgreen Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4681872,
+      "lon": -80.5435124,
+      "distance_m": 444,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1503534623",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ev3rgreen%20Cafe%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ev3rgreen%20Cafe%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ev3rgreen%20Cafe&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Environment Students' Coffee Shop",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4682762,
+      "lon": -80.5429494,
+      "distance_m": 450,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/632543769",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Environment%20Students%27%20Coffee%20Shop%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Environment%20Students%27%20Coffee%20Shop%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Environment%20Students%27%20Coffee%20Shop&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Toasty's Bakery",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4680112,
+      "lon": -80.5463793,
+      "distance_m": 458,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5367506921",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Toasty%27s%20Bakery%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Toasty%27s%20Bakery%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Toasty%27s%20Bakery&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Pho Ahn Vu Waterloo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.4720999,
+      "lon": -80.5392346,
+      "distance_m": 471,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/11301408244",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pho%20Ahn%20Vu%20Waterloo%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pho%20Ahn%20Vu%20Waterloo%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pho%20Ahn%20Vu%20Waterloo&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Banh Mi Saigon",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.4721897,
+      "lon": -80.5391492,
+      "distance_m": 478,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6917261706",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Banh%20Mi%20Saigon%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Banh%20Mi%20Saigon%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Banh%20Mi%20Saigon&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Sweet Dreams Teashop",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.4719351,
+      "lon": -80.5391346,
+      "distance_m": 479,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/39606060",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sweet%20Dreams%20Teashop%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sweet%20Dreams%20Teashop%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sweet%20Dreams%20Teashop&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Watson's Eatery",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.4677902,
+      "lon": -80.5463102,
+      "distance_m": 481,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2620473384",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Watson%27s%20Eatery%20Waterloo%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Watson%27s%20Eatery%20Waterloo%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Watson%27s%20Eatery&find_loc=Waterloo%2C%20ON"
+        }
+      ]
+    }
+  ]
+}
