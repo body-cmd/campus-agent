@@ -1,0 +1,689 @@
+{
+  "school_id": "anu",
+  "campus": "澳大利亚国立大学（阿克顿主校区 Acton）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": -35.2778,
+  "origin_lon": 149.1205,
+  "radius_m": 3000,
+  "distance_method": "阿克顿主校区 University Avenue 与 Kambri 一带（-35.2778, 149.1205）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Urban Tiger",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2777526,
+      "lon": 149.1205129,
+      "distance_m": 5,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6994134327",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Urban%20Tiger%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Urban%20Tiger%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Urban%20Tiger&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Gangnam Lane",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2777139,
+      "lon": 149.1204502,
+      "distance_m": 11,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6994067557",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gangnam%20Lane%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gangnam%20Lane%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gangnam%20Lane&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "What the Pho",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2776746,
+      "lon": 149.1203886,
+      "distance_m": 17,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6302669089",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=What%20the%20Pho%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=What%20the%20Pho%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=What%20the%20Pho&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Azure Dragon",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2778638,
+      "lon": 149.1206841,
+      "distance_m": 18,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/13694455456",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Azure%20Dragon%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Azure%20Dragon%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Azure%20Dragon&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Chatime",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2778955,
+      "lon": 149.120737,
+      "distance_m": 24,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6302669090",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chatime%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chatime%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chatime&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Char Char",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2779272,
+      "lon": 149.1207925,
+      "distance_m": 30,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/13694349995",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Char%20Char%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Char%20Char%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Char%20Char&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Yori",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.277508,
+      "lon": 149.1206272,
+      "distance_m": 34,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/7024788235",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yori%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yori%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yori&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Ballistic Burritos",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -35.2776564,
+      "lon": 149.1208426,
+      "distance_m": 35,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/13676610787",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ballistic%20Burritos%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ballistic%20Burritos%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ballistic%20Burritos&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Hot-Star Chicken",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2779607,
+      "lon": 149.1208456,
+      "distance_m": 36,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6302669093",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hot-Star%20Chicken%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hot-Star%20Chicken%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hot-Star%20Chicken&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Rex Espresso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2774411,
+      "lon": 149.1204779,
+      "distance_m": 40,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6302682192",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rex%20Espresso%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Rex%20Espresso%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Rex%20Espresso&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Kebaba",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2776068,
+      "lon": 149.1208891,
+      "distance_m": 41,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6317612743",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kebaba%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kebaba%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kebaba&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Coffee Lab",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2774461,
+      "lon": 149.1210466,
+      "distance_m": 63,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6317612744",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Lab%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee%20Lab%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee%20Lab&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -35.2770778,
+      "lon": 149.1210541,
+      "distance_m": 95,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13637819695",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Broger",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2771317,
+      "lon": 149.1211763,
+      "distance_m": 96,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6302698032",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Broger%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Broger%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Broger&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Symposium",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2769708,
+      "lon": 149.1208812,
+      "distance_m": 98,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6302682195",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Symposium%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Symposium%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Symposium&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Tasa Coffee House",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2761892,
+      "lon": 149.1209513,
+      "distance_m": 184,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/978060176",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tasa%20Coffee%20House%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tasa%20Coffee%20House%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tasa%20Coffee%20House&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Zierholz Cafe Bar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2785521,
+      "lon": 149.1238486,
+      "distance_m": 315,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/978010476",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Zierholz%20Cafe%20Bar%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Zierholz%20Cafe%20Bar%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Zierholz%20Cafe%20Bar&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Little Pickle",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2778298,
+      "lon": 149.1170095,
+      "distance_m": 317,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6392155033",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Little%20Pickle%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Little%20Pickle%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Little%20Pickle&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Stonewall Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2790615,
+      "lon": 149.1243093,
+      "distance_m": 373,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1623585013",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stonewall%20Cafe%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Stonewall%20Cafe%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Stonewall%20Cafe&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Three Sides Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2810052,
+      "lon": 149.1191235,
+      "distance_m": 378,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/14072461701",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Three%20Sides%20Cafe%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Three%20Sides%20Cafe%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Three%20Sides%20Cafe&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "The Golden Drum",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2792328,
+      "lon": 149.1245982,
+      "distance_m": 405,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11696303788",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Golden%20Drum%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Golden%20Drum%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Golden%20Drum&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Biginelli Espresso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2806476,
+      "lon": 149.1233534,
+      "distance_m": 409,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/978025917",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Biginelli%20Espresso%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Biginelli%20Espresso%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Biginelli%20Espresso&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Savoir French",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2814139,
+      "lon": 149.1219657,
+      "distance_m": 423,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/978015409",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Savoir%20French%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Savoir%20French%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Savoir%20French&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Makanan Dumpling House",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2770821,
+      "lon": 149.1253028,
+      "distance_m": 443,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/689769975",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Makanan%20Dumpling%20House%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Makanan%20Dumpling%20House%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Makanan%20Dumpling%20House&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Rasam South Indian",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2768409,
+      "lon": 149.1254652,
+      "distance_m": 463,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/12541578295",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rasam%20South%20Indian%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Rasam%20South%20Indian%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Rasam%20South%20Indian&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "The Food Co-op",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -35.2757822,
+      "lon": 149.1251676,
+      "distance_m": 479,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1772626915",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Food%20Co-op%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Food%20Co-op%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Food%20Co-op&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Coffee Guru",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -35.2780661,
+      "lon": 149.1258935,
+      "distance_m": 490,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1518611963",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Guru%20Canberra%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee%20Guru%20Canberra"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee%20Guru&find_loc=Canberra%2C%20Australia"
+        }
+      ]
+    }
+  ]
+}
