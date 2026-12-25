@@ -64,6 +64,7 @@ export const KAIST_FOOD_DATA_URL = '/static/data/kaist-food.json';
 export const SNU_FOOD_DATA_URL = '/static/data/snu-food.json';
 export const YONSEI_FOOD_DATA_URL = '/static/data/yonsei-food.json';
 export const UCHICAGO_FOOD_DATA_URL = '/static/data/uchicago-food.json';
+export const BERKELEY_FOOD_DATA_URL = '/static/data/berkeley-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1132,6 +1133,21 @@ export async function mountUChicagoFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '芝加哥大学海德公园附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountBerkeleyFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'berkeley') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: BERKELEY_FOOD_DATA_URL,
+    expectedSchoolId: 'berkeley',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '伯克利主校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

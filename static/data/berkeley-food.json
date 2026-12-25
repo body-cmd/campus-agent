@@ -1,0 +1,689 @@
+{
+  "school_id": "berkeley",
+  "campus": "加州大学伯克利分校（伯克利主校区 Berkeley Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 37.8719,
+  "origin_lon": -122.2583,
+  "radius_m": 3000,
+  "distance_method": "伯克利主校区 Sather Tower（The Campanile）一带（37.8719, -122.2583）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "The Faculty Club",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8718606,
+      "lon": -122.255922,
+      "distance_m": 209,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1421339345",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Faculty%20Club%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Faculty%20Club%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Faculty%20Club&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Press Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8727784,
+      "lon": -122.2604118,
+      "distance_m": 210,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/1098756727",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Press%20Coffee%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Press%20Coffee%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Press%20Coffee&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "The Coffee Lab",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8727947,
+      "lon": -122.2558516,
+      "distance_m": 237,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4124184026",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Coffee%20Lab%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Coffee%20Lab%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Coffee%20Lab&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Free Speech Movement Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8724212,
+      "lon": -122.2610142,
+      "distance_m": 245,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/354639996",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Free%20Speech%20Movement%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Free%20Speech%20Movement%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Free%20Speech%20Movement%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Golden Bear Cafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.869831,
+      "lon": -122.259703,
+      "distance_m": 261,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/365795484",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Golden%20Bear%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Golden%20Bear%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Golden%20Bear%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Kiklo Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.87392,
+      "lon": -122.2564732,
+      "distance_m": 276,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1421340713",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kiklo%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kiklo%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kiklo%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Micro Yali's",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8716673,
+      "lon": -122.2617916,
+      "distance_m": 308,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4121837397",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Micro%20Yali%27s%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Micro%20Yali%27s%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Micro%20Yali%27s&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Qualcomm Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8747988,
+      "lon": -122.2587029,
+      "distance_m": 324,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1954723361",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Qualcomm%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Qualcomm%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Qualcomm%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Asado",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8692601,
+      "lon": -122.2599245,
+      "distance_m": 326,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4181862747",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Asado%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Asado%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Asado&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Equator Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8690481,
+      "lon": -122.2594983,
+      "distance_m": 334,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4181862717",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Equator%20Coffee%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Equator%20Coffee%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Equator%20Coffee&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "House of Pi",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8691629,
+      "lon": -122.2598925,
+      "distance_m": 335,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4181862754",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=House%20of%20Pi%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=House%20of%20Pi%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=House%20of%20Pi&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Local X Design",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8704401,
+      "lon": -122.2549219,
+      "distance_m": 338,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/286632968",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Local%20X%20Design%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Local%20X%20Design%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Local%20X%20Design&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Root 150",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8690737,
+      "lon": -122.2598872,
+      "distance_m": 344,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4181862715",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Root%20150%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Root%20150%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Root%20150&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "True Blue Burgers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8689935,
+      "lon": -122.2598711,
+      "distance_m": 351,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4181862727",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=True%20Blue%20Burgers%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=True%20Blue%20Burgers%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=True%20Blue%20Burgers&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Nono’s Doughnuts & Cafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8686561,
+      "lon": -122.2587396,
+      "distance_m": 363,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12756272608",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nono%E2%80%99s%20Doughnuts%20%26%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nono%E2%80%99s%20Doughnuts%20%26%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nono%E2%80%99s%20Doughnuts%20%26%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Yi Fang Tea",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8686274,
+      "lon": -122.2585986,
+      "distance_m": 365,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/9569351876",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yi%20Fang%20Tea%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yi%20Fang%20Tea%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yi%20Fang%20Tea&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Ladle and Leaf",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.872303,
+      "lon": -122.254149,
+      "distance_m": 367,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/5443857083",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ladle%20and%20Leaf%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ladle%20and%20Leaf%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ladle%20and%20Leaf&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Chengdu Style Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8686873,
+      "lon": -122.2566747,
+      "distance_m": 385,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4121822399",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chengdu%20Style%20Restaurant%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chengdu%20Style%20Restaurant%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chengdu%20Style%20Restaurant&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Hinodeya",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8684214,
+      "lon": -122.2589657,
+      "distance_m": 391,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/7100056547",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hinodeya%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hinodeya%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hinodeya&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Kash Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8685323,
+      "lon": -122.2596783,
+      "distance_m": 394,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13097263699",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kash%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kash%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kash%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Gold Bean Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.8752639,
+      "lon": -122.2597825,
+      "distance_m": 396,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/8316933705",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gold%20Bean%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gold%20Bean%20Cafe%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gold%20Bean%20Cafe&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Chipotle",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.868371,
+      "lon": -122.2589578,
+      "distance_m": 397,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/366086636",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chipotle%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chipotle%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chipotle&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Thai Basil",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8683107,
+      "lon": -122.2581173,
+      "distance_m": 399,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4218253001",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Thai%20Basil%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Thai%20Basil%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Thai%20Basil&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Punjabi Dhaba Indian Eatery",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8682969,
+      "lon": -122.2580578,
+      "distance_m": 401,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/9574578735",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Punjabi%20Dhaba%20Indian%20Eatery%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Punjabi%20Dhaba%20Indian%20Eatery%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Punjabi%20Dhaba%20Indian%20Eatery&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Myungrang Hotdogs",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.8682829,
+      "lon": -122.2581188,
+      "distance_m": 403,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/9574578733",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Myungrang%20Hotdogs%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Myungrang%20Hotdogs%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Myungrang%20Hotdogs&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Momo Masala",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8753367,
+      "lon": -122.2597989,
+      "distance_m": 404,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/318886209",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Momo%20Masala%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Momo%20Masala%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Momo%20Masala&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Impression of Lanzhou",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.8751784,
+      "lon": -122.260309,
+      "distance_m": 405,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2195112047",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Impression%20of%20Lanzhou%20Berkeley%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Impression%20of%20Lanzhou%20Berkeley%20CA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Impression%20of%20Lanzhou&find_loc=Berkeley%2C%20CA"
+        }
+      ]
+    }
+  ]
+}
