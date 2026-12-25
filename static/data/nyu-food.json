@@ -1,0 +1,689 @@
+{
+  "school_id": "nyu",
+  "campus": "纽约大学（华盛顿广场主校区 Washington Square）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 40.73,
+  "origin_lon": -73.995,
+  "radius_m": 3000,
+  "distance_method": "华盛顿广场主校区 Silver Center 与 Waverly Building 一带（40.73, -73.995）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Apollo Bagels",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7303028,
+      "lon": -73.9944896,
+      "distance_m": 55,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/14271862611",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Apollo%20Bagels%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Apollo%20Bagels%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Apollo%20Bagels&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Heytea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7299454,
+      "lon": -73.9942424,
+      "distance_m": 64,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2550067150",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Heytea%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Heytea%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Heytea&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Bowllin'",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7305854,
+      "lon": -73.9950403,
+      "distance_m": 65,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7314202223",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bowllin%27%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bowllin%27%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bowllin%27&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "La Colombe Coffee Roasters",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7306339,
+      "lon": -73.9951375,
+      "distance_m": 71,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13507277200",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Colombe%20Coffee%20Roasters%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Colombe%20Coffee%20Roasters%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Colombe%20Coffee%20Roasters&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "The Boil",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7301569,
+      "lon": -73.9941457,
+      "distance_m": 74,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7477289147",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Boil%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Boil%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Boil&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Lazy Sundaes",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7301234,
+      "lon": -73.9941159,
+      "distance_m": 76,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2547162163",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lazy%20Sundaes%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lazy%20Sundaes%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lazy%20Sundaes&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Kung Fu Tea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7306776,
+      "lon": -73.9952135,
+      "distance_m": 77,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7314202222",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kung%20Fu%20Tea%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kung%20Fu%20Tea%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kung%20Fu%20Tea&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Ramen Takumi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7307321,
+      "lon": -73.9953031,
+      "distance_m": 85,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7314202221",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ramen%20Takumi%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ramen%20Takumi%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ramen%20Takumi&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Peppercorn Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7302029,
+      "lon": -73.9940209,
+      "distance_m": 86,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/5906911085",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Peppercorn%20Kitchen%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Peppercorn%20Kitchen%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Peppercorn%20Kitchen&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Yaso Noodle Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7302173,
+      "lon": -73.9940092,
+      "distance_m": 87,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7324240299",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yaso%20Noodle%20Bar%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yaso%20Noodle%20Bar%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yaso%20Noodle%20Bar&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Matto Espresso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7302457,
+      "lon": -73.9939666,
+      "distance_m": 91,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2547162213",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Matto%20Espresso%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Matto%20Espresso%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Matto%20Espresso&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "SANUKI UDON",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7292167,
+      "lon": -73.9956414,
+      "distance_m": 103,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/11620209249",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=SANUKI%20UDON%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=SANUKI%20UDON%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=SANUKI%20UDON&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7296098,
+      "lon": -73.9963468,
+      "distance_m": 121,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10769253446",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "fresh&co",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7297602,
+      "lon": -73.9932978,
+      "distance_m": 146,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9655041169",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=fresh%26co%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=fresh%26co%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=fresh%26co&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "sushi noon",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7310336,
+      "lon": -73.9937424,
+      "distance_m": 156,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9354018725",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=sushi%20noon%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=sushi%20noon%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=sushi%20noon&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "RokStar Chicken",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7310139,
+      "lon": -73.9936991,
+      "distance_m": 157,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14421972257",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=RokStar%20Chicken%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=RokStar%20Chicken%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=RokStar%20Chicken&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dunkin'",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7309943,
+      "lon": -73.9936589,
+      "distance_m": 158,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5164012128",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dunkin%27%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dunkin%27&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Lao Ma Spicy",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7309117,
+      "lon": -73.9934941,
+      "distance_m": 162,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7324239647",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lao%20Ma%20Spicy%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lao%20Ma%20Spicy%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lao%20Ma%20Spicy&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Wanpo Tea Shop",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7314777,
+      "lon": -73.9942487,
+      "distance_m": 176,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11627936545",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wanpo%20Tea%20Shop%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Wanpo%20Tea%20Shop%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Wanpo%20Tea%20Shop&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "McDonald's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7291001,
+      "lon": -73.9932306,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4202805400",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McDonald%27s%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McDonald%27s&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Potbelly",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7298459,
+      "lon": -73.9928398,
+      "distance_m": 183,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9552593825",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Potbelly%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Potbelly%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Potbelly&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Ambo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7311813,
+      "lon": -73.993476,
+      "distance_m": 184,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14380868723",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ambo%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ambo%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ambo&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dig",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7281492,
+      "lon": -73.9946724,
+      "distance_m": 208,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9283586621",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dig%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dig%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dig&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Luckin Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 40.7305616,
+      "lon": -73.9926382,
+      "distance_m": 209,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12980284301",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Luckin%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Luckin%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Luckin%20Coffee&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Le Basket",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.7279757,
+      "lon": -73.994851,
+      "distance_m": 225,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/886682281",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Basket%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Basket%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Basket&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Knickerbocker Bar & Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7319768,
+      "lon": -73.9942396,
+      "distance_m": 229,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3502137816",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Knickerbocker%20Bar%20%26%20Grill%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Knickerbocker%20Bar%20%26%20Grill%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Knickerbocker%20Bar%20%26%20Grill&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "The GRID",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.7279432,
+      "lon": -73.9942997,
+      "distance_m": 236,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2547036945",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20GRID%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20GRID%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20GRID&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    }
+  ]
+}
