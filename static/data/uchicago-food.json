@@ -1,0 +1,689 @@
+{
+  "school_id": "uchicago",
+  "campus": "芝加哥大学（海德公园主校区 Hyde Park Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 41.789722,
+  "origin_lon": -87.599722,
+  "radius_m": 3000,
+  "distance_method": "海德公园主校区 Main Quad（41.789722, -87.599722）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Grounds of Being",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7889997,
+      "lon": -87.5999703,
+      "distance_m": 83,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/5773699078",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Grounds%20of%20Being%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Grounds%20of%20Being%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Grounds%20of%20Being&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Cobb Coffee Shop",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.789119,
+      "lon": -87.6009538,
+      "distance_m": 122,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9319475833",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cobb%20Coffee%20Shop%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cobb%20Coffee%20Shop%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cobb%20Coffee%20Shop&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "French Press Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7897081,
+      "lon": -87.6017075,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5243143548",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=French%20Press%20Coffee%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=French%20Press%20Coffee%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=French%20Press%20Coffee&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Hutchinson Commons Food Court",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 41.7912253,
+      "lon": -87.5987741,
+      "distance_m": 185,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5773800133",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hutchinson%20Commons%20Food%20Court%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hutchinson%20Commons%20Food%20Court%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hutchinson%20Commons%20Food%20Court&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7898431,
+      "lon": -87.5973713,
+      "distance_m": 195,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9654528120",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Harper Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7879781,
+      "lon": -87.5992704,
+      "distance_m": 197,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6294166287",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Harper%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Harper%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Harper%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Hallowed Grounds",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7912563,
+      "lon": -87.5983113,
+      "distance_m": 207,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/6632496501",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hallowed%20Grounds%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hallowed%20Grounds%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hallowed%20Grounds&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Peach's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.790182,
+      "lon": -87.6028627,
+      "distance_m": 265,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9335298397",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Peach%27s%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Peach%27s%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Peach%27s%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Bartlett Dining Commons",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.7920902,
+      "lon": -87.5984991,
+      "distance_m": 282,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6632496502",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bartlett%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bartlett%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bartlett%20Dining%20Commons&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Plein Air Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7900203,
+      "lon": -87.5961366,
+      "distance_m": 299,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4729938691",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Plein%20Air%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Plein%20Air%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Plein%20Air%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Quantum Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7921103,
+      "lon": -87.6016611,
+      "distance_m": 310,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5773782014",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Quantum%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Quantum%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Quantum%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Ex Libris",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7925474,
+      "lon": -87.5993748,
+      "distance_m": 315,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5526413316",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ex%20Libris%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ex%20Libris%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ex%20Libris&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Burrito Beach",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.7912092,
+      "lon": -87.6039807,
+      "distance_m": 390,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4925403556",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Burrito%20Beach%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Burrito%20Beach%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Burrito%20Beach&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Panera Bread",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.7891965,
+      "lon": -87.6044884,
+      "distance_m": 399,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6632496505",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Panera%20Bread%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Panera%20Bread%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Panera%20Bread&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Sky Cafe",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 41.7909273,
+      "lon": -87.6044791,
+      "distance_m": 417,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6632496506",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sky%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sky%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sky%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Seoul Taco",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.7913352,
+      "lon": -87.5939424,
+      "distance_m": 512,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6904052969",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Seoul%20Taco%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Seoul%20Taco%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Seoul%20Taco&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Fairgrounds Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.794331,
+      "lon": -87.5988867,
+      "distance_m": 517,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/8086044789",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fairgrounds%20Coffee%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fairgrounds%20Coffee%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fairgrounds%20Coffee&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "TrueNorth Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7913357,
+      "lon": -87.5938479,
+      "distance_m": 519,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2356542022",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=TrueNorth%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=TrueNorth%20Cafe%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=TrueNorth%20Cafe&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Arley D. Cathey Dining Commons",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.785073,
+      "lon": -87.6003837,
+      "distance_m": 520,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5760814403",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arley%20D.%20Cathey%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Arley%20D.%20Cathey%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Arley%20D.%20Cathey%20Dining%20Commons&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Medici on 57th",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.7911983,
+      "lon": -87.5937466,
+      "distance_m": 522,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/226829154",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Medici%20on%2057th%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Medici%20on%2057th%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Medici%20on%2057th&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Baker Dining Commons",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.7944399,
+      "lon": -87.599234,
+      "distance_m": 526,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/6632496504",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Baker%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Baker%20Dining%20Commons%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Baker%20Dining%20Commons&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "BARDAVID",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.785815,
+      "lon": -87.5957588,
+      "distance_m": 545,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/12941563227",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=BARDAVID%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=BARDAVID%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=BARDAVID&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Noodles Etc",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.791333,
+      "lon": -87.5934223,
+      "distance_m": 552,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2356542034",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Noodles%20Etc%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Noodles%20Etc%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Noodles%20Etc&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Roux",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.794795,
+      "lon": -87.6005079,
+      "distance_m": 568,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/11070227607",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Roux%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Roux%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Roux&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Insomnia",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7948629,
+      "lon": -87.59919,
+      "distance_m": 573,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/6632496503",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Insomnia%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Insomnia%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Insomnia&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Te’amo Boba Bar",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.7948785,
+      "lon": -87.5989799,
+      "distance_m": 577,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/6303886441",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Te%E2%80%99amo%20Boba%20Bar%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Te%E2%80%99amo%20Boba%20Bar%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Te%E2%80%99amo%20Boba%20Bar&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    },
+    {
+      "name": "Nella Pizza e Pasta",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.7948754,
+      "lon": -87.5987636,
+      "distance_m": 579,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5773775704",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nella%20Pizza%20e%20Pasta%20Chicago%20IL"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nella%20Pizza%20e%20Pasta%20Chicago%20IL"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nella%20Pizza%20e%20Pasta&find_loc=Chicago%2C%20IL"
+        }
+      ]
+    }
+  ]
+}
