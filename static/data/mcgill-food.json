@@ -1,0 +1,689 @@
+{
+  "school_id": "mcgill",
+  "campus": "麦吉尔大学（市中心主校区 Downtown Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 45.505,
+  "origin_lon": -73.5775,
+  "radius_m": 3000,
+  "distance_method": "市中心主校区 Arts Building 与 Roddick Gates 一带（45.505, -73.5775）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Hot Dog Guy",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.5045822,
+      "lon": -73.5761958,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/9153134871",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hot%20Dog%20Guy%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hot%20Dog%20Guy%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hot%20Dog%20Guy&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "McConnell Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5059225,
+      "lon": -73.5762818,
+      "distance_m": 140,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1282761406",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McConnell%20Cafe%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McConnell%20Cafe%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McConnell%20Cafe&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Dispatch Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5059592,
+      "lon": -73.5763052,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9153134864",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dispatch%20Coffee%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dispatch%20Coffee%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dispatch%20Coffee&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Gerts Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5037328,
+      "lon": -73.5782359,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13256462002",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gerts%20Caf%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gerts%20Caf%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gerts%20Caf%C3%A9&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Cafétéria La Mosaïque",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5066931,
+      "lon": -73.5759841,
+      "distance_m": 222,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7039660870",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9t%C3%A9ria%20La%20Mosa%C3%AFque%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9t%C3%A9ria%20La%20Mosa%C3%AFque%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9t%C3%A9ria%20La%20Mosa%C3%AFque&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "McGill Pizza",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5070385,
+      "lon": -73.5760144,
+      "distance_m": 255,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/926984561",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McGill%20Pizza%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McGill%20Pizza%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McGill%20Pizza&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Vinh's Café",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5069495,
+      "lon": -73.5793915,
+      "distance_m": 262,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11793882085",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Vinh%27s%20Caf%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Vinh%27s%20Caf%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Vinh%27s%20Caf%C3%A9&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Nouilles Zhonghua",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5033002,
+      "lon": -73.5748957,
+      "distance_m": 277,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11067370506",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nouilles%20Zhonghua%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nouilles%20Zhonghua%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nouilles%20Zhonghua&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Humble Lion",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5034006,
+      "lon": -73.5747434,
+      "distance_m": 279,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5994564585",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Humble%20Lion%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Humble%20Lion%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Humble%20Lion&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Lola Rosa",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5072463,
+      "lon": -73.5758087,
+      "distance_m": 282,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/936010440",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lola%20Rosa%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lola%20Rosa%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lola%20Rosa&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Japote",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.5024991,
+      "lon": -73.5753045,
+      "distance_m": 327,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14382033801",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Japote%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Japote%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Japote&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Café Castel",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5020946,
+      "lon": -73.5765254,
+      "distance_m": 332,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10221376913",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Castel%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Castel%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Castel&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.502621,
+      "lon": -73.5801,
+      "distance_m": 333,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/998102228",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Boustan",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.5050774,
+      "lon": -73.5732168,
+      "distance_m": 334,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13267151602",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Boustan%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Boustan%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Boustan&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Tim Hortons",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5049869,
+      "lon": -73.5731795,
+      "distance_m": 337,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4869938919",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tim%20Hortons%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tim%20Hortons%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tim%20Hortons&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Second Cup",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5031189,
+      "lon": -73.5740712,
+      "distance_m": 339,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4483141789",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Second%20Cup%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Second%20Cup%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Second%20Cup&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "University Club",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5028278,
+      "lon": -73.5743022,
+      "distance_m": 347,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4479408304",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=University%20Club%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=University%20Club%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=University%20Club&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5018664,
+      "lon": -73.576922,
+      "distance_m": 351,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12194965406",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Opiano",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5018094,
+      "lon": -73.5769811,
+      "distance_m": 357,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6397196786",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Opiano%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Opiano%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Opiano&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Java u",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5053767,
+      "lon": -73.5729096,
+      "distance_m": 360,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/936979474",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Java%20u%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Java%20u%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Java%20u&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "LeMajesthé",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5047956,
+      "lon": -73.5727277,
+      "distance_m": 373,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/7265058699",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=LeMajesth%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=LeMajesth%C3%A9%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=LeMajesth%C3%A9&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Ganadara",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5047691,
+      "lon": -73.5726701,
+      "distance_m": 377,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12194842861",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ganadara%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ganadara%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ganadara&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "A&W",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.5046192,
+      "lon": -73.5725907,
+      "distance_m": 385,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/868484681",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=A%26W%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=A%26W%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=A%26W&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Sushi Sama",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5047759,
+      "lon": -73.5724392,
+      "distance_m": 395,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11265148008",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sushi%20Sama%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sushi%20Sama%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sushi%20Sama&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Hinnawi Bros",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 45.5046362,
+      "lon": -73.5724408,
+      "distance_m": 396,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/868479771",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hinnawi%20Bros%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hinnawi%20Bros%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hinnawi%20Bros&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Le Poké Station",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 45.5041712,
+      "lon": -73.5725312,
+      "distance_m": 398,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12620869574",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Pok%C3%A9%20Station%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Pok%C3%A9%20Station%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Pok%C3%A9%20Station&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    },
+    {
+      "name": "Yalla",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 45.5042299,
+      "lon": -73.5724814,
+      "distance_m": 400,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11265148007",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yalla%20Montreal%20QC"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yalla%20Montreal%20QC"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yalla&find_loc=Montreal%2C%20QC"
+        }
+      ]
+    }
+  ]
+}

@@ -69,6 +69,7 @@ export const UCLA_FOOD_DATA_URL = '/static/data/ucla-food.json';
 export const UPENN_FOOD_DATA_URL = '/static/data/upenn-food.json';
 export const TORONTO_FOOD_DATA_URL = '/static/data/toronto-food.json';
 export const UBC_FOOD_DATA_URL = '/static/data/ubc-food.json';
+export const MCGILL_FOOD_DATA_URL = '/static/data/mcgill-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1212,6 +1213,21 @@ export async function mountUBCFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = 'UBC 温哥华附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountMcGillFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'mcgill') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: MCGILL_FOOD_DATA_URL,
+    expectedSchoolId: 'mcgill',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '麦吉尔市中心附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
