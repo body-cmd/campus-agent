@@ -58,6 +58,7 @@ export const COLUMBIA_FOOD_DATA_URL = '/static/data/columbia-food.json';
 export const CORNELL_FOOD_DATA_URL = '/static/data/cornell-food.json';
 export const PRINCETON_FOOD_DATA_URL = '/static/data/princeton-food.json';
 export const YALE_FOOD_DATA_URL = '/static/data/yale-food.json';
+export const TOKYO_FOOD_DATA_URL = '/static/data/tokyo-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1036,6 +1037,21 @@ export async function mountYaleFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '耶鲁老校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountTokyoFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'tokyo') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: TOKYO_FOOD_DATA_URL,
+    expectedSchoolId: 'tokyo',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '东大本乡附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
