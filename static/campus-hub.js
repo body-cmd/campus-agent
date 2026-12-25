@@ -1,4 +1,4 @@
-import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard } from './gdut-food.js';
+import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard, mountNtuSgFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -233,6 +233,7 @@ async function init() {
     if (id === 'umacau') mountUmacauFoodCard($('umacau-food'));
     if (id === 'ntu-taiwan') mountNtuTaiwanFoodCard($('ntu-taiwan-food'));
     if (id === 'nus') mountNusFoodCard($('nus-food'));
+    if (id === 'ntu-sg') mountNtuSgFoodCard($('ntu-sg-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
