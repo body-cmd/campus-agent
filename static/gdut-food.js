@@ -77,6 +77,7 @@ export const ETH_ZURICH_FOOD_DATA_URL = '/static/data/eth-zurich-food.json';
 export const MELBOURNE_FOOD_DATA_URL = '/static/data/melbourne-food.json';
 export const USYD_FOOD_DATA_URL = '/static/data/usyd-food.json';
 export const NYU_FOOD_DATA_URL = '/static/data/nyu-food.json';
+export const UMICH_FOOD_DATA_URL = '/static/data/umich-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1340,6 +1341,21 @@ export async function mountNYUFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '纽约大学华盛顿广场附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUMichFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'umich') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UMICH_FOOD_DATA_URL,
+    expectedSchoolId: 'umich',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '密歇根安娜堡附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

@@ -1,0 +1,689 @@
+{
+  "school_id": "umich",
+  "campus": "密歇根大学安娜堡分校（中心校区 Central Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 42.276944,
+  "origin_lon": -83.738056,
+  "radius_m": 3000,
+  "distance_method": "安娜堡中心校区 The Diag 与 Hatcher Graduate Library 一带（42.276944, -83.738056）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Bert's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2758825,
+      "lon": -83.7371092,
+      "distance_m": 141,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3068653993",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bert%27s%20Cafe%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bert%27s%20Cafe%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bert%27s%20Cafe&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "UMMA Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2758485,
+      "lon": -83.7395153,
+      "distance_m": 171,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13287878030",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=UMMA%20Cafe%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=UMMA%20Cafe%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=UMMA%20Cafe&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Maizie's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.279008,
+      "lon": -83.737422,
+      "distance_m": 235,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3072665434",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Maizie%27s%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Maizie%27s%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Maizie%27s&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Panera Bread",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2787413,
+      "lon": -83.7397654,
+      "distance_m": 244,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2742771151",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Panera%20Bread%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Panera%20Bread%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Panera%20Bread&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Hola Seoul",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2787459,
+      "lon": -83.7399654,
+      "distance_m": 255,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4842861418",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hola%20Seoul%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hola%20Seoul%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hola%20Seoul&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Mama Satto",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2787451,
+      "lon": -83.7400547,
+      "distance_m": 259,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9099007295",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mama%20Satto%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mama%20Satto%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mama%20Satto&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Dunkin'",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2779779,
+      "lon": -83.7409608,
+      "distance_m": 265,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13123598952",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dunkin%27%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dunkin%27&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Bruegger's Bagels",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2787534,
+      "lon": -83.7402081,
+      "distance_m": 268,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5009753001",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bruegger%27s%20Bagels%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bruegger%27s%20Bagels%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bruegger%27s%20Bagels&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Joe's Pizza",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2752067,
+      "lon": -83.7356682,
+      "distance_m": 276,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9403993530",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Joe%27s%20Pizza%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Joe%27s%20Pizza%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Joe%27s%20Pizza&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Pita Kabob Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2779705,
+      "lon": -83.741119,
+      "distance_m": 277,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/748964467",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pita%20Kabob%20Grill%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pita%20Kabob%20Grill%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pita%20Kabob%20Grill&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "M-36 Coffee Roasters",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2751221,
+      "lon": -83.7356467,
+      "distance_m": 283,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3072665436",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=M-36%20Coffee%20Roasters%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=M-36%20Coffee%20Roasters%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=M-36%20Coffee%20Roasters&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Mercy's at the Bell Tower",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2791996,
+      "lon": -83.7397427,
+      "distance_m": 287,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2344584616",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mercy%27s%20at%20the%20Bell%20Tower%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mercy%27s%20at%20the%20Bell%20Tower%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mercy%27s%20at%20the%20Bell%20Tower&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Tianchu Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2779834,
+      "lon": -83.7412936,
+      "distance_m": 290,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2887264864",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tianchu%20Restaurant%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tianchu%20Restaurant%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tianchu%20Restaurant&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Noodles & Company",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2786287,
+      "lon": -83.7409386,
+      "distance_m": 302,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/749007099",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Noodles%20%26%20Company%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Noodles%20%26%20Company%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Noodles%20%26%20Company&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Raising Cane's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2748904,
+      "lon": -83.7356026,
+      "distance_m": 305,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13147598564",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Raising%20Cane%27s%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Raising%20Cane%27s%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Raising%20Cane%27s&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Sweetgreen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2789335,
+      "lon": -83.7406535,
+      "distance_m": 308,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2742714806",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sweetgreen%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sweetgreen%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sweetgreen&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Paris Bahn Mi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2779681,
+      "lon": -83.7415522,
+      "distance_m": 309,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/748967871",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Paris%20Bahn%20Mi%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Paris%20Bahn%20Mi%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Paris%20Bahn%20Mi&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Red Hawk Bar and Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2787669,
+      "lon": -83.7409497,
+      "distance_m": 313,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4945806631",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Red%20Hawk%20Bar%20and%20Grill%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Red%20Hawk%20Bar%20and%20Grill%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Red%20Hawk%20Bar%20and%20Grill&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Comet Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2784432,
+      "lon": -83.7412937,
+      "distance_m": 314,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2760098981",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Comet%20Coffee%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Comet%20Coffee%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Comet%20Coffee&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Yogurt Rush",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2788057,
+      "lon": -83.7409478,
+      "distance_m": 315,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2874423482",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yogurt%20Rush%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yogurt%20Rush%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yogurt%20Rush&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Amer's Delicatessen",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2788228,
+      "lon": -83.7409479,
+      "distance_m": 317,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2874423480",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Amer%27s%20Delicatessen%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Amer%27s%20Delicatessen%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Amer%27s%20Delicatessen&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Chicago Reds",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2788377,
+      "lon": -83.7409473,
+      "distance_m": 318,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2874423481",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chicago%20Reds%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chicago%20Reds%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chicago%20Reds&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Poke Poke Sushi Unrolled",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2788835,
+      "lon": -83.7409466,
+      "distance_m": 321,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/9099124100",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Poke%20Poke%20Sushi%20Unrolled%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Poke%20Poke%20Sushi%20Unrolled%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Poke%20Poke%20Sushi%20Unrolled&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Sharetea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2789608,
+      "lon": -83.7409578,
+      "distance_m": 328,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2874423483",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sharetea%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sharetea%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sharetea&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "New York Pizza Depot",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.2779573,
+      "lon": -83.7418479,
+      "distance_m": 332,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4958401112",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=New%20York%20Pizza%20Depot%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=New%20York%20Pizza%20Depot%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=New%20York%20Pizza%20Depot&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "BO's Bagels",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.2748621,
+      "lon": -83.7351276,
+      "distance_m": 334,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14045913845",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=BO%27s%20Bagels%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=BO%27s%20Bagels%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=BO%27s%20Bagels&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    },
+    {
+      "name": "Misfit Society Coffee Club",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 42.2745203,
+      "lon": -83.7355533,
+      "distance_m": 339,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13340511601",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Misfit%20Society%20Coffee%20Club%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Misfit%20Society%20Coffee%20Club%20Ann%20Arbor%20MI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Misfit%20Society%20Coffee%20Club&find_loc=Ann%20Arbor%2C%20MI"
+        }
+      ]
+    }
+  ]
+}
