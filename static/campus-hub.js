@@ -1,4 +1,4 @@
-import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard, mountNtuSgFoodCard, mountOxfordFoodCard, mountCambridgeFoodCard, mountStanfordFoodCard, mountMitFoodCard, mountHarvardFoodCard, mountCaltechFoodCard } from './gdut-food.js';
+import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard, mountNtuSgFoodCard, mountOxfordFoodCard, mountCambridgeFoodCard, mountStanfordFoodCard, mountMitFoodCard, mountHarvardFoodCard, mountCaltechFoodCard, mountColumbiaFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
 import { mountBento, exampleQuestions } from "./bento.js";
@@ -240,6 +240,7 @@ async function init() {
     if (id === 'mit') mountMitFoodCard($('mit-food'));
     if (id === 'harvard') mountHarvardFoodCard($('harvard-food'));
     if (id === 'caltech') mountCaltechFoodCard($('caltech-food'));
+    if (id === 'columbia') mountColumbiaFoodCard($('columbia-food'));
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
