@@ -2741,3 +2741,39 @@
 @media (max-width: 600px) {
   #eth-zurich-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
 }
+#melbourne-food .gf-head, #melbourne-food .gf-item-top, #melbourne-food .gf-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+#melbourne-food .gf-title { margin: 0; }
+#melbourne-food .gf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+#melbourne-food .gf-item {
+  padding: .8rem;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  background: var(--cb-paper-deep);
+  overflow-wrap: anywhere;
+}
+#melbourne-food :is(.gf-meta, .gf-cat, .gf-dist, .gf-links) {
+  font-size: .85rem;
+  color: var(--cb-muted);
+  line-height: 1.6;
+}
+#melbourne-food .gf-links { justify-content: flex-start; }
+#melbourne-food .gf-link { color: var(--cb-ink); }
+@media (max-width: 900px) {
+  #melbourne-food .gf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #melbourne-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
+}
