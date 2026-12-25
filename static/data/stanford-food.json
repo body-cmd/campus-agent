@@ -1,0 +1,689 @@
+{
+  "school_id": "stanford",
+  "campus": "斯坦福大学（主校区 Main Quad）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 37.4275,
+  "origin_lon": -122.170278,
+  "radius_m": 3000,
+  "distance_method": "主校区 Main Quad（37.4275, -122.170278）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Olives",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4282079,
+      "lon": -122.16882,
+      "distance_m": 151,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/340332115",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Olives%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Olives%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Olives&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "The Axe & Palm",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4250488,
+      "lon": -122.170496,
+      "distance_m": 273,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/281870217",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Axe%20%26%20Palm%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Axe%20%26%20Palm%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Axe%20%26%20Palm&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Voyager Craft Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4299701,
+      "lon": -122.1716614,
+      "distance_m": 301,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13189536464",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Voyager%20Craft%20Coffee%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Voyager%20Craft%20Coffee%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Voyager%20Craft%20Coffee&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Stanford Bookstore Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4250221,
+      "lon": -122.1688008,
+      "distance_m": 305,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4742742429",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stanford%20Bookstore%20Caf%C3%A9%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Stanford%20Bookstore%20Caf%C3%A9%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Stanford%20Bookstore%20Caf%C3%A9&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Coupa Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4262037,
+      "lon": -122.1669739,
+      "distance_m": 325,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/232805662",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coupa%20Caf%C3%A9%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coupa%20Caf%C3%A9%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coupa%20Caf%C3%A9&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Kikka Sushi",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4245783,
+      "lon": -122.170938,
+      "distance_m": 330,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5555953388",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kikka%20Sushi%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kikka%20Sushi%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kikka%20Sushi&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Panda Express",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4245393,
+      "lon": -122.170991,
+      "distance_m": 335,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4475806678",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Panda%20Express%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Panda%20Express%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Panda%20Express&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Union Square",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4244824,
+      "lon": -122.170871,
+      "distance_m": 340,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/281870184",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Union%20Square%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Union%20Square%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Union%20Square&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Wetzel's Pretzels",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4244547,
+      "lon": -122.170777,
+      "distance_m": 341,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5555953386",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wetzel%27s%20Pretzels%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Wetzel%27s%20Pretzels%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Wetzel%27s%20Pretzels&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.424476,
+      "lon": -122.171011,
+      "distance_m": 342,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5555953387",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Zaida's Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4244372,
+      "lon": -122.170714,
+      "distance_m": 343,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/281870179",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Zaida%27s%20Kitchen%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Zaida%27s%20Kitchen%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Zaida%27s%20Kitchen&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Forbes Family Cafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4280832,
+      "lon": -122.174103,
+      "distance_m": 344,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1782081116",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Forbes%20Family%20Cafe%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Forbes%20Family%20Cafe%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Forbes%20Family%20Cafe&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4243503,
+      "lon": -122.170831,
+      "distance_m": 354,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5555953390",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Bytes Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4293614,
+      "lon": -122.1735455,
+      "distance_m": 355,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/287462718",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bytes%20Cafe%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bytes%20Cafe%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bytes%20Cafe&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Jamba",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4242642,
+      "lon": -122.1707343,
+      "distance_m": 362,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/281870129",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jamba%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jamba%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jamba&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Blend Eatery",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.430451,
+      "lon": -122.1724507,
+      "distance_m": 380,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6444457266",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blend%20Eatery%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blend%20Eatery%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blend%20Eatery&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "CoHo",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.424076,
+      "lon": -122.1708258,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/281870028",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=CoHo%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=CoHo%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=CoHo&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Treehouse",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.423915,
+      "lon": -122.171192,
+      "distance_m": 407,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/281870039",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Treehouse%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Treehouse%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Treehouse&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Cafe Buttery (serving Peet's Coffee)",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.430979,
+      "lon": -122.1741744,
+      "distance_m": 518,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1708076036",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Buttery%20%28serving%20Peet%27s%20Coffee%29%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20Buttery%20%28serving%20Peet%27s%20Coffee%29%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20Buttery%20%28serving%20Peet%27s%20Coffee%29&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Nexus Cafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4309062,
+      "lon": -122.1745204,
+      "distance_m": 533,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/1708076074",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nexus%20Cafe%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nexus%20Cafe%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nexus%20Cafe&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Stern Dining",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4243217,
+      "lon": -122.165628,
+      "distance_m": 542,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/281869945",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stern%20Dining%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Stern%20Dining%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Stern%20Dining&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Ike's Press",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4324544,
+      "lon": -122.1717798,
+      "distance_m": 567,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5532684528",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ike%27s%20Press%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ike%27s%20Press%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ike%27s%20Press&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Cantor Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4326574,
+      "lon": -122.1712381,
+      "distance_m": 580,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/6593596200",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cantor%20Cafe%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cantor%20Cafe%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cantor%20Cafe&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Arrillaga Family Dining Commons",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4254196,
+      "lon": -122.1641092,
+      "distance_m": 592,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/333374283",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arrillaga%20Family%20Dining%20Commons%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Arrillaga%20Family%20Dining%20Commons%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Arrillaga%20Family%20Dining%20Commons&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Alumni Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4308433,
+      "lon": -122.1646839,
+      "distance_m": 618,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/1255955100",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Alumni%20Caf%C3%A9%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Alumni%20Caf%C3%A9%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Alumni%20Caf%C3%A9&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Arbuckle Dining Pavillion",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4282873,
+      "lon": -122.1627668,
+      "distance_m": 669,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/2392411741",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arbuckle%20Dining%20Pavillion%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Arbuckle%20Dining%20Pavillion%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Arbuckle%20Dining%20Pavillion&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    },
+    {
+      "name": "Med Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4319649,
+      "lon": -122.1755772,
+      "distance_m": 682,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/1708076048",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Med%20Cafe%20Stanford%20CA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Med%20Cafe%20Stanford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Med%20Cafe&find_loc=Stanford%2C%20CA"
+        }
+      ]
+    }
+  ]
+}
