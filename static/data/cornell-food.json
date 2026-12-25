@@ -1,0 +1,689 @@
+{
+  "school_id": "cornell",
+  "campus": "康奈尔大学（伊萨卡主校区 Arts Quad）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 42.4492,
+  "origin_lon": -76.4839,
+  "radius_m": 3000,
+  "distance_method": "伊萨卡主校区 Arts Quad（42.4492, -76.4839）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Temple of Zeus",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.449071,
+      "lon": -76.4833193,
+      "distance_m": 50,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2095832605",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Temple%20of%20Zeus%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Temple%20of%20Zeus%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Temple%20of%20Zeus&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Amit Bhatia Libe Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4479489,
+      "lon": -76.4846903,
+      "distance_m": 153,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2095832671",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Amit%20Bhatia%20Libe%20Caf%C3%A9%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Amit%20Bhatia%20Libe%20Caf%C3%A9%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Amit%20Bhatia%20Libe%20Caf%C3%A9&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "The Green Dragon",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4508701,
+      "lon": -76.4842129,
+      "distance_m": 187,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2095832647",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Green%20Dragon%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Green%20Dragon%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Green%20Dragon&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Franny's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4510624,
+      "lon": -76.4842285,
+      "distance_m": 209,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3840051820",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Franny%27s%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Franny%27s%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Franny%27s&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Goldies",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.4501265,
+      "lon": -76.4814047,
+      "distance_m": 229,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2095834019",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Goldies%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Goldies%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Goldies&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Café Jennie",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.446787,
+      "lon": -76.4844825,
+      "distance_m": 273,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13298062634",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Jennie%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Jennie%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Jennie&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Straight from the Market",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4467228,
+      "lon": -76.4858197,
+      "distance_m": 317,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13298062635",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Straight%20from%20the%20Market%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Straight%20from%20the%20Market%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Straight%20from%20the%20Market&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Taverna Banfi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4465286,
+      "lon": -76.4821629,
+      "distance_m": 329,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12008684084",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Taverna%20Banfi%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Taverna%20Banfi%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Taverna%20Banfi&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Okenshields",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4465778,
+      "lon": -76.4857954,
+      "distance_m": 330,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2095832657",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Okenshields%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Okenshields%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Okenshields&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Mac's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4463543,
+      "lon": -76.4820262,
+      "distance_m": 352,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13298062632",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mac%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mac%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mac%27s%20Cafe&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "The Terrace Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4462673,
+      "lon": -76.4820178,
+      "distance_m": 361,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12016026390",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Terrace%20Restaurant%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Terrace%20Restaurant%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Terrace%20Restaurant&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Atrium Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4459525,
+      "lon": -76.4833592,
+      "distance_m": 364,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13298062633",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Atrium%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Atrium%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Atrium%20Cafe&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Bus Stop Bagels",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.44785,
+      "lon": -76.4794439,
+      "distance_m": 395,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2095834022",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bus%20Stop%20Bagels%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bus%20Stop%20Bagels%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bus%20Stop%20Bagels&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Martha's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.4502091,
+      "lon": -76.4791167,
+      "distance_m": 408,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2095834018",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Martha%27s%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Martha%27s%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Martha%27s&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Trillium",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.447945,
+      "lon": -76.4790952,
+      "distance_m": 418,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2095834016",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Trillium%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Trillium%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Trillium&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Risley Dining",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4532608,
+      "lon": -76.4822066,
+      "distance_m": 472,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2095822851",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Risley%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Risley%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Risley%20Dining&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Mattin's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4447323,
+      "lon": -76.4824213,
+      "distance_m": 511,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4482618704",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mattin%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mattin%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mattin%27s%20Cafe&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Louie's Lunch",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.4533598,
+      "lon": -76.4812249,
+      "distance_m": 512,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2095822763",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Louie%27s%20Lunch%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Louie%27s%20Lunch%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Louie%27s%20Lunch&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Gimme! Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4448918,
+      "lon": -76.4811448,
+      "distance_m": 530,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/10075676849",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gimme%21%20Coffee%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gimme%21%20Coffee%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gimme%21%20Coffee&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Carol's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.45318,
+      "lon": -76.4793192,
+      "distance_m": 581,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2108342530",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Carol%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Carol%27s%20Cafe%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Carol%27s%20Cafe&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Fork and Gavel",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.4435955,
+      "lon": -76.4862929,
+      "distance_m": 653,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4482618705",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fork%20and%20Gavel%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fork%20and%20Gavel%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fork%20and%20Gavel&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Collegetown Bagels",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.4422537,
+      "lon": -76.4854725,
+      "distance_m": 783,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/977202978",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Collegetown%20Bagels%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Collegetown%20Bagels%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Collegetown%20Bagels&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Fusia Bento Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.442172,
+      "lon": -76.4851322,
+      "distance_m": 788,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/8557401130",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fusia%20Bento%20Bar%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fusia%20Bento%20Bar%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fusia%20Bento%20Bar&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Morrison Dining",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.4555602,
+      "lon": -76.4793243,
+      "distance_m": 801,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/1151622577",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Morrison%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Morrison%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Morrison%20Dining&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "North Star Dining",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4535179,
+      "lon": -76.4759957,
+      "distance_m": 807,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/2108337074",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=North%20Star%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=North%20Star%20Dining%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=North%20Star%20Dining&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "D.P. Dough",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4418993,
+      "lon": -76.4853983,
+      "distance_m": 821,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/9170494592",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=D.P.%20Dough%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=D.P.%20Dough%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=D.P.%20Dough&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dos Amigos",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.4418332,
+      "lon": -76.4851139,
+      "distance_m": 825,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/9167259016",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dos%20Amigos%20Ithaca%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dos%20Amigos%20Ithaca%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dos%20Amigos&find_loc=Ithaca%2C%20NY"
+        }
+      ]
+    }
+  ]
+}
