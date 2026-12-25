@@ -1,0 +1,689 @@
+{
+  "school_id": "princeton",
+  "campus": "普林斯顿大学（主校区 Nassau Hall）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 40.345278,
+  "origin_lon": -74.656111,
+  "radius_m": 3000,
+  "distance_method": "主校区 Nassau Hall 一带（40.345278, -74.656111）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Roots Ocean Prime",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3433357,
+      "lon": -74.6594399,
+      "distance_m": 355,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/626575413",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Roots%20Ocean%20Prime%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Roots%20Ocean%20Prime%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Roots%20Ocean%20Prime&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Maruichi Japanese Food & Deli",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3502626,
+      "lon": -74.6582731,
+      "distance_m": 584,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/14104589664",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Maruichi%20Japanese%20Food%20%26%20Deli%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Maruichi%20Japanese%20Food%20%26%20Deli%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Maruichi%20Japanese%20Food%20%26%20Deli&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "fruita bowl",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3503633,
+      "lon": -74.6578635,
+      "distance_m": 585,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/4827960022",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=fruita%20bowl%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=fruita%20bowl%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=fruita%20bowl&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Tacoria",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3500253,
+      "lon": -74.6591241,
+      "distance_m": 586,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/4827959914",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tacoria%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tacoria%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tacoria&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "PJ's Pancake House",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3504103,
+      "lon": -74.657732,
+      "distance_m": 587,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/4827960024",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=PJ%27s%20Pancake%20House%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=PJ%27s%20Pancake%20House%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=PJ%27s%20Pancake%20House&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3499267,
+      "lon": -74.6594551,
+      "distance_m": 590,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2202090896",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Say Cheez",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3506403,
+      "lon": -74.6555375,
+      "distance_m": 598,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/4802855944",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Say%20Cheez%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Say%20Cheez%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Say%20Cheez&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "MTea Sushi & Dessert",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3497342,
+      "lon": -74.6601271,
+      "distance_m": 601,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4828008626",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=MTea%20Sushi%20%26%20Dessert%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=MTea%20Sushi%20%26%20Dessert%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=MTea%20Sushi%20%26%20Dessert&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Alfalfa",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3504853,
+      "lon": -74.6580608,
+      "distance_m": 602,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/way/490610249",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Alfalfa%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Alfalfa%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Alfalfa&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Nassau Sushi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3506972,
+      "lon": -74.6557457,
+      "distance_m": 603,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4802855942",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nassau%20Sushi%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nassau%20Sushi%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nassau%20Sushi&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Kung Fu Tea",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3496821,
+      "lon": -74.6603363,
+      "distance_m": 607,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4828008622",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kung%20Fu%20Tea%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kung%20Fu%20Tea%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kung%20Fu%20Tea&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "The Mint",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3507523,
+      "lon": -74.6566561,
+      "distance_m": 610,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/1325970485",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Mint%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Mint%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Mint&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Agricola Eatery",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3501239,
+      "lon": -74.6598063,
+      "distance_m": 623,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/3010370159",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Agricola%20Eatery%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Agricola%20Eatery%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Agricola%20Eatery&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "J S Foodies",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3505056,
+      "lon": -74.6589766,
+      "distance_m": 630,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/way/488281773",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=J%20S%20Foodies%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=J%20S%20Foodies%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=J%20S%20Foodies&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Thai delight",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3509522,
+      "lon": -74.6559453,
+      "distance_m": 631,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/way/490583674",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Thai%20delight%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Thai%20delight%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Thai%20delight&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Aspendos Mediterranean Cuisine",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3509981,
+      "lon": -74.6556967,
+      "distance_m": 637,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4827721617",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aspendos%20Mediterranean%20Cuisine%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Aspendos%20Mediterranean%20Cuisine%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Aspendos%20Mediterranean%20Cuisine&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Small World Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3501429,
+      "lon": -74.6601565,
+      "distance_m": 640,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/2201042063",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Small%20World%20Coffee%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Small%20World%20Coffee%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Small%20World%20Coffee&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Taste of Mexico",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3510997,
+      "lon": -74.6560262,
+      "distance_m": 647,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/3367015773",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Taste%20of%20Mexico%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Taste%20of%20Mexico%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Taste%20of%20Mexico&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Arlee's Raw Blends",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3502243,
+      "lon": -74.6601631,
+      "distance_m": 648,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/10208534300",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arlee%27s%20Raw%20Blends%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Arlee%27s%20Raw%20Blends%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Arlee%27s%20Raw%20Blends&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Winberie's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3498875,
+      "lon": -74.6608821,
+      "distance_m": 653,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4828008621",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Winberie%27s%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Winberie%27s%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Winberie%27s&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Jules Thin Crust",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3503689,
+      "lon": -74.6602176,
+      "distance_m": 665,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4828008629",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jules%20Thin%20Crust%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jules%20Thin%20Crust%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jules%20Thin%20Crust&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Mamoun's Falafel",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.3504221,
+      "lon": -74.6602417,
+      "distance_m": 671,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4828008630",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mamoun%27s%20Falafel%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mamoun%27s%20Falafel%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mamoun%27s%20Falafel&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "La Mezzaluna",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3506002,
+      "lon": -74.6599965,
+      "distance_m": 677,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4827959908",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Mezzaluna%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Mezzaluna%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Mezzaluna&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Ellinikon",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3513028,
+      "lon": -74.654813,
+      "distance_m": 679,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/10085089043",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ellinikon%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ellinikon%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ellinikon&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Junbi",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3506605,
+      "lon": -74.6600247,
+      "distance_m": 684,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/4827959907",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Junbi%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Junbi%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Junbi&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "illy Coffee At Earth's End Princeton",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.3511759,
+      "lon": -74.6584799,
+      "distance_m": 686,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/491809778",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=illy%20Coffee%20At%20Earth%27s%20End%20Princeton%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=illy%20Coffee%20At%20Earth%27s%20End%20Princeton%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=illy%20Coffee%20At%20Earth%27s%20End%20Princeton&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    },
+    {
+      "name": "Triumph Brewing Company",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.3501895,
+      "lon": -74.6610285,
+      "distance_m": 687,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/210375361",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Triumph%20Brewing%20Company%20Princeton%20NJ"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Triumph%20Brewing%20Company%20Princeton%20NJ"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Triumph%20Brewing%20Company&find_loc=Princeton%2C%20NJ"
+        }
+      ]
+    }
+  ]
+}
