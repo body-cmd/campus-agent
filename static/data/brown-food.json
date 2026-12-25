@@ -1,0 +1,689 @@
+{
+  "school_id": "brown",
+  "campus": "布朗大学（学院山主校区 College Hill）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 41.826,
+  "origin_lon": -71.403,
+  "radius_m": 3000,
+  "distance_method": "学院山主校区 University Hall 与 Van Wickle Gates 一带（41.826, -71.403）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Blue Room",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8268121,
+      "lon": -71.4035557,
+      "distance_m": 101,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4769729723",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blue%20Room%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blue%20Room%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blue%20Room&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Sharpe Refectory",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8251132,
+      "lon": -71.4008359,
+      "distance_m": 205,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/177016151",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sharpe%20Refectory%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sharpe%20Refectory%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sharpe%20Refectory&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "The Ivy Room",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8251186,
+      "lon": -71.4008036,
+      "distance_m": 207,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4769729722",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Ivy%20Room%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Ivy%20Room%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Ivy%20Room&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Pokeworks",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8273708,
+      "lon": -71.4007072,
+      "distance_m": 244,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10242936060",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pokeworks%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pokeworks%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pokeworks&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "In the Pink",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.8274115,
+      "lon": -71.4003564,
+      "distance_m": 269,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13950717192",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=In%20the%20Pink%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=In%20the%20Pink%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=In%20the%20Pink&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "The English Cellar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.828,
+      "lon": -71.4010896,
+      "distance_m": 273,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3655058040",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20English%20Cellar%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20English%20Cellar%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20English%20Cellar&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Mala Noodles",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8275395,
+      "lon": -71.4003639,
+      "distance_m": 278,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13950746661",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mala%20Noodles%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mala%20Noodles%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mala%20Noodles&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Viva",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.827996,
+      "lon": -71.4008321,
+      "distance_m": 286,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3655058041",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Viva%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Viva%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Viva&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Baja's Taqueria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8277878,
+      "lon": -71.4004833,
+      "distance_m": 288,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14101918687",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Baja%27s%20Taqueria%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Baja%27s%20Taqueria%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Baja%27s%20Taqueria&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Abu Yarub Al-Shami",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.827892,
+      "lon": -71.4005133,
+      "distance_m": 294,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14101918686",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Abu%20Yarub%20Al-Shami%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Abu%20Yarub%20Al-Shami%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Abu%20Yarub%20Al-Shami&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "La Crêperie",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8277863,
+      "lon": -71.4002126,
+      "distance_m": 305,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3221185251",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Cr%C3%AAperie%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Cr%C3%AAperie%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Cr%C3%AAperie&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Japanese Sushi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8274844,
+      "lon": -71.3997591,
+      "distance_m": 315,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14101918684",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Japanese%20Sushi%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Japanese%20Sushi%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Japanese%20Sushi&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Chipotle",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.8282551,
+      "lon": -71.400507,
+      "distance_m": 325,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3011781355",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chipotle%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chipotle%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chipotle&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Den Den Korean Fried Chicken",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8282839,
+      "lon": -71.4003306,
+      "distance_m": 337,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13625867601",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Den%20Den%20Korean%20Fried%20Chicken%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Den%20Den%20Korean%20Fried%20Chicken%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Den%20Den%20Korean%20Fried%20Chicken&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Shake Shack",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.8284944,
+      "lon": -71.4006093,
+      "distance_m": 341,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10756797205",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shake%20Shack%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shake%20Shack%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shake%20Shack&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "12 Dumplings",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8248067,
+      "lon": -71.3990903,
+      "distance_m": 350,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13961320828",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=12%20Dumplings%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=12%20Dumplings%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=12%20Dumplings&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Louis Family Restaurant",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8246606,
+      "lon": -71.3990628,
+      "distance_m": 359,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1959958552",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Louis%20Family%20Restaurant%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Louis%20Family%20Restaurant%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Louis%20Family%20Restaurant&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Parkside Rotisserie and bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8248413,
+      "lon": -71.4070741,
+      "distance_m": 361,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4270845398",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Parkside%20Rotisserie%20and%20bar%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Parkside%20Rotisserie%20and%20bar%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Parkside%20Rotisserie%20and%20bar&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Aroma Joe's",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8287759,
+      "lon": -71.4005765,
+      "distance_m": 368,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11658492931",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aroma%20Joe%27s%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Aroma%20Joe%27s%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Aroma%20Joe%27s&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Kabob and Curry",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8289146,
+      "lon": -71.4005729,
+      "distance_m": 381,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/185225909",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kabob%20and%20Curry%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kabob%20and%20Curry%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kabob%20and%20Curry&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Andreas",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8290779,
+      "lon": -71.4009344,
+      "distance_m": 383,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1957901744",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Andreas%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Andreas%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Andreas&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Ceremony",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8242276,
+      "lon": -71.4069757,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13188699480",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ceremony%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ceremony%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ceremony&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Caliente Mexican Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8289914,
+      "lon": -71.4006485,
+      "distance_m": 385,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/7461336295",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caliente%20Mexican%20Grill%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caliente%20Mexican%20Grill%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caliente%20Mexican%20Grill&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Hemenway's Seafood Grill and Oyster Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8241657,
+      "lon": -71.4069775,
+      "distance_m": 388,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4270843051",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hemenway%27s%20Seafood%20Grill%20and%20Oyster%20Bar%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hemenway%27s%20Seafood%20Grill%20and%20Oyster%20Bar%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hemenway%27s%20Seafood%20Grill%20and%20Oyster%20Bar&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "B.GOOD",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.8290872,
+      "lon": -71.4006439,
+      "distance_m": 395,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6053341837",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=B.GOOD%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=B.GOOD%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=B.GOOD&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "Bolt Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 41.8268676,
+      "lon": -71.4076534,
+      "distance_m": 397,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13996039387",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bolt%20Coffee%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bolt%20Coffee%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bolt%20Coffee&find_loc=Providence%2C%20RI"
+        }
+      ]
+    },
+    {
+      "name": "bb.q Chicken",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.8293332,
+      "lon": -71.4009589,
+      "distance_m": 407,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/3474120649",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=bb.q%20Chicken%20Providence%20RI"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=bb.q%20Chicken%20Providence%20RI"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=bb.q%20Chicken&find_loc=Providence%2C%20RI"
+        }
+      ]
+    }
+  ]
+}
