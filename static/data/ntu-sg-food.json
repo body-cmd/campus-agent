@@ -1,0 +1,689 @@
+{
+  "school_id": "ntu-sg",
+  "campus": "南洋理工大学（裕廊西校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 1.345833,
+  "origin_lon": 103.68,
+  "radius_m": 3000,
+  "distance_method": "裕廊西校区中心（1.345833, 103.68）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "The Quad",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.3449084,
+      "lon": 103.6798638,
+      "distance_m": 104,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7321337674",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Quad"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Quad%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Quad&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "豆先生",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3466439,
+      "lon": 103.6806811,
+      "distance_m": 118,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7169785194",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E8%B1%86%E5%85%88%E7%94%9F"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%B1%86%E5%85%88%E7%94%9F%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%B1%86%E5%85%88%E7%94%9F&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3469007,
+      "lon": 103.6801219,
+      "distance_m": 119,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3922461042",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Starbucks"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Starbucks&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "赛百味",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 1.3469011,
+      "lon": 103.6802059,
+      "distance_m": 121,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3922461045",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E8%B5%9B%E7%99%BE%E5%91%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%B5%9B%E7%99%BE%E5%91%B3%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E8%B5%9B%E7%99%BE%E5%91%B3&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "麦当劳",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 1.3469014,
+      "lon": 103.6802831,
+      "distance_m": 123,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2059516825",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E9%BA%A6%E5%BD%93%E5%8A%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%A6%E5%BD%93%E5%8A%B3%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E9%BA%A6%E5%BD%93%E5%8A%B3&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "North Spine Food Court",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.3470031,
+      "lon": 103.6800715,
+      "distance_m": 130,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3922461048",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=North%20Spine%20Food%20Court"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=North%20Spine%20Food%20Court%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=North%20Spine%20Food%20Court&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Thai Dynasty Express",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.346682,
+      "lon": 103.6808466,
+      "distance_m": 133,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611433",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Thai%20Dynasty%20Express"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Thai%20Dynasty%20Express%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Thai%20Dynasty%20Express&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Yew Kee Specialities",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3467393,
+      "lon": 103.6807919,
+      "distance_m": 134,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611432",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Yew%20Kee%20Specialities"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yew%20Kee%20Specialities%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Yew%20Kee%20Specialities&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "吃茶三千",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.346735,
+      "lon": 103.6808469,
+      "distance_m": 138,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13119285079",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E5%90%83%E8%8C%B6%E4%B8%89%E5%8D%83"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%83%E8%8C%B6%E4%B8%89%E5%8D%83%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%90%83%E8%8C%B6%E4%B8%89%E5%8D%83&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Venture Drive Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3469781,
+      "lon": 103.6805214,
+      "distance_m": 140,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611434",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Venture%20Drive%20Coffee"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Venture%20Drive%20Coffee%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Venture%20Drive%20Coffee&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Crowded Bowl",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3468252,
+      "lon": 103.6807915,
+      "distance_m": 141,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611431",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Crowded%20Bowl"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Crowded%20Bowl%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Crowded%20Bowl&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "The Soup Spoon Union",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3469626,
+      "lon": 103.6806,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4208133206",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=The%20Soup%20Spoon%20Union"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Soup%20Spoon%20Union%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=The%20Soup%20Spoon%20Union&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Bismillah Biryani",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3470599,
+      "lon": 103.6803826,
+      "distance_m": 143,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13119285080",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Bismillah%20Biryani"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bismillah%20Biryani%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Bismillah%20Biryani&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Each-A-Cup",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3468483,
+      "lon": 103.6808477,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4751149020",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Each-A-Cup"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Each-A-Cup%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Each-A-Cup&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Pasta Express",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3469341,
+      "lon": 103.680791,
+      "distance_m": 151,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611430",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Pasta%20Express"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pasta%20Express%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Pasta%20Express&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Boost Juice",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.347154,
+      "lon": 103.6805162,
+      "distance_m": 158,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10687611435",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Boost%20Juice"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Boost%20Juice%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Boost%20Juice&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Popeyes",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 1.3472618,
+      "lon": 103.6801028,
+      "distance_m": 159,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3922461043",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Popeyes"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Popeyes%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Popeyes&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Encik Tan",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.347261,
+      "lon": 103.6801542,
+      "distance_m": 160,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3922461044",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Encik%20Tan"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Encik%20Tan%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Encik%20Tan&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Pen & Inc",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3472826,
+      "lon": 103.6799473,
+      "distance_m": 161,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4751158428",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Pen%20%26%20Inc"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pen%20%26%20Inc%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Pen%20%26%20Inc&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Yilin Likes Tea",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3472263,
+      "lon": 103.6807038,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10837019614",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Yilin%20Likes%20Tea"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yilin%20Likes%20Tea%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Yilin%20Likes%20Tea&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Coffee Faculty",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3441201,
+      "lon": 103.6805107,
+      "distance_m": 199,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3922463562",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Coffee%20Faculty"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Faculty%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Coffee%20Faculty&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "June's Breathe Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.344709,
+      "lon": 103.6783322,
+      "distance_m": 224,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4755243794",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=June%27s%20Breathe%20Cafe"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=June%27s%20Breathe%20Cafe%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=June%27s%20Breathe%20Cafe&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Domino's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 1.3477155,
+      "lon": 103.6816406,
+      "distance_m": 278,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10687611437",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Domino%27s"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Domino%27s%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Domino%27s&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Connect 71 Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3482745,
+      "lon": 103.6816276,
+      "distance_m": 326,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10687611436",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Connect%2071%20Cafe"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Connect%2071%20Cafe%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Connect%2071%20Cafe&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Xuji by Quad Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 1.3424987,
+      "lon": 103.6802569,
+      "distance_m": 372,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12244065476",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Xuji%20by%20Quad%20Cafe"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Xuji%20by%20Quad%20Cafe%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Xuji%20by%20Quad%20Cafe&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "國立教育學院餐廳",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 1.34849,
+      "lon": 103.6776455,
+      "distance_m": 395,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/3922463590",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=%E5%9C%8B%E7%AB%8B%E6%95%99%E8%82%B2%E5%AD%B8%E9%99%A2%E9%A4%90%E5%BB%B3"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E6%95%99%E8%82%B2%E5%AD%B8%E9%99%A2%E9%A4%90%E5%BB%B3%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=%E5%9C%8B%E7%AB%8B%E6%95%99%E8%82%B2%E5%AD%B8%E9%99%A2%E9%A4%90%E5%BB%B3&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    },
+    {
+      "name": "Co-op Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 1.3432489,
+      "lon": 103.6825786,
+      "distance_m": 406,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4638215531",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "OpenRice",
+          "url": "https://sg.openrice.com/zh/singapore/restaurants?what=Co-op%20Cafe"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Co-op%20Cafe%20%E6%96%B0%E5%8A%A0%E5%9D%A1"
+        },
+        {
+          "label": "高德",
+          "url": "https://uri.amap.com/search?keyword=Co-op%20Cafe&city=%E6%96%B0%E5%8A%A0%E5%9D%A1&src=campus-agent"
+        }
+      ]
+    }
+  ]
+}
