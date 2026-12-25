@@ -1,0 +1,689 @@
+{
+  "school_id": "kyoto-u",
+  "campus": "京都大学（吉田主校区 Yoshida Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 35.026212,
+  "origin_lon": 135.780842,
+  "radius_m": 3000,
+  "distance_method": "吉田主校区百周年时计台纪念馆一带（35.026212, 135.780842）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "タリーズコーヒー",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 35.0262916,
+      "lon": 135.7807481,
+      "distance_m": 12,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/10820681810",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "カンフォーラ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0254494,
+      "lon": 135.7804916,
+      "distance_m": 91,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4498099126",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%AB%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%AB%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "中央食堂（地下）",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0266387,
+      "lon": 135.7817838,
+      "distance_m": 98,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4498099125",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E5%A4%AE%E9%A3%9F%E5%A0%82%EF%BC%88%E5%9C%B0%E4%B8%8B%EF%BC%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E4%B8%AD%E5%A4%AE%E9%A3%9F%E5%A0%82%EF%BC%88%E5%9C%B0%E4%B8%8B%EF%BC%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E4%B8%AD%E5%A4%AE%E9%A3%9F%E5%A0%82%EF%BC%88%E5%9C%B0%E4%B8%8B%EF%BC%89&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "西部食堂（ルネ）",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0272165,
+      "lon": 135.7782646,
+      "distance_m": 260,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4498099127",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E9%83%A8%E9%A3%9F%E5%A0%82%EF%BC%88%E3%83%AB%E3%83%8D%EF%BC%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E8%A5%BF%E9%83%A8%E9%A3%9F%E5%A0%82%EF%BC%88%E3%83%AB%E3%83%8D%EF%BC%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E8%A5%BF%E9%83%A8%E9%A3%9F%E5%A0%82%EF%BC%88%E3%83%AB%E3%83%8D%EF%BC%89&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "Sujata",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0287251,
+      "lon": 135.781069,
+      "distance_m": 280,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463478",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sujata%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sujata%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sujata&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "RAJU",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0287395,
+      "lon": 135.7809595,
+      "distance_m": 281,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463475",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=RAJU%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=RAJU%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=RAJU&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ハイライト食堂",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0287487,
+      "lon": 135.7808681,
+      "distance_m": 282,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463471",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E9%A3%9F%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E9%A3%9F%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%83%8F%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E9%A3%9F%E5%A0%82&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "進々堂",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 35.028684,
+      "lon": 135.7819409,
+      "distance_m": 293,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463562",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%80%B2%E3%80%85%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%80%B2%E3%80%85%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%80%B2%E3%80%85%E5%A0%82&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "大雅堂",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0268772,
+      "lon": 135.7840107,
+      "distance_m": 298,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10694300772",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%9B%85%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%A4%A7%E9%9B%85%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%A4%A7%E9%9B%85%E5%A0%82&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "吉田食堂",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 35.0237819,
+      "lon": 135.7791365,
+      "distance_m": 312,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12399513601",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E7%94%B0%E9%A3%9F%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%90%89%E7%94%B0%E9%A3%9F%E5%A0%82%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%90%89%E7%94%B0%E9%A3%9F%E5%A0%82&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "大忠",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0271557,
+      "lon": 135.7841179,
+      "distance_m": 316,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10694275203",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%BF%A0%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%A4%A7%E5%BF%A0%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%A4%A7%E5%BF%A0&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "串八",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0289125,
+      "lon": 135.7796491,
+      "distance_m": 319,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4150781908",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E5%85%AB%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E4%B8%B2%E5%85%AB%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E4%B8%B2%E5%85%AB&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "Pizzeria Vivace",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0289393,
+      "lon": 135.7795878,
+      "distance_m": 324,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12406716701",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pizzeria%20Vivace%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pizzeria%20Vivace%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pizzeria%20Vivace&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "油そば・まぜそば ロマン",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0286783,
+      "lon": 135.7786858,
+      "distance_m": 337,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4579292593",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B9%E3%81%9D%E3%81%B0%E3%83%BB%E3%81%BE%E3%81%9C%E3%81%9D%E3%81%B0%20%E3%83%AD%E3%83%9E%E3%83%B3%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%B2%B9%E3%81%9D%E3%81%B0%E3%83%BB%E3%81%BE%E3%81%9C%E3%81%9D%E3%81%B0%20%E3%83%AD%E3%83%9E%E3%83%B3%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%B2%B9%E3%81%9D%E3%81%B0%E3%83%BB%E3%81%BE%E3%81%9C%E3%81%9D%E3%81%B0%20%E3%83%AD%E3%83%9E%E3%83%B3&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ケンタッキーフライドチキン",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0286831,
+      "lon": 135.7786328,
+      "distance_m": 341,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13534468387",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "松屋",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0286876,
+      "lon": 135.7785823,
+      "distance_m": 344,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463544",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%9D%BE%E5%B1%8B%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%9D%BE%E5%B1%8B&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "わらい",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0291316,
+      "lon": 135.7795561,
+      "distance_m": 345,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2617112037",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%8F%E3%82%89%E3%81%84%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%8F%E3%82%89%E3%81%84%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%8F%E3%82%89%E3%81%84&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "カレーハウス スパイシー",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0291881,
+      "lon": 135.7795662,
+      "distance_m": 351,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1774463501",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8F%E3%82%A6%E3%82%B9%20%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B7%E3%83%BC%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8F%E3%82%A6%E3%82%B9%20%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B7%E3%83%BC%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%8F%E3%82%A6%E3%82%B9%20%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B7%E3%83%BC&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "知るカフェ",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 35.0292509,
+      "lon": 135.779578,
+      "distance_m": 357,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11530754972",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%9F%A5%E3%82%8B%E3%82%AB%E3%83%95%E3%82%A7%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E7%9F%A5%E3%82%8B%E3%82%AB%E3%83%95%E3%82%A7%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E7%9F%A5%E3%82%8B%E3%82%AB%E3%83%95%E3%82%A7&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "餃子の王将",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0290841,
+      "lon": 135.7790591,
+      "distance_m": 358,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2370743732",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%A4%83%E5%AD%90%E3%81%AE%E7%8E%8B%E5%B0%86%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%A4%83%E5%AD%90%E3%81%AE%E7%8E%8B%E5%B0%86%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%A4%83%E5%AD%90%E3%81%AE%E7%8E%8B%E5%B0%86&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "隈本ハイカラ万遍飯店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0287013,
+      "lon": 135.7783297,
+      "distance_m": 359,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/538377413",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%9A%88%E6%9C%AC%E3%83%8F%E3%82%A4%E3%82%AB%E3%83%A9%E4%B8%87%E9%81%8D%E9%A3%AF%E5%BA%97%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%9A%88%E6%9C%AC%E3%83%8F%E3%82%A4%E3%82%AB%E3%83%A9%E4%B8%87%E9%81%8D%E9%A3%AF%E5%BA%97%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%9A%88%E6%9C%AC%E3%83%8F%E3%82%A4%E3%82%AB%E3%83%A9%E4%B8%87%E9%81%8D%E9%A3%AF%E5%BA%97&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "吉野家",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0291428,
+      "lon": 135.7791254,
+      "distance_m": 361,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1774463533",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E9%87%8E%E5%AE%B6%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%90%89%E9%87%8E%E5%AE%B6%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%90%89%E9%87%8E%E5%AE%B6&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "サイゼリヤ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0291305,
+      "lon": 135.7788887,
+      "distance_m": 370,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6159130998",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AA%E3%83%A4&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "マクドナルド",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.0289791,
+      "lon": 135.7785146,
+      "distance_m": 374,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1749211927",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "saezuri",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.029031,
+      "lon": 135.778495,
+      "distance_m": 379,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/3807715557",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=saezuri%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=saezuri%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=saezuri&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "Collection",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0286789,
+      "lon": 135.7840193,
+      "distance_m": 399,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12422063288",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Collection%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Collection%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Collection&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "龍門",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.0284742,
+      "lon": 135.7845106,
+      "distance_m": 418,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1774463568",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%8D%E9%96%80%20Kyoto%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%BE%8D%E9%96%80%20Kyoto%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%BE%8D%E9%96%80&find_loc=Kyoto%2C%20Japan"
+        }
+      ]
+    }
+  ]
+}
