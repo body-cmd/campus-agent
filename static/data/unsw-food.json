@@ -1,0 +1,689 @@
+{
+  "school_id": "unsw",
+  "campus": "新南威尔士大学（肯辛顿主校区 Kensington）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": -33.916921,
+  "origin_lon": 151.232514,
+  "radius_m": 3000,
+  "distance_method": "肯辛顿主校区 Library Lawn 与 Scientia 一带（-33.916921, 151.232514）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Penny Lane",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9167532,
+      "lon": 151.2323792,
+      "distance_m": 22,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/5619466485",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Penny%20Lane%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Penny%20Lane%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Penny%20Lane&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Boost Juice",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.916789,
+      "lon": 151.2327345,
+      "distance_m": 25,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/3490099314",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Boost%20Juice%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Boost%20Juice%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Boost%20Juice&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9167679,
+      "lon": 151.2327466,
+      "distance_m": 27,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/3490099313",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Southern Wok",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9167655,
+      "lon": 151.2327868,
+      "distance_m": 31,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/5641254424",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Southern%20Wok%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Southern%20Wok%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Southern%20Wok&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Coffee Cart",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9166695,
+      "lon": 151.2332415,
+      "distance_m": 73,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1635109627",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Cart%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee%20Cart%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee%20Cart&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Caffé Brioso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9170577,
+      "lon": 151.233998,
+      "distance_m": 138,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5641254423",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A9%20Brioso%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caff%C3%A9%20Brioso%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caff%C3%A9%20Brioso&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Matthews Food Court",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9170688,
+      "lon": 151.2340859,
+      "distance_m": 146,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1820988505",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Matthews%20Food%20Court%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Matthews%20Food%20Court%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Matthews%20Food%20Court&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Alleyway Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9172406,
+      "lon": 151.2305888,
+      "distance_m": 181,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/574171503",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Alleyway%20Kitchen%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Alleyway%20Kitchen%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Alleyway%20Kitchen&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "UNSW Fare",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.917409,
+      "lon": 151.2344719,
+      "distance_m": 189,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/696083285",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=UNSW%20Fare%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=UNSW%20Fare%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=UNSW%20Fare&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "The Quad",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.917294,
+      "lon": 151.2304856,
+      "distance_m": 192,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/574171501",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Quad%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Quad%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Quad&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Coffee on Campus",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.918288,
+      "lon": 151.2311532,
+      "distance_m": 197,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1739996675",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20on%20Campus%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee%20on%20Campus%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee%20on%20Campus&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Plume",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9169331,
+      "lon": 151.230255,
+      "distance_m": 208,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/6562296227",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Plume%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Plume%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Plume&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Home Ground",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9180482,
+      "lon": 151.22858,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/14364092365",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Home%20Ground%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Home%20Ground%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Home%20Ground&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Campus Village Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.915786,
+      "lon": 151.2285635,
+      "distance_m": 386,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/584816505",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Campus%20Village%20Cafe%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Campus%20Village%20Cafe%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Campus%20Village%20Cafe&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Stellini",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9156632,
+      "lon": 151.2279292,
+      "distance_m": 446,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5636741477",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stellini%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Stellini%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Stellini&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Yallah Eat",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9155526,
+      "lon": 151.2278964,
+      "distance_m": 452,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5641250241",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Yallah%20Eat%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Yallah%20Eat%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Yallah%20Eat&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Guzman y Gomez",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9153745,
+      "lon": 151.2279623,
+      "distance_m": 454,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5641250246",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Guzman%20y%20Gomez%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Guzman%20y%20Gomez%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Guzman%20y%20Gomez&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Sharetea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9156492,
+      "lon": 151.2278309,
+      "distance_m": 455,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5641254144",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sharetea%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sharetea%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sharetea&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Mamaks Village",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9155229,
+      "lon": 151.2276444,
+      "distance_m": 475,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5641254143",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mamaks%20Village%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mamaks%20Village%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mamaks%20Village&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Pizza Hut",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9204722,
+      "lon": 151.2357863,
+      "distance_m": 497,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5017253815",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pizza%20Hut%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pizza%20Hut%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pizza%20Hut&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Taste Baguette",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9175355,
+      "lon": 151.2268331,
+      "distance_m": 529,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2445112860",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Taste%20Baguette%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Taste%20Baguette%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Taste%20Baguette&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "McDonald's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9198328,
+      "lon": 151.2274412,
+      "distance_m": 569,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/45228757",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McDonald%27s%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McDonald%27s&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "2 penny",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9210251,
+      "lon": 151.2369268,
+      "distance_m": 612,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/5346246732",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=2%20penny%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=2%20penny%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=2%20penny&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Bestea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.918923,
+      "lon": 151.2261448,
+      "distance_m": 628,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/6442386922",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bestea%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bestea%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bestea&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Maison Roll",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9201878,
+      "lon": 151.2267859,
+      "distance_m": 641,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/6698615111",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Maison%20Roll%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Maison%20Roll%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Maison%20Roll&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Sushicobo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9203776,
+      "lon": 151.2267988,
+      "distance_m": 653,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/5776551738",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sushicobo%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sushicobo%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sushicobo&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    },
+    {
+      "name": "Pinocchio",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9197854,
+      "lon": 151.2263263,
+      "distance_m": 654,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/2857404101",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pinocchio%20Sydney%20Australia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pinocchio%20Sydney"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pinocchio&find_loc=Sydney%2C%20Australia"
+        }
+      ]
+    }
+  ]
+}
