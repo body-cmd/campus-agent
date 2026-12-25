@@ -80,6 +80,7 @@ export const NYU_FOOD_DATA_URL = '/static/data/nyu-food.json';
 export const UMICH_FOOD_DATA_URL = '/static/data/umich-food.json';
 export const EDINBURGH_FOOD_DATA_URL = '/static/data/edinburgh-food.json';
 export const BROWN_FOOD_DATA_URL = '/static/data/brown-food.json';
+export const DARTMOUTH_FOOD_DATA_URL = '/static/data/dartmouth-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1388,6 +1389,21 @@ export async function mountBrownFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '布朗学院山附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountDartmouthFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'dartmouth') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: DARTMOUTH_FOOD_DATA_URL,
+    expectedSchoolId: 'dartmouth',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '达特茅斯汉诺威附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

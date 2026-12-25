@@ -1,0 +1,689 @@
+{
+  "school_id": "dartmouth",
+  "campus": "达特茅斯学院（汉诺威主校区 The Green / Hanover）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 43.703333,
+  "origin_lon": -72.288333,
+  "radius_m": 3000,
+  "distance_method": "汉诺威主校区 Dartmouth Green 与 Baker-Berry 图书馆一带（43.703333, -72.288333）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Pine Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7022428,
+      "lon": -72.2891125,
+      "distance_m": 136,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/416661183",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pine%20Restaurant%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pine%20Restaurant%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pine%20Restaurant&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Dirt Cowboy Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7021052,
+      "lon": -72.2895466,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/416661146",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dirt%20Cowboy%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dirt%20Cowboy%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dirt%20Cowboy%20Cafe&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Murphy's on the Green",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7019998,
+      "lon": -72.2895418,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/416661147",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Murphy%27s%20on%20the%20Green%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Murphy%27s%20on%20the%20Green%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Murphy%27s%20on%20the%20Green&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Tuk Tuk Thai Cuisine",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7020951,
+      "lon": -72.2898991,
+      "distance_m": 187,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5302503224",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tuk%20Tuk%20Thai%20Cuisine%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tuk%20Tuk%20Thai%20Cuisine%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tuk%20Tuk%20Thai%20Cuisine&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Courtyard Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7016352,
+      "lon": -72.2881542,
+      "distance_m": 189,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14339453167",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Courtyard%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Courtyard%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Courtyard%20Cafe&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "The Works Café Hanover",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7017861,
+      "lon": -72.2895511,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12079567500",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Works%20Caf%C3%A9%20Hanover%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Works%20Caf%C3%A9%20Hanover%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Works%20Caf%C3%A9%20Hanover&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Lou's Bakery and Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7015263,
+      "lon": -72.2891712,
+      "distance_m": 212,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/416661181",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lou%27s%20Bakery%20and%20Restaurant%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lou%27s%20Bakery%20and%20Restaurant%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lou%27s%20Bakery%20and%20Restaurant&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Sawtooth Kitchen, Bar and Stage",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7015449,
+      "lon": -72.2898481,
+      "distance_m": 233,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10784892541",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sawtooth%20Kitchen%2C%20Bar%20and%20Stage%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sawtooth%20Kitchen%2C%20Bar%20and%20Stage%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sawtooth%20Kitchen%2C%20Bar%20and%20Stage&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Still North Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7015691,
+      "lon": -72.2900779,
+      "distance_m": 241,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13687412054",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Still%20North%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Still%20North%20Cafe%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Still%20North%20Cafe&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Boloco",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7012889,
+      "lon": -72.2895822,
+      "distance_m": 248,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/416661152",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Boloco%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Boloco%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Boloco&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "4U Bubble Tea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7010977,
+      "lon": -72.2891997,
+      "distance_m": 258,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/8339378576",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=4U%20Bubble%20Tea%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=4U%20Bubble%20Tea%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=4U%20Bubble%20Tea&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "SamosaMan Exotic Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7013601,
+      "lon": -72.2902972,
+      "distance_m": 270,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7173126383",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=SamosaMan%20Exotic%20Grill%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=SamosaMan%20Exotic%20Grill%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=SamosaMan%20Exotic%20Grill&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7009684,
+      "lon": -72.2891622,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3677045416",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Novack Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.7057761,
+      "lon": -72.2885647,
+      "distance_m": 272,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3001689809",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Novack%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Novack%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Novack%20Caf%C3%A9&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Molly's Restaurant & Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7010018,
+      "lon": -72.2896863,
+      "distance_m": 281,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/8934317845",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Molly%27s%20Restaurant%20%26%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Molly%27s%20Restaurant%20%26%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Molly%27s%20Restaurant%20%26%20Bar&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Jewel of India",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7007354,
+      "lon": -72.2878823,
+      "distance_m": 291,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/265141709",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jewel%20of%20India%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jewel%20of%20India%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jewel%20of%20India&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Little Havana",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7007534,
+      "lon": -72.2875788,
+      "distance_m": 293,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/265141855",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Little%20Havana%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Little%20Havana%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Little%20Havana&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Tacos Y Tequila",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7007046,
+      "lon": -72.2887754,
+      "distance_m": 294,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/9740504937",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tacos%20Y%20Tequila%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tacos%20Y%20Tequila%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tacos%20Y%20Tequila&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Han Fusion",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7006796,
+      "lon": -72.2887692,
+      "distance_m": 297,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5590959275",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Han%20Fusion%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Han%20Fusion%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Han%20Fusion&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Buddy T's Grill & Sports Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7006144,
+      "lon": -72.2883633,
+      "distance_m": 302,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3001689808",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Buddy%20T%27s%20Grill%20%26%20Sports%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Buddy%20T%27s%20Grill%20%26%20Sports%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Buddy%20T%27s%20Grill%20%26%20Sports%20Bar&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Base Camp Café",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.7005617,
+      "lon": -72.2887338,
+      "distance_m": 310,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5293593032",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Base%20Camp%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Base%20Camp%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Base%20Camp%20Caf%C3%A9&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Playa Bowls",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.7006448,
+      "lon": -72.2898158,
+      "distance_m": 322,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/14229222310",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Playa%20Bowls%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Playa%20Bowls%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Playa%20Bowls&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Umpleby's Bakery & Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 43.6999272,
+      "lon": -72.2888667,
+      "distance_m": 381,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/693114386",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Umpleby%27s%20Bakery%20%26%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Umpleby%27s%20Bakery%20%26%20Caf%C3%A9%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Umpleby%27s%20Bakery%20%26%20Caf%C3%A9&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Ramunto's Brick and Brew Pizzeria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6998431,
+      "lon": -72.2877554,
+      "distance_m": 391,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/416661165",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ramunto%27s%20Brick%20and%20Brew%20Pizzeria%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ramunto%27s%20Brick%20and%20Brew%20Pizzeria%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ramunto%27s%20Brick%20and%20Brew%20Pizzeria&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Sushiya",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6997135,
+      "lon": -72.2894186,
+      "distance_m": 412,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/416661160",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sushiya%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sushiya%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sushiya&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "Domino's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6998006,
+      "lon": -72.2901931,
+      "distance_m": 420,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/9740504926",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Domino%27s%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Domino%27s%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Domino%27s&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    },
+    {
+      "name": "McLaughlin Snack Bar",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.7075045,
+      "lon": -72.2866506,
+      "distance_m": 483,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/7076326829",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McLaughlin%20Snack%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McLaughlin%20Snack%20Bar%20Hanover%20NH"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McLaughlin%20Snack%20Bar&find_loc=Hanover%2C%20NH"
+        }
+      ]
+    }
+  ]
+}
