@@ -1,0 +1,689 @@
+{
+  "school_id": "yale",
+  "campus": "耶鲁大学（纽黑文主校区 Old Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 41.3087504,
+  "origin_lon": -72.928525,
+  "radius_m": 3000,
+  "distance_method": "纽黑文主校区 Old Campus（41.3087504, -72.928525）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Durfee's",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.3096996,
+      "lon": -72.9280731,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2774119768",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Durfee%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Durfee%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Durfee%27s&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Sushi on Chapel",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3074301,
+      "lon": -72.9294267,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2760039199",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sushi%20on%20Chapel%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sushi%20on%20Chapel%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sushi%20on%20Chapel&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Union League Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.307501,
+      "lon": -72.929606,
+      "distance_m": 166,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2760039203",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Union%20League%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Union%20League%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Union%20League%20Cafe&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Philly's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3073058,
+      "lon": -72.9290835,
+      "distance_m": 167,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9980596135",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Philly%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Philly%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Philly%27s&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Basta Tratoria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3072912,
+      "lon": -72.9290264,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2760039182",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Basta%20Tratoria%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Basta%20Tratoria%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Basta%20Tratoria&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Claire's Corner Copia",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3072653,
+      "lon": -72.9289571,
+      "distance_m": 169,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1293332877",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Claire%27s%20Corner%20Copia%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Claire%27s%20Corner%20Copia%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Claire%27s%20Corner%20Copia&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Panera Bread",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3077272,
+      "lon": -72.930108,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2373828315",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Panera%20Bread%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Panera%20Bread%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Panera%20Bread&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.3077999,
+      "lon": -72.930291,
+      "distance_m": 181,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2373828295",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "B natural",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.3074258,
+      "lon": -72.929816,
+      "distance_m": 183,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2760039205",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=B%20natural%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=B%20natural%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=B%20natural&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Shake Shack",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.307009,
+      "lon": -72.9283933,
+      "distance_m": 194,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2760039198",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shake%20Shack%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shake%20Shack%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shake%20Shack&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Atticus Bookstore Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.3079531,
+      "lon": -72.9306435,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2373828306",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Atticus%20Bookstore%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Atticus%20Bookstore%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Atticus%20Bookstore%20Cafe&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "ZINC New Haven",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3068318,
+      "lon": -72.9279391,
+      "distance_m": 219,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2760039206",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ZINC%20New%20Haven%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=ZINC%20New%20Haven%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=ZINC%20New%20Haven&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "olea",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3074357,
+      "lon": -72.9305496,
+      "distance_m": 224,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9980114687",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=olea%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=olea%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=olea&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "New Haven Taste of China",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.306771,
+      "lon": -72.9277899,
+      "distance_m": 229,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2760039192",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=New%20Haven%20Taste%20of%20China%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=New%20Haven%20Taste%20of%20China%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=New%20Haven%20Taste%20of%20China&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "The Luke Brasserie",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3066921,
+      "lon": -72.9289313,
+      "distance_m": 231,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2563013968",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Luke%20Brasserie%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Luke%20Brasserie%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Luke%20Brasserie&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Willoughby's",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.3089837,
+      "lon": -72.9314707,
+      "distance_m": 247,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2639180015",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Willoughby%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Willoughby%27s%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Willoughby%27s&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Harvest Wine Bar & Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3080533,
+      "lon": -72.9313541,
+      "distance_m": 249,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13888879075",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Harvest%20Wine%20Bar%20%26%20Restaurant%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Harvest%20Wine%20Bar%20%26%20Restaurant%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Harvest%20Wine%20Bar%20%26%20Restaurant&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Vi Vi Bubble Tea",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.306635,
+      "lon": -72.9274882,
+      "distance_m": 251,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2760039196",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Vi%20Vi%20Bubble%20Tea%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Vi%20Vi%20Bubble%20Tea%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Vi%20Vi%20Bubble%20Tea&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Garden Catering",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3065537,
+      "lon": -72.9273075,
+      "distance_m": 265,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2366454250",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Garden%20Catering%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Garden%20Catering%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Garden%20Catering&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3065209,
+      "lon": -72.9272182,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/470706374",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Sweetgreen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3109145,
+      "lon": -72.9300638,
+      "distance_m": 273,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3242027656",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sweetgreen%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sweetgreen%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sweetgreen&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Villa Lulu",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3063786,
+      "lon": -72.9295887,
+      "distance_m": 278,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9980634151",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Villa%20Lulu%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Villa%20Lulu%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Villa%20Lulu&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "South Bay",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3063084,
+      "lon": -72.9296327,
+      "distance_m": 287,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2469480123",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=South%20Bay%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=South%20Bay%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=South%20Bay&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Rubamba Latin Gourmet",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3069234,
+      "lon": -72.9309734,
+      "distance_m": 288,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11606236058",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rubamba%20Latin%20Gourmet%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Rubamba%20Latin%20Gourmet%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Rubamba%20Latin%20Gourmet&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Shah's Halal Food",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 41.3111482,
+      "lon": -72.9298684,
+      "distance_m": 289,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13570457048",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shah%27s%20Halal%20Food%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shah%27s%20Halal%20Food%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shah%27s%20Halal%20Food&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Bangkok Gardens",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 41.3083291,
+      "lon": -72.9319458,
+      "distance_m": 290,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2373828324",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bangkok%20Gardens%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bangkok%20Gardens%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bangkok%20Gardens&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    },
+    {
+      "name": "Book Trader Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 41.308422,
+      "lon": -72.9319872,
+      "distance_m": 291,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2759702155",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Book%20Trader%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Book%20Trader%20Cafe%20New%20Haven%20CT"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Book%20Trader%20Cafe&find_loc=New%20Haven%2C%20CT"
+        }
+      ]
+    }
+  ]
+}
