@@ -1,0 +1,689 @@
+{
+  "school_id": "kaist",
+  "campus": "韩国科学技术院（大田主校区 Daejeon Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 36.372,
+  "origin_lon": 127.363,
+  "radius_m": 3000,
+  "distance_method": "大田主校区大讲堂一带（36.372, 127.363）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Quiznos",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 36.3733678,
+      "lon": 127.3604533,
+      "distance_m": 274,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2060619289",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Quiznos%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Quiznos%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Quiznos&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "역전우동",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3730575,
+      "lon": 127.3599864,
+      "distance_m": 294,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13747594309",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%97%AD%EC%A0%84%EC%9A%B0%EB%8F%99%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%97%AD%EC%A0%84%EC%9A%B0%EB%8F%99%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%97%AD%EC%A0%84%EC%9A%B0%EB%8F%99&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "제순식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3730861,
+      "lon": 127.359956,
+      "distance_m": 298,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13747594308",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%A0%9C%EC%88%9C%EC%8B%9D%EB%8B%B9%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%A0%9C%EC%88%9C%EC%8B%9D%EB%8B%B9%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%A0%9C%EC%88%9C%EC%8B%9D%EB%8B%B9&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "인생설렁탕",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3731145,
+      "lon": 127.3599572,
+      "distance_m": 299,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2060619288",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%83%9D%EC%84%A4%EB%A0%81%ED%83%95%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%9D%B8%EC%83%9D%EC%84%A4%EB%A0%81%ED%83%95%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%9D%B8%EC%83%9D%EC%84%A4%EB%A0%81%ED%83%95&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Tom N Toms",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.374117,
+      "lon": 127.3653248,
+      "distance_m": 314,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2410080938",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tom%20N%20Toms%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tom%20N%20Toms%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tom%20N%20Toms&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "오가다",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3691114,
+      "lon": 127.3627395,
+      "distance_m": 322,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5997097786",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EA%B0%80%EB%8B%A4%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%98%A4%EA%B0%80%EB%8B%A4%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%98%A4%EA%B0%80%EB%8B%A4&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "교수회관 (N6)",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.374643,
+      "lon": 127.364789,
+      "distance_m": 335,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/78058690",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B5%90%EC%88%98%ED%9A%8C%EA%B4%80%20%28N6%29%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EA%B5%90%EC%88%98%ED%9A%8C%EA%B4%80%20%28N6%29%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EA%B5%90%EC%88%98%ED%9A%8C%EA%B4%80%20%28N6%29&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "동맛골",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3690401,
+      "lon": 127.3637911,
+      "distance_m": 337,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11729159162",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%A7%9B%EA%B3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%8F%99%EB%A7%9B%EA%B3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%8F%99%EB%A7%9B%EA%B3%A8&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Cafe Droptop",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3700692,
+      "lon": 127.3599088,
+      "distance_m": 350,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11952864528",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Droptop%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20Droptop%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20Droptop&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "캠토",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3736399,
+      "lon": 127.359408,
+      "distance_m": 370,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159155",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%BA%A0%ED%86%A0%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%BA%A0%ED%86%A0%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%BA%A0%ED%86%A0&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "풀빛마루",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3741457,
+      "lon": 127.3598256,
+      "distance_m": 371,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/5997111185",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%ED%92%80%EB%B9%9B%EB%A7%88%EB%A3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%ED%92%80%EB%B9%9B%EB%A7%88%EB%A3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%ED%92%80%EB%B9%9B%EB%A7%88%EB%A3%A8&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "웰차이",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3737164,
+      "lon": 127.3594088,
+      "distance_m": 374,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159156",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%9B%B0%EC%B0%A8%EC%9D%B4%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%9B%B0%EC%B0%A8%EC%9D%B4%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%9B%B0%EC%B0%A8%EC%9D%B4&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "오니기리와 이규동",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3737841,
+      "lon": 127.3594056,
+      "distance_m": 378,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13747594305",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EB%8B%88%EA%B8%B0%EB%A6%AC%EC%99%80%20%EC%9D%B4%EA%B7%9C%EB%8F%99%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%98%A4%EB%8B%88%EA%B8%B0%EB%A6%AC%EC%99%80%20%EC%9D%B4%EA%B7%9C%EB%8F%99%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%98%A4%EB%8B%88%EA%B8%B0%EB%A6%AC%EC%99%80%20%EC%9D%B4%EA%B7%9C%EB%8F%99&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "롤링파스타",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3738537,
+      "lon": 127.3594057,
+      "distance_m": 382,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13747594306",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%A1%A4%EB%A7%81%ED%8C%8C%EC%8A%A4%ED%83%80%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%A1%A4%EB%A7%81%ED%8C%8C%EC%8A%A4%ED%83%80%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%A1%A4%EB%A7%81%ED%8C%8C%EC%8A%A4%ED%83%80&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "베어스타코",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 36.3739192,
+      "lon": 127.3594056,
+      "distance_m": 386,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13747594307",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%B2%A0%EC%96%B4%EC%8A%A4%ED%83%80%EC%BD%94%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%B2%A0%EC%96%B4%EC%8A%A4%ED%83%80%EC%BD%94%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%B2%A0%EC%96%B4%EC%8A%A4%ED%83%80%EC%BD%94&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "카이마루",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 36.3738415,
+      "lon": 127.3592226,
+      "distance_m": 395,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/78058765",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%EC%9D%B4%EB%A7%88%EB%A3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%B9%B4%EC%9D%B4%EB%A7%88%EB%A3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%B9%B4%EC%9D%B4%EB%A7%88%EB%A3%A8&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Pascucci",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3686113,
+      "lon": 127.3645153,
+      "distance_m": 400,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4631000812",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Pascucci%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caff%C3%A8%20Pascucci%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caff%C3%A8%20Pascucci&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Juice King",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3736262,
+      "lon": 127.3590044,
+      "distance_m": 401,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159157",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Juice%20King%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Juice%20King%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Juice%20King&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Little Hanoi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3736816,
+      "lon": 127.3590047,
+      "distance_m": 404,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159158",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Little%20Hanoi%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Little%20Hanoi%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Little%20Hanoi&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "카페드림",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3723925,
+      "lon": 127.3584861,
+      "distance_m": 406,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13747594310",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%EB%93%9C%EB%A6%BC%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%B9%B4%ED%8E%98%EB%93%9C%EB%A6%BC%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%B9%B4%ED%8E%98%EB%93%9C%EB%A6%BC&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "더큰식탁",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3737486,
+      "lon": 127.3590041,
+      "distance_m": 407,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159159",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%8D%94%ED%81%B0%EC%8B%9D%ED%83%81%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%8D%94%ED%81%B0%EC%8B%9D%ED%83%81%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%8D%94%ED%81%B0%EC%8B%9D%ED%83%81&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "별리달리",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3738211,
+      "lon": 127.3590047,
+      "distance_m": 411,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/11729159160",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%B3%84%EB%A6%AC%EB%8B%AC%EB%A6%AC%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%B3%84%EB%A6%AC%EB%8B%AC%EB%A6%AC%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%B3%84%EB%A6%AC%EB%8B%AC%EB%A6%AC&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "CAFE EAT",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 36.3675838,
+      "lon": 127.3604493,
+      "distance_m": 542,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2924434307",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=CAFE%20EAT%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=CAFE%20EAT%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=CAFE%20EAT&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "DDDN Pizza",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3673425,
+      "lon": 127.3609645,
+      "distance_m": 549,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2924455042",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=DDDN%20Pizza%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=DDDN%20Pizza%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=DDDN%20Pizza&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "서맛골",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3669166,
+      "lon": 127.3604915,
+      "distance_m": 608,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/11729159154",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EB%A7%9B%EA%B3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%84%9C%EB%A7%9B%EA%B3%A8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%84%9C%EB%A7%9B%EA%B3%A8&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "BHC치킨 카이스트",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 36.3669218,
+      "lon": 127.3603543,
+      "distance_m": 612,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/11397703646",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=BHC%EC%B9%98%ED%82%A8%20%EC%B9%B4%EC%9D%B4%EC%8A%A4%ED%8A%B8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=BHC%EC%B9%98%ED%82%A8%20%EC%B9%B4%EC%9D%B4%EC%8A%A4%ED%8A%B8%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=BHC%EC%B9%98%ED%82%A8%20%EC%B9%B4%EC%9D%B4%EC%8A%A4%ED%8A%B8&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Mori Mori",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 36.3637691,
+      "lon": 127.3588258,
+      "distance_m": 989,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/5541786325",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mori%20Mori%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mori%20Mori%20Daejeon%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mori%20Mori&find_loc=Daejeon%2C%20South%20Korea"
+        }
+      ]
+    }
+  ]
+}
