@@ -74,6 +74,7 @@ export const UWATERLOO_FOOD_DATA_URL = '/static/data/uwaterloo-food.json';
 export const UCL_FOOD_DATA_URL = '/static/data/ucl-food.json';
 export const IMPERIAL_FOOD_DATA_URL = '/static/data/imperial-food.json';
 export const ETH_ZURICH_FOOD_DATA_URL = '/static/data/eth-zurich-food.json';
+export const MELBOURNE_FOOD_DATA_URL = '/static/data/melbourne-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1292,6 +1293,21 @@ export async function mountETHZurichFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = 'ETH 苏黎世主校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountMelbourneFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'melbourne') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: MELBOURNE_FOOD_DATA_URL,
+    expectedSchoolId: 'melbourne',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '墨大帕克维尔附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
