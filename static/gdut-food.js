@@ -61,6 +61,7 @@ export const YALE_FOOD_DATA_URL = '/static/data/yale-food.json';
 export const TOKYO_FOOD_DATA_URL = '/static/data/tokyo-food.json';
 export const KYOTO_U_FOOD_DATA_URL = '/static/data/kyoto-u-food.json';
 export const KAIST_FOOD_DATA_URL = '/static/data/kaist-food.json';
+export const SNU_FOOD_DATA_URL = '/static/data/snu-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1084,6 +1085,21 @@ export async function mountKaistFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = 'KAIST 大田附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountSnuFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'snu') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: SNU_FOOD_DATA_URL,
+    expectedSchoolId: 'snu',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '首尔大冠岳附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

@@ -1,0 +1,639 @@
+{
+  "school_id": "snu",
+  "campus": "首尔大学（冠岳主校区 Gwanak Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 37.46,
+  "origin_lon": 126.9525,
+  "radius_m": 3000,
+  "distance_method": "冠岳主校区中央图书馆与行政馆一带（37.46, 126.9525）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "카페109",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4608477,
+      "lon": 126.9526063,
+      "distance_m": 95,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13249384365",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98109%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%B9%B4%ED%8E%98109%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%B9%B4%ED%8E%98109&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "자하연식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4609447,
+      "lon": 126.952477,
+      "distance_m": 105,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/way/167665986",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%9E%90%ED%95%98%EC%97%B0%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%9E%90%ED%95%98%EC%97%B0%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%9E%90%ED%95%98%EC%97%B0%EC%8B%9D%EB%8B%B9&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Cafe MUG",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4607831,
+      "lon": 126.9532999,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1790475149",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20MUG%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20MUG%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20MUG&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "롯데리아",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 37.4588239,
+      "lon": 126.9525781,
+      "distance_m": 131,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3805309357",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "서울대학교 학생식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4594594,
+      "lon": 126.9505854,
+      "distance_m": 179,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1613902317",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%ED%95%99%EC%83%9D%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%ED%95%99%EC%83%9D%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%ED%95%99%EC%83%9D%EC%8B%9D%EB%8B%B9&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "공차",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.459376,
+      "lon": 126.950245,
+      "distance_m": 211,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4562088363",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B3%B5%EC%B0%A8%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EA%B3%B5%EC%B0%A8%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EA%B3%B5%EC%B0%A8&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "메가MGC커피",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4605642,
+      "lon": 126.949955,
+      "distance_m": 233,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10716118721",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%A9%94%EA%B0%80MGC%EC%BB%A4%ED%94%BC%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%A9%94%EA%B0%80MGC%EC%BB%A4%ED%94%BC%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%A9%94%EA%B0%80MGC%EC%BB%A4%ED%94%BC&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Pascucci",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4592137,
+      "lon": 126.9551269,
+      "distance_m": 248,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/439707885",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Pascucci%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caff%C3%A8%20Pascucci%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caff%C3%A8%20Pascucci&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "제4식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4607125,
+      "lon": 126.9556879,
+      "distance_m": 292,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/167983986",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%A0%9C4%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%A0%9C4%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%A0%9C4%EC%8B%9D%EB%8B%B9&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Cafe ING",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.457612,
+      "lon": 126.950334,
+      "distance_m": 327,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13617883877",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20ING%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20ING%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20ING&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "컴포즈커피",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.462666,
+      "lon": 126.950892,
+      "distance_m": 329,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13617795549",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "공대간이식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4572467,
+      "lon": 126.9507703,
+      "distance_m": 342,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/377154957",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B3%B5%EB%8C%80%EA%B0%84%EC%9D%B4%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EA%B3%B5%EB%8C%80%EA%B0%84%EC%9D%B4%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EA%B3%B5%EB%8C%80%EA%B0%84%EC%9D%B4%EC%8B%9D%EB%8B%B9&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Nine Ounce Burger",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.460275,
+      "lon": 126.9485379,
+      "distance_m": 351,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13617795544",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nine%20Ounce%20Burger%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nine%20Ounce%20Burger%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nine%20Ounce%20Burger&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "투썸플레이스",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4602093,
+      "lon": 126.9485169,
+      "distance_m": 352,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13617795545",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "아워홈",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4619117,
+      "lon": 126.9576925,
+      "distance_m": 505,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4752127259",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%95%84%EC%9B%8C%ED%99%88%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%95%84%EC%9B%8C%ED%99%88%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%95%84%EC%9B%8C%ED%99%88&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "카페그랑",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.4619838,
+      "lon": 126.9576866,
+      "distance_m": 508,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4752127260",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%EA%B7%B8%EB%9E%91%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%B9%B4%ED%8E%98%EA%B7%B8%EB%9E%91%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%B9%B4%ED%8E%98%EA%B7%B8%EB%9E%91&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "Poke All day",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4553462,
+      "lon": 126.9519824,
+      "distance_m": 519,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/13617795533",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Poke%20All%20day%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Poke%20All%20day%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Poke%20All%20day&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "두레미담",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4564446,
+      "lon": 126.9485041,
+      "distance_m": 530,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/13617795543",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%91%90%EB%A0%88%EB%AF%B8%EB%8B%B4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%91%90%EB%A0%88%EB%AF%B8%EB%8B%B4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%91%90%EB%A0%88%EB%AF%B8%EB%8B%B4&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "제3식당 (전망대)",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4564195,
+      "lon": 126.9485131,
+      "distance_m": 531,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/167660634",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%A0%9C3%EC%8B%9D%EB%8B%B9%20%28%EC%A0%84%EB%A7%9D%EB%8C%80%29%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%A0%9C3%EC%8B%9D%EB%8B%B9%20%28%EC%A0%84%EB%A7%9D%EB%8C%80%29%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%A0%9C3%EC%8B%9D%EB%8B%B9%20%28%EC%A0%84%EB%A7%9D%EB%8C%80%29&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "더로스터59",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 37.464939,
+      "lon": 126.9525013,
+      "distance_m": 549,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/14007511635",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%8D%94%EB%A1%9C%EC%8A%A4%ED%84%B059%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%8D%94%EB%A1%9C%EC%8A%A4%ED%84%B059%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%8D%94%EB%A1%9C%EC%8A%A4%ED%84%B059&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "사르샤",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4649176,
+      "lon": 126.9517174,
+      "distance_m": 551,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/1790451996",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EC%82%AC%EB%A5%B4%EC%83%A4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EC%82%AC%EB%A5%B4%EC%83%A4%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EC%82%AC%EB%A5%B4%EC%83%A4&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "락구정",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4549484,
+      "lon": 126.9505741,
+      "distance_m": 587,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/3805296276",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EB%9D%BD%EA%B5%AC%EC%A0%95%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EB%9D%BD%EA%B5%AC%EC%A0%95%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EB%9D%BD%EA%B5%AC%EC%A0%95&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "BBQ치킨",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4550089,
+      "lon": 126.9501769,
+      "distance_m": 592,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/3540581371",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=BBQ%EC%B9%98%ED%82%A8%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=BBQ%EC%B9%98%ED%82%A8%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=BBQ%EC%B9%98%ED%82%A8&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "기숙사식당",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4632255,
+      "lon": 126.9582073,
+      "distance_m": 618,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4752404079",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%EA%B8%B0%EC%88%99%EC%82%AC%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%EA%B8%B0%EC%88%99%EC%82%AC%EC%8B%9D%EB%8B%B9%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%EA%B8%B0%EC%88%99%EC%82%AC%EC%8B%9D%EB%8B%B9&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    },
+    {
+      "name": "텐카이핀",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 37.4664222,
+      "lon": 126.9538879,
+      "distance_m": 725,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/11004967133",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%ED%85%90%EC%B9%B4%EC%9D%B4%ED%95%80%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%ED%85%90%EC%B9%B4%EC%9D%B4%ED%95%80%20Seoul%20South%20Korea"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%ED%85%90%EC%B9%B4%EC%9D%B4%ED%95%80&find_loc=Seoul%2C%20South%20Korea"
+        }
+      ]
+    }
+  ]
+}
