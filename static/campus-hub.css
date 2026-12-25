@@ -2486,3 +2486,40 @@
 @media (max-width: 600px) {
   #upenn-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+#toronto-food .gf-head, #toronto-food .gf-item-top, #toronto-food .gf-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+#toronto-food .gf-title { margin: 0; }
+#toronto-food .gf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+#toronto-food .gf-item {
+  padding: .8rem;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  background: var(--cb-paper-deep);
+  overflow-wrap: anywhere;
+}
+#toronto-food :is(.gf-meta, .gf-cat, .gf-dist, .gf-links) {
+  font-size: .85rem;
+  color: var(--cb-muted);
+  line-height: 1.6;
+}
+#toronto-food .gf-links { justify-content: flex-start; }
+#toronto-food .gf-link { color: var(--cb-ink); }
+@media (max-width: 900px) {
+  #toronto-food .gf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #toronto-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
+}

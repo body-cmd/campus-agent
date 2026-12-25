@@ -1,0 +1,689 @@
+{
+  "school_id": "toronto",
+  "campus": "多伦多大学（圣乔治主校区 St. George Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 43.661667,
+  "origin_lon": -79.395,
+  "radius_m": 3000,
+  "distance_method": "圣乔治主校区 King's College Circle 一带（43.661667, -79.395）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "CHICHA San Chen",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6611134,
+      "lon": -79.3937944,
+      "distance_m": 115,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13794265797",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=CHICHA%20San%20Chen%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=CHICHA%20San%20Chen%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=CHICHA%20San%20Chen&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "The Owlery Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6626859,
+      "lon": -79.395559,
+      "distance_m": 122,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13765064554",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Owlery%20Caf%C3%A9%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Owlery%20Caf%C3%A9%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Owlery%20Caf%C3%A9&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Second Cup",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.660718,
+      "lon": -79.3964311,
+      "distance_m": 156,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11618878435",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Second%20Cup%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Second%20Cup%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Second%20Cup&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Hard Hat Cafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6599999,
+      "lon": -79.3952693,
+      "distance_m": 187,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11775420973",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hard%20Hat%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hard%20Hat%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hard%20Hat%20Cafe&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Veda",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6599934,
+      "lon": -79.3953,
+      "distance_m": 188,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2684503408",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Veda%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Veda%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Veda&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Diabolos Coffee Bar",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6630996,
+      "lon": -79.3964649,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/938000027",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Diabolos%20Coffee%20Bar%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Diabolos%20Coffee%20Bar%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Diabolos%20Coffee%20Bar&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Medical Sciences Cafeteria",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 43.6605623,
+      "lon": -79.3930549,
+      "distance_m": 199,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/333553039",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Medical%20Sciences%20Cafeteria%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Medical%20Sciences%20Cafeteria%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Medical%20Sciences%20Cafeteria&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "The Arbor Room",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6636712,
+      "lon": -79.3945238,
+      "distance_m": 226,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/333553044",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Arbor%20Room%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Arbor%20Room%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Arbor%20Room&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Mama's Best",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6623181,
+      "lon": -79.3978248,
+      "distance_m": 238,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4635759005",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mama%27s%20Best%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mama%27s%20Best%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mama%27s%20Best&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Ramen Ya",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6620487,
+      "lon": -79.3982679,
+      "distance_m": 266,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12547644243",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ramen%20Ya%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ramen%20Ya%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ramen%20Ya&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Café Reznikoff",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6631115,
+      "lon": -79.3977806,
+      "distance_m": 275,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10879354442",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Reznikoff%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Reznikoff%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Reznikoff&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Ideal Catering (Brown Food Truck)",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6628913,
+      "lon": -79.3980307,
+      "distance_m": 279,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10900941547",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ideal%20Catering%20%28Brown%20Food%20Truck%29%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ideal%20Catering%20%28Brown%20Food%20Truck%29%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ideal%20Catering%20%28Brown%20Food%20Truck%29&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Dining Car",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6631603,
+      "lon": -79.3980917,
+      "distance_m": 299,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12547497331",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dining%20Car%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dining%20Car%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dining%20Car&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Acacia Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6645012,
+      "lon": -79.3952788,
+      "distance_m": 316,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3779624796",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Acacia%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Acacia%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Acacia%20Cafe&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Lala Spicy Lab",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6588583,
+      "lon": -79.3942407,
+      "distance_m": 318,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1155319109",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lala%20Spicy%20Lab%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lala%20Spicy%20Lab%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lala%20Spicy%20Lab&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Dear Saigon",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6588273,
+      "lon": -79.3943877,
+      "distance_m": 320,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1155319537",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dear%20Saigon%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dear%20Saigon%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dear%20Saigon&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Fat Bastard Burrito",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6588062,
+      "lon": -79.3944767,
+      "distance_m": 321,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/371387262",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fat%20Bastard%20Burrito%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fat%20Bastard%20Burrito%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fat%20Bastard%20Burrito&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "18feet",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6600118,
+      "lon": -79.3917178,
+      "distance_m": 322,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/845505194",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=18feet%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=18feet%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=18feet&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6585599,
+      "lon": -79.3956077,
+      "distance_m": 349,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/10110247349",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Bloom Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6584477,
+      "lon": -79.3955915,
+      "distance_m": 361,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13236955348",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bloom%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bloom%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bloom%20Cafe&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Tim Hortons",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 43.6594983,
+      "lon": -79.390945,
+      "distance_m": 406,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/280889469",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tim%20Hortons%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tim%20Hortons%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tim%20Hortons&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6590465,
+      "lon": -79.3913247,
+      "distance_m": 415,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/863515888",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "OPG building cafeteria",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 43.6590994,
+      "lon": -79.3912109,
+      "distance_m": 418,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/333553040",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=OPG%20building%20cafeteria%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=OPG%20building%20cafeteria%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=OPG%20building%20cafeteria&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Manchu Wok",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6590068,
+      "lon": -79.3912766,
+      "distance_m": 421,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/863515926",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Manchu%20Wok%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Manchu%20Wok%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Manchu%20Wok&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "The Poke Box",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6589922,
+      "lon": -79.3911972,
+      "distance_m": 427,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/865963876",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Poke%20Box%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Poke%20Box%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Poke%20Box&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Harvest Noon Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 43.6608398,
+      "lon": -79.4003207,
+      "distance_m": 438,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/391064315",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Harvest%20Noon%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Harvest%20Noon%20Cafe%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Harvest%20Noon%20Cafe&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    },
+    {
+      "name": "Cosmic Pizza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 43.6581534,
+      "lon": -79.3977549,
+      "distance_m": 449,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/12717052322",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cosmic%20Pizza%20Toronto%20ON"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cosmic%20Pizza%20Toronto%20ON"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cosmic%20Pizza&find_loc=Toronto%2C%20ON"
+        }
+      ]
+    }
+  ]
+}
