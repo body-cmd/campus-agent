@@ -1,0 +1,689 @@
+{
+  "school_id": "oxford",
+  "campus": "牛津大学（市中心拉德克利夫广场）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 51.755,
+  "origin_lon": -1.255,
+  "radius_m": 3000,
+  "distance_method": "牛津市中心（51.755, -1.255）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Weston Library Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7548765,
+      "lon": -1.2552283,
+      "distance_m": 21,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/6721041758",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Weston%20Library%20Cafe%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Weston%20Library%20Cafe%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Weston%20Library%20Cafe&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Nero",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7546747,
+      "lon": -1.2555247,
+      "distance_m": 51,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/6721041761",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Nero%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Caff%C3%A8%20Nero%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Caff%C3%A8%20Nero&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Knoops",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7540882,
+      "lon": -1.2564826,
+      "distance_m": 144,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/312915806",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Knoops%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Knoops%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Knoops&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Crêpes-O-Mania",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7542326,
+      "lon": -1.2567772,
+      "distance_m": 149,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5537378426",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cr%C3%AApes-O-Mania%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Cr%C3%AApes-O-Mania%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Cr%C3%AApes-O-Mania&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "ItaliAmo Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7541313,
+      "lon": -1.2569442,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/988287264",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ItaliAmo%20Cafe%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=ItaliAmo%20Cafe%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=ItaliAmo%20Cafe&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "ItaliAmo Trattoria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7541292,
+      "lon": -1.2570022,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12942179736",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ItaliAmo%20Trattoria%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=ItaliAmo%20Trattoria%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=ItaliAmo%20Trattoria&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Cafe Creme",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7541253,
+      "lon": -1.2571041,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/988287261",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Creme%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Cafe%20Creme%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Cafe%20Creme&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Rin Cha Thai Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7540906,
+      "lon": -1.257159,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/988287260",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rin%20Cha%20Thai%20Cafe%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Rin%20Cha%20Thai%20Cafe%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Rin%20Cha%20Thai%20Cafe&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Theo's",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7541203,
+      "lon": -1.2575785,
+      "distance_m": 203,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/311883838",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Theo%27s%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Theo%27s%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Theo%27s&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Tse Noodle",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7537913,
+      "lon": -1.2574642,
+      "distance_m": 216,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/840485343",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tse%20Noodle%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Tse%20Noodle%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Tse%20Noodle&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Alternative Tuck Shop",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7550741,
+      "lon": -1.2518272,
+      "distance_m": 219,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/750598992",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Alternative%20Tuck%20Shop%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Alternative%20Tuck%20Shop%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Alternative%20Tuck%20Shop&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Missing Bean",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.753082,
+      "lon": -1.2561872,
+      "distance_m": 228,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/537705025",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Missing%20Bean%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Missing%20Bean%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Missing%20Bean&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Mooboo",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7530157,
+      "lon": -1.2561934,
+      "distance_m": 235,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/537705052",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mooboo%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Mooboo%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Mooboo&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Brown's Café",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7530275,
+      "lon": -1.2566492,
+      "distance_m": 247,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/1396652717",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Brown%27s%20Caf%C3%A9%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Brown%27s%20Caf%C3%A9%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Brown%27s%20Caf%C3%A9&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "No.1 Ship Street",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7536984,
+      "lon": -1.2579996,
+      "distance_m": 252,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/840484738",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=No.1%20Ship%20Street%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=No.1%20Ship%20Street%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=No.1%20Ship%20Street&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Alpha Bar",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7530093,
+      "lon": -1.2567943,
+      "distance_m": 253,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102200",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Alpha%20Bar%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Alpha%20Bar%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Alpha%20Bar&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "A Taste of China",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7530259,
+      "lon": -1.2569907,
+      "distance_m": 259,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/1396652719",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=A%20Taste%20of%20China%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=A%20Taste%20of%20China%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=A%20Taste%20of%20China&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Ginger and Spice",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7529836,
+      "lon": -1.2569729,
+      "distance_m": 262,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102252",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ginger%20and%20Spice%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Ginger%20and%20Spice%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Ginger%20and%20Spice&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Crosstown",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7535598,
+      "lon": -1.2581142,
+      "distance_m": 268,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11828710539",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Crosstown%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Crosstown%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Crosstown&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pieminister",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7528529,
+      "lon": -1.25679,
+      "distance_m": 269,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/1396652718",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pieminister%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pieminister%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pieminister&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Edamamé",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7550003,
+      "lon": -1.2510659,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/320608434",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Edamam%C3%A9%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Edamam%C3%A9%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Edamam%C3%A9&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Covered Spuds",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.7529405,
+      "lon": -1.2571245,
+      "distance_m": 272,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102214",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Covered%20Spuds%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Covered%20Spuds%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Covered%20Spuds&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Sushi Bowl",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7528741,
+      "lon": -1.2569924,
+      "distance_m": 273,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102228",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sushi%20Bowl%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Sushi%20Bowl%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Sushi%20Bowl&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "New Ground Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 51.7535459,
+      "lon": -1.258205,
+      "distance_m": 274,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11828710540",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=New%20Ground%20Coffee%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=New%20Ground%20Coffee%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=New%20Ground%20Coffee&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Rozana",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7527068,
+      "lon": -1.2564964,
+      "distance_m": 275,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102226",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rozana%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Rozana%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Rozana&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Oxford Dogs",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7528614,
+      "lon": -1.2570949,
+      "distance_m": 278,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/126102216",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Oxford%20Dogs%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Oxford%20Dogs%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Oxford%20Dogs&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Sartorelli’s Pizza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.7527824,
+      "lon": -1.2569591,
+      "distance_m": 281,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/way/1185515955",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sartorelli%E2%80%99s%20Pizza%20Oxford%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Sartorelli%E2%80%99s%20Pizza%20Oxford"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Sartorelli%E2%80%99s%20Pizza&find_loc=Oxford%2C%20UK"
+        }
+      ]
+    }
+  ]
+}

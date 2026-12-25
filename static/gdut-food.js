@@ -48,6 +48,7 @@ export const UMACAU_FOOD_DATA_URL = '/static/data/umacau-food.json';
 export const NTU_TAIWAN_FOOD_DATA_URL = '/static/data/ntu-taiwan-food.json';
 export const NUS_FOOD_DATA_URL = '/static/data/nus-food.json';
 export const NTU_SG_FOOD_DATA_URL = '/static/data/ntu-sg-food.json';
+export const OXFORD_FOOD_DATA_URL = '/static/data/oxford-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -876,6 +877,21 @@ export async function mountNtuSgFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '南大裕廊西附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountOxfordFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'oxford') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: OXFORD_FOOD_DATA_URL,
+    expectedSchoolId: 'oxford',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '牛津市中心附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
