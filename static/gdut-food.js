@@ -51,6 +51,7 @@ export const NTU_SG_FOOD_DATA_URL = '/static/data/ntu-sg-food.json';
 export const OXFORD_FOOD_DATA_URL = '/static/data/oxford-food.json';
 export const CAMBRIDGE_FOOD_DATA_URL = '/static/data/cambridge-food.json';
 export const STANFORD_FOOD_DATA_URL = '/static/data/stanford-food.json';
+export const MIT_FOOD_DATA_URL = '/static/data/mit-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -924,6 +925,21 @@ export async function mountStanfordFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '斯坦福主校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountMitFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'mit') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: MIT_FOOD_DATA_URL,
+    expectedSchoolId: 'mit',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = 'MIT 主校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
