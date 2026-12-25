@@ -1,0 +1,689 @@
+{
+  "school_id": "harvard",
+  "campus": "哈佛大学（主校区 Harvard Yard）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 42.374444,
+  "origin_lon": -71.116944,
+  "radius_m": 3000,
+  "distance_method": "主校区 Harvard Yard（42.374444, -71.116944）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Otto",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3741412,
+      "lon": -71.1190921,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6101530121",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Otto%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Otto%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Otto&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Tatte Bakery & Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.3726749,
+      "lon": -71.116863,
+      "distance_m": 197,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6124468238",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tatte%20Bakery%20%26%20Cafe%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tatte%20Bakery%20%26%20Cafe%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tatte%20Bakery%20%26%20Cafe&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Clover",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3762106,
+      "lon": -71.1164724,
+      "distance_m": 200,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7855184466",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Clover%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Clover%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Clover&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "The Smoke Shop",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3726793,
+      "lon": -71.1179528,
+      "distance_m": 213,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/29826025",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Smoke%20Shop%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Smoke%20Shop%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Smoke%20Shop&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Blank Street Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.373321,
+      "lon": -71.1191042,
+      "distance_m": 217,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/6124562866",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blank%20Street%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blank%20Street%20Coffee%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blank%20Street%20Coffee&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Pavement Coffeehouse",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.3729747,
+      "lon": -71.1187857,
+      "distance_m": 223,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7100193739",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pavement%20Coffeehouse%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pavement%20Coffeehouse%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pavement%20Coffeehouse&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Mr. Bartley’s Gourmet Burgers",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3724646,
+      "lon": -71.11621,
+      "distance_m": 228,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/6431850886",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mr.%20Bartley%E2%80%99s%20Gourmet%20Burgers%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mr.%20Bartley%E2%80%99s%20Gourmet%20Burgers%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mr.%20Bartley%E2%80%99s%20Gourmet%20Burgers&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Mother Juice",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3726702,
+      "lon": -71.1183539,
+      "distance_m": 229,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14323865631",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mother%20Juice%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mother%20Juice%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mother%20Juice&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Bon Me",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3727178,
+      "lon": -71.118513,
+      "distance_m": 231,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7110645317",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bon%20Me%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bon%20Me%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bon%20Me&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Joe's Pizza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3735556,
+      "lon": -71.1194963,
+      "distance_m": 232,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12053339273",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Joe%27s%20Pizza%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Joe%27s%20Pizza%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Joe%27s%20Pizza&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Whole Heart Provisions",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3727832,
+      "lon": -71.118741,
+      "distance_m": 236,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7110645318",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Whole%20Heart%20Provisions%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Whole%20Heart%20Provisions%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Whole%20Heart%20Provisions&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Blackbird Doughnuts",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3726081,
+      "lon": -71.1184022,
+      "distance_m": 237,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7100193741",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blackbird%20Doughnuts%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blackbird%20Doughnuts%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blackbird%20Doughnuts&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Saloniki Greek",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3728171,
+      "lon": -71.1188514,
+      "distance_m": 239,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7100193740",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Saloniki%20Greek%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Saloniki%20Greek%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Saloniki%20Greek&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Hong Kong",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3723609,
+      "lon": -71.1160251,
+      "distance_m": 244,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/1064085014",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hong%20Kong%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hong%20Kong&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Hourly Oyster House",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3728825,
+      "lon": -71.1190991,
+      "distance_m": 248,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/7100193726",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hourly%20Oyster%20House%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hourly%20Oyster%20House%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hourly%20Oyster%20House&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Source",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.374526,
+      "lon": -71.1200301,
+      "distance_m": 254,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12752572579",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Source%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Source%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Source&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Russell House Tavern",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3731448,
+      "lon": -71.1195115,
+      "distance_m": 256,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4267069467",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Russell%20House%20Tavern%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Russell%20House%20Tavern%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Russell%20House%20Tavern&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "The Friendly Toast",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3722616,
+      "lon": -71.1158899,
+      "distance_m": 258,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12053269221",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Friendly%20Toast%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Friendly%20Toast%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Friendly%20Toast&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "The Painted Burro",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.374301,
+      "lon": -71.1202484,
+      "distance_m": 272,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13007797307",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Painted%20Burro%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Painted%20Burro%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Painted%20Burro&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Hokkaido Ramen Santouka",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3721154,
+      "lon": -71.1158389,
+      "distance_m": 274,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4378426737",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hokkaido%20Ramen%20Santouka%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hokkaido%20Ramen%20Santouka&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Life Alive Organic Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 42.3729665,
+      "lon": -71.1196344,
+      "distance_m": 275,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12136739125",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Life%20Alive%20Organic%20Cafe%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Life%20Alive%20Organic%20Cafe%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Life%20Alive%20Organic%20Cafe&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Bosso Ramen Tavern",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.372168,
+      "lon": -71.118338,
+      "distance_m": 278,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3658341425",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bosso%20Ramen%20Tavern%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bosso%20Ramen%20Tavern%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bosso%20Ramen%20Tavern&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "El Jefe's Taqueria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3732683,
+      "lon": -71.1199556,
+      "distance_m": 280,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6124473594",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=El%20Jefe%27s%20Taqueria%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=El%20Jefe%27s%20Taqueria%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=El%20Jefe%27s%20Taqueria&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Oggi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3724155,
+      "lon": -71.1190977,
+      "distance_m": 287,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6124473602",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Oggi%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Oggi%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Oggi&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Le's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 42.3725854,
+      "lon": -71.1194003,
+      "distance_m": 289,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6124473601",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%27s%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%27s%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%27s&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Playa Bowls",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3720356,
+      "lon": -71.1183317,
+      "distance_m": 291,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13124132937",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Playa%20Bowls%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Playa%20Bowls%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Playa%20Bowls&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 42.3726275,
+      "lon": -71.1195047,
+      "distance_m": 292,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6124473595",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Cambridge%20MA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Cambridge%20MA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Cambridge%2C%20MA"
+        }
+      ]
+    }
+  ]
+}
