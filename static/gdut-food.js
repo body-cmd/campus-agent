@@ -60,6 +60,7 @@ export const PRINCETON_FOOD_DATA_URL = '/static/data/princeton-food.json';
 export const YALE_FOOD_DATA_URL = '/static/data/yale-food.json';
 export const TOKYO_FOOD_DATA_URL = '/static/data/tokyo-food.json';
 export const KYOTO_U_FOOD_DATA_URL = '/static/data/kyoto-u-food.json';
+export const KAIST_FOOD_DATA_URL = '/static/data/kaist-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1068,6 +1069,21 @@ export async function mountKyotoUFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '京大吉田附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountKaistFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'kaist') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: KAIST_FOOD_DATA_URL,
+    expectedSchoolId: 'kaist',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = 'KAIST 大田附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
