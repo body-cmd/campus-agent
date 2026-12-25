@@ -1,0 +1,689 @@
+{
+  "school_id": "kcl",
+  "campus": "伦敦国王学院（斯特兰德主校区 Strand）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 51.511944,
+  "origin_lon": -0.116111,
+  "radius_m": 3000,
+  "distance_method": "斯特兰德主校区 King's Building 与 Strand 一带（51.511944, -0.116111）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "WatchHouse Somerset House",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5114469,
+      "lon": -0.1167795,
+      "distance_m": 72,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/9242555585",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=WatchHouse%20Somerset%20House%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=WatchHouse%20Somerset%20House%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=WatchHouse%20Somerset%20House&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Ikoyi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5124286,
+      "lon": -0.1151473,
+      "distance_m": 86,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2791595364",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ikoyi%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Ikoyi%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Ikoyi&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Arcade Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.512809,
+      "lon": -0.1170845,
+      "distance_m": 117,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/10699079948",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arcade%20Cafe%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Arcade%20Cafe%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Arcade%20Cafe&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Cabmen's Shelter",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5110377,
+      "lon": -0.1146839,
+      "distance_m": 141,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/481710040",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cabmen%27s%20Shelter%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Cabmen%27s%20Shelter%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Cabmen%27s%20Shelter&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Sitar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5114842,
+      "lon": -0.1180377,
+      "distance_m": 143,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/161485177",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sitar%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Sitar%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Sitar&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Thai Square",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5114642,
+      "lon": -0.1181055,
+      "distance_m": 148,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/148523752",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Thai%20Square%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Thai%20Square%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Thai%20Square&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "PizzaExpress",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5114386,
+      "lon": -0.1181786,
+      "distance_m": 154,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/372842254",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=PizzaExpress%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=PizzaExpress%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=PizzaExpress&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Aram by Imad",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5106178,
+      "lon": -0.1168446,
+      "distance_m": 156,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/751735206",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aram%20by%20Imad%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Aram%20by%20Imad%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Aram%20by%20Imad&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Route",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.511441,
+      "lon": -0.1182675,
+      "distance_m": 159,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/148523757",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Route%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Route%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Route&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Corner Shop",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5113572,
+      "lon": -0.1139722,
+      "distance_m": 162,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13033646654",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Corner%20Shop%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Corner%20Shop%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Corner%20Shop&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pret A Manger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.5127232,
+      "lon": -0.1140703,
+      "distance_m": 166,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13476808504",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pret%20A%20Manger%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pret%20A%20Manger%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pret%20A%20Manger&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "ROKA",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5134652,
+      "lon": -0.1161886,
+      "distance_m": 169,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3685937548",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ROKA%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=ROKA%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=ROKA&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Me London",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5117621,
+      "lon": -0.1185738,
+      "distance_m": 172,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/288075293",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Me%20London%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Me%20London%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Me%20London&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Garrick",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5134807,
+      "lon": -0.1165232,
+      "distance_m": 173,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/256497884",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Garrick%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Garrick%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Garrick&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Luciano",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5119382,
+      "lon": -0.1186762,
+      "distance_m": 178,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11548516569",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Luciano%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Luciano%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Luciano&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "STK Steakhouse",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5118601,
+      "lon": -0.1187034,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6386585285",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=STK%20Steakhouse%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=STK%20Steakhouse%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=STK%20Steakhouse&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Soho Coffee Co.",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5113253,
+      "lon": -0.1186645,
+      "distance_m": 190,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/671375500",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Soho%20Coffee%20Co.%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Soho%20Coffee%20Co.%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Soho%20Coffee%20Co.&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Delaunay",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5130398,
+      "lon": -0.1182279,
+      "distance_m": 191,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1962961372",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Delaunay%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Delaunay%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Delaunay&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Marquise",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5128963,
+      "lon": -0.1184756,
+      "distance_m": 195,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5522505121",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Marquise%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Marquise%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Marquise&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Poon's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.5107858,
+      "lon": -0.1182487,
+      "distance_m": 196,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14064809487",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Poon%27s%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Poon%27s%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Poon%27s&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "T4 Tea For U",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5112903,
+      "lon": -0.1187678,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/148523749",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=T4%20Tea%20For%20U%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=T4%20Tea%20For%20U%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=T4%20Tea%20For%20U&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pur Cha",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5133463,
+      "lon": -0.117887,
+      "distance_m": 199,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10692108725",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pur%20Cha%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pur%20Cha%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pur%20Cha&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Crown Cafe Bar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5112768,
+      "lon": -0.1188429,
+      "distance_m": 203,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/148523743",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Crown%20Cafe%20Bar%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Crown%20Cafe%20Bar%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Crown%20Cafe%20Bar&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "LEON",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 51.5112389,
+      "lon": -0.1188618,
+      "distance_m": 206,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/way/148523748",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=LEON%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=LEON%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=LEON&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Caffe Fratelli",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5124359,
+      "lon": -0.1190058,
+      "distance_m": 208,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3741565026",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caffe%20Fratelli%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Caffe%20Fratelli%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Caffe%20Fratelli&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Nero",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.513443,
+      "lon": -0.1179483,
+      "distance_m": 210,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1962952854",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Nero%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Caff%C3%A8%20Nero%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Caff%C3%A8%20Nero&find_loc=London%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Charlie and The Chocolate Factory",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.5115316,
+      "lon": -0.1192659,
+      "distance_m": 223,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/601580310",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Charlie%20and%20The%20Chocolate%20Factory%20London%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Charlie%20and%20The%20Chocolate%20Factory%20London"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Charlie%20and%20The%20Chocolate%20Factory&find_loc=London%2C%20UK"
+        }
+      ]
+    }
+  ]
+}

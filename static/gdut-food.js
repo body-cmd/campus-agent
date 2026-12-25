@@ -83,6 +83,7 @@ export const BROWN_FOOD_DATA_URL = '/static/data/brown-food.json';
 export const DARTMOUTH_FOOD_DATA_URL = '/static/data/dartmouth-food.json';
 export const ANU_FOOD_DATA_URL = '/static/data/anu-food.json';
 export const LSE_FOOD_DATA_URL = '/static/data/lse-food.json';
+export const KCL_FOOD_DATA_URL = '/static/data/kcl-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1436,6 +1437,21 @@ export async function mountLseFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '伦敦政治经济学院附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountKclFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'kcl') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: KCL_FOOD_DATA_URL,
+    expectedSchoolId: 'kcl',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '伦敦国王学院斯特兰德附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
