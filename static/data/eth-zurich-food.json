@@ -1,0 +1,689 @@
+{
+  "school_id": "eth-zurich",
+  "campus": "苏黎世联邦理工学院（中心主校区 Zentrum）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 47.376389,
+  "origin_lon": 8.548056,
+  "radius_m": 3000,
+  "distance_method": "中心主校区 ETH-Bibliothek 与 Rämistrasse 主楼一带（47.376389, 8.548056）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Polysnack",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.3761778,
+      "lon": 8.5481063,
+      "distance_m": 24,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/1057633582",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Polysnack%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Polysnack%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Polysnack&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Dozentenfoyer",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3763367,
+      "lon": 8.5475026,
+      "distance_m": 42,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7047102766",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dozentenfoyer%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dozentenfoyer%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dozentenfoyer&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Tannenbar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.3773953,
+      "lon": 8.5478673,
+      "distance_m": 113,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/321364282",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tannenbar%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tannenbar%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tannenbar&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "SV Mensa Polyterrasse",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3763026,
+      "lon": 8.5465369,
+      "distance_m": 115,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/321364237",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=SV%20Mensa%20Polyterrasse%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=SV%20Mensa%20Polyterrasse%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=SV%20Mensa%20Polyterrasse&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "bQm Kulturcafé & Bar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.3759249,
+      "lon": 8.5466398,
+      "distance_m": 118,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/321364221",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=bQm%20Kulturcaf%C3%A9%20%26%20Bar%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=bQm%20Kulturcaf%C3%A9%20%26%20Bar%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=bQm%20Kulturcaf%C3%A9%20%26%20Bar&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Clausiusbar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3772558,
+      "lon": 8.5470004,
+      "distance_m": 125,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/321364310",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Clausiusbar%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Clausiusbar%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Clausiusbar&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Restaurant UniTurm",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3747979,
+      "lon": 8.5482187,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14070357498",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurant%20UniTurm%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurant%20UniTurm%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurant%20UniTurm&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Bistro Süd",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 47.3767449,
+      "lon": 8.5504773,
+      "distance_m": 187,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5701847991",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bistro%20S%C3%BCd%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bistro%20S%C3%BCd%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bistro%20S%C3%BCd&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Restaurant Leonhard",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3772897,
+      "lon": 8.5459039,
+      "distance_m": 191,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10654227179",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Leonhard%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurant%20Leonhard%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurant%20Leonhard&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Timeout",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3753582,
+      "lon": 8.5457947,
+      "distance_m": 205,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1586370725",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Timeout%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Timeout%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Timeout&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Café Oberstrass",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.3782514,
+      "lon": 8.5479609,
+      "distance_m": 207,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/633584160",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Oberstrass%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Oberstrass%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Oberstrass&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Mensa UZH Zentrum (Lichthof Rondell)",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3745186,
+      "lon": 8.5487348,
+      "distance_m": 214,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5733725990",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mensa%20UZH%20Zentrum%20%28Lichthof%20Rondell%29%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mensa%20UZH%20Zentrum%20%28Lichthof%20Rondell%29%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mensa%20UZH%20Zentrum%20%28Lichthof%20Rondell%29&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "food&lab",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.378314,
+      "lon": 8.548805,
+      "distance_m": 221,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/321364380",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=food%26lab%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=food%26lab%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=food%26lab&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Tiny Fish",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3784125,
+      "lon": 8.5478096,
+      "distance_m": 226,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10078000117",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tiny%20Fish%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tiny%20Fish%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tiny%20Fish&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Domino's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3784731,
+      "lon": 8.547949,
+      "distance_m": 232,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/633584154",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Domino%27s%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Domino%27s%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Domino%27s&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Hot Pasta",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3786854,
+      "lon": 8.547952,
+      "distance_m": 255,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/633584181",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hot%20Pasta%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hot%20Pasta%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hot%20Pasta&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Klara's Kitchen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3787999,
+      "lon": 8.5479501,
+      "distance_m": 268,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3987856802",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Klara%27s%20Kitchen%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Klara%27s%20Kitchen%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Klara%27s%20Kitchen&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Obere Mensa UZH",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3739705,
+      "lon": 8.5482357,
+      "distance_m": 269,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5497101349",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Obere%20Mensa%20UZH%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Obere%20Mensa%20UZH%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Obere%20Mensa%20UZH&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Café Yucca",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.374934,
+      "lon": 8.5451911,
+      "distance_m": 270,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9028172298",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Yucca%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Yucca%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Yucca&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Holy Cow!",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3754711,
+      "lon": 8.5447223,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/656327806",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Holy%20Cow%21%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Holy%20Cow%21%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Holy%20Cow%21&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Coconut",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 47.3746445,
+      "lon": 8.5454885,
+      "distance_m": 274,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14008442402",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coconut%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coconut%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coconut&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Zhong Hua",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3752173,
+      "lon": 8.5447395,
+      "distance_m": 282,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/632531324",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Zhong%20Hua%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Zhong%20Hua%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Zhong%20Hua&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Untere Mensa UZH",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3738499,
+      "lon": 8.5482495,
+      "distance_m": 283,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5497101350",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Untere%20Mensa%20UZH%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Untere%20Mensa%20UZH%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Untere%20Mensa%20UZH&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Holmes' Teestube",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.37897,
+      "lon": 8.5479119,
+      "distance_m": 287,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13208196401",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Holmes%27%20Teestube%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Holmes%27%20Teestube%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Holmes%27%20Teestube&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 47.3765801,
+      "lon": 8.5441952,
+      "distance_m": 291,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/317768650",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Weinstube 1923",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3764199,
+      "lon": 8.5441261,
+      "distance_m": 296,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/370822481",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Weinstube%201923%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Weinstube%201923%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Weinstube%201923&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Rheinfelder Bierhalle",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 47.3759081,
+      "lon": 8.5441559,
+      "distance_m": 299,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/317769175",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Rheinfelder%20Bierhalle%20Zurich%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Rheinfelder%20Bierhalle%20Zurich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Rheinfelder%20Bierhalle&find_loc=Zurich%2C%20Switzerland"
+        }
+      ]
+    }
+  ]
+}
