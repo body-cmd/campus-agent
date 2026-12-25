@@ -1,0 +1,689 @@
+{
+  "school_id": "edinburgh",
+  "campus": "爱丁堡大学（市中心校区 Central Area / Old College）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 55.947418,
+  "origin_lon": -3.187255,
+  "radius_m": 3000,
+  "distance_method": "市中心校区 Old College（55.947418, -3.187255，OSM way/730780903；注册表坐标 55.95, -3.183333 偏东北约 377 米靠近 Waverley 站，按 Day 90 做法取 Old College 中心）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Quad Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9477077,
+      "lon": -3.1874022,
+      "distance_m": 33,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/13630380628",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Quad%20Cafe%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Quad%20Cafe%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Quad%20Cafe&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "一线一串 Rice Noodle Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9469467,
+      "lon": -3.1868746,
+      "distance_m": 58,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2555487975",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E7%BA%BF%E4%B8%80%E4%B8%B2%20Rice%20Noodle%20Bar%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=%E4%B8%80%E7%BA%BF%E4%B8%80%E4%B8%B2%20Rice%20Noodle%20Bar%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=%E4%B8%80%E7%BA%BF%E4%B8%80%E4%B8%B2%20Rice%20Noodle%20Bar&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Origin",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9469811,
+      "lon": -3.1866713,
+      "distance_m": 61,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2555487978",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Origin%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Origin%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Origin&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Fun Tea 梵谷制茶",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9477142,
+      "lon": -3.1860821,
+      "distance_m": 80,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3090387970",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fun%20Tea%20%E6%A2%B5%E8%B0%B7%E5%88%B6%E8%8C%B6%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Fun%20Tea%20%E6%A2%B5%E8%B0%B7%E5%88%B6%E8%8C%B6%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Fun%20Tea%20%E6%A2%B5%E8%B0%B7%E5%88%B6%E8%8C%B6&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pepe's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 55.9473523,
+      "lon": -3.1859232,
+      "distance_m": 83,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2426508097",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pepe%27s%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pepe%27s%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pepe%27s&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Daaler of Edinburgh",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 55.9467771,
+      "lon": -3.1881025,
+      "distance_m": 89,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13817114680",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Daaler%20of%20Edinburgh%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Daaler%20of%20Edinburgh%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Daaler%20of%20Edinburgh&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Bento Asian Food Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9480547,
+      "lon": -3.1862846,
+      "distance_m": 93,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/499990271",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bento%20Asian%20Food%20Bar%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Bento%20Asian%20Food%20Bar%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Bento%20Asian%20Food%20Bar&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Black Medicine Coffee Co",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9471353,
+      "lon": -3.1857943,
+      "distance_m": 96,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/366191581",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Black%20Medicine%20Coffee%20Co%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Black%20Medicine%20Coffee%20Co%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Black%20Medicine%20Coffee%20Co&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Ciao Roma",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9474107,
+      "lon": -3.1857005,
+      "distance_m": 97,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2345480633",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ciao%20Roma%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Ciao%20Roma%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Ciao%20Roma&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Nero",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9478934,
+      "lon": -3.1859149,
+      "distance_m": 99,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/444742617",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Nero%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Caff%C3%A8%20Nero%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Caff%C3%A8%20Nero&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Wuzhen of China",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9470712,
+      "lon": -3.1857438,
+      "distance_m": 102,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/499991674",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wuzhen%20of%20China%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Wuzhen%20of%20China%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Wuzhen%20of%20China&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Mother India's Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9480977,
+      "lon": -3.1860003,
+      "distance_m": 109,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/499990285",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mother%20India%27s%20Cafe%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Mother%20India%27s%20Cafe%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Mother%20India%27s%20Cafe&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Solti",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9472121,
+      "lon": -3.1854994,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/499991667",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Solti%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Solti%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Solti&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Jimmy's Express",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9483299,
+      "lon": -3.1864227,
+      "distance_m": 114,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2339288057",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jimmy%27s%20Express%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Jimmy%27s%20Express%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Jimmy%27s%20Express&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "我家烤肉 Home BBQ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9468912,
+      "lon": -3.1856084,
+      "distance_m": 118,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3072411820",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%88%91%E5%AE%B6%E7%83%A4%E8%82%89%20Home%20BBQ%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=%E6%88%91%E5%AE%B6%E7%83%A4%E8%82%89%20Home%20BBQ%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=%E6%88%91%E5%AE%B6%E7%83%A4%E8%82%89%20Home%20BBQ&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Costa",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.948495,
+      "lon": -3.1869711,
+      "distance_m": 121,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2590442013",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Costa%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Costa%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Costa&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Noodles Home 我家有面",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9468555,
+      "lon": -3.185574,
+      "distance_m": 122,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3072411822",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Noodles%20Home%20%E6%88%91%E5%AE%B6%E6%9C%89%E9%9D%A2%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Noodles%20Home%20%E6%88%91%E5%AE%B6%E6%9C%89%E9%9D%A2%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Noodles%20Home%20%E6%88%91%E5%AE%B6%E6%9C%89%E9%9D%A2&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Balcony Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 55.9472879,
+      "lon": -3.1892404,
+      "distance_m": 124,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11638460213",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Balcony%20Cafe%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Balcony%20Cafe%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Balcony%20Cafe&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Noodle Meets Chang'an",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.948452,
+      "lon": -3.1864825,
+      "distance_m": 125,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2752294928",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Noodle%20Meets%20Chang%27an%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Noodle%20Meets%20Chang%27an%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Noodle%20Meets%20Chang%27an&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pizza Posto",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9467988,
+      "lon": -3.1855294,
+      "distance_m": 128,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2621234535",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pizza%20Posto%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pizza%20Posto%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pizza%20Posto&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Tuk Tuk",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9473013,
+      "lon": -3.1851116,
+      "distance_m": 134,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3072411825",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tuk%20Tuk%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Tuk%20Tuk%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Tuk%20Tuk&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "City Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9464609,
+      "lon": -3.1857555,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/910409353",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=City%20Restaurant%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=City%20Restaurant%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=City%20Restaurant&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Piemaker",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 55.9486426,
+      "lon": -3.1865774,
+      "distance_m": 143,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2339288032",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Piemaker%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Piemaker%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Piemaker&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "KauKau Poke Bowl",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 55.9486809,
+      "lon": -3.1865965,
+      "distance_m": 146,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3090517587",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KauKau%20Poke%20Bowl%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=KauKau%20Poke%20Bowl%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=KauKau%20Poke%20Bowl&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Carbon Lounge",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9487812,
+      "lon": -3.1872187,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6655141424",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Carbon%20Lounge%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Carbon%20Lounge%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Carbon%20Lounge&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Osaka",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 55.9487943,
+      "lon": -3.1870942,
+      "distance_m": 153,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3766891985",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Osaka%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Osaka%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Osaka&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Kebab Mahal",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 55.946161,
+      "lon": -3.1859794,
+      "distance_m": 161,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/499991676",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kebab%20Mahal%20Edinburgh%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Kebab%20Mahal%20Edinburgh"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Kebab%20Mahal&find_loc=Edinburgh%2C%20UK"
+        }
+      ]
+    }
+  ]
+}
