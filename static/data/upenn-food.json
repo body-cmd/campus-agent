@@ -1,0 +1,689 @@
+{
+  "school_id": "upenn",
+  "campus": "宾夕法尼亚大学（大学城主校区 University City Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 39.951944,
+  "origin_lon": -75.193611,
+  "radius_m": 3000,
+  "distance_method": "大学城主校区 College Hall 与本杰明·富兰克林像一带（39.951944, -75.193611）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Dunkin'",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9530964,
+      "lon": -75.1934836,
+      "distance_m": 129,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2572010836",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dunkin%27%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dunkin%27&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Gouldsburger's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9530405,
+      "lon": -75.1926561,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690703",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gouldsburger%27s%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gouldsburger%27s%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gouldsburger%27s&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Dean's Hot Chicken",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9530961,
+      "lon": -75.1926512,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690704",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dean%27s%20Hot%20Chicken%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dean%27s%20Hot%20Chicken%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dean%27s%20Hot%20Chicken&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Goldie",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9530359,
+      "lon": -75.1925145,
+      "distance_m": 153,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6100313802",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Goldie%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Goldie%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Goldie&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Franklin's Table",
+      "category": "food_court",
+      "category_label": "美食广场",
+      "lat": 39.9530957,
+      "lon": -75.1925797,
+      "distance_m": 155,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2158088062",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Franklin%27s%20Table%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Franklin%27s%20Table%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Franklin%27s%20Table&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Korea Taqueria",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9531498,
+      "lon": -75.1926475,
+      "distance_m": 157,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690705",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Korea%20Taqueria%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Korea%20Taqueria%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Korea%20Taqueria&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Pitrucco",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9530914,
+      "lon": -75.1925098,
+      "distance_m": 158,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690701",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pitrucco%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pitrucco%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pitrucco&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "t.uni",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 39.9532026,
+      "lon": -75.1926401,
+      "distance_m": 163,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690706",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=t.uni%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=t.uni%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=t.uni&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 39.9530145,
+      "lon": -75.1922885,
+      "distance_m": 164,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/274217596",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "DK Sushi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9531564,
+      "lon": -75.1925,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13598690702",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=DK%20Sushi%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=DK%20Sushi%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=DK%20Sushi&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "White Dog Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9535621,
+      "lon": -75.192966,
+      "distance_m": 188,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/369570967",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=White%20Dog%20Cafe%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=White%20Dog%20Cafe%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=White%20Dog%20Cafe&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Puyero On Campus",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9536397,
+      "lon": -75.1931304,
+      "distance_m": 193,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13615750569",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Puyero%20On%20Campus%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Puyero%20On%20Campus%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Puyero%20On%20Campus&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Avril 50",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 39.9534838,
+      "lon": -75.1925244,
+      "distance_m": 195,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/369570963",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Avril%2050%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Avril%2050%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Avril%2050&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Masala Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9534793,
+      "lon": -75.1924233,
+      "distance_m": 198,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/369570964",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Masala%20Kitchen%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Masala%20Kitchen%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Masala%20Kitchen&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "The New Deck Tavern",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9535625,
+      "lon": -75.1925981,
+      "distance_m": 200,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/13615739249",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20New%20Deck%20Tavern%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20New%20Deck%20Tavern%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20New%20Deck%20Tavern&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Dig",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9535857,
+      "lon": -75.1949927,
+      "distance_m": 217,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/655428288",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dig%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dig%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dig&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Louie Louie",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9534649,
+      "lon": -75.1960572,
+      "distance_m": 268,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2158088061",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Louie%20Louie%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Louie%20Louie%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Louie%20Louie&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Spread Bagelry",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9545518,
+      "lon": -75.1947958,
+      "distance_m": 307,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6956530320",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Spread%20Bagelry%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Spread%20Bagelry%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Spread%20Bagelry&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Haraz Coffee House",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 39.954566,
+      "lon": -75.19236,
+      "distance_m": 310,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/13588696135",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Haraz%20Coffee%20House%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Haraz%20Coffee%20House%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Haraz%20Coffee%20House&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Five Guys",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.951014,
+      "lon": -75.1981005,
+      "distance_m": 396,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2188757768",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Five%20Guys%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Five%20Guys%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Five%20Guys&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Honeygrow",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9536638,
+      "lon": -75.1977589,
+      "distance_m": 402,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12228563690",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Honeygrow%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Honeygrow%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Honeygrow&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "El Taco",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9510301,
+      "lon": -75.1982031,
+      "distance_m": 404,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12290191546",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=El%20Taco%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=El%20Taco%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=El%20Taco&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "The Board and Brew",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 39.9539238,
+      "lon": -75.1893598,
+      "distance_m": 424,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/10682285034",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Board%20and%20Brew%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Board%20and%20Brew%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Board%20and%20Brew&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Just Salad",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9510556,
+      "lon": -75.1984744,
+      "distance_m": 426,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12290191545",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Just%20Salad%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Just%20Salad%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Just%20Salad&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "LaScala's Fire",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 39.9538809,
+      "lon": -75.1889734,
+      "distance_m": 450,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/13588696138",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=LaScala%27s%20Fire%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=LaScala%27s%20Fire%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=LaScala%27s%20Fire&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Philly Pretzel Factory",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9542084,
+      "lon": -75.189202,
+      "distance_m": 452,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6604745154",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Philly%20Pretzel%20Factory%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Philly%20Pretzel%20Factory%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Philly%20Pretzel%20Factory&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    },
+    {
+      "name": "Nan Xiang Express",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 39.9548812,
+      "lon": -75.1974863,
+      "distance_m": 465,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/13095168324",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nan%20Xiang%20Express%20Philadelphia%20PA"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nan%20Xiang%20Express%20Philadelphia%20PA"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nan%20Xiang%20Express&find_loc=Philadelphia%2C%20PA"
+        }
+      ]
+    }
+  ]
+}
