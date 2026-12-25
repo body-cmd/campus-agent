@@ -1968,3 +1968,40 @@
 @media (max-width: 600px) {
   #harvard-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+#caltech-food .gf-head, #caltech-food .gf-item-top, #caltech-food .gf-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+#caltech-food .gf-title { margin: 0; }
+#caltech-food .gf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+#caltech-food .gf-item {
+  padding: .8rem;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  background: var(--cb-paper-deep);
+  overflow-wrap: anywhere;
+}
+#caltech-food :is(.gf-meta, .gf-cat, .gf-dist, .gf-links) {
+  font-size: .85rem;
+  color: var(--cb-muted);
+  line-height: 1.6;
+}
+#caltech-food .gf-links { justify-content: flex-start; }
+#caltech-food .gf-link { color: var(--cb-ink); }
+@media (max-width: 900px) {
+  #caltech-food .gf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #caltech-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
+}
