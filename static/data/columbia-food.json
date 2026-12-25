@@ -1,0 +1,689 @@
+{
+  "school_id": "columbia",
+  "campus": "哥伦比亚大学（晨边高地主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 40.8075,
+  "origin_lon": -73.961944,
+  "radius_m": 3000,
+  "distance_method": "晨边高地主校区（40.8075, -73.961944）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Salma's Halal Food Cart",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.806807,
+      "lon": -73.9607926,
+      "distance_m": 124,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9484086236",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Salma%27s%20Halal%20Food%20Cart%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Salma%27s%20Halal%20Food%20Cart%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Salma%27s%20Halal%20Food%20Cart&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Joe Coffee Company",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8080617,
+      "lon": -73.963265,
+      "distance_m": 128,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4924481993",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Joe%20Coffee%20Company%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Joe%20Coffee%20Company%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Joe%20Coffee%20Company&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Haji's Famous Deli",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8064186,
+      "lon": -73.961107,
+      "distance_m": 139,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7004354698",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Haji%27s%20Famous%20Deli%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Haji%27s%20Famous%20Deli%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Haji%27s%20Famous%20Deli&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Blue Java",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8065269,
+      "lon": -73.9631276,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5924114808",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blue%20Java%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blue%20Java%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blue%20Java&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Hooda Halal",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.808128,
+      "lon": -73.9636344,
+      "distance_m": 158,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12047107430",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hooda%20Halal%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hooda%20Halal%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hooda%20Halal&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Chef Mike's Sub Shop",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8088483,
+      "lon": -73.9609987,
+      "distance_m": 170,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10207581130",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chef%20Mike%27s%20Sub%20Shop%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chef%20Mike%27s%20Sub%20Shop%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chef%20Mike%27s%20Sub%20Shop&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Uris Deli",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.808949,
+      "lon": -73.9609388,
+      "distance_m": 182,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2340960566",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uris%20Deli%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uris%20Deli%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uris%20Deli&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Publique",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8072257,
+      "lon": -73.9596805,
+      "distance_m": 193,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7395477870",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Publique%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Publique%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Publique&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "South of the Clouds",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8082515,
+      "lon": -73.9597714,
+      "distance_m": 201,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2768450159",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=South%20of%20the%20Clouds%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=South%20of%20the%20Clouds%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=South%20of%20the%20Clouds&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Shake Shack",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8079748,
+      "lon": -73.9642844,
+      "distance_m": 204,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1802297281",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shake%20Shack%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shake%20Shack%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shake%20Shack&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Pret A Manger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8078085,
+      "lon": -73.9644022,
+      "distance_m": 210,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5400497481",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pret%20A%20Manger%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pret%20A%20Manger%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pret%20A%20Manger&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Sweetgreen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8073542,
+      "lon": -73.9647166,
+      "distance_m": 234,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/626013381",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sweetgreen%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sweetgreen%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sweetgreen&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Niko Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8052757,
+      "lon": -73.9624308,
+      "distance_m": 251,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/835414667",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Niko%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Niko%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Niko%20Coffee&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8071136,
+      "lon": -73.9649082,
+      "distance_m": 253,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5925003683",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Symposium",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8055157,
+      "lon": -73.9642686,
+      "distance_m": 295,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/7003610135",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Symposium%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Symposium%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Symposium&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dos Toros Taqueria",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8065919,
+      "lon": -73.9652699,
+      "distance_m": 298,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2796448529",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dos%20Toros%20Taqueria%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dos%20Toros%20Taqueria%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dos%20Toros%20Taqueria&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Blue Bottle Coffee",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8062968,
+      "lon": -73.9654905,
+      "distance_m": 327,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2796448528",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blue%20Bottle%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blue%20Bottle%20Coffee%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blue%20Bottle%20Coffee&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Junzi Kitchen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8057904,
+      "lon": -73.9651642,
+      "distance_m": 331,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11399303946",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Junzi%20Kitchen%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Junzi%20Kitchen%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Junzi%20Kitchen&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Wu + Nussbaum",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8060976,
+      "lon": -73.9656359,
+      "distance_m": 348,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/7004392888",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wu%20%2B%20Nussbaum%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Wu%20%2B%20Nussbaum%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Wu%20%2B%20Nussbaum&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Sapps",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8055983,
+      "lon": -73.9653069,
+      "distance_m": 353,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2765363739",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sapps%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sapps%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sapps&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dig",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8055514,
+      "lon": -73.9653417,
+      "distance_m": 359,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6904407682",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dig%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dig%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dig&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Community Food & Juice",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8059481,
+      "lon": -73.9657438,
+      "distance_m": 363,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2796448525",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Community%20Food%20%26%20Juice%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Community%20Food%20%26%20Juice%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Community%20Food%20%26%20Juice&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Oren's Daily Roast",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 40.8055083,
+      "lon": -73.9653737,
+      "distance_m": 364,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/5852314821",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Oren%27s%20Daily%20Roast%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Oren%27s%20Daily%20Roast%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Oren%27s%20Daily%20Roast&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Dunkin'",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 40.8097065,
+      "lon": -73.9586754,
+      "distance_m": 369,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6927650856",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dunkin%27%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dunkin%27&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Tom's Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8054509,
+      "lon": -73.9654163,
+      "distance_m": 371,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1119244578",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tom%27s%20Restaurant%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tom%27s%20Restaurant%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tom%27s%20Restaurant&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Massawa",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8097913,
+      "lon": -73.9586122,
+      "distance_m": 379,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6927650853",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Massawa%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Massawa%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Massawa&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    },
+    {
+      "name": "Le Monde",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 40.8057782,
+      "lon": -73.9658657,
+      "distance_m": 382,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/570912397",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Monde%20New%20York%20NY"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Monde%20New%20York%20NY"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Monde&find_loc=New%20York%2C%20NY"
+        }
+      ]
+    }
+  ]
+}

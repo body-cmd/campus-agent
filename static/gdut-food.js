@@ -54,6 +54,7 @@ export const STANFORD_FOOD_DATA_URL = '/static/data/stanford-food.json';
 export const MIT_FOOD_DATA_URL = '/static/data/mit-food.json';
 export const HARVARD_FOOD_DATA_URL = '/static/data/harvard-food.json';
 export const CALTECH_FOOD_DATA_URL = '/static/data/caltech-food.json';
+export const COLUMBIA_FOOD_DATA_URL = '/static/data/columbia-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -972,6 +973,21 @@ export async function mountCaltechFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '加州理工附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountColumbiaFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'columbia') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: COLUMBIA_FOOD_DATA_URL,
+    expectedSchoolId: 'columbia',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '哥大晨边高地附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
