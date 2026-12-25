@@ -1,0 +1,689 @@
+{
+  "school_id": "cambridge",
+  "campus": "剑桥大学（市中心国王大道/参议院）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 52.205278,
+  "origin_lon": 0.117222,
+  "radius_m": 3000,
+  "distance_method": "剑桥市中心（52.205278, 0.117222）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Benets",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2049879,
+      "lon": 0.1179253,
+      "distance_m": 58,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/298291233",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Benets%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Benets%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Benets&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Senate",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2050254,
+      "lon": 0.1180612,
+      "distance_m": 64,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/302369259",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Senate%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Senate%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Senate&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Caffè Nero",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2047976,
+      "lon": 0.1179039,
+      "distance_m": 71,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/298291231",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8%20Nero%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Caff%C3%A8%20Nero%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Caff%C3%A8%20Nero&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Michaelhouse Cafe",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.205983,
+      "lon": 0.1181985,
+      "distance_m": 103,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/470931043",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Michaelhouse%20Cafe%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Michaelhouse%20Cafe%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Michaelhouse%20Cafe&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Indigo Coffee House",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2045388,
+      "lon": 0.1181739,
+      "distance_m": 105,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/781636063",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Indigo%20Coffee%20House%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Indigo%20Coffee%20House%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Indigo%20Coffee%20House&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Ittou Noodle Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2043226,
+      "lon": 0.1177939,
+      "distance_m": 113,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/302371574",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ittou%20Noodle%20Bar%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Ittou%20Noodle%20Bar%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Ittou%20Noodle%20Bar&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Agora at The Copper Kettle",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2040819,
+      "lon": 0.1177206,
+      "distance_m": 137,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/298290445",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Agora%20at%20The%20Copper%20Kettle%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Agora%20at%20The%20Copper%20Kettle%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Agora%20at%20The%20Copper%20Kettle&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Trailer of Life",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2056819,
+      "lon": 0.1191821,
+      "distance_m": 141,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/400160677",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Trailer%20of%20Life%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Trailer%20of%20Life%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Trailer%20of%20Life&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Franco Manca",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.205811,
+      "lon": 0.1191176,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/298290455",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Franco%20Manca%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Franco%20Manca%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Franco%20Manca&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Frank's Burgers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2051549,
+      "lon": 0.1193184,
+      "distance_m": 144,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/400160686",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Frank%27s%20Burgers%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Frank%27s%20Burgers%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Frank%27s%20Burgers&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "McDonald's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2060585,
+      "lon": 0.1189665,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/302366349",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=McDonald%27s%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=McDonald%27s&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Costa",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2058313,
+      "lon": 0.1191933,
+      "distance_m": 148,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2382470226",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Costa%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Costa%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Costa&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "La Raza",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2062245,
+      "lon": 0.118835,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/302366787",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Raza%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=La%20Raza%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=La%20Raza&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Five Guys",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2058571,
+      "lon": 0.1192698,
+      "distance_m": 154,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6902716033",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Five%20Guys%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Five%20Guys%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Five%20Guys&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Bread and Meat",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.204055,
+      "lon": 0.1183828,
+      "distance_m": 157,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/301281577",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bread%20and%20Meat%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Bread%20and%20Meat%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Bread%20and%20Meat&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "The Cambridge Chop House",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2038943,
+      "lon": 0.1177369,
+      "distance_m": 158,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/298290447",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Cambridge%20Chop%20House%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=The%20Cambridge%20Chop%20House%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=The%20Cambridge%20Chop%20House&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Popeyes",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2053335,
+      "lon": 0.1195525,
+      "distance_m": 159,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2382470246",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Popeyes%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Popeyes%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Popeyes&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Aromi",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2042041,
+      "lon": 0.1187789,
+      "distance_m": 160,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2946610386",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aromi%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Aromi%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Aromi&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Stazione",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2051952,
+      "lon": 0.1195765,
+      "distance_m": 161,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2382470231",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stazione%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Stazione%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Stazione&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Héfaure",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2059274,
+      "lon": 0.11942,
+      "distance_m": 166,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1425102785",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=H%C3%A9faure%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=H%C3%A9faure%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=H%C3%A9faure&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Giggling Squid",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2044644,
+      "lon": 0.1192966,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/655389340",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Giggling%20Squid%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Giggling%20Squid%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Giggling%20Squid&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Zizzi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.204103,
+      "lon": 0.1189131,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2517858366",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Zizzi%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Zizzi%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Zizzi&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Hobbsons",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2066932,
+      "lon": 0.118386,
+      "distance_m": 176,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/302359381",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hobbsons%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Hobbsons%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Hobbsons&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pret A Manger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.2058495,
+      "lon": 0.1196397,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/302365773",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pret%20A%20Manger%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pret%20A%20Manger%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pret%20A%20Manger&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Pho",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2042633,
+      "lon": 0.119251,
+      "distance_m": 178,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/301281569",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pho%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Pho%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Pho&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Sticks’n’Sushi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.2045271,
+      "lon": 0.1195636,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6150961333",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sticks%E2%80%99n%E2%80%99Sushi%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Sticks%E2%80%99n%E2%80%99Sushi%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Sticks%E2%80%99n%E2%80%99Sushi&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    },
+    {
+      "name": "Cafe au Chocolat",
+      "category": "cafe",
+      "category_label": "咖啡茶饮",
+      "lat": 52.2066015,
+      "lon": 0.118779,
+      "distance_m": 181,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2021286688",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20au%20Chocolat%20Cambridge%20UK"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.co.uk/Search?q=Cafe%20au%20Chocolat%20Cambridge"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.co.uk/search?find_desc=Cafe%20au%20Chocolat&find_loc=Cambridge%2C%20UK"
+        }
+      ]
+    }
+  ]
+}
