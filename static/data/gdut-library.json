@@ -1,0 +1,286 @@
+{
+  "location_url": "https://library.gdut.edu.cn/bggk/xqfb.htm",
+  "space_url": "https://library.gdut.edu.cn/info/1134/1092.htm",
+  "booking_source": "https://library.gdut.edu.cn/",
+  "seats_status": "deferred",
+  "campuses": [
+    {
+      "name": "大学城",
+      "regular_hours": [
+        {
+          "days": "每天",
+          "start": "07:30",
+          "end": "22:30"
+        }
+      ],
+      "source_url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+      "verified": "2026-12-27",
+      "next_review": "2027-01-03",
+      "exceptions": [
+        {
+          "date_range": {
+            "period": "2026 年寒假（春节除外）",
+            "start": null,
+            "end": null
+          },
+          "hours": "一楼思政研学空间全天开放；借还 周一至周五 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "春节",
+            "start": "2026-02-14",
+            "end": "2026-02-23"
+          },
+          "hours": "全面闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "2026 年暑假",
+            "start": null,
+            "end": null
+          },
+          "hours": "研习空间 08:30–22:00；借还 周一、周四 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/2014.htm",
+          "source_desc": "暑假开馆安排",
+          "published": "2026-07-09",
+          "status": "stale"
+        }
+      ],
+      "study_spaces": [
+        "一楼思政研学空间、三楼和四楼"
+      ],
+      "booking_url": "http://222.200.122.247:7780/"
+    },
+    {
+      "name": "龙洞",
+      "regular_hours": [
+        {
+          "days": "每天",
+          "start": "07:30",
+          "end": "22:30"
+        }
+      ],
+      "source_url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+      "verified": "2026-12-27",
+      "next_review": "2027-01-03",
+      "exceptions": [
+        {
+          "date_range": {
+            "period": "2026 年寒假（春节除外）",
+            "start": null,
+            "end": null
+          },
+          "hours": "自助式信息共享空间全天开放，夹层自修室 08:30–22:00；借还 周一至周五 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "春节",
+            "start": "2026-02-14",
+            "end": "2026-02-23"
+          },
+          "hours": "全面闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "2026 年暑假",
+            "start": null,
+            "end": null
+          },
+          "hours": "研习空间 08:30–22:00；借还 周一、周四 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/2014.htm",
+          "source_desc": "暑假开馆安排",
+          "published": "2026-07-09",
+          "status": "stale"
+        }
+      ],
+      "study_spaces": [
+        "一楼新书借阅区、自助式信息共享空间、夹层自修室"
+      ],
+      "booking_url": "http://222.200.122.248:7780/"
+    },
+    {
+      "name": "东风路",
+      "regular_hours": [
+        {
+          "days": "每天",
+          "start": "07:30",
+          "end": "22:30"
+        }
+      ],
+      "source_url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+      "verified": "2026-12-27",
+      "next_review": "2027-01-03",
+      "exceptions": [
+        {
+          "date_range": {
+            "period": "2026 年寒假（春节除外）",
+            "start": null,
+            "end": null
+          },
+          "hours": "604 自修室 08:30–21:00；借还 周一至周五 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "春节",
+            "start": "2026-02-14",
+            "end": "2026-02-23"
+          },
+          "hours": "全面闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "2026 年暑假",
+            "start": null,
+            "end": null
+          },
+          "hours": "研习空间 08:30–22:00；借还 周一、周四 08:30–12:00、13:30–16:30",
+          "source_url": "https://library.gdut.edu.cn/info/1128/2014.htm",
+          "source_desc": "暑假开馆安排",
+          "published": "2026-07-09",
+          "status": "stale"
+        }
+      ],
+      "study_spaces": [
+        "604、605 自修室"
+      ],
+      "booking_url": null
+    },
+    {
+      "name": "揭阳",
+      "regular_hours": [
+        {
+          "days": "每天",
+          "start": "07:30",
+          "end": "22:30"
+        }
+      ],
+      "source_url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+      "verified": "2026-12-27",
+      "next_review": "2027-01-03",
+      "exceptions": [
+        {
+          "date_range": {
+            "period": "2026 年寒假（春节除外）",
+            "start": null,
+            "end": null
+          },
+          "hours": "一楼自助式书吧全天开放",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "春节",
+            "start": "2026-02-14",
+            "end": "2026-02-23"
+          },
+          "hours": "全面闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "2026 年暑假",
+            "start": null,
+            "end": null
+          },
+          "hours": "研习空间 08:30–22:00",
+          "source_url": "https://library.gdut.edu.cn/info/1128/2014.htm",
+          "source_desc": "暑假开馆安排",
+          "published": "2026-07-09",
+          "status": "stale"
+        }
+      ],
+      "study_spaces": [
+        "一楼自助式书吧"
+      ],
+      "booking_url": null
+    },
+    {
+      "name": "番禺",
+      "regular_hours": [
+        {
+          "days": "周一至周五",
+          "start": "08:30",
+          "end": "22:30"
+        },
+        {
+          "days": "周六、周日",
+          "start": "09:30",
+          "end": "21:00"
+        }
+      ],
+      "source_url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+      "verified": "2026-12-27",
+      "next_review": "2027-01-03",
+      "exceptions": [
+        {
+          "date_range": {
+            "period": "2026 年寒假（春节除外）",
+            "start": null,
+            "end": null
+          },
+          "hours": "闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "春节",
+            "start": "2026-02-14",
+            "end": "2026-02-23"
+          },
+          "hours": "全面闭馆",
+          "source_url": "https://library.gdut.edu.cn/info/1128/1953.htm",
+          "source_desc": "寒假开馆安排",
+          "published": "2026-01-21",
+          "status": "stale"
+        },
+        {
+          "date_range": {
+            "period": "2026 年暑假",
+            "start": null,
+            "end": null
+          },
+          "hours": "按国际教育学院安排，未列时段",
+          "source_url": "https://library.gdut.edu.cn/info/1128/2014.htm",
+          "source_desc": "暑假开馆安排",
+          "published": "2026-07-09",
+          "status": "stale"
+        }
+      ],
+      "study_spaces": [],
+      "booking_url": null
+    }
+  ]
+}
