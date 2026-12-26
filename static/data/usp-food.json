@@ -1,0 +1,689 @@
+{
+  "school_id": "usp",
+  "campus": "圣保罗大学（Cidade Universitária 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-27",
+  "origin_lat": -23.5611072,
+  "origin_lon": -46.7282797,
+  "radius_m": 3000,
+  "distance_method": "Cidade Universitária 主校区（-23.5611072, -46.7282797）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Cantina da FAU",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.559903,
+      "lon": -46.7299929,
+      "distance_m": 220,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/3395459313",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cantina%20da%20FAU%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cantina%20da%20FAU%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cantina%20da%20FAU&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Swedenzinho",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -23.5587937,
+      "lon": -46.7288937,
+      "distance_m": 265,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14214565094",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Swedenzinho%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Swedenzinho%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Swedenzinho&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Tia Bia",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -23.5623162,
+      "lon": -46.7252007,
+      "distance_m": 341,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/11812446998",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tia%20Bia%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tia%20Bia%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tia%20Bia&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante Universitário das Químicas",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5633979,
+      "lon": -46.725622,
+      "distance_m": 372,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/152420886",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Universit%C3%A1rio%20das%20Qu%C3%ADmicas%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20Universit%C3%A1rio%20das%20Qu%C3%ADmicas%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20Universit%C3%A1rio%20das%20Qu%C3%ADmicas&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante da ECA",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5581696,
+      "lon": -46.7263055,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/153921470",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20da%20ECA%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20da%20ECA%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20da%20ECA&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante do Viveiro",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5623972,
+      "lon": -46.7319569,
+      "distance_m": 401,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/419956330",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20do%20Viveiro%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20do%20Viveiro%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20do%20Viveiro&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Lanchonete do IME",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -23.5594159,
+      "lon": -46.7317898,
+      "distance_m": 404,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/1074977651",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lanchonete%20do%20IME%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lanchonete%20do%20IME%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lanchonete%20do%20IME&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Sweden's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5571911,
+      "lon": -46.7287955,
+      "distance_m": 439,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/159420792",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sweden%27s%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sweden%27s%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sweden%27s&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Lanchonete da Biologia",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -23.5645641,
+      "lon": -46.7308858,
+      "distance_m": 467,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/9506789988",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lanchonete%20da%20Biologia%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lanchonete%20da%20Biologia%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lanchonete%20da%20Biologia&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Sowè Coffee & Food",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -23.564559,
+      "lon": -46.7249913,
+      "distance_m": 510,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5296092821",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sow%C3%A8%20Coffee%20%26%20Food%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sow%C3%A8%20Coffee%20%26%20Food%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sow%C3%A8%20Coffee%20%26%20Food&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Lanchonete do Biênio",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -23.5565773,
+      "lon": -46.7329393,
+      "distance_m": 692,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/3662888561",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lanchonete%20do%20Bi%C3%AAnio%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lanchonete%20do%20Bi%C3%AAnio%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lanchonete%20do%20Bi%C3%AAnio&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "AGJ",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -23.560651,
+      "lon": -46.7352578,
+      "distance_m": 713,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/10726161808",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=AGJ%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=AGJ%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=AGJ&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Lanchonete da Física",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5606941,
+      "lon": -46.7353664,
+      "distance_m": 724,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/3289733685",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lanchonete%20da%20F%C3%ADsica%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lanchonete%20da%20F%C3%ADsica%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lanchonete%20da%20F%C3%ADsica&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "O Triedro",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.556196,
+      "lon": -46.7329975,
+      "distance_m": 728,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/10721652084",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=O%20Triedro%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=O%20Triedro%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=O%20Triedro&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante Universitário Central",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5598279,
+      "lon": -46.7211485,
+      "distance_m": 741,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/151653728",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Universit%C3%A1rio%20Central%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20Universit%C3%A1rio%20Central%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20Universit%C3%A1rio%20Central&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante universitário Física",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5606556,
+      "lon": -46.7356137,
+      "distance_m": 749,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/152732605",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20universit%C3%A1rio%20F%C3%ADsica%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20universit%C3%A1rio%20F%C3%ADsica%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20universit%C3%A1rio%20F%C3%ADsica&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Dôki Dôki",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5621662,
+      "lon": -46.7207005,
+      "distance_m": 781,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/10808944509",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=D%C3%B4ki%20D%C3%B4ki%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=D%C3%B4ki%20D%C3%B4ki%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=D%C3%B4ki%20D%C3%B4ki&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Big dog usp",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -23.5621741,
+      "lon": -46.7204429,
+      "distance_m": 808,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/10808938743",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Big%20dog%20usp%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Big%20dog%20usp%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Big%20dog%20usp&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Pedrão",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.553116,
+      "lon": -46.7287896,
+      "distance_m": 890,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/10721652083",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pedr%C3%A3o%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pedr%C3%A3o%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pedr%C3%A3o&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Dueto Bar e Restaurante",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5701339,
+      "lon": -46.7284504,
+      "distance_m": 1004,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/way/405709325",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dueto%20Bar%20e%20Restaurante%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dueto%20Bar%20e%20Restaurante%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dueto%20Bar%20e%20Restaurante&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "L'arco Di Pizze",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5702409,
+      "lon": -46.7269304,
+      "distance_m": 1025,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/way/405726045",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27arco%20Di%20Pizze%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27arco%20Di%20Pizze%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27arco%20Di%20Pizze&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Instituto Pizza",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.571407,
+      "lon": -46.7303263,
+      "distance_m": 1164,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/12566556506",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Instituto%20Pizza%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Instituto%20Pizza%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Instituto%20Pizza&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante universitário COCESP",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5589756,
+      "lon": -46.7397132,
+      "distance_m": 1189,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/way/153959719",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20universit%C3%A1rio%20COCESP%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20universit%C3%A1rio%20COCESP%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20universit%C3%A1rio%20COCESP&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Pulo do Gato Lanchonete",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -23.5717165,
+      "lon": -46.7253923,
+      "distance_m": 1216,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/13465130886",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pulo%20do%20Gato%20Lanchonete%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pulo%20do%20Gato%20Lanchonete%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pulo%20do%20Gato%20Lanchonete&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Restaurante e Lanchonete Theodora USP",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5619875,
+      "lon": -46.7162721,
+      "distance_m": 1228,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4037275898",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurante%20e%20Lanchonete%20Theodora%20USP%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurante%20e%20Lanchonete%20Theodora%20USP%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurante%20e%20Lanchonete%20Theodora%20USP&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Paneria - toda hora, todo dia",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -23.5676863,
+      "lon": -46.718551,
+      "distance_m": 1232,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/12135877605",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Paneria%20-%20toda%20hora%2C%20todo%20dia%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Paneria%20-%20toda%20hora%2C%20todo%20dia%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Paneria%20-%20toda%20hora%2C%20todo%20dia&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    },
+    {
+      "name": "Marellas",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -23.5649481,
+      "lon": -46.7414754,
+      "distance_m": 1411,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/way/400433554",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Marellas%20S%C3%A3o%20Paulo%20Brazil"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Marellas%20S%C3%A3o%20Paulo"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Marellas&find_loc=S%C3%A3o%20Paulo%2C%20Brazil"
+        }
+      ]
+    }
+  ]
+}
