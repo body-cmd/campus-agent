@@ -87,6 +87,7 @@ export const KCL_FOOD_DATA_URL = '/static/data/kcl-food.json';
 export const UNSW_FOOD_DATA_URL = '/static/data/unsw-food.json';
 export const WASEDA_FOOD_DATA_URL = '/static/data/waseda-food.json';
 export const KEIO_FOOD_DATA_URL = '/static/data/keio-food.json';
+export const TUM_FOOD_DATA_URL = '/static/data/tum-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1500,6 +1501,21 @@ export async function mountKeioFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '庆应义塾大学三田校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountTumFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'tum') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: TUM_FOOD_DATA_URL,
+    expectedSchoolId: 'tum',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '慕尼黑工业大学市中心校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

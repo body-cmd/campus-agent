@@ -1,0 +1,689 @@
+{
+  "school_id": "tum",
+  "campus": "慕尼黑工业大学（市中心主校区 Stammgelände / Arcisstraße）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 48.148056,
+  "origin_lon": 11.568056,
+  "radius_m": 3000,
+  "distance_method": "市中心主校区 Arcisstraße 与 Hauptgebäude 一带（48.148056, 11.568056）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Nachhoelzer",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1483552,
+      "lon": 11.5677506,
+      "distance_m": 40,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2836988334",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nachhoelzer%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nachhoelzer%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nachhoelzer&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Mensa Arcisstraße",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.1473711,
+      "lon": 11.567018,
+      "distance_m": 108,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/way/19183732",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mensa%20Arcisstra%C3%9Fe%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mensa%20Arcisstra%C3%9Fe%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mensa%20Arcisstra%C3%9Fe&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Ludovico",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1469826,
+      "lon": 11.5684595,
+      "distance_m": 123,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6477629373",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ludovico%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ludovico%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ludovico&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "StuLounge Arcisstraße",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1472996,
+      "lon": 11.5666646,
+      "distance_m": 133,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/1430089534",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=StuLounge%20Arcisstra%C3%9Fe%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=StuLounge%20Arcisstra%C3%9Fe%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=StuLounge%20Arcisstra%C3%9Fe&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Cantina Conviva",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.1467271,
+      "lon": 11.5691828,
+      "distance_m": 170,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11232208078",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cantina%20Conviva%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cantina%20Conviva%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cantina%20Conviva&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "StuCafé Audimax",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1494665,
+      "lon": 11.5671026,
+      "distance_m": 172,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/639114672",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=StuCaf%C3%A9%20Audimax%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=StuCaf%C3%A9%20Audimax%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=StuCaf%C3%A9%20Audimax&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "PIZZALAB",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.1469208,
+      "lon": 11.569656,
+      "distance_m": 173,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7743860108",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=PIZZALAB%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=PIZZALAB%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=PIZZALAB&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Museumscafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1480827,
+      "lon": 11.5704606,
+      "distance_m": 178,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2534104640",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Museumscafe%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Museumscafe%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Museumscafe&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Café HFF",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1466488,
+      "lon": 11.5692657,
+      "distance_m": 180,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1482158469",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20HFF%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20HFF%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20HFF&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Lubu Uni",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1488865,
+      "lon": 11.5656632,
+      "distance_m": 200,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/679059428",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lubu%20Uni%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lubu%20Uni%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lubu%20Uni&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Stehcafe an der TU",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1489789,
+      "lon": 11.565699,
+      "distance_m": 203,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1567316542",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Stehcafe%20an%20der%20TU%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Stehcafe%20an%20der%20TU%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Stehcafe%20an%20der%20TU&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Müller",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1484988,
+      "lon": 11.5652914,
+      "distance_m": 211,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1813634813",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=M%C3%BCller%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=M%C3%BCller%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=M%C3%BCller&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "89Anju",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1493966,
+      "lon": 11.5659452,
+      "distance_m": 216,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10095813702",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=89Anju%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=89Anju%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=89Anju&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Komitee",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1485743,
+      "lon": 11.5650402,
+      "distance_m": 231,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4470359353",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Komitee%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Komitee%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Komitee&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Luise",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.149735,
+      "lon": 11.5661798,
+      "distance_m": 233,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1567316487",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Luise%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Luise%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Luise&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Cafe Arnold",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1465211,
+      "lon": 11.570511,
+      "distance_m": 250,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1227896836",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Arnold%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20Arnold%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20Arnold&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Mili",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.150027,
+      "lon": 11.5663963,
+      "distance_m": 251,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4718054599",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mili%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mili%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mili&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "naum",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1466593,
+      "lon": 11.5708356,
+      "distance_m": 258,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9171206417",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=naum%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=naum%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=naum&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Hohsaan",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1463177,
+      "lon": 11.5703814,
+      "distance_m": 259,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1227896820",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hohsaan%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hohsaan%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hohsaan&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Tenmaya",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1503552,
+      "lon": 11.5665494,
+      "distance_m": 279,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1567316525",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tenmaya%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tenmaya%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tenmaya&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Tutu",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1496835,
+      "lon": 11.5648465,
+      "distance_m": 299,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/6389119859",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tutu%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tutu%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tutu&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Djudi",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.1504855,
+      "lon": 11.5661476,
+      "distance_m": 305,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4470479390",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Djudi%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Djudi%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Djudi&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Caféhaus Griesbeck",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1504924,
+      "lon": 11.565963,
+      "distance_m": 312,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/3242200264",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9haus%20Griesbeck%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9haus%20Griesbeck%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9haus%20Griesbeck&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Mr. Pancake",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1489142,
+      "lon": 11.563784,
+      "distance_m": 331,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4321218569",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mr.%20Pancake%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mr.%20Pancake%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mr.%20Pancake&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Daddy Longlegs",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.1491685,
+      "lon": 11.5722448,
+      "distance_m": 334,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4867705022",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Daddy%20Longlegs%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Daddy%20Longlegs%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Daddy%20Longlegs&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Lam",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1489423,
+      "lon": 11.5723733,
+      "distance_m": 335,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/332790692",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lam%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lam%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lam&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    },
+    {
+      "name": "Deeba",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.1492358,
+      "lon": 11.5722843,
+      "distance_m": 340,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/426878876",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Deeba%20Munich%20Germany"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Deeba%20Munich"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Deeba&find_loc=Munich%2C%20Germany"
+        }
+      ]
+    }
+  ]
+}
