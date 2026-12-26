@@ -3713,3 +3713,19 @@
 @media (max-width: 600px) {
   #uct-food .gf-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+#gdut-resources > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0 1.5rem;
+}
+#gdut-resources article {
+  border-top: 1px solid var(--rule);
+  padding: 1rem 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#gdut-resources a { color: var(--dark); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+#gdut-resources small { margin-left: .75rem; color: var(--accent, #923726); }
+#gdut-resources p { margin: .3rem 0; font-size: .92rem; }
+#gdut-resources footer { margin-top: .5rem; font-size: .82rem; color: var(--muted); }
