@@ -1,3 +1,4 @@
+import { mountGdutCalendar } from './gdut-calendar.js';
 import { mountGdutResources } from './gdut-resources.js';
 import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard, mountNtuSgFoodCard, mountOxfordFoodCard, mountCambridgeFoodCard, mountStanfordFoodCard, mountMitFoodCard, mountHarvardFoodCard, mountCaltechFoodCard, mountColumbiaFoodCard, mountCornellFoodCard, mountPrincetonFoodCard, mountYaleFoodCard, mountTokyoFoodCard, mountKyotoUFoodCard, mountKaistFoodCard, mountSnuFoodCard, mountYonseiFoodCard, mountUChicagoFoodCard, mountBerkeleyFoodCard, mountUclaFoodCard, mountUPennFoodCard, mountTorontoFoodCard, mountUBCFoodCard, mountMcGillFoodCard, mountUWaterlooFoodCard, mountUCLFoodCard, mountImperialFoodCard, mountETHZurichFoodCard, mountMelbourneFoodCard, mountUSydFoodCard, mountNYUFoodCard, mountUMichFoodCard, mountEdinburghFoodCard, mountBrownFoodCard, mountDartmouthFoodCard, mountAnuFoodCard, mountLseFoodCard, mountKclFoodCard, mountUnswFoodCard, mountWasedaFoodCard, mountKeioFoodCard, mountTumFoodCard, mountEpflFoodCard, mountIitBombayFoodCard, mountSorbonneFoodCard, mountTudelftFoodCard, mountUbaFoodCard, mountUchileFoodCard, mountUmMyFoodCard, mountUnamFoodCard, mountUoaNzFoodCard, mountUonbiFoodCard, mountUspFoodCard, mountWitsFoodCard, mountUctFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
@@ -288,7 +289,10 @@ async function init() {
     if (id === 'usp') mountUspFoodCard($('usp-food'));
     if (id === 'wits') mountWitsFoodCard($('wits-food'));
     if (id === 'uct') mountUctFoodCard($('uct-food'));
-    if (id === 'gdut') mountGdutResources(document.getElementById('gdut-resources'));
+    if (id === 'gdut') {
+      mountGdutCalendar(document.getElementById('gdut-calendar'));
+      mountGdutResources(document.getElementById('gdut-resources'));
+    }
     recordStamp(localStorage, id, {
       via: 'hub',
       name: schoolName(data) || data.display_name || data.name || id,
