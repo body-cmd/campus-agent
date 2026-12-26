@@ -1,3 +1,4 @@
+import { gdutPasteText, gdutSlot, gdutWarnings } from './timetable-gdut.js';
 import { calendarText, calendarTimestamp, downloadFile, localDateISO, parseCalendarDate, serializeCalendar } from "./calendar.js";
 import { formatDateInput, language, normalizeTimeInput, parseDateInput, translate } from "./i18n.js";
 import { timetableCopy } from "./timetable-copy.js";
@@ -201,6 +202,24 @@ function parityBadge(parity) {
   return "";
 }
 
+let gdutPromise;
+function gdutContext() {
+  return gdutPromise ??= loadGdutContext().catch(() => {
+    gdutPromise = undefined;
+    return null;
+  });
+}
+
+async function loadGdutContext() {
+  const load = async file => {
+    const res = await fetch('/static/data/' + file + '.json');
+    if (!res.ok) throw new Error(file);
+    return res.json();
+  };
+  const [times, calendar] = await Promise.all([load('gdut-class-times'), load('gdut-calendar-2026-2027')]);
+  return { periods: times.variants.find(v => v.id === 'standard').periods, times, calendar, parseWeeks: parseCourseWeeks };
+}
+
 function mountTimetableParse(root, store, persist, getEntries) {
   const zh = language.startsWith("zh");
   const txt = zh ? {
@@ -309,6 +328,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
   const confirm = root.querySelector('[data-action="parse-confirm"]');
   const cancel = root.querySelector('[data-action="parse-cancel"]');
   let presets = {};
+  let gdut;
   let candidates = [];
 
   function updatePresetMeta() {
@@ -326,7 +346,11 @@ function mountTimetableParse(root, store, persist, getEntries) {
   presetSelect.append(new Option(txt.autoNone, ""));
   fetch("/static/data/bell-schedules.json")
     .then(r => (r.ok ? r.json() : {}))
-    .then(data => {
+    .then(async data => {
+      gdut = await gdutContext();
+      if (gdut && data.gdut) {
+        Object.assign(data.gdut, { verified: true, source: gdut.times.source_url, note: gdut.times.source_desc });
+      }
       presets = data;
       for (const [code, entry] of Object.entries(data)) {
         const tag = entry.verified ? txt.verified : txt.unverified;
@@ -354,6 +378,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
     candidates = data.candidates ?? [];
     const warnings = data.warnings ?? [];
     const existing = getEntries();
+    const rows = previewImportRows(candidates.map((course, i) => ({ number: i + 1, course })), existing);
     let dupCount = 0;
 
     summary.textContent = txt.summary
@@ -366,12 +391,12 @@ function mountTimetableParse(root, store, persist, getEntries) {
       return li;
     }));
     list.replaceChildren(...candidates.map((course, index) => {
-      const dup = isDuplicateCourse(existing, course);
+      const dup = rows[index].state === "duplicate" || isDuplicateCourse(existing, course);
       if (dup) dupCount += 1;
       const li = doc.createElement("li");
       li.className = "item tt-parse-row";
       li.dataset.parseIndex = String(index);
-      li.dataset.parseState = dup ? "duplicate" : "addable";
+      li.dataset.parseState = dup ? "duplicate" : rows[index].state;
 
       const label = doc.createElement("label");
       label.className = "import-choice";
@@ -379,7 +404,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
       box.type = "checkbox";
       box.value = String(index);
       box.disabled = dup;
-      box.checked = !dup && !warnings.some(w => w.code === "conflict" && w.indices?.includes(index));
+      box.checked = !box.disabled && rows[index].state !== "conflict" && !warnings.some(w => w.code === "conflict" && w.indices?.includes(index));
       const name = doc.createElement("strong");
       name.textContent = course.name;
       label.append(box, name);
@@ -397,6 +422,11 @@ function mountTimetableParse(root, store, persist, getEntries) {
         label.append(" ", dBadge);
       }
       li.append(label);
+      if (gdut && presetSelect.value === "gdut") {
+        const slot = doc.createElement("small");
+        slot.textContent = gdutSlot(course, gdut.periods);
+        li.append(slot);
+      }
 
       if (dup) {
         const detail = doc.createElement("div");
@@ -463,12 +493,13 @@ function mountTimetableParse(root, store, persist, getEntries) {
       parity: c.parity === "odd" || c.parity === "even" ? c.parity : "all",
     }));
     try {
+      const school = presetSelect.value;
       const response = await fetch("/planner/parse-schedule", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: raw,
-          school: presetSelect.value || null,
+          text: school === "gdut" && gdut ? gdutPasteText(raw, gdut.periods) : raw,
+          school: school || null,
           existing,
           language,
         }),
@@ -479,6 +510,9 @@ function mountTimetableParse(root, store, persist, getEntries) {
       }
       if (!response.ok) throw new Error(String(response.status));
       const data = await response.json();
+      if (gdut && school === "gdut") {
+        data.warnings = gdutWarnings(data.warnings, gdut.periods, zh);
+      }
       renderParsedPreview(data);
     } catch {
       showStatus(status, txt.error, true);
@@ -557,7 +591,8 @@ function mountTimetableParse(root, store, persist, getEntries) {
       }
       const row = { id: newCourseId(), name, weekday, start, end, location };
       if (parsedWeeks) row.weeks = parsedWeeks.label;
-      if (base.parity === "odd" || base.parity === "even") row.parity = base.parity;
+      const parity = parsedWeeks?.parity ?? base.parity;
+      if (parity === "odd" || parity === "even") row.parity = parity;
       const key = courseDedupeKey(row);
       if (seenKeys.has(key)) {
         skipped += 1;
@@ -581,6 +616,9 @@ function mountTimetableParse(root, store, persist, getEntries) {
 }
 
 function mountTimetableImport(root, store, persist) {
+  const isGdut = new URLSearchParams(location.search).get('school') === 'gdut';
+  const context = isGdut ? gdutContext() : Promise.resolve({});
+  let periods = [];
   const zh = language.startsWith("zh");
   const pasteTxt = zh ? {
     label: "或直接粘贴 ICS 文本",
@@ -624,7 +662,7 @@ function mountTimetableImport(root, store, persist) {
     <p class="status" data-timetable-import-status role="status"></p>
     <section data-timetable-import-preview aria-labelledby="timetable-preview-heading" hidden>
       <h4 id="timetable-preview-heading" tabindex="-1">${copy("previewHeading")}</h4>
-      <p class="section-note" data-import-ics-policy hidden>${copy("icsPolicy")}</p>
+      <p class="section-note" data-import-ics-policy hidden>${isGdut && zh ? "广工按校历换算教学单双周。每周固定一天的重复事件按 COUNT 推算周次，保留文件中的本地时间。" : copy("icsPolicy")}</p>
       <p class="section-note" data-import-summary></p>
       <ul class="item-list" data-import-list role="list"></ul>
       <div class="toolbar">
@@ -711,7 +749,7 @@ function mountTimetableImport(root, store, persist) {
         description.className = "section-note";
         description.id = `timetable-import-slot-${index}`;
         description.textContent = row.course
-          ? [source, slotLabel(row.course), row.course.location, row.course.weeks].filter(Boolean).join(" · ") : source;
+          ? [source, slotLabel(row.course), gdutSlot(row.course, periods), row.course.location, row.course.weeks, /[单双]|odd|even/i.test(row.course.weeks ?? "") ? "" : parityBadge(row.course.parity)].filter(Boolean).join(" · ") : source;
         details.append(description);
       }
       const note = doc.createElement("div");
@@ -773,7 +811,11 @@ function mountTimetableImport(root, store, persist) {
       return;
     }
     if (attempt !== request || !root.isConnected) return;
-    const result = parseTimetableImport(file.name, bytes);
+    const options = await context;
+    if (attempt !== request || !root.isConnected) return;
+    if (!options) return reportError("fileRead");
+    periods = options.periods ?? [];
+    const result = parseTimetableImport(file.name, bytes, options);
     if (result.error) {
       reportError(result.error);
       return;
@@ -783,9 +825,9 @@ function mountTimetableImport(root, store, persist) {
   });
 
   list.addEventListener("change", updateConfirm);
-  pasteForm.addEventListener("submit", event => {
+  pasteForm.addEventListener("submit", async event => {
     event.preventDefault();
-    request++;
+    const attempt = ++request;
     hidePreview();
     showStatus(status, "");
     const raw = pasteField.value;
@@ -794,7 +836,11 @@ function mountTimetableImport(root, store, persist) {
       pasteField.focus();
       return;
     }
-    const result = parseIcsText(raw);
+    const options = await context;
+    if (attempt !== request || !root.isConnected) return;
+    if (!options) return reportError("fileRead");
+    periods = options.periods ?? [];
+    const result = parseIcsText(raw, options);
     if (result.error) {
       reportError(result.error);
       return;

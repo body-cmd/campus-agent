@@ -48,3 +48,29 @@ export async function mountGdutClassTimes(root) {
     root.hidden = true;
   }
 }
+
+export function gdutPasteText(text, periods) {
+  return text.split(/\r?\n/).map(line => {
+    if (/\d{1,2}[:：]\d{2}/.test(line)) return line;
+    return line.replace(/第\s*(\d+)(?:\s*[-~～—–至到]\s*(\d+))?\s*节/, (raw, a, b) => {
+      const times = periodTimes(periods, Number(a), Number(b ?? a));
+      return times ? times.start + '-' + times.end : raw;
+    }).replace(/\s+教师[:：]\s*[^\s@]+/u, '');
+  }).join('\n');
+}
+
+export function gdutSlot(course, periods) {
+  const first = periods.find(p => p.start === course.start);
+  const last = periods.find(p => p.end === course.end);
+  if (!first || !last || !periodTimes(periods, first.n, last.n)) return '';
+  return '第' + first.n + (first === last ? '' : '–' + last.n) + '节';
+}
+
+// Unmapped period notation reaches the generic parser without a bell preset.
+export function gdutWarnings(warnings = [], periods, zh) {
+  return warnings.map(w => w.code !== 'missing_bell_schedule' ? w : {
+    ...w, code: 'invalid_time',
+    message: zh ? '节次无效，请按第1–' + periods.length + '节的范围填写，起始节不能晚于结束节。'
+      : 'Check the period range (1–' + periods.length + ', in ascending order).',
+  });
+}

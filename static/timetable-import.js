@@ -1,3 +1,4 @@
+import { campusDay } from './gdut-calendar.js';
 import { parseCalendarDate } from "./calendar.js";
 
 export const MAX_IMPORT_BYTES = 512 * 1024;
@@ -105,7 +106,7 @@ function* csvRecords(text) {
   }
 }
 
-function parseCsv(text) {
+function parseCsv(text, context) {
   const records = csvRecords(text);
   const { value: header } = records.next();
   if (!header) return { error: "emptyImport" };
@@ -131,7 +132,19 @@ function parseCsv(text) {
       const location = cleanText(fields[locationCol] ?? "");
       const error = !name ? "nameRequired" : !weekday ? "csvWeekday"
         : !isTime(start) || !isTime(end) || start >= end ? "csvTime" : null;
-      rows.push(error ? { ...source, name, error } : { ...source, course: { name, weekday, start, end, location } });
+      const course = { name, weekday, start, end, location };
+      const weeks = fields[columns.indexOf("weeks")]?.trim();
+      if (!error && weeks && context.parseWeeks) {
+        try {
+          const parsed = context.parseWeeks(weeks);
+          course.weeks = parsed.label;
+          if (parsed.parity) course.parity = parsed.parity;
+        } catch {
+          rows.push({ ...source, name, error: "weeksError" });
+          continue;
+        }
+      }
+      rows.push(error ? { ...source, name, error } : { ...source, course });
     }
   }
   return { rows };
@@ -272,7 +285,7 @@ function recurrenceRule(rule, start) {
   return { days, interval };
 }
 
-function parseEvent({ number, properties, exdates: exdateProps, error, calendar }, overriddenIds) {
+function parseEvent({ number, properties, exdates: exdateProps, error, calendar }, overriddenIds, context) {
   const summary = properties.get("SUMMARY");
   const name = calendarTextValue(summary);
   const invalid = reason => [{ number, name, error: reason }];
@@ -324,11 +337,25 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
     course.interval = 2;
     course.parity = isoWeekNumber(start.date) % 2 === 1 ? "odd" : "even";
   }
+  // ISO week parity can be the inverse of the school's teaching week.
+  if (context.calendar && rule) {
+    const term = context.calendar.semesters.find(t => t.start <= start.date && start.date <= t.end);
+    if (term) {
+      const { week } = campusDay(start.date, context.calendar);
+      if (recurrence.interval === 2) course.parity = week % 2 ? "odd" : "even";
+      const count = Number(/(?:^|;)COUNT=(\d+)/i.exec(rule.value)?.[1]);
+      if (!course.weeks && count && recurrence.days.length === 1) {
+        const last = week + (count - 1) * recurrence.interval;
+        if (last > term.teaching_weeks) return invalid("recurrence");
+        course.weeks = week + "-" + last + "周";
+      }
+    }
+  }
   if (exdates.length) course.exdates = exdates;
   return recurrence.days.map(weekday => ({ number, course: { ...course, weekday } }));
 }
 
-function parseCalendar(text) {
+function parseCalendar(text, context) {
   const components = [];
   const events = [];
   let calendar;
@@ -382,13 +409,13 @@ function parseCalendar(text) {
   }
   const rows = [];
   for (const event of events) {
-    rows.push(...parseEvent(event, overriddenIds));
+    rows.push(...parseEvent(event, overriddenIds, context));
     if (rows.length > MAX_IMPORT_ROWS) return { error: "tooManyRows" };
   }
   return { rows };
 }
 
-export function parseTimetableImport(filename, bytes) {
+export function parseTimetableImport(filename, bytes, context = {}) {
   const format = /\.(csv|ics)$/i.exec(filename)?.[1].toLowerCase();
   if (!format) return { error: "fileType" };
   if (bytes.length > MAX_IMPORT_BYTES) return { error: "fileTooLarge" };
@@ -399,15 +426,15 @@ export function parseTimetableImport(filename, bytes) {
     return { error: "fileEncoding" };
   }
   if (!text.trim()) return { error: "emptyImport" };
-  const result = format === "csv" ? parseCsv(text) : parseCalendar(text);
+  const result = format === "csv" ? parseCsv(text, context) : parseCalendar(text, context);
   if (result.error) return result;
   return result.rows.length ? { format, rows: result.rows } : { error: "emptyImport" };
 }
 
-export function parseIcsText(rawText) {
+export function parseIcsText(rawText, context) {
   const text = String(rawText ?? "");
   if (!text.trim()) return { error: "emptyImport" };
-  return parseTimetableImport("pasted.ics", new TextEncoder().encode(text));
+  return parseTimetableImport("pasted.ics", new TextEncoder().encode(text), context);
 }
 
 function courseKey(course) {
