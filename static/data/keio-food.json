@@ -3,7 +3,7 @@
   "campus": "庆应义塾大学（三田主校区 Mita Campus）",
   "source": "OpenStreetMap Overpass",
   "license": "ODbL",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "origin_lat": 35.649167,
   "origin_lon": 139.742778,
   "radius_m": 3000,
@@ -19,7 +19,7 @@
       "distance_m": 94,
       "walk_minutes": 1,
       "osm_url": "https://www.openstreetmap.org/node/3134562842",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -44,7 +44,7 @@
       "distance_m": 104,
       "walk_minutes": 1,
       "osm_url": "https://www.openstreetmap.org/node/2186607658",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -69,7 +69,7 @@
       "distance_m": 111,
       "walk_minutes": 1,
       "osm_url": "https://www.openstreetmap.org/node/14111486157",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -94,7 +94,7 @@
       "distance_m": 152,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/563658801",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -119,7 +119,7 @@
       "distance_m": 153,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/7141941685",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -144,7 +144,7 @@
       "distance_m": 154,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/11423591195",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -169,7 +169,7 @@
       "distance_m": 160,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1771526062",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -194,7 +194,7 @@
       "distance_m": 161,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/6574474386",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -219,7 +219,7 @@
       "distance_m": 170,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/14111471596",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -244,7 +244,7 @@
       "distance_m": 174,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1194993554",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -269,7 +269,7 @@
       "distance_m": 177,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1194993559",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -294,7 +294,7 @@
       "distance_m": 192,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1508619709",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -319,7 +319,7 @@
       "distance_m": 195,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1385629863",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -344,7 +344,7 @@
       "distance_m": 196,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1385629853",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -369,7 +369,7 @@
       "distance_m": 197,
       "walk_minutes": 2,
       "osm_url": "https://www.openstreetmap.org/node/1508619757",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -394,7 +394,7 @@
       "distance_m": 202,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1821034707",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -419,7 +419,7 @@
       "distance_m": 206,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1508619718",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -444,7 +444,7 @@
       "distance_m": 208,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/10255626834",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -469,7 +469,7 @@
       "distance_m": 214,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/14253875001",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -494,7 +494,7 @@
       "distance_m": 216,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1508619746",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -519,7 +519,7 @@
       "distance_m": 217,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1771526049",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -544,7 +544,7 @@
       "distance_m": 218,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/814235757",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -569,7 +569,7 @@
       "distance_m": 219,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1508619745",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -594,7 +594,7 @@
       "distance_m": 221,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/820376432",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -619,7 +619,7 @@
       "distance_m": 222,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/1508619403",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -644,7 +644,7 @@
       "distance_m": 223,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/829920348",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
@@ -669,7 +669,7 @@
       "distance_m": 231,
       "walk_minutes": 3,
       "osm_url": "https://www.openstreetmap.org/node/2189540650",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "links": [
         {
           "label": "Google Maps",
