@@ -1,0 +1,65 @@
+{
+  "candidates": [
+    {
+      "name": "高等数学A",
+      "weekday": 1,
+      "start": "08:30",
+      "end": "10:05",
+      "location": "教1-101",
+      "parity": "all",
+      "weeks": "1-8周",
+      "source_line": "周一 08:30-10:05 高等数学A 1-8周 @教1-101",
+      "confidence": "high"
+    },
+    {
+      "name": "大学英语",
+      "weekday": 3,
+      "start": "10:25",
+      "end": "12:00",
+      "location": "教1-102",
+      "parity": "odd",
+      "weeks": "1-15周（单）",
+      "source_line": "周三 10:25-12:00 大学英语 1-15周（单） @教1-102",
+      "confidence": "high"
+    },
+    {
+      "name": "体育",
+      "weekday": 3,
+      "start": "10:25",
+      "end": "12:00",
+      "location": "教1-103",
+      "parity": "even",
+      "weeks": "2-16周（双）",
+      "source_line": "周三 10:25-12:00 体育 2-16周（双） @教1-103",
+      "confidence": "high"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "missing_bell_schedule",
+      "message": "当前学校无已核实的公开作息时间表，未猜测起止时间。",
+      "line": 4,
+      "indices": []
+    },
+    {
+      "code": "parity_detected",
+      "message": "「大学英语」为单周课程。",
+      "line": null,
+      "indices": [
+        1
+      ]
+    },
+    {
+      "code": "parity_detected",
+      "message": "「体育」为双周课程。",
+      "line": null,
+      "indices": [
+        2
+      ]
+    }
+  ],
+  "mode": "rules",
+  "school": "gdut",
+  "bell_schedule_verified": false,
+  "persisted": false
+}
