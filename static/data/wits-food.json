@@ -1,0 +1,689 @@
+{
+  "school_id": "wits",
+  "campus": "金山大学（Braamfontein 东校区 · Great Hall）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-27",
+  "origin_lat": -26.1920468,
+  "origin_lon": 28.030375,
+  "radius_m": 3000,
+  "distance_method": "Braamfontein 东校区 · Great Hall（-26.1920468, 28.030375）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Dulce Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1926204,
+      "lon": 28.0302583,
+      "distance_m": 65,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1694796649",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dulce%20Cafe%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dulce%20Cafe%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dulce%20Cafe&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Nando's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1940582,
+      "lon": 28.0294427,
+      "distance_m": 242,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/766056697",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nando%27s%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nando%27s%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nando%27s&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Cafe Fino",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1929796,
+      "lon": 28.0281602,
+      "distance_m": 244,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1694794595",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Fino%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20Fino%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20Fino&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Pantsula",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1924107,
+      "lon": 28.033776,
+      "distance_m": 342,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/775230429",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pantsula%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pantsula%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pantsula&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Bridge Diner",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1946138,
+      "lon": 28.0328538,
+      "distance_m": 378,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/782309603",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bridge%20Diner%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bridge%20Diner%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bridge%20Diner&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Bean There Coffe Shop",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1955286,
+      "lon": 28.030472,
+      "distance_m": 387,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4334850964",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bean%20There%20Coffe%20Shop%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bean%20There%20Coffe%20Shop%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bean%20There%20Coffe%20Shop&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Wimpy",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1926512,
+      "lon": 28.0352242,
+      "distance_m": 488,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/766056712",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Wimpy%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Wimpy%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Wimpy&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Post",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1944945,
+      "lon": 28.0346676,
+      "distance_m": 507,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4667814391",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Post%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Post%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Post&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Father Espresso Bar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1942972,
+      "lon": 28.0348203,
+      "distance_m": 509,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4945411336",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Father%20Espresso%20Bar%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Father%20Espresso%20Bar%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Father%20Espresso%20Bar&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Smokehouse and Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1943258,
+      "lon": 28.0348187,
+      "distance_m": 511,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/4878437822",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Smokehouse%20and%20Grill%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Smokehouse%20and%20Grill%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Smokehouse%20and%20Grill&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "McDonald's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1926278,
+      "lon": 28.0355984,
+      "distance_m": 525,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/10024133401",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McDonald%27s%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McDonald%27s&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Nino's",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1914576,
+      "lon": 28.0358466,
+      "distance_m": 550,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/767536457",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nino%27s%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nino%27s%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nino%27s&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Mzitho's Kitchen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1931481,
+      "lon": 28.0362465,
+      "distance_m": 599,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/775248440",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mzitho%27s%20Kitchen%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mzitho%27s%20Kitchen%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mzitho%27s%20Kitchen&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Commune",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.1931557,
+      "lon": 28.0364207,
+      "distance_m": 616,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/12620610766",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Commune%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Commune%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Commune&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "KFC",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1935498,
+      "lon": 28.0369771,
+      "distance_m": 680,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/775249100",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KFC%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=KFC%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=KFC&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Sarasota",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1926573,
+      "lon": 28.037421,
+      "distance_m": 706,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/766056687",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sarasota%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sarasota%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sarasota&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "News Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -26.191188,
+      "lon": 28.0383572,
+      "distance_m": 802,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/778241950",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=News%20Cafe%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=News%20Cafe%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=News%20Cafe&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Olives and Plates The Club",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1858126,
+      "lon": 28.025807,
+      "distance_m": 830,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/3593222727",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Olives%20and%20Plates%20The%20Club%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Olives%20and%20Plates%20The%20Club%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Olives%20and%20Plates%20The%20Club&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Steers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1995811,
+      "lon": 28.0321245,
+      "distance_m": 856,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/11676729171",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Steers%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Steers%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Steers&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Cappello's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1841262,
+      "lon": 28.0362073,
+      "distance_m": 1056,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/1765263168",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cappello%27s%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cappello%27s%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cappello%27s&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "International Restaurant and Action Bar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.2014329,
+      "lon": 28.0352356,
+      "distance_m": 1151,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/way/623546018",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=International%20Restaurant%20and%20Action%20Bar%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=International%20Restaurant%20and%20Action%20Bar%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=International%20Restaurant%20and%20Action%20Bar&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Fishaways",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.183253,
+      "lon": 28.0365595,
+      "distance_m": 1156,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/12291349680",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fishaways%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fishaways%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fishaways&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Mike's Heritage House",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.1825675,
+      "lon": 28.0357129,
+      "distance_m": 1181,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/386852786",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mike%27s%20Heritage%20House%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mike%27s%20Heritage%20House%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mike%27s%20Heritage%20House&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Licken",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.2016803,
+      "lon": 28.035665,
+      "distance_m": 1194,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/5888497401",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chicken%20Licken%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chicken%20Licken%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chicken%20Licken&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Chesa Nyama",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -26.2030411,
+      "lon": 28.0311902,
+      "distance_m": 1225,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/5733941617",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chesa%20Nyama%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chesa%20Nyama%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chesa%20Nyama&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Burger King",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1960396,
+      "lon": 28.041959,
+      "distance_m": 1238,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4539520290",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Burger%20King%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Burger%20King%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Burger%20King&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Honey Bites",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -26.1959338,
+      "lon": 28.0421013,
+      "distance_m": 1247,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/11681177759",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Honey%20Bites%20Johannesburg%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Honey%20Bites%20Johannesburg"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Honey%20Bites&find_loc=Johannesburg%2C%20South%20Africa"
+        }
+      ]
+    }
+  ]
+}
