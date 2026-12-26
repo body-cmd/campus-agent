@@ -97,6 +97,7 @@ export const UCHILE_FOOD_DATA_URL = '/static/data/uchile-food.json';
 export const UM_MY_FOOD_DATA_URL = '/static/data/um-my-food.json';
 export const UNAM_FOOD_DATA_URL = '/static/data/unam-food.json';
 export const UOA_NZ_FOOD_DATA_URL = '/static/data/uoa-nz-food.json';
+export const UONBI_FOOD_DATA_URL = '/static/data/uonbi-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1660,6 +1661,21 @@ export async function mountUoaNzFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '奥克兰大学附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUonbiFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'uonbi') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UONBI_FOOD_DATA_URL,
+    expectedSchoolId: 'uonbi',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '内罗毕大学附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;

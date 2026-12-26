@@ -1,0 +1,689 @@
+{
+  "school_id": "uonbi",
+  "campus": "内罗毕大学（University Way 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-27",
+  "origin_lat": -1.2797398,
+  "origin_lon": 36.816107,
+  "radius_m": 3000,
+  "distance_method": "University Way 主校区（-1.2797398, 36.816107）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Arziki",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2797916,
+      "lon": 36.8175913,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10994122586",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Arziki%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Arziki%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Arziki&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "FNKY BRGR",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -1.2810289,
+      "lon": 36.8170376,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14174840828",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=FNKY%20BRGR%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=FNKY%20BRGR%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=FNKY%20BRGR&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Safari Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2808437,
+      "lon": 36.8175485,
+      "distance_m": 202,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12164911420",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Safari%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Safari%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Safari%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Kenchic",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -1.2818069,
+      "lon": 36.8157561,
+      "distance_m": 233,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1295903351",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kenchic%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kenchic%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kenchic&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Java House",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -1.2812886,
+      "lon": 36.8178057,
+      "distance_m": 256,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5552467938",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Java%20House%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Java%20House%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Java%20House&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Mawimbi Seafood Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2774163,
+      "lon": 36.8154431,
+      "distance_m": 269,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/9404117193",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mawimbi%20Seafood%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mawimbi%20Seafood%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mawimbi%20Seafood%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Pete's connected coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -1.2817436,
+      "lon": 36.8174909,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14174978544",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pete%27s%20connected%20coffee%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pete%27s%20connected%20coffee%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pete%27s%20connected%20coffee&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Ka-Akwacha",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2811124,
+      "lon": 36.8183133,
+      "distance_m": 289,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/12163869258",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ka-Akwacha%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ka-Akwacha%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ka-Akwacha&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Sapee Lounge",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.281821,
+      "lon": 36.817874,
+      "distance_m": 304,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5552457015",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sapee%20Lounge%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sapee%20Lounge%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sapee%20Lounge&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Kowloon Garden Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2819606,
+      "lon": 36.8179432,
+      "distance_m": 320,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5555073957",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kowloon%20Garden%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kowloon%20Garden%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kowloon%20Garden%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "United Kenya Club",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2807028,
+      "lon": 36.8133758,
+      "distance_m": 322,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1420048724",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=United%20Kenya%20Club%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=United%20Kenya%20Club%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=United%20Kenya%20Club&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Habesha II Ethiopian",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2829298,
+      "lon": 36.8159604,
+      "distance_m": 355,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/30215021",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Habesha%20II%20Ethiopian%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Habesha%20II%20Ethiopian%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Habesha%20II%20Ethiopian&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Fish and Chicken",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -1.282108,
+      "lon": 36.8185591,
+      "distance_m": 379,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12160705301",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fish%20and%20Chicken%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fish%20and%20Chicken%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fish%20and%20Chicken&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "ymca restaraunt",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2799436,
+      "lon": 36.8126726,
+      "distance_m": 382,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1418962720",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ymca%20restaraunt%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=ymca%20restaraunt%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=ymca%20restaraunt&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Buffet House N Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2834557,
+      "lon": 36.8162801,
+      "distance_m": 414,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/14154786173",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Buffet%20House%20N%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Buffet%20House%20N%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Buffet%20House%20N%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Jia Yuan Shi Fu Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2833609,
+      "lon": 36.8175888,
+      "distance_m": 435,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/5536006828",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jia%20Yuan%20Shi%20Fu%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jia%20Yuan%20Shi%20Fu%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jia%20Yuan%20Shi%20Fu%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "CJ’s Koinage Street",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2829267,
+      "lon": 36.8184133,
+      "distance_m": 437,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/6285776988",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=CJ%E2%80%99s%20Koinage%20Street%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=CJ%E2%80%99s%20Koinage%20Street%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=CJ%E2%80%99s%20Koinage%20Street&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Central Catering Unit",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.278687,
+      "lon": 36.8122415,
+      "distance_m": 445,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/1547921388",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Central%20Catering%20Unit%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Central%20Catering%20Unit%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Central%20Catering%20Unit&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Nafaka food court",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2826633,
+      "lon": 36.8189393,
+      "distance_m": 453,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/14177329680",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nafaka%20food%20court%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nafaka%20food%20court%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nafaka%20food%20court&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Atasi Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2829309,
+      "lon": 36.8187888,
+      "distance_m": 463,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5552467931",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Atasi%20Cafe%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Atasi%20Cafe%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Atasi%20Cafe&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Valley Coffee Shake Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.282995,
+      "lon": 36.818748,
+      "distance_m": 466,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5552467937",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Valley%20Coffee%20Shake%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Valley%20Coffee%20Shake%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Valley%20Coffee%20Shake%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Maida Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2833954,
+      "lon": 36.8182231,
+      "distance_m": 470,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/14175197871",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Maida%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Maida%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Maida%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Savannah",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2837839,
+      "lon": 36.8178078,
+      "distance_m": 488,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/968548361",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Savannah%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Savannah%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Savannah&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Urban Heart Restaurant & Lounge",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2835811,
+      "lon": 36.818364,
+      "distance_m": 495,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/14175197875",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Urban%20Heart%20Restaurant%20%26%20Lounge%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Urban%20Heart%20Restaurant%20%26%20Lounge%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Urban%20Heart%20Restaurant%20%26%20Lounge&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Bridges Organic Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2834125,
+      "lon": 36.8189084,
+      "distance_m": 514,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/113187448",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bridges%20Organic%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bridges%20Organic%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bridges%20Organic%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Red Robin Fast Foods",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -1.2808851,
+      "lon": 36.8206248,
+      "distance_m": 518,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/5552467812",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Red%20Robin%20Fast%20Foods%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Red%20Robin%20Fast%20Foods%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Red%20Robin%20Fast%20Foods&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    },
+    {
+      "name": "Tubman Road Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -1.2833326,
+      "lon": 36.8191059,
+      "distance_m": 520,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/113187435",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tubman%20Road%20Restaurant%20Nairobi%20Kenya"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tubman%20Road%20Restaurant%20Nairobi"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tubman%20Road%20Restaurant&find_loc=Nairobi%2C%20Kenya"
+        }
+      ]
+    }
+  ]
+}
