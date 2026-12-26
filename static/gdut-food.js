@@ -95,6 +95,7 @@ export const TUDELFT_FOOD_DATA_URL = '/static/data/tudelft-food.json';
 export const UBA_FOOD_DATA_URL = '/static/data/uba-food.json';
 export const UCHILE_FOOD_DATA_URL = '/static/data/uchile-food.json';
 export const UM_MY_FOOD_DATA_URL = '/static/data/um-my-food.json';
+export const UNAM_FOOD_DATA_URL = '/static/data/unam-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1628,6 +1629,21 @@ export async function mountUmMyFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '马来亚大学附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUnamFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'unam') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UNAM_FOOD_DATA_URL,
+    expectedSchoolId: 'unam',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '墨西哥国立自治大学附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
