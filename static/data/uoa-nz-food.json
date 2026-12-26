@@ -1,0 +1,689 @@
+{
+  "school_id": "uoa-nz",
+  "campus": "奥克兰大学（City Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-27",
+  "origin_lat": -36.8514736,
+  "origin_lon": 174.7704135,
+  "radius_m": 3000,
+  "distance_method": "City Campus（-36.8514736, 174.7704135）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Bagel love",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8520044,
+      "lon": 174.7699639,
+      "distance_m": 71,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/9974071165",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bagel%20love%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bagel%20love%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bagel%20love&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "NEEDO - Pasta & Pizza",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8520374,
+      "lon": 174.7698503,
+      "distance_m": 80,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13937022003",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=NEEDO%20-%20Pasta%20%26%20Pizza%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=NEEDO%20-%20Pasta%20%26%20Pizza%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=NEEDO%20-%20Pasta%20%26%20Pizza&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Uni Corner Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8520588,
+      "lon": 174.7698697,
+      "distance_m": 81,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1124161885",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uni%20Corner%20Cafe%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uni%20Corner%20Cafe%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uni%20Corner%20Cafe&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Strata",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8519342,
+      "lon": 174.7695849,
+      "distance_m": 90,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/4218295060",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Strata%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Strata%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Strata&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Shadows",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8516851,
+      "lon": 174.7691623,
+      "distance_m": 114,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13937022002",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Shadows%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Shadows%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Shadows&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Hollywood Expresso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8518073,
+      "lon": 174.7691917,
+      "distance_m": 115,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13937022404",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hollywood%20Expresso%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hollywood%20Expresso%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hollywood%20Expresso&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Chi Chop & Teapei Cheers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8518186,
+      "lon": 174.7691129,
+      "distance_m": 122,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022504",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chi%20Chop%20%26%20Teapei%20Cheers%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chi%20Chop%20%26%20Teapei%20Cheers%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chi%20Chop%20%26%20Teapei%20Cheers&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Uni The Bowl",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8518477,
+      "lon": 174.7690733,
+      "distance_m": 126,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022403",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uni%20The%20Bowl%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uni%20The%20Bowl%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uni%20The%20Bowl&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Uni Sushi",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8519457,
+      "lon": 174.7691061,
+      "distance_m": 128,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022601",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uni%20Sushi%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uni%20Sushi%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uni%20Sushi&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Tank",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8521875,
+      "lon": 174.7691839,
+      "distance_m": 135,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937015103",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tank%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tank%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tank&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Hello Food",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.852122,
+      "lon": 174.7689434,
+      "distance_m": 149,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022502",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hello%20Food%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hello%20Food%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hello%20Food&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Boongs",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8521805,
+      "lon": 174.7689726,
+      "distance_m": 150,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022501",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Boongs%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Boongs%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Boongs&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Ora",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8523197,
+      "lon": 174.7690742,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12385569777",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ora%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ora%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ora&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Little Ora",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8526421,
+      "lon": 174.7693678,
+      "distance_m": 160,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13939397601",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Little%20Ora%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Little%20Ora%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Little%20Ora&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Uniquely Tasty",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8522726,
+      "lon": 174.7688737,
+      "distance_m": 163,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13937022503",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uniquely%20Tasty%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uniquely%20Tasty%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uniquely%20Tasty&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Andy's Place",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8506919,
+      "lon": 174.7725909,
+      "distance_m": 212,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14225411701",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Andy%27s%20Place%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Andy%27s%20Place%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Andy%27s%20Place&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "G90 Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8532684,
+      "lon": 174.7685178,
+      "distance_m": 261,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/11056038741",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=G90%20Cafe%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=G90%20Cafe%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=G90%20Cafe&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Casse Croute Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8528199,
+      "lon": 174.7737615,
+      "distance_m": 333,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/4380277484",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Casse%20Croute%20Cafe%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Casse%20Croute%20Cafe%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Casse%20Croute%20Cafe&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Kebab King",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8535344,
+      "lon": 174.767147,
+      "distance_m": 370,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4813108564",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kebab%20King%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kebab%20King%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kebab%20King&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Gallery Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8507393,
+      "lon": 174.7663482,
+      "distance_m": 371,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/8981736916",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gallery%20Caf%C3%A9%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gallery%20Caf%C3%A9%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gallery%20Caf%C3%A9&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8541175,
+      "lon": 174.7677746,
+      "distance_m": 376,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/8574367916",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Piko",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8523082,
+      "lon": 174.7662678,
+      "distance_m": 380,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13715129702",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Piko%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Piko%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Piko&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "St Pierre's Sushi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -36.8542054,
+      "lon": 174.7678278,
+      "distance_m": 381,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12290974350",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=St%20Pierre%27s%20Sushi%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=St%20Pierre%27s%20Sushi%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=St%20Pierre%27s%20Sushi&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Four Seasons Restaurant",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -36.8522224,
+      "lon": 174.7662083,
+      "distance_m": 383,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13715126002",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Restaurant%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Four%20Seasons%20Restaurant%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Four%20Seasons%20Restaurant&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "The Daily Meetery",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8540893,
+      "lon": 174.7676035,
+      "distance_m": 384,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/2932699809",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Daily%20Meetery%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Daily%20Meetery%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Daily%20Meetery&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Refuel",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -36.8535542,
+      "lon": 174.7669277,
+      "distance_m": 387,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12487391018",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Refuel%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Refuel%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Refuel&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    },
+    {
+      "name": "Standing Room Espresso",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -36.8542961,
+      "lon": 174.767745,
+      "distance_m": 394,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12290974862",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Standing%20Room%20Espresso%20Auckland%20New%20Zealand"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Standing%20Room%20Espresso%20Auckland"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Standing%20Room%20Espresso&find_loc=Auckland%2C%20New%20Zealand"
+        }
+      ]
+    }
+  ]
+}
