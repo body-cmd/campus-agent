@@ -1,0 +1,689 @@
+{
+  "school_id": "sorbonne",
+  "campus": "索邦大学（拉丁区历史校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 48.8486365,
+  "origin_lon": 2.3436087,
+  "radius_m": 3000,
+  "distance_method": "拉丁区历史校区（48.8486365, 2.3436087）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Libre-service Champollion",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8490751,
+      "lon": 2.3429656,
+      "distance_m": 68,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/7815953589",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Libre-service%20Champollion%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Libre-service%20Champollion%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Libre-service%20Champollion&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Sun coffee",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8493949,
+      "lon": 2.3431877,
+      "distance_m": 90,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/10120715117",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sun%20coffee%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sun%20coffee%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sun%20coffee&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "L'Écritoire",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8484255,
+      "lon": 2.3424106,
+      "distance_m": 91,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2864996901",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27%C3%89critoire%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27%C3%89critoire%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27%C3%89critoire&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Chez l'Italien",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8494338,
+      "lon": 2.3432133,
+      "distance_m": 93,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/10120715126",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chez%20l%27Italien%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chez%20l%27Italien%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chez%20l%27Italien&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "The Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8495626,
+      "lon": 2.3432954,
+      "distance_m": 105,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2789010141",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Coffee%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Coffee%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Coffee&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Les Patios",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8484832,
+      "lon": 2.3421709,
+      "distance_m": 107,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1750435701",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Les%20Patios%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Les%20Patios%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Les%20Patios&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Ramses",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8491427,
+      "lon": 2.342205,
+      "distance_m": 117,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1930542203",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ramses%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ramses%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ramses&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Salvia",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8479468,
+      "lon": 2.3423808,
+      "distance_m": 118,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/13898698194",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Salvia%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Salvia%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Salvia&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Pret A Manger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8485439,
+      "lon": 2.3418759,
+      "distance_m": 127,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6578349781",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pret%20A%20Manger%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pret%20A%20Manger%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pret%20A%20Manger&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Au P’tit Grec",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8477075,
+      "lon": 2.3424643,
+      "distance_m": 133,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7214147321",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Au%20P%E2%80%99tit%20Grec%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Au%20P%E2%80%99tit%20Grec%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Au%20P%E2%80%99tit%20Grec&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Amarvi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8474324,
+      "lon": 2.3432276,
+      "distance_m": 137,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/447033643",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Amarvi%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Amarvi%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Amarvi&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "KFC",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8496939,
+      "lon": 2.3425595,
+      "distance_m": 140,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1930542215",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KFC%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=KFC%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=KFC&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Le Duc",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8476402,
+      "lon": 2.3424262,
+      "distance_m": 141,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/447033603",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Duc%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Duc%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Duc&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Brasserie Balzar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8499057,
+      "lon": 2.34337,
+      "distance_m": 142,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2897679727",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Brasserie%20Balzar%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Brasserie%20Balzar%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Brasserie%20Balzar&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Fouxing",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8499497,
+      "lon": 2.3432468,
+      "distance_m": 148,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6390367455",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fouxing%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fouxing%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fouxing&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Le salon du cinéma du Panthéon",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8474441,
+      "lon": 2.3425733,
+      "distance_m": 153,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/12568098116",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20salon%20du%20cin%C3%A9ma%20du%20Panth%C3%A9on%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20salon%20du%20cin%C3%A9ma%20du%20Panth%C3%A9on%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20salon%20du%20cin%C3%A9ma%20du%20Panth%C3%A9on&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "American Corner",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8471922,
+      "lon": 2.3433854,
+      "distance_m": 161,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6911375365",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=American%20Corner%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=American%20Corner%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=American%20Corner&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Naistea",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8499965,
+      "lon": 2.3427394,
+      "distance_m": 164,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1930542233",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Naistea%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Naistea%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Naistea&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Poké Shop",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8485811,
+      "lon": 2.341348,
+      "distance_m": 166,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2859819111",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pok%C3%A9%20Shop%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pok%C3%A9%20Shop%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pok%C3%A9%20Shop&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Saint Pearl",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8498938,
+      "lon": 2.3448493,
+      "distance_m": 167,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5652498227",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Saint%20Pearl%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Saint%20Pearl%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Saint%20Pearl&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Poké Fresh",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8471704,
+      "lon": 2.3430751,
+      "distance_m": 168,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/10017125276",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pok%C3%A9%20Fresh%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pok%C3%A9%20Fresh%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pok%C3%A9%20Fresh&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Croc'Fac",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8471079,
+      "lon": 2.3433383,
+      "distance_m": 171,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/8926635073",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Croc%27Fac%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Croc%27Fac%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Croc%27Fac&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Mo Sarpi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8471545,
+      "lon": 2.34285,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9402142191",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mo%20Sarpi%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mo%20Sarpi%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mo%20Sarpi&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Subway",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 48.8498788,
+      "lon": 2.3421333,
+      "distance_m": 175,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9849041607",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Subway%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Subway%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Subway&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "La Bobine",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8502174,
+      "lon": 2.3432764,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2897679729",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Bobine%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Bobine%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Bobine&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Le Soufflot",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 48.8471091,
+      "lon": 2.3427342,
+      "distance_m": 181,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3457466993",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Soufflot%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Soufflot%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Soufflot&find_loc=Paris%2C%20France"
+        }
+      ]
+    },
+    {
+      "name": "Araku",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 48.8471475,
+      "lon": 2.3425487,
+      "distance_m": 183,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/3457466994",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Araku%20Paris%20France"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Araku%20Paris"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Araku&find_loc=Paris%2C%20France"
+        }
+      ]
+    }
+  ]
+}
