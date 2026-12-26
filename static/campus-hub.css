@@ -3755,3 +3755,14 @@
 #gdut-library details { margin-top: 1rem; font-size: .92rem; }
 #gdut-library summary { cursor: pointer; font-weight: 600; }
 #gdut-library h4 { margin: 1rem 0 .4rem; }
+
+#gdut-class-times > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 2rem;
+  margin: 1rem 0;
+}
+#gdut-class-times dl { margin: 0; border-top: 1px solid var(--rule); }
+#gdut-class-times dt { margin: .7rem 0; font-weight: 600; }
+#gdut-class-times dd { display: flex; justify-content: space-between; margin: .35rem 0; font-variant-numeric: tabular-nums; }
+#gdut-class-times a { color: var(--accent, #923726); text-decoration: underline; }

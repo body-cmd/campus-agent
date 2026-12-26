@@ -1,3 +1,4 @@
+import { mountGdutClassTimes } from './timetable-gdut.js';
 import { mountGdutLibrary } from './gdut-library.js';
 import { mountGdutCalendar } from './gdut-calendar.js';
 import { mountGdutResources } from './gdut-resources.js';
@@ -293,6 +294,7 @@ async function init() {
     if (id === 'gdut') {
       mountGdutCalendar(document.getElementById('gdut-calendar'));
       mountGdutLibrary(document.getElementById('gdut-library'));
+      mountGdutClassTimes(document.getElementById('gdut-class-times'));
       mountGdutResources(document.getElementById('gdut-resources'));
     }
     recordStamp(localStorage, id, {
