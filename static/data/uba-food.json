@@ -1,0 +1,689 @@
+{
+  "school_id": "uba",
+  "campus": "布宜诺斯艾利斯大学（Ciudad Universitaria 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": -34.542389,
+  "origin_lon": -58.4439414,
+  "radius_m": 3000,
+  "distance_method": "Ciudad Universitaria 主校区（-34.542389, -58.4439414）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Reina",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5426112,
+      "lon": -58.4442294,
+      "distance_m": 36,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/way/711128776",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Reina%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Reina%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Reina&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Pausa",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5421977,
+      "lon": -58.445739,
+      "distance_m": 166,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/711128777",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pausa%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pausa%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pausa&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Comedor Pabellón 2",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -34.5414761,
+      "lon": -58.4422018,
+      "distance_m": 189,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13132035920",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Comedor%20Pabell%C3%B3n%202%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Comedor%20Pabell%C3%B3n%202%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Comedor%20Pabell%C3%B3n%202&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Cafeteria Maximia",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.5441298,
+      "lon": -58.4401624,
+      "distance_m": 397,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/12869909912",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafeteria%20Maximia%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafeteria%20Maximia%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafeteria%20Maximia&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Comedor Pab 1",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -34.5444762,
+      "lon": -58.4393523,
+      "distance_m": 480,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/12869909911",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Comedor%20Pab%201%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Comedor%20Pab%201%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Comedor%20Pab%201&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "La Nube",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5436854,
+      "lon": -58.437667,
+      "distance_m": 592,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/1512119899",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Nube%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Nube%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Nube&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Champs Elysées",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5472614,
+      "lon": -58.4476149,
+      "distance_m": 638,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/8043210932",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Champs%20Elys%C3%A9es%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Champs%20Elys%C3%A9es%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Champs%20Elys%C3%A9es&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Mesa Tres",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5430233,
+      "lon": -58.4356603,
+      "distance_m": 762,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/1512119898",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mesa%20Tres%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mesa%20Tres%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mesa%20Tres&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Espacio García",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.5425766,
+      "lon": -58.4351049,
+      "distance_m": 810,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/1275419466",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Espacio%20Garc%C3%ADa%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Espacio%20Garc%C3%ADa%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Espacio%20Garc%C3%ADa&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Enero",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.543188,
+      "lon": -58.4347549,
+      "distance_m": 846,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/way/709793083",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Enero%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Enero%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Enero&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Blue Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.5443851,
+      "lon": -58.453318,
+      "distance_m": 887,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/13895106077",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Blue%20Caf%C3%A9%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Blue%20Caf%C3%A9%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Blue%20Caf%C3%A9&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Panga",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5487425,
+      "lon": -58.4502133,
+      "distance_m": 911,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/8818447180",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Panga%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Panga%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Panga&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Restaurant Centro de Graduados",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5393002,
+      "lon": -58.4536584,
+      "distance_m": 954,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/4561907451",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Centro%20de%20Graduados%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurant%20Centro%20de%20Graduados%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurant%20Centro%20de%20Graduados&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Costa",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.5437094,
+      "lon": -58.4334479,
+      "distance_m": 972,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/way/548053246",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Costa%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Costa%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Costa&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Johnatan",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5498657,
+      "lon": -58.4500005,
+      "distance_m": 1000,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/3049099133",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Johnatan%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Johnatan%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Johnatan&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Happening Costanera",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5438762,
+      "lon": -58.4331609,
+      "distance_m": 1001,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/way/548053245",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Happening%20Costanera%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Happening%20Costanera%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Happening%20Costanera&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Ribs Al Río — Patio Costanera Norte",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5443427,
+      "lon": -58.4323995,
+      "distance_m": 1079,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/11356996190",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ribs%20Al%20R%C3%ADo%20%E2%80%94%20Patio%20Costanera%20Norte%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ribs%20Al%20R%C3%ADo%20%E2%80%94%20Patio%20Costanera%20Norte%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ribs%20Al%20R%C3%ADo%20%E2%80%94%20Patio%20Costanera%20Norte&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Full",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.551085,
+      "lon": -58.4377854,
+      "distance_m": 1119,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/way/1207648994",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Full%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Full%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Full&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Galidón",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5491351,
+      "lon": -58.4538522,
+      "distance_m": 1178,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/way/471904758",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Galid%C3%B3n%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Galid%C3%B3n%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Galid%C3%B3n&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "La Casita Bar de Tenis",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5386148,
+      "lon": -58.4559962,
+      "distance_m": 1181,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/way/189084208",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Casita%20Bar%20de%20Tenis%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Casita%20Bar%20de%20Tenis%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Casita%20Bar%20de%20Tenis&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Norimōto",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5501233,
+      "lon": -58.4530677,
+      "distance_m": 1199,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/2165996132",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Norim%C5%8Dto%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Norim%C5%8Dto%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Norim%C5%8Dto&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Le Blé",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -34.5507097,
+      "lon": -58.4525692,
+      "distance_m": 1217,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4055213841",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Bl%C3%A9%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Bl%C3%A9%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Bl%C3%A9&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Fabric Dragón Blanco",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5460647,
+      "lon": -58.4312739,
+      "distance_m": 1230,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/way/1275419465",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fabric%20Drag%C3%B3n%20Blanco%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fabric%20Drag%C3%B3n%20Blanco%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fabric%20Drag%C3%B3n%20Blanco&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Hatsu",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -34.5494591,
+      "lon": -58.4544094,
+      "distance_m": 1240,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/8830933460",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hatsu%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hatsu%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hatsu&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Club Milanesa",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5524675,
+      "lon": -58.4498875,
+      "distance_m": 1246,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/2511119783",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Club%20Milanesa%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Club%20Milanesa%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Club%20Milanesa&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Poké & Roll",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -34.5495903,
+      "lon": -58.454406,
+      "distance_m": 1249,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/10234920485",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pok%C3%A9%20%26%20Roll%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pok%C3%A9%20%26%20Roll%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pok%C3%A9%20%26%20Roll&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    },
+    {
+      "name": "Almacén de Pizzas",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -34.5507318,
+      "lon": -58.4531414,
+      "distance_m": 1253,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/2094166779",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Almac%C3%A9n%20de%20Pizzas%20Buenos%20Aires%20Argentina"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Almac%C3%A9n%20de%20Pizzas%20Buenos%20Aires"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Almac%C3%A9n%20de%20Pizzas&find_loc=Buenos%20Aires%2C%20Argentina"
+        }
+      ]
+    }
+  ]
+}

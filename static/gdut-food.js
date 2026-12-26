@@ -92,6 +92,7 @@ export const EPFL_FOOD_DATA_URL = '/static/data/epfl-food.json';
 export const IIT_BOMBAY_FOOD_DATA_URL = '/static/data/iit-bombay-food.json';
 export const SORBONNE_FOOD_DATA_URL = '/static/data/sorbonne-food.json';
 export const TUDELFT_FOOD_DATA_URL = '/static/data/tudelft-food.json';
+export const UBA_FOOD_DATA_URL = '/static/data/uba-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1580,6 +1581,21 @@ export async function mountTudelftFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '代尔夫特理工大学附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUbaFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'uba') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UBA_FOOD_DATA_URL,
+    expectedSchoolId: 'uba',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '布宜诺斯艾利斯大学附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
