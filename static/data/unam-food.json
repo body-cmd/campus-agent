@@ -1,0 +1,689 @@
+{
+  "school_id": "unam",
+  "campus": "墨西哥国立自治大学（Ciudad Universitaria 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 19.3216137,
+  "origin_lon": -99.1860821,
+  "radius_m": 3000,
+  "distance_method": "Ciudad Universitaria 主校区（19.3216137, -99.1860821）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "La K'FE",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3245626,
+      "lon": -99.1837322,
+      "distance_m": 410,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4719264369",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20K%27FE%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20K%27FE%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20K%27FE&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Comedor trabajadores",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3259482,
+      "lon": -99.1839357,
+      "distance_m": 532,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/365177078",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Comedor%20trabajadores%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Comedor%20trabajadores%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Comedor%20trabajadores&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "El Cafecín",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3249425,
+      "lon": -99.1821671,
+      "distance_m": 553,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/272728221",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=El%20Cafec%C3%ADn%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=El%20Cafec%C3%ADn%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=El%20Cafec%C3%ADn&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "La Ballena",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3234207,
+      "lon": -99.18082,
+      "distance_m": 588,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/way/371680563",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Ballena%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Ballena%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Ballena&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "El Primo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3271736,
+      "lon": -99.1827882,
+      "distance_m": 708,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/4185747828",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=El%20Primo%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=El%20Primo%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=El%20Primo&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Don Rata",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3272612,
+      "lon": -99.1828829,
+      "distance_m": 712,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/418123723",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Don%20Rata%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Don%20Rata%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Don%20Rata&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Nube 7",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3149561,
+      "lon": -99.1854497,
+      "distance_m": 743,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/5268191457",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nube%207%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nube%207%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nube%207&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tía Aly",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3242901,
+      "lon": -99.1792636,
+      "distance_m": 775,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/311215833",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=T%C3%ADa%20Aly%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=T%C3%ADa%20Aly%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=T%C3%ADa%20Aly&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Comedor de Ciencias",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3245419,
+      "lon": -99.1793331,
+      "distance_m": 779,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/181218778",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Comedor%20de%20Ciencias%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Comedor%20de%20Ciencias%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Comedor%20de%20Ciencias&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Dirty Harry",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3243061,
+      "lon": -99.1791408,
+      "distance_m": 787,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/13039891192",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dirty%20Harry%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dirty%20Harry%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dirty%20Harry&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tierra de Iyari",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3136657,
+      "lon": -99.1849662,
+      "distance_m": 892,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/13283806501",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tierra%20de%20Iyari%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tierra%20de%20Iyari%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tierra%20de%20Iyari&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "La Banana Feliz",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3293998,
+      "lon": -99.183662,
+      "distance_m": 902,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/5916647789",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Banana%20Feliz%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Banana%20Feliz%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Banana%20Feliz&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tierra Cocina Viva",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.329349,
+      "lon": -99.1822371,
+      "distance_m": 950,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/5264903478",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tierra%20Cocina%20Viva%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tierra%20Cocina%20Viva%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tierra%20Cocina%20Viva&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Cafetería Polakas",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3181419,
+      "lon": -99.1776805,
+      "distance_m": 962,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/4758412475",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Polakas%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafeter%C3%ADa%20Polakas%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafeter%C3%ADa%20Polakas&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "La Terraza Ingeniería",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3302267,
+      "lon": -99.1833922,
+      "distance_m": 998,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/way/418120893",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Terraza%20Ingenier%C3%ADa%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Terraza%20Ingenier%C3%ADa%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Terraza%20Ingenier%C3%ADa&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Cafetería de la Facultad de Arquitectura",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3311816,
+      "lon": -99.1873214,
+      "distance_m": 1072,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/5129594121",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20de%20la%20Facultad%20de%20Arquitectura%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafeter%C3%ADa%20de%20la%20Facultad%20de%20Arquitectura%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafeter%C3%ADa%20de%20la%20Facultad%20de%20Arquitectura&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Café Punta del Cielo",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3214829,
+      "lon": -99.1757171,
+      "distance_m": 1088,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/6634406743",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Punta%20del%20Cielo%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Punta%20del%20Cielo%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Punta%20del%20Cielo&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Café Diseño",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3239342,
+      "lon": -99.1759342,
+      "distance_m": 1096,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/13900243141",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Dise%C3%B1o%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Dise%C3%B1o%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Dise%C3%B1o&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tamales de arquitectura",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.331522,
+      "lon": -99.1861411,
+      "distance_m": 1102,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/4469087098",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tamales%20de%20arquitectura%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tamales%20de%20arquitectura%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tamales%20de%20arquitectura&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tacos de canasta",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3316138,
+      "lon": -99.1839605,
+      "distance_m": 1134,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/4401865771",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tacos%20de%20canasta%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tacos%20de%20canasta%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tacos%20de%20canasta&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "046",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3276167,
+      "lon": -99.1771283,
+      "distance_m": 1153,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/4510692719",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=046%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=046%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=046&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Kioskito Bio-Quimica",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3309247,
+      "lon": -99.1809399,
+      "distance_m": 1167,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4713548614",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kioskito%20Bio-Quimica%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kioskito%20Bio-Quimica%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kioskito%20Bio-Quimica&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Doña Pelos",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.3323035,
+      "lon": -99.1845968,
+      "distance_m": 1199,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/4185742786",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Do%C3%B1a%20Pelos%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Do%C3%B1a%20Pelos%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Do%C3%B1a%20Pelos&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Cafetería Diseño Industrial",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3322765,
+      "lon": -99.1831899,
+      "distance_m": 1224,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/1412301629",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Dise%C3%B1o%20Industrial%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafeter%C3%ADa%20Dise%C3%B1o%20Industrial%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafeter%C3%ADa%20Dise%C3%B1o%20Industrial&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Tacos de Canasta La bicicleta",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.324491,
+      "lon": -99.1744937,
+      "distance_m": 1257,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/4393659212",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tacos%20de%20Canasta%20La%20bicicleta%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tacos%20de%20Canasta%20La%20bicicleta%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tacos%20de%20Canasta%20La%20bicicleta&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "Café Veterinaria",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.3291807,
+      "lon": -99.1770724,
+      "distance_m": 1266,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/7261613638",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Veterinaria%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Veterinaria%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Veterinaria&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    },
+    {
+      "name": "JADE",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.3286907,
+      "lon": -99.1757961,
+      "distance_m": 1336,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/4185744280",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=JADE%20Mexico%20City%20Mexico"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=JADE%20Mexico%20City"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=JADE&find_loc=Mexico%20City%2C%20Mexico"
+        }
+      ]
+    }
+  ]
+}
