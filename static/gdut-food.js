@@ -100,6 +100,7 @@ export const UOA_NZ_FOOD_DATA_URL = '/static/data/uoa-nz-food.json';
 export const UONBI_FOOD_DATA_URL = '/static/data/uonbi-food.json';
 export const USP_FOOD_DATA_URL = '/static/data/usp-food.json';
 export const WITS_FOOD_DATA_URL = '/static/data/wits-food.json';
+export const UCT_FOOD_DATA_URL = '/static/data/uct-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1708,6 +1709,21 @@ export async function mountWitsFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '金山大学附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountUctFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'uct') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: UCT_FOOD_DATA_URL,
+    expectedSchoolId: 'uct',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '开普敦大学附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
