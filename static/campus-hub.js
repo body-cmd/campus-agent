@@ -292,10 +292,26 @@ async function init() {
     if (id === 'wits') mountWitsFoodCard($('wits-food'));
     if (id === 'uct') mountUctFoodCard($('uct-food'));
     if (id === 'gdut') {
-      mountGdutCalendar(document.getElementById('gdut-calendar'));
-      mountGdutLibrary(document.getElementById('gdut-library'));
-      mountGdutClassTimes(document.getElementById('gdut-class-times'));
+      $('school-profile').before($('gdut-template').content.cloneNode(true));
+      const calendarReady = mountGdutCalendar($('gdut-calendar'));
+      import('./gdut-today.js').then(async ({ loadGdutToday, localGdutCourses, gdutToday }) => {
+        const context = await loadGdutToday();
+        if (!context) return;
+        const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+        const view = gdutToday(date, localGdutCourses(), context);
+        const slot = $('gdut-calendar').querySelector('[data-gdut-courses]');
+        slot.textContent = view.needsImport ? '还没有广工课表，导入后可查看当天课程。'
+          : view.courses.length ? '今日课程 · ' + view.courses.map(c => c.start + ' ' + c.name).join(' ／ ')
+          : '今日无课';
+      });
+      const libraryReady = mountGdutLibrary(document.getElementById('gdut-library'));
+      const timesReady = mountGdutClassTimes(document.getElementById('gdut-class-times'));
       mountGdutResources(document.getElementById('gdut-resources'));
+      Promise.all([calendarReady, libraryReady, timesReady]).then(() => {
+        if (['#gdut-class-times', '#gdut-library'].includes(location.hash)) {
+          document.querySelector(location.hash)?.scrollIntoView();
+        }
+      });
     }
     recordStamp(localStorage, id, {
       via: 'hub',

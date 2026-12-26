@@ -128,7 +128,7 @@ export function parseCourseWeeks(raw) {
   return { weeks, step, parity, label };
 }
 
-function activeWeeks(course, limit) {
+export function activeWeeks(course, limit) {
   const parsed = parseCourseWeeks(course.weeks);
   const parity = parsed?.parity ?? course.parity;
   const weeks = parsed?.weeks ?? Array.from({ length: limit }, (_, i) => i + 1);
@@ -268,7 +268,7 @@ function parityBadge(parity) {
 }
 
 let gdutPromise;
-function gdutContext() {
+export function gdutContext() {
   return gdutPromise ??= loadGdutContext().catch(() => {
     gdutPromise = undefined;
     return null;
@@ -1115,6 +1115,7 @@ export function mountTimetable(root, store) {
     label.textContent = zh ? "导出学期" : "Export semester";
     termSelect.name = "semester";
     label.append(termSelect);
+    exportForm.id = 'gdut-export';
     exportForm.prepend(label);
     exportDate.closest("label").hidden = true;
     exportWeeks.closest("label").hidden = true;

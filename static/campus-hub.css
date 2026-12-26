@@ -3766,3 +3766,16 @@
 #gdut-class-times dt { margin: .7rem 0; font-weight: 600; }
 #gdut-class-times dd { display: flex; justify-content: space-between; margin: .35rem 0; font-variant-numeric: tabular-nums; }
 #gdut-class-times a { color: var(--accent, #923726); text-decoration: underline; }
+
+#gdut-essentials {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+#gdut-essentials > section { min-width: 0; overflow-wrap: anywhere; margin: 0; }
+#gdut-essentials h2 { font-size: 1.35rem; margin: 0 0 .7rem; }
+#gdut-essentials h3 { font-size: 1.05rem; }
+#gdut-essentials .gdut-tools { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+#gdut-essentials .gdut-tools a { color: var(--cb-accent); text-decoration: underline; }
+#gdut-essentials ~ #bento-root #board > :is(.timetable-today,.today-seal-card,.olive,.tea) { display: none; }

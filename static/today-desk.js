@@ -24,6 +24,8 @@ import { fetchDirectWeather } from './morning-brief.js';
 import { plannerStore } from './planner-store.js';
 import { getFavoriteSchools, readFavorites } from './school-favorites.js';
 import { buildWeatherView, loadSchoolCoords } from './school-weather.js';
+import { campusClock, gdutToday, loadGdutToday, localGdutCourses } from './gdut-today.js';
+import { localDateISO } from './calendar.js';
 import { parseCourseWeeks } from './timetable.js';
 
 export const CURRENT_WEEK_STORAGE_KEY = 'campus-agent:today-desk:current-week';
@@ -277,7 +279,8 @@ export function mountTodayDesk(container, options = {}) {
 
   const language = options.language || 'zh-CN';
   const zh = String(language).toLowerCase().startsWith('zh');
-  const now = options.now ?? new Date();
+  const originalNow = options.now ?? new Date();
+  let now = originalNow;
   const storage = options.storage ?? globalThis.localStorage;
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   const allSchools = Array.isArray(options.schools) ? options.schools : [];
@@ -285,8 +288,12 @@ export function mountTodayDesk(container, options = {}) {
   const favoriteSchools = getFavoriteSchools(allSchools, favoriteIds);
   const fallbackSchool = options.school || null;
   let activeSchool = resolveDeskSchool(favoriteSchools, readActiveSchool(storage), fallbackSchool);
-  const initialTimetableScope = fallbackSchool?.id || activeSchool?.id || null;
-  const entries = options.entries ?? readTimetableEntries(storage, initialTimetableScope);
+  const initialTimetableScope = fallbackSchool?.id === 'gdut' ? activeSchool?.id : fallbackSchool?.id || activeSchool?.id || null;
+  let entries = options.entries ?? readTimetableEntries(storage, initialTimetableScope);
+  let gdut = null;
+  function viewFor(date) {
+    return gdut && gdutToday(localDateISO(date), entries, gdut);
+  }
   let weekNumber = options.weekNumber !== undefined ? options.weekNumber : readCurrentWeek(storage);
   let deskVisible = typeof globalThis.IntersectionObserver !== 'function' || options.lazy === false;
   let weatherToken = 0;
@@ -386,13 +393,26 @@ export function mountTodayDesk(container, options = {}) {
   }
 
   function renderCourses() {
-    const todayList = filterTodayCourses(entries, { now, weekNumber });
+    const view = viewFor(now);
+    const todayList = view?.courses ?? filterTodayCourses(entries, { now, weekNumber });
     const colHead = el('div', 'td-col-head');
     colHead.append(el('h4', 'td-col-title', zh ? '今日课程' : "Today's courses"));
     const manage = el('a', 'td-link', zh ? '课表 ↗' : 'Timetable ↗');
-    manage.href = initialTimetableScope ? `/planner?school=${encodeURIComponent(initialTimetableScope)}#timetable` : '/planner#timetable';
+    const scope = fallbackSchool?.id === 'gdut' || activeSchool?.id === 'gdut' ? activeSchool?.id : initialTimetableScope;
+    manage.href = scope ? `/planner?school=${encodeURIComponent(scope)}#timetable` : '/planner#timetable';
     colHead.append(manage);
 
+    if (view) {
+      manage.href = view.needsImport ? '/planner?school=gdut#timetable-import-heading' : '/planner?school=gdut#agenda';
+      if (view.needsImport) manage.textContent = '导入课表 ↗';
+      coursesCol.replaceChildren(colHead, el('p', 'td-meta', view.label));
+      if (todayList.length) coursesCol.append(renderCourseList(todayList));
+      else coursesCol.append(el('p', 'td-empty', view.needsImport ? '尚未保存广工课表' : '今天没有课'));
+      const link = el('a', 'td-link', '作息时间 ↗');
+      link.href = '/campus/gdut#gdut-class-times';
+      coursesCol.append(el('p', 'td-meta', '图书馆 · ' + view.hours), link);
+      return;
+    }
     if (!todayList.length) {
       const empty = el('p', 'td-empty', zh ? '今天没有课' : 'No classes today');
       coursesCol.replaceChildren(colHead, empty);
@@ -404,7 +424,9 @@ export function mountTodayDesk(container, options = {}) {
 
   function renderTomorrow() {
     const target = getTomorrowTarget(now, weekNumber, language);
-    const listItems = filterTodayCourses(entries, {
+    const tomorrow = viewFor(target.date);
+    if (tomorrow) target.weekNumber = tomorrow.week;
+    const listItems = tomorrow?.courses ?? filterTodayCourses(entries, {
       weekday: target.weekday,
       weekNumber: target.weekNumber,
     });
@@ -421,6 +443,12 @@ export function mountTodayDesk(container, options = {}) {
 
   function renderWeekOverview() {
     const days = buildWeekOverview(entries, now, weekNumber, language);
+    if (gdut) for (const day of days) {
+      const date = new Date(now);
+      date.setDate(date.getDate() + day.weekday - (now.getDay() || 7));
+      day.courses = viewFor(date).courses;
+      day.count = day.courses.length;
+    }
     const colHead = el('div', 'td-col-head');
     colHead.append(el('h4', 'td-col-title', zh ? '本周一览' : 'This week'));
     if (weekNumber) {
@@ -688,6 +716,27 @@ export function mountTodayDesk(container, options = {}) {
   }
 
   function applyActiveSchool() {
+    const isGdut = activeSchool?.id === 'gdut';
+    if (isGdut || container.dataset.schoolId === 'gdut') {
+      gdut = null;
+      now = isGdut ? campusClock(originalNow) : originalNow;
+      selectedWeekday = now.getDay() || 7;
+      weekWrap.hidden = isGdut;
+      weekNumber = isGdut ? null : (Number(weekSel.value) || null);
+      entries = isGdut ? [] : readTimetableEntries(storage, activeSchool?.id);
+      renderCourses();
+      renderTomorrow();
+      renderWeekOverview();
+      if (isGdut) loadGdutToday().then(context => {
+        if (!context || activeSchool?.id !== 'gdut' || !container.contains(coursesCol)) return;
+        gdut = context;
+        entries = options.entries ?? localGdutCourses(storage);
+        weekNumber = viewFor(now).week;
+        renderCourses();
+        renderTomorrow();
+        renderWeekOverview();
+      });
+    }
     container.dataset.schoolId = activeSchool?.id || '';
     renderSubtitle();
     renderSwitcher();

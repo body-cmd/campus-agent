@@ -69,14 +69,20 @@ function node(tag, text) {
   return el;
 }
 
-export function renderAgenda(root, courses, tasks, selected, select) {
-  const now = new Date();
+export function renderAgenda(root, courses, tasks, selected, select, campus) {
+  const now = campus?.now ?? new Date();
   const today = localDateISO(now);
   const date = selected || now;
   const week = weekFor(courses, tasks, date);
+  if (campus) {
+    for (const day of week) {
+      day.view = campus.forDate(day.iso);
+      day.courses = day.view.courses;
+    }
+  }
   const picked = week[(date.getDay() || 7) - 1];
   const [prev, forward, reset, dayTitle, dayClasses, dayEmpty, dayDue, dayNoTasks] = weekCopy[language];
-  const { classes, deadlines } = agendaFor(courses, tasks, now);
+  const { classes, deadlines } = agendaFor(picked.view ? picked.courses : courses, tasks, now);
   const [title, schedule, current, next, ended, noClass, dueTitle, late, due, noTask] = copy[language];
   const states = { current, next, ended, late, due };
   const header = node('h2', selected ? dayTitle : title);
@@ -140,7 +146,26 @@ export function renderAgenda(root, courses, tasks, selected, select) {
   const visibleTasks = selected ? picked.tasks.map(task => ({
     task, state: picked.iso < today ? 'late' : picked.iso === today ? 'due' : '',
   })) : deadlines;
-  content.append(controls, strip,
+  content.append(controls, strip);
+  if (picked.view) {
+    const view = picked.view;
+    const info = node('div', '');
+    info.className = 'gdut-agenda';
+    const link = node('a', '作息时间 ↗');
+    link.href = '/campus/gdut#gdut-class-times';
+    const library = node('a', '图书馆 ↗');
+    library.href = '/campus/gdut#gdut-library';
+    const hours = node('p', '');
+    hours.append(library, ' · ' + view.hours);
+    info.append(node('strong', view.label), '　', link, hours);
+    if (view.needsImport) {
+      const guide = node('a', '尚未保存广工课表，导入课表 ↗');
+      guide.href = '#timetable-import-heading';
+      info.append(guide);
+    }
+    content.append(info);
+  }
+  content.append(
     column('timetable', selected ? dayClasses : schedule, selected ? dayEmpty : noClass, visibleClasses.map(({course, state}) => [
       course.start + '–' + course.end, [course.name, course.location].filter(Boolean).join(' · '), state,
     ])),

@@ -58,9 +58,8 @@
         <div class="hub-actions" id="hub-actions"></div>
       </header>
       <p class="hub-note" data-hub="verifiedNote">本页仅聚合目录中已核实的公开链接与校方信息，不虚构开放时间、校历或新闻。</p>
-      <section id="school-profile"></section>
-      <div id="bento-root"></div>
-      <div class="hub-grid">
+      <template id="gdut-template">
+        <div id="gdut-essentials">
         <section class="planner-panel hub-card-wide" id="gdut-calendar" aria-labelledby="gdut-calendar-title" hidden>
           <h2 id="gdut-calendar-title">今日校园 <time></time></h2>
           <dl>
@@ -68,11 +67,22 @@
             <div><dt>今日安排</dt><dd data-day></dd></div>
             <div><dt>下一项校历事件</dt><dd data-next></dd></div>
           </dl>
+          <div data-gdut-courses></div>
+          <p class="gdut-tools">
+            <a href="/planner?school=gdut#agenda">我的课表 ↗</a>
+            <a href="/planner?school=gdut#timetable-import-heading">导入与调课 ↗</a>
+            <a href="/planner?school=gdut#gdut-export">导出日历 ↗</a>
+          </p>
           <small><a target="_blank" rel="noopener noreferrer"></a> · 按常规周一至周五判断上课日，调休及考试以学校另行通知为准。</small>
         </section>
         <section class="planner-panel hub-card-wide" id="gdut-class-times" aria-labelledby="gdut-times-title" hidden></section>
         <section class="planner-panel hub-card-wide" id="gdut-library" aria-labelledby="gdut-library-title" hidden></section>
         <section class="planner-panel hub-card-wide" id="gdut-resources" aria-labelledby="gdut-resources-title" hidden></section>
+        </div>
+      </template>
+      <section id="school-profile"></section>
+      <div id="bento-root"></div>
+      <div class="hub-grid">
         <section class="planner-panel hub-card-wide" id="hub-food-card" aria-labelledby="hub-food-heading" hidden></section>
         <section class="planner-panel hub-card-wide" id="scau-food" data-school-id="scau" aria-label="华农五山附近吃什么" hidden></section>
         <section class="planner-panel hub-card-wide" id="gdufs-food" data-school-id="gdufs" aria-label="广外白云山附近吃什么" hidden></section>
