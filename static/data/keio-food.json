@@ -1,0 +1,689 @@
+{
+  "school_id": "keio",
+  "campus": "庆应义塾大学（三田主校区 Mita Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-25",
+  "origin_lat": 35.649167,
+  "origin_lon": 139.742778,
+  "radius_m": 3000,
+  "distance_method": "三田主校区 图书馆旧馆与三田演说馆一带（35.649167, 139.742778）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "萬來社",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6483281,
+      "lon": 139.7428574,
+      "distance_m": 94,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/3134562842",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%90%AC%E4%BE%86%E7%A4%BE%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E8%90%AC%E4%BE%86%E7%A4%BE%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E8%90%AC%E4%BE%86%E7%A4%BE&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "山食",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.649457,
+      "lon": 139.741681,
+      "distance_m": 104,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2186607658",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E9%A3%9F%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%B1%B1%E9%A3%9F%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%B1%B1%E9%A3%9F&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "八角塔",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 35.6493626,
+      "lon": 139.7439881,
+      "distance_m": 111,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/14111486157",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E8%A7%92%E5%A1%94%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%85%AB%E8%A7%92%E5%A1%94%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%85%AB%E8%A7%92%E5%A1%94&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ケンタッキーフライドチキン",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.6478126,
+      "lon": 139.7430411,
+      "distance_m": 152,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/563658801",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%B1%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AD%E3%83%BC%E3%83%95%E3%83%A9%E3%82%A4%E3%83%89%E3%83%81%E3%82%AD%E3%83%B3&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "麺屋やっとこ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.647799,
+      "lon": 139.7429334,
+      "distance_m": 153,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/7141941685",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E3%82%84%E3%81%A3%E3%81%A8%E3%81%93%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%BA%BA%E5%B1%8B%E3%82%84%E3%81%A3%E3%81%A8%E3%81%93%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%BA%BA%E5%B1%8B%E3%82%84%E3%81%A3%E3%81%A8%E3%81%93&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "横浜家系らーめん 武源家",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6478055,
+      "lon": 139.7431053,
+      "distance_m": 154,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/11423591195",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%A8%AA%E6%B5%9C%E5%AE%B6%E7%B3%BB%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E6%AD%A6%E6%BA%90%E5%AE%B6%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%A8%AA%E6%B5%9C%E5%AE%B6%E7%B3%BB%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E6%AD%A6%E6%BA%90%E5%AE%B6%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%A8%AA%E6%B5%9C%E5%AE%B6%E7%B3%BB%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E6%AD%A6%E6%BA%90%E5%AE%B6&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "アカデミア イタリアーナ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6477555,
+      "lon": 139.7424104,
+      "distance_m": 160,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1771526062",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%BC%E3%83%8A%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%BC%E3%83%8A%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%BC%E3%83%8A&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ラーメン二郎",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.6480533,
+      "lon": 139.7416382,
+      "distance_m": 161,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/6574474386",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E4%BA%8C%E9%83%8E%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E4%BA%8C%E9%83%8E%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E4%BA%8C%E9%83%8E&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "SHIRUCAFE",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 35.6477707,
+      "lon": 139.7435504,
+      "distance_m": 170,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/14111471596",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=SHIRUCAFE%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=SHIRUCAFE%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=SHIRUCAFE&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "香家",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6483735,
+      "lon": 139.7444387,
+      "distance_m": 174,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1194993554",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%AE%B6%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E9%A6%99%E5%AE%B6%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E9%A6%99%E5%AE%B6&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ToToDon",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.6480869,
+      "lon": 139.7413341,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1194993559",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ToToDon%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=ToToDon%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=ToToDon&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "カフェ・ベローチェ",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 35.6490782,
+      "lon": 139.7449007,
+      "distance_m": 192,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1508619709",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%95%E3%82%A7%E3%83%BB%E3%83%99%E3%83%AD%E3%83%BC%E3%83%81%E3%82%A7%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%AB%E3%83%95%E3%82%A7%E3%83%BB%E3%83%99%E3%83%AD%E3%83%BC%E3%83%81%E3%82%A7%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%AB%E3%83%95%E3%82%A7%E3%83%BB%E3%83%99%E3%83%AD%E3%83%BC%E3%83%81%E3%82%A7&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "チェゴヤ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6486938,
+      "lon": 139.7448607,
+      "distance_m": 195,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1385629863",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%81%E3%82%A7%E3%82%B4%E3%83%A4%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%83%81%E3%82%A7%E3%82%B4%E3%83%A4%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%83%81%E3%82%A7%E3%82%B4%E3%83%A4&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "Uno",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.648784,
+      "lon": 139.7448971,
+      "distance_m": 196,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1385629853",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Uno%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Uno%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Uno&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "町田や",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 35.648586,
+      "lon": 139.7448432,
+      "distance_m": 197,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1508619757",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%BA%E7%94%B0%E3%82%84%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E7%94%BA%E7%94%B0%E3%82%84%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E7%94%BA%E7%94%B0%E3%82%84&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "ガナパティ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6477756,
+      "lon": 139.7413441,
+      "distance_m": 202,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1821034707",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%AC%E3%83%8A%E3%83%91%E3%83%86%E3%82%A3%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%AC%E3%83%8A%E3%83%91%E3%83%86%E3%82%A3%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%AC%E3%83%8A%E3%83%91%E3%83%86%E3%82%A3&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "中國飯店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6496122,
+      "lon": 139.7449858,
+      "distance_m": 206,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1508619718",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E5%9C%8B%E9%A3%AF%E5%BA%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E4%B8%AD%E5%9C%8B%E9%A3%AF%E5%BA%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E4%B8%AD%E5%9C%8B%E9%A3%AF%E5%BA%97&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "辣辣麻辣湯",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6474592,
+      "lon": 139.7437146,
+      "distance_m": 208,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/10255626834",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E8%BE%A3%E8%BE%A3%E9%BA%BB%E8%BE%A3%E6%B9%AF%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E8%BE%A3%E8%BE%A3%E9%BA%BB%E8%BE%A3%E6%B9%AF%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E8%BE%A3%E8%BE%A3%E9%BA%BB%E8%BE%A3%E6%B9%AF&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "Delish Koso",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6474226,
+      "lon": 139.743775,
+      "distance_m": 214,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/14253875001",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Delish%20Koso%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Delish%20Koso%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Delish%20Koso&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "東方飯店",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6498774,
+      "lon": 139.7450014,
+      "distance_m": 216,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1508619746",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%96%B9%E9%A3%AF%E5%BA%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%9D%B1%E6%96%B9%E9%A3%AF%E5%BA%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%9D%B1%E6%96%B9%E9%A3%AF%E5%BA%97&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "もず",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6473342,
+      "lon": 139.7435902,
+      "distance_m": 217,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1771526049",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%81%9A%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%82%E3%81%9A%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%82%E3%81%9A&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "山田屋",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6474101,
+      "lon": 139.7438498,
+      "distance_m": 218,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/814235757",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E7%94%B0%E5%B1%8B%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E5%B1%B1%E7%94%B0%E5%B1%8B%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E5%B1%B1%E7%94%B0%E5%B1%8B&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "杏花園",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.649919,
+      "lon": 139.7450134,
+      "distance_m": 219,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1508619745",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%8F%E8%8A%B1%E5%9C%92%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%9D%8F%E8%8A%B1%E5%9C%92%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%9D%8F%E8%8A%B1%E5%9C%92&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "満香苑",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.647308,
+      "lon": 139.7436351,
+      "distance_m": 221,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/820376432",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%BA%80%E9%A6%99%E8%8B%91%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E6%BA%80%E9%A6%99%E8%8B%91%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E6%BA%80%E9%A6%99%E8%8B%91&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "タリーズコーヒー",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 35.6499729,
+      "lon": 139.7450255,
+      "distance_m": 222,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/1508619403",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "きむら寿し",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6483152,
+      "lon": 139.7450109,
+      "distance_m": 223,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/829920348",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%82%80%E3%82%89%E5%AF%BF%E3%81%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E3%81%8D%E3%82%80%E3%82%89%E5%AF%BF%E3%81%97%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E3%81%8D%E3%82%80%E3%82%89%E5%AF%BF%E3%81%97&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    },
+    {
+      "name": "一番",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 35.6484694,
+      "lon": 139.7451858,
+      "distance_m": 231,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2189540650",
+      "checked": "2026-12-25",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E7%95%AA%20Tokyo%20Japan"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E4%B8%80%E7%95%AA%20Tokyo%20Japan"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E4%B8%80%E7%95%AA&find_loc=Tokyo%2C%20Japan"
+        }
+      ]
+    }
+  ]
+}

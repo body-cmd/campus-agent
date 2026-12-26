@@ -86,6 +86,7 @@ export const LSE_FOOD_DATA_URL = '/static/data/lse-food.json';
 export const KCL_FOOD_DATA_URL = '/static/data/kcl-food.json';
 export const UNSW_FOOD_DATA_URL = '/static/data/unsw-food.json';
 export const WASEDA_FOOD_DATA_URL = '/static/data/waseda-food.json';
+export const KEIO_FOOD_DATA_URL = '/static/data/keio-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1484,6 +1485,21 @@ export async function mountWasedaFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '早稻田大学早稻田校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountKeioFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'keio') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: KEIO_FOOD_DATA_URL,
+    expectedSchoolId: 'keio',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '庆应义塾大学三田校区附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
