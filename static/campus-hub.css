@@ -3741,3 +3741,17 @@
 #gdut-calendar dt { color: var(--muted); font-size: .9rem; }
 #gdut-calendar dd { margin: .4rem 0 0; font-size: 1.1rem; font-weight: 600; }
 #gdut-calendar a { color: var(--accent, #923726); text-decoration: underline; }
+
+#gdut-library { line-height: 1.65; overflow-wrap: anywhere; }
+#gdut-library > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+#gdut-library article, #gdut-library details { border-top: 1px solid var(--rule); padding-top: .8rem; }
+#gdut-library p, #gdut-library h3 { margin: .3rem 0; }
+#gdut-library a { color: var(--accent, #923726); text-decoration: underline; margin-right: 1rem; }
+#gdut-library details { margin-top: 1rem; font-size: .92rem; }
+#gdut-library summary { cursor: pointer; font-weight: 600; }
+#gdut-library h4 { margin: 1rem 0 .4rem; }
