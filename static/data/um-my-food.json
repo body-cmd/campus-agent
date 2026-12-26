@@ -1,0 +1,689 @@
+{
+  "school_id": "um-my",
+  "campus": "马来亚大学（Lembah Pantai 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 3.1243148,
+  "origin_lon": 101.6500308,
+  "radius_m": 3000,
+  "distance_method": "Lembah Pantai 主校区（3.1243148, 101.6500308）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Gerai Tok Gajah",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1241459,
+      "lon": 101.6508949,
+      "distance_m": 98,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/way/358009603",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gerai%20Tok%20Gajah%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gerai%20Tok%20Gajah%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gerai%20Tok%20Gajah&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Selera Bestari K.K.4",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1254704,
+      "lon": 101.6501746,
+      "distance_m": 129,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/358009351",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Selera%20Bestari%20K.K.4%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Selera%20Bestari%20K.K.4%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Selera%20Bestari%20K.K.4&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "SUPA Bowl Vege",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 3.1254897,
+      "lon": 101.6502735,
+      "distance_m": 133,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/358009349",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=SUPA%20Bowl%20Vege%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=SUPA%20Bowl%20Vege%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=SUPA%20Bowl%20Vege&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kafe Bahasa",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1229753,
+      "lon": 101.6504777,
+      "distance_m": 157,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/way/358003447",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kafe%20Bahasa%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kafe%20Bahasa%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kafe%20Bahasa&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "UMEC Foodbox",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 3.1222744,
+      "lon": 101.653516,
+      "distance_m": 449,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/1174634880",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=UMEC%20Foodbox%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=UMEC%20Foodbox%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=UMEC%20Foodbox&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "D' Klasik Cafe & Bistro",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1208631,
+      "lon": 101.6525735,
+      "distance_m": 476,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/1121990655",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=D%27%20Klasik%20Cafe%20%26%20Bistro%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=D%27%20Klasik%20Cafe%20%26%20Bistro%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=D%27%20Klasik%20Cafe%20%26%20Bistro&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kafe Sains",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1247088,
+      "lon": 101.654406,
+      "distance_m": 488,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/358006589",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kafe%20Sains%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kafe%20Sains%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kafe%20Sains&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "I18 - Kafeteria Fakulti Pendidikan",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1204887,
+      "lon": 101.6524151,
+      "distance_m": 501,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/359488999",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=I18%20-%20Kafeteria%20Fakulti%20Pendidikan%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=I18%20-%20Kafeteria%20Fakulti%20Pendidikan%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=I18%20-%20Kafeteria%20Fakulti%20Pendidikan&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kafe Buana",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1287749,
+      "lon": 101.6511481,
+      "distance_m": 511,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/way/358003293",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kafe%20Buana%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kafe%20Buana%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kafe%20Buana&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "He & She Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1208224,
+      "lon": 101.6536825,
+      "distance_m": 561,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/9196355761",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=He%20%26%20She%20Coffee%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=He%20%26%20She%20Coffee%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=He%20%26%20She%20Coffee&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Nasi Ayam Kunyit",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 3.1208851,
+      "lon": 101.654063,
+      "distance_m": 588,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/12035320470",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nasi%20Ayam%20Kunyit%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nasi%20Ayam%20Kunyit%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nasi%20Ayam%20Kunyit&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Nelson's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1207878,
+      "lon": 101.6540242,
+      "distance_m": 592,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/9197427852",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nelson%27s%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nelson%27s%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nelson%27s&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kafeteria KK8",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1297465,
+      "lon": 101.6486053,
+      "distance_m": 624,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/way/1031066559",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kafeteria%20KK8%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kafeteria%20KK8%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kafeteria%20KK8&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "ZUS Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1204591,
+      "lon": 101.6544326,
+      "distance_m": 650,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/10914814887",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=ZUS%20Coffee%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=ZUS%20Coffee%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=ZUS%20Coffee&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Bayu Cafe Catering and Services",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.118702,
+      "lon": 101.6517164,
+      "distance_m": 652,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/11765411875",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bayu%20Cafe%20Catering%20and%20Services%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bayu%20Cafe%20Catering%20and%20Services%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bayu%20Cafe%20Catering%20and%20Services&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "KFC",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1185666,
+      "lon": 101.6480983,
+      "distance_m": 674,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/1537854162",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KFC%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=KFC%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=KFC&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kafeteria KK10",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1310814,
+      "lon": 101.6496419,
+      "distance_m": 754,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/1031050993",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kafeteria%20KK10%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kafeteria%20KK10%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kafeteria%20KK10&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Aloha Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1180913,
+      "lon": 101.6533916,
+      "distance_m": 786,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/way/358004198",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Aloha%20Cafe%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Aloha%20Cafe%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Aloha%20Cafe&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Koppiku",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.120543,
+      "lon": 101.6562291,
+      "distance_m": 806,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/14324623801",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Koppiku%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Koppiku%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Koppiku&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Dapur Siswa Madani@Universiti Malaya",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1204256,
+      "lon": 101.6562623,
+      "distance_m": 816,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/14324758235",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dapur%20Siswa%20Madani%40Universiti%20Malaya%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Dapur%20Siswa%20Madani%40Universiti%20Malaya%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Dapur%20Siswa%20Madani%40Universiti%20Malaya&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Skoda",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1204113,
+      "lon": 101.6563068,
+      "distance_m": 821,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/14317434977",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Skoda%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Skoda%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Skoda&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Novi Kafe",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 3.1202745,
+      "lon": 101.6562345,
+      "distance_m": 822,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/9318605116",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Novi%20Kafe%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Novi%20Kafe%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Novi%20Kafe&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "My Artisan Kitchen Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1201832,
+      "lon": 101.6571458,
+      "distance_m": 914,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/11521827359",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=My%20Artisan%20Kitchen%20Cafe%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=My%20Artisan%20Kitchen%20Cafe%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=My%20Artisan%20Kitchen%20Cafe&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Clove Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1179414,
+      "lon": 101.6557145,
+      "distance_m": 949,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/9416820181",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Clove%20Cafe%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Clove%20Cafe%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Clove%20Cafe&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Malgudi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 3.1193117,
+      "lon": 101.6430263,
+      "distance_m": 956,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/14143905397",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Malgudi%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Malgudi%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Malgudi&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "KH Sharwarma",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1170811,
+      "lon": 101.6554257,
+      "distance_m": 1003,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/way/1007746275",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KH%20Sharwarma%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=KH%20Sharwarma%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=KH%20Sharwarma&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    },
+    {
+      "name": "Kona Mokapot Coffee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 3.1201344,
+      "lon": 101.6584823,
+      "distance_m": 1047,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/11521830837",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kona%20Mokapot%20Coffee%20Kuala%20Lumpur%20Malaysia"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kona%20Mokapot%20Coffee%20Kuala%20Lumpur"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kona%20Mokapot%20Coffee&find_loc=Kuala%20Lumpur%2C%20Malaysia"
+        }
+      ]
+    }
+  ]
+}
