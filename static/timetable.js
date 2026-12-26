@@ -1,4 +1,4 @@
-import { gdutPasteText, gdutSlot, gdutWarnings } from './timetable-gdut.js';
+import { periodTimes, gdutPasteText, gdutSlot, gdutWarnings } from './timetable-gdut.js';
 import { calendarText, calendarTimestamp, downloadFile, localDateISO, parseCalendarDate, serializeCalendar } from "./calendar.js";
 import { formatDateInput, language, normalizeTimeInput, parseDateInput, translate } from "./i18n.js";
 import { timetableCopy } from "./timetable-copy.js";
@@ -128,6 +128,71 @@ export function parseCourseWeeks(raw) {
   return { weeks, step, parity, label };
 }
 
+function activeWeeks(course, limit) {
+  const parsed = parseCourseWeeks(course.weeks);
+  const parity = parsed?.parity ?? course.parity;
+  const weeks = parsed?.weeks ?? Array.from({ length: limit }, (_, i) => i + 1);
+  return weeks.filter(w => parity === "odd" ? w % 2 : parity === "even" ? !(w % 2) : true);
+}
+
+function sameSlot(a, b) {
+  return a.weekday === b.weekday && a.start === b.start && a.end === b.end
+    && (a.location ?? "") === (b.location ?? "")
+    && String(activeWeeks(a, MAX_WEEK)) === String(activeWeeks(b, MAX_WEEK))
+    && JSON.stringify(a.exdates ?? []) === JSON.stringify(b.exdates ?? []);
+}
+
+// Consume exact matches first, so repeated meetings of one course keep their IDs.
+export function timetableDiff(saved, incoming) {
+  const remaining = [...saved];
+  const changes = [];
+  const unmatched = incoming.filter(course => {
+    const i = remaining.findIndex(old => old.name === course.name && sameSlot(old, course));
+    if (i < 0) return true;
+    remaining.splice(i, 1);
+    return false;
+  });
+  for (const after of unmatched) {
+    const index = remaining.findIndex(old => old.name === after.name);
+    if (index < 0) changes.push({ type: "add", after });
+    else changes.push({ type: "change", before: remaining.splice(index, 1)[0], after });
+  }
+  return changes.concat(remaining.map(before => ({ type: "remove", before })));
+}
+
+export function applyTimetableDiff(saved, changes) {
+  const edits = new Map(changes.filter(c => c.before).map(c => [c.before.id, c]));
+  const next = [];
+  for (const old of saved) {
+    const edit = edits.get(old.id);
+    if (!edit) next.push(old);
+    else if (edit.type === "change") {
+      const { weeks, parity, interval, exdates, location, ...rest } = old;
+      next.push({ ...rest, ...edit.after, id: old.id });
+    }
+  }
+  for (const c of changes) {
+    if (c.type === "add") next.push({ ...c.after, id: newCourseId() });
+  }
+  return next;
+}
+
+export function gdutCalendarFile(entries, term, periods) {
+  const courses = entries.map(course => {
+    const first = periods.find(p => p.start === course.start);
+    const last = periods.find(p => p.end === course.end);
+    const times = first && last && periodTimes(periods, first.n, last.n);
+    const weeks = activeWeeks(course, term.teaching_weeks).filter(w => {
+      const date = new Date(+parseCalendarDate(term.start) + ((w - 1) * 7 + course.weekday - 1) * DAY_MS);
+      const iso = date.toISOString().slice(0, 10);
+      return iso <= term.end && !course.exdates?.includes(iso);
+    });
+    if (!weeks.length) throw new Error(copy("dateRange"));
+    return { ...course, ...times, weeks: weeks.join(",") };
+  });
+  return calendarFile(courses, term.start, term.teaching_weeks);
+}
+
 export function calendarFile(entries, startDate, weeks) {
   const date = parseCalendarDate(startDate);
   if (!date) throw new Error(copy("rangeDate"));
@@ -220,7 +285,7 @@ async function loadGdutContext() {
   return { periods: times.variants.find(v => v.id === 'standard').periods, times, calendar, parseWeeks: parseCourseWeeks };
 }
 
-function mountTimetableParse(root, store, persist, getEntries) {
+function mountTimetableParse(root, store, persist, getEntries, compare) {
   const zh = language.startsWith("zh");
   const txt = zh ? {
     heading: "粘贴课表智能解析",
@@ -327,6 +392,12 @@ function mountTimetableParse(root, store, persist, getEntries) {
   const chatBtn = root.querySelector('[data-action="parse-chat-preview"]');
   const confirm = root.querySelector('[data-action="parse-confirm"]');
   const cancel = root.querySelector('[data-action="parse-cancel"]');
+  const compareButton = doc.createElement("button");
+  compareButton.type = "button";
+  compareButton.className = "secondary";
+  compareButton.textContent = zh ? "按完整课表对比全部行" : "Compare all rows as a full timetable";
+  compareButton.hidden = true;
+  confirm.before(compareButton);
   let presets = {};
   let gdut;
   let candidates = [];
@@ -378,6 +449,8 @@ function mountTimetableParse(root, store, persist, getEntries) {
     candidates = data.candidates ?? [];
     const warnings = data.warnings ?? [];
     const existing = getEntries();
+    compareButton.hidden = !compare || !existing.length || !candidates.length ||
+      warnings.some(w => w.line || w.code === "truncated");
     const rows = previewImportRows(candidates.map((course, i) => ({ number: i + 1, course })), existing);
     let dupCount = 0;
 
@@ -552,8 +625,10 @@ function mountTimetableParse(root, store, persist, getEntries) {
     showStatus(status, "");
     textField.focus();
   });
-  confirm.addEventListener("click", () => {
-    const checkedBoxes = Array.from(list.querySelectorAll('input[type="checkbox"]:checked:not(:disabled)'));
+  compareButton.onclick = () => collect(true);
+  confirm.onclick = () => collect(false);
+  function collect(comparing) {
+    const checkedBoxes = Array.from(list.querySelectorAll(comparing ? 'input[type="checkbox"]' : 'input[type="checkbox"]:checked:not(:disabled)'));
     if (!checkedBoxes.length) {
       showStatus(status, txt.noSelection, true);
       return;
@@ -594,7 +669,7 @@ function mountTimetableParse(root, store, persist, getEntries) {
       const parity = parsedWeeks?.parity ?? base.parity;
       if (parity === "odd" || parity === "even") row.parity = parity;
       const key = courseDedupeKey(row);
-      if (seenKeys.has(key)) {
+      if (!comparing && seenKeys.has(key)) {
         skipped += 1;
         continue;
       }
@@ -606,13 +681,18 @@ function mountTimetableParse(root, store, persist, getEntries) {
       showStatus(status, txt.skippedDup.replace("{d}", String(skipped)).trim() || txt.noSelection, true);
       return;
     }
+    if (comparing) {
+      compare(additions);
+      hide();
+      return;
+    }
     if (!persist(saved.concat(additions), status)) return;
     hide();
     textField.value = "";
     const msg = txt.added.replace("{n}", String(additions.length))
       + (skipped > 0 ? txt.skippedDup.replace("{d}", String(skipped)) : "");
     showStatus(status, msg);
-  });
+  }
 }
 
 function mountTimetableImport(root, store, persist) {
@@ -662,7 +742,7 @@ function mountTimetableImport(root, store, persist) {
     <p class="status" data-timetable-import-status role="status"></p>
     <section data-timetable-import-preview aria-labelledby="timetable-preview-heading" hidden>
       <h4 id="timetable-preview-heading" tabindex="-1">${copy("previewHeading")}</h4>
-      <p class="section-note" data-import-ics-policy hidden>${isGdut && zh ? "广工按校历换算教学单双周。每周固定一天的重复事件按 COUNT 推算周次，保留文件中的本地时间。" : copy("icsPolicy")}</p>
+      <p class="section-note" data-import-ics-policy hidden>${isGdut && zh ? "广工按校历换算教学单双周。按 COUNT 或 UNTIL 推算重复周次，保留文件中的本地时间。" : copy("icsPolicy")}</p>
       <p class="section-note" data-import-summary></p>
       <ul class="item-list" data-import-list role="list"></ul>
       <div class="toolbar">
@@ -714,7 +794,61 @@ function mountTimetableImport(root, store, persist) {
     confirm.disabled = !list.querySelector("input:checked");
   }
 
-  function renderPreview(result, saved, selected) {
+  const append = doc.createElement("button");
+  append.type = "button";
+  append.className = "secondary";
+  append.textContent = zh ? "改为仅追加" : "Append only";
+  append.hidden = true;
+  confirm.before(append);
+  append.onclick = () => renderPreview(preview.result, readSaved(), undefined, true);
+
+  function renderDiff(result, saved) {
+    const changes = timetableDiff(saved.entries, result.rows.map(r => r.course));
+    preview = { result, revision: saved.revision, changes };
+    const labels = zh ? { add: "新增", change: "变更", remove: "删除" }
+      : { add: "Add", change: "Change", remove: "Delete" };
+    const describe = c => [slotLabel(c), gdutSlot(c, periods), c.location, c.weeks || (zh ? "全学期" : "Whole term"),
+      /[单双]|odd|even/i.test(c.weeks ?? "") ? "" : parityBadge(c.parity)].filter(Boolean).join(" · ");
+    heading.textContent = zh ? "课表差异预览" : "Timetable changes";
+    summary.textContent = changes.length ? Object.entries(labels).map(([key, label]) =>
+      label + " " + changes.filter(c => c.type === key).length).join(" · ")
+      + (zh ? "。确认后将应用全部差异，包括删除。" : ". Confirmation applies all changes including deletions.")
+      : (zh ? "课表一致，无差异。" : "No changes.");
+    list.replaceChildren(...changes.map(({ type, before, after }) => {
+      const item = doc.createElement("li");
+      item.className = "item";
+      item.dataset.diff = type;
+      const body = doc.createElement("div");
+      const name = doc.createElement("strong");
+      name.textContent = labels[type] + " · " + (after ?? before).name;
+      body.append(name);
+      for (const c of [before, after].filter(Boolean)) {
+        const line = doc.createElement("div");
+        line.className = "section-note";
+        line.textContent = (c === before ? (zh ? "原　" : "Before · ") : (zh ? "新　" : "After · ")) + describe(c);
+        body.append(line);
+      }
+      item.append(body);
+      return item;
+    }));
+    policy.hidden = true;
+    confirm.disabled = !changes.length;
+    confirm.textContent = zh ? "确认应用差异" : "Apply changes";
+    append.hidden = !changes.length;
+    panel.hidden = false;
+    heading.focus();
+  }
+
+  function renderPreview(result, saved, selected, appendOnly = false) {
+    if (!saved) return;
+    if (isGdut && !appendOnly && saved.entries.length && result.rows.length &&
+        previewImportRows(result.rows, []).every(r => r.state === "addable")) {
+      try { return renderDiff(result, saved); }
+      catch { hidePreview(); return reportError("weeksError"); }
+    }
+    heading.textContent = copy("previewHeading");
+    confirm.textContent = copy("confirmImport");
+    append.hidden = true;
     const rows = previewImportRows(result.rows, saved.entries);
     preview = { result, revision: saved.revision, rows };
     const isCalendar = result.format === "ics";
@@ -858,12 +992,20 @@ function mountTimetableImport(root, store, persist) {
   });
   confirm.addEventListener("click", () => {
     const selected = new Set(Array.from(list.querySelectorAll("input:checked"), checkbox => Number(checkbox.value)));
-    if (!selected.size) return;
+    if (!preview || (!preview.changes && !selected.size)) return;
     const saved = readSaved();
     if (!saved) return;
     if (saved.revision !== preview.revision) {
       renderPreview(preview.result, saved, selected);
       showStatus(status, copy("previewChanged"), true);
+      return;
+    }
+    if (preview.changes) {
+      if (!preview.changes.length || !persist(applyTimetableDiff(saved.entries, preview.changes), status)) return;
+      hidePreview();
+      form.reset();
+      pasteForm.reset();
+      showStatus(status, zh ? "已应用课表差异。" : "Changes applied.");
       return;
     }
     const additions = Array.from(selected, index => ({ id: newCourseId(), ...preview.rows[index].course }));
@@ -874,6 +1016,16 @@ function mountTimetableImport(root, store, persist) {
     showStatus(status, copy("imported", { count: additions.length }));
     chooseFile.focus();
   });
+  if (isGdut) return async courses => {
+    const attempt = ++request;
+    hidePreview();
+    const options = await context;
+    if (attempt !== request || !root.isConnected) return;
+    if (!options) return reportError("fileRead");
+    periods = options.periods;
+    const rows = courses.map(({ id, ...course }, i) => ({ number: i + 1, course }));
+    renderPreview({ format: "text", rows }, readSaved());
+  };
 }
 
 export function mountTimetable(root, store) {
@@ -953,6 +1105,31 @@ export function mountTimetable(root, store) {
   const exportButton = exportForm.querySelector('[data-action="export"]');
   const exportStatus = root.querySelector("[data-timetable-export-status]");
   const doc = root.ownerDocument;
+  const gdut = new URLSearchParams(location.search).get("school") === "gdut";
+  const termSelect = doc.createElement("select");
+  let exportContext;
+  if (gdut) {
+    const zh = language.startsWith("zh");
+    const label = doc.createElement("label");
+    label.className = "field";
+    label.textContent = zh ? "导出学期" : "Export semester";
+    termSelect.name = "semester";
+    label.append(termSelect);
+    exportForm.prepend(label);
+    exportDate.closest("label").hidden = true;
+    exportWeeks.closest("label").hidden = true;
+    exportForm.previousElementSibling.textContent = zh
+      ? "按广工校历和课程周次生成本地 ICS，请核对学期。" : "Choose a GDUT semester for local ICS export.";
+    gdutContext().then(context => {
+      if (!context) return showStatus(exportStatus, copy("fileRead"), true);
+      exportContext = context;
+      const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
+      for (const term of context.calendar.semesters) {
+        termSelect.append(new Option(term.name + " · " + term.start + " – " + term.end, term.id));
+        if (term.start <= today && today <= term.end) termSelect.value = term.id;
+      }
+    });
+  }
   exportDate.value = formatDateInput(localDateISO(), language);
   let activeDay = new Date().getDay() || 7;
   const shortDayFormat = new Intl.DateTimeFormat(language, { weekday: "short", timeZone: "UTC" });
@@ -1243,8 +1420,14 @@ export function mountTimetable(root, store) {
     event.preventDefault();
     let content;
     try {
-      const isoDate = parseDateInput(exportDate.value, language);
-      content = calendarFile(entries, isoDate ?? "", exportWeeks.valueAsNumber);
+      if (gdut) {
+        const term = exportContext?.calendar.semesters.find(t => t.id === termSelect.value);
+        if (!term) throw new Error(copy("rangeDate"));
+        content = gdutCalendarFile(entries, term, exportContext.periods);
+      } else {
+        const isoDate = parseDateInput(exportDate.value, language);
+        content = calendarFile(entries, isoDate ?? "", exportWeeks.valueAsNumber);
+      }
     } catch (error) {
       showStatus(exportStatus, error.message, true);
       return;
@@ -1257,7 +1440,7 @@ export function mountTimetable(root, store) {
     language,
     getCourses: () => entries,
   });
-  mountTimetableParse(root.querySelector("[data-timetable-parse-root]"), store, persist, () => entries);
-  mountTimetableImport(root.querySelector("[data-timetable-import-root]"), store, persist);
+  const compare = mountTimetableImport(root.querySelector("[data-timetable-import-root]"), store, persist);
+  mountTimetableParse(root.querySelector("[data-timetable-parse-root]"), store, persist, () => entries, compare);
   renderEntries();
 }
