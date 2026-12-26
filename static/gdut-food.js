@@ -2,6 +2,7 @@
 // Backed strictly by static JSON files (OpenStreetMap Overpass, ODbL).
 // Zero backend API requests, zero scraping, zero ratings/rankings/prices, zero user GPS.
 
+export const SCAU_FOOD_DATA_URL = '/static/data/scau-food.json';
 export const GDUT_FOOD_DATA_URL = '/static/data/gdut-food.json';
 export const SCUT_FOOD_DATA_URL = '/static/data/scut-food.json';
 export const SYSU_FOOD_DATA_URL = '/static/data/sysu-food.json';
@@ -143,9 +144,22 @@ function el(tag, className, text) {
   return node;
 }
 
+// The hub card and the lot request the same file during one render.
+const pendingFood = new Map();
+export function loadNearbyFood(url) {
+  if (!pendingFood.has(url)) {
+    const request = fetch(url)
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null)
+      .finally(() => pendingFood.delete(url));
+    pendingFood.set(url, request);
+  }
+  return pendingFood.get(url);
+}
+
 export async function mountNearbyFoodCard(container, options = {}) {
   if (!container) return null;
-  const fetchImpl = options.fetchImpl ?? globalThis.fetch;
+  const fetchImpl = options.fetchImpl;
   const dataUrl = options.dataUrl ?? GDUT_FOOD_DATA_URL;
   const expectedSchoolId = options.expectedSchoolId ?? null;
   const initialVisible = Number.isFinite(options.initialVisible) && options.initialVisible > 0
@@ -153,7 +167,9 @@ export async function mountNearbyFoodCard(container, options = {}) {
     : INITIAL_VISIBLE_COUNT;
 
   let data = options.data ?? null;
-  if (!data && typeof fetchImpl === 'function') {
+  if (!data && !fetchImpl && typeof globalThis.fetch === "function") {
+    data = await loadNearbyFood(dataUrl);
+  } else if (!data && typeof fetchImpl === 'function') {
     try {
       const res = await fetchImpl(dataUrl);
       if (!res?.ok) return null;
@@ -293,7 +309,7 @@ export async function mountScauFoodCard(container, options = {}) {
   if (container?.dataset?.schoolId !== 'scau') return null;
   const result = await mountNearbyFoodCard(container, {
     ...options,
-    dataUrl: '/static/data/scau-food.json',
+    dataUrl: SCAU_FOOD_DATA_URL,
     expectedSchoolId: 'scau',
     showHubLink: false,
   });
