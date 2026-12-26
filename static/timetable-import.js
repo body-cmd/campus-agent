@@ -279,10 +279,13 @@ function recurrenceRule(rule, start) {
       || (until !== undefined && !calendarDateTime(until))
       || (weekStart !== undefined && !CALENDAR_DAYS.includes(weekStart))) return null;
   const byDay = settings.get("BYDAY");
-  if (byDay === undefined) return { days: [start.weekday], interval };
+  const limit = until && calendarDateTime(until);
+  const weekly = { interval, count: count && Number(count), until: limit && limit.date + limit.time,
+    weekStart: CALENDAR_DAYS.indexOf(weekStart ?? "MO") + 1 };
+  if (byDay === undefined) return { days: [start.weekday], ...weekly };
   const days = byDay.split(",").map(day => CALENDAR_DAYS.indexOf(day) + 1);
   if (days.includes(0) || !days.includes(start.weekday) || new Set(days).size !== days.length) return null;
-  return { days, interval };
+  return { days, ...weekly };
 }
 
 function parseEvent({ number, properties, exdates: exdateProps, error, calendar }, overriddenIds, context) {
@@ -331,7 +334,7 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
   if (!recurrence) return invalid("recurrence");
   const course = { name, start: start.time, end: end.time, location: calendarTextValue(location) };
   const descText = calendarTextValue(properties.get("DESCRIPTION"));
-  const weeksMatch = /(?:周次|Weeks)\s*[：:]\s*([^\r\n;]{1,40})/i.exec(descText);
+  const weeksMatch = /(?:周次|Weeks)\s*[：:]\s*([^\r\n;]{1,160})/i.exec(descText);
   if (weeksMatch) course.weeks = weeksMatch[1].trim();
   if (recurrence.interval === 2) {
     course.interval = 2;
@@ -343,11 +346,30 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
     if (term) {
       const { week } = campusDay(start.date, context.calendar);
       if (recurrence.interval === 2) course.parity = week % 2 ? "odd" : "even";
-      const count = Number(/(?:^|;)COUNT=(\d+)/i.exec(rule.value)?.[1]);
-      if (!course.weeks && count && recurrence.days.length === 1) {
-        const last = week + (count - 1) * recurrence.interval;
-        if (last > term.teaching_weeks) return invalid("recurrence");
-        course.weeks = week + "-" + last + "周";
+      // COUNT counts occurrences across BYDAY, not weeks per weekday.
+      if (!course.weeks && (recurrence.count || recurrence.until || recurrence.days.length > 1)) {
+        const slots = new Map();
+        const origin = +parseCalendarDate(start.date);
+        const offset = (start.weekday - recurrence.weekStart + 7) % 7;
+        let remaining = recurrence.count ?? Infinity;
+        for (let i = 0; remaining && i < term.teaching_weeks * 7; i++) {
+          const date = new Date(origin + i * 86400000);
+          const iso = date.toISOString().slice(0, 10);
+          if (iso > term.end || (recurrence.until && iso + start.time > recurrence.until)) break;
+          const weekday = date.getUTCDay() || 7;
+          if (Math.floor((offset + i) / 7) % recurrence.interval || !recurrence.days.includes(weekday)) continue;
+          remaining--;
+          const n = week + Math.floor((start.weekday - 1 + i) / 7);
+          if (!slots.has(weekday)) slots.set(weekday, []);
+          slots.get(weekday).push(n);
+        }
+        if (!slots.size || (recurrence.count && remaining)) return invalid("recurrence");
+        return [...slots].map(([weekday, weeks]) => {
+          const meeting = { ...course, weekday, weeks: weeks[0] + "-" + weeks.at(-1) + "周" };
+          if (recurrence.interval === 2) meeting.parity = weeks[0] % 2 ? "odd" : "even";
+          if (exdates.length) meeting.exdates = exdates;
+          return { number, course: meeting };
+        });
       }
     }
   }
