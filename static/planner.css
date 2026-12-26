@@ -207,3 +207,13 @@ button:disabled { opacity:.72; color:var(--cb-muted); background:var(--cb-paper-
 @media (prefers-reduced-motion: reduce) {
   .mc-cell, .mc-nav-btn { transition: none; }
 }
+
+#agenda .gdut-agenda {
+  grid-column: 1 / -1;
+  border-block: 1px solid var(--line);
+  padding-block: .85rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#agenda .gdut-agenda p { margin: .35rem 0; }
+#agenda .gdut-agenda a { color: var(--cb-accent); text-decoration: underline; }

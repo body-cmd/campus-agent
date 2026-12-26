@@ -46,7 +46,7 @@ export async function mountGdutCalendar(root) {
     root.querySelector('[data-week]').textContent = week ? semester + ' · 第 ' + week + ' 教学周' : '非教学周';
     root.querySelector('[data-day]').textContent = status + (detail ? ' · ' + detail : '');
     root.querySelector('[data-next]').textContent = next ? next.start + ' · ' + next.name : '本学年暂无后续事件';
-    const source = root.querySelector('a');
+    const source = root.querySelector('small a');
     source.href = calendar.source_url;
     source.textContent = '教务处校历 ↗ · 核实 ' + calendar.verified;
     root.hidden = false;

@@ -20,7 +20,9 @@ export async function mountGdutResources(root) {
   try {
     const response = await fetch('/static/data/gdut-resources.json');
     if (!response.ok) return;
-    const rows = resourceRows(await response.json());
+    // The calendar and library panels already link to these official sources.
+    const covered = new Set(['calendar-2026', 'library-hours', 'summer', 'winter', 'study']);
+    const rows = resourceRows(await response.json()).filter(r => !covered.has(r.id));
     const element = (tag, text) => {
       const node = document.createElement(tag);
       node.textContent = text;

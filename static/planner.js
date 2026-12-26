@@ -1,3 +1,4 @@
+import { campusClock, gdutToday, loadGdutToday, localGdutCourses } from './gdut-today.js';
 import { mountTimetable } from './timetable.js';
 import { mountDeadlines } from './deadlines.js';
 import { installLanguagePicker, language, regionName, schoolName, translate } from './i18n.js';
@@ -34,7 +35,9 @@ const sections = ['timetable', 'deadlines', 'bookmarks'];
 let formDefaults = [];
 
 function scopedStore(section) {
-  const store = account.store(schoolPicker.value, section) ?? plannerStore(localStorage, schoolPicker.value, section);
+  const local = plannerStore(localStorage, schoolPicker.value, section);
+  const store = schoolPicker.value === 'gdut' && section === 'timetable'
+    ? local : account.store(schoolPicker.value, section) ?? local;
   if (section === 'bookmarks') return store;
   return {
     read: () => store.read(),
@@ -51,13 +54,25 @@ function selectAgendaDate(date) {
   refreshAgenda();
 }
 
-function refreshAgenda() {
+let agendaVersion = 0;
+async function refreshAgenda() {
+  const version = ++agendaVersion;
   if (panels.hidden) return;
   const root = document.getElementById('agenda');
   const dueSoon = document.getElementById('due-soon');
   try {
     const deadlines = scopedStore('deadlines').read();
-    renderAgenda(root, scopedStore('timetable').read(), deadlines, agendaDate, selectAgendaDate);
+    if (schoolPicker.value === 'gdut') {
+      const context = await loadGdutToday();
+      if (version !== agendaVersion || schoolPicker.value !== 'gdut') return;
+      if (!context) throw new Error('Calendar unavailable');
+      const entries = localGdutCourses();
+      renderAgenda(root, entries, deadlines, agendaDate, selectAgendaDate, {
+        now: campusClock(), forDate: iso => gdutToday(iso, entries, context),
+      });
+    } else {
+      renderAgenda(root, scopedStore('timetable').read(), deadlines, agendaDate, selectAgendaDate);
+    }
     if (dueSoon) renderDueSoonSection(dueSoon, deadlines, localDateISO(), { lang: language });
   } catch {
     root.textContent = t('readError');
@@ -75,6 +90,7 @@ function readGuest() {
   const entries = [];
   for (const school of ['', ...schools.keys()]) {
     for (const section of sections) {
+      if (school === 'gdut' && section === 'timetable') continue;
       const items = plannerStore(localStorage, school, section).read();
       if (items.length) entries.push({ scope: school || 'personal', section, items });
     }
@@ -208,6 +224,7 @@ const account = mountAccount({
 });
 
 schoolPicker.addEventListener('change', () => {
+  agendaDate = null;
   const url = new URL(location.href);
   if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
   else url.searchParams.set('school', '');
@@ -249,6 +266,9 @@ loadSchools().then(account.initialize).then(() => {
       report(t('readError'), true);
       return;
     }
+  }
+  if (schoolPicker.value === 'gdut' && ['#agenda', '#timetable-import-heading', '#gdut-export'].includes(location.hash)) {
+    document.querySelector(location.hash)?.scrollIntoView();
   }
   if (['#due-soon', '#timetable', '#deadlines'].includes(location.hash)) {
     document.querySelector(location.hash)?.scrollIntoView();
