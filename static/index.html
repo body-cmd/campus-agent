@@ -249,6 +249,8 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <div><h1 data-copy="brand">高校校园助手</h1><p data-copy="subtitle">国内外高校</p></div>
     </a>
     <div class="masthead-actions">
+      <button type="button" id="nav-toggle" aria-controls="home-nav" aria-expanded="false" aria-label="菜单 / Menu">☰</button>
+      <div id="home-nav" role="navigation">
       <a class="planner-link" id="open-chat" href="/" aria-current="page">校园问答</a>
       <a class="planner-link" id="open-campus" href="/campus">校园广场</a>
       <a class="planner-link" id="open-life" href="/life">生活工具</a>
@@ -258,6 +260,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
       <a class="planner-link" id="open-degree" href="/degree">学分追踪</a>
       <a class="planner-link" id="open-books" href="/books">找书</a>
       <a class="planner-link feedback-link" href="https://github.com/body-cmd/campus-agent/issues/new" target="_blank" rel="noopener" data-feedback="true">反馈 / Feedback</a>
+      </div>
       <div class="language-control" hidden>
         <label for="language-picker" data-copy="language">语言</label>
         <select id="language-picker"></select>
@@ -416,6 +419,21 @@ import { installLanguagePicker, language, regionName, schoolName, translate, nor
 
 const t = (key, vars) => translate(chatCopy, key, vars);
 const byId = (id) => document.getElementById(id);
+const navToggle = byId('nav-toggle');
+function setMenuOpen(open) {
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+navToggle.onclick = () => setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (navToggle.getAttribute('aria-expanded') === 'true' && !navToggle.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    navToggle.focus();
+  }
+});
+
 const chat = byId('chat');
 const timeline = byId('timeline');
 const welcome = byId('welcome');

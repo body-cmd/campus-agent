@@ -1,5 +1,5 @@
 /* Day 37 "今日吃什么 · 校园签筒" (FoodLot) — pure client-side bamboo fortune tube on /campus/{id}.
- * Draws ONLY from verified OSM venues (GET /campus/food/{id}) and/or user-saved localStorage spots.
+ * Draws ONLY from verified OSM venues (nearby JSON or pilot API) and/or user-saved localStorage spots.
  * Never fabricates places, ratings, prices, or rankings; never reveals the result before drawing.
  */
 export const CUSTOM_FOOD_PREFIX = 'campus-agent:food-custom:v1:';
@@ -149,7 +149,7 @@ export function buildLotPool(foodData, customSpots = [], filter = 'all', schoolN
       }
     }
   }
-  if (filter === 'all' || filter === 'custom') {
+  if (filter === 'custom' || (filter === 'all' && !foodData?.nearby)) {
     for (const name of customSpots || []) {
       pool.push({
         key: `custom:${name}`,

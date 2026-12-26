@@ -1,3 +1,24 @@
+import * as nearby from './gdut-food.js';
+
+const foodUrls = new Set(Object.values(nearby).filter(value =>
+  typeof value === 'string' && value.endsWith('-food.json')));
+
+export function resolveHubFood(schoolId, data, nearbyData) {
+  const hasItems = nearbyData?.school_id === schoolId &&
+    Array.isArray(nearbyData.items) && nearbyData.items.length > 0;
+  if (!hasItems || (data?.verified && ['gdut', 'tsinghua'].includes(schoolId))) {
+    return { shelf: data, lot: data };
+  }
+  const categories = { canteen: [], off_campus: [], cafe: [] };
+  for (const item of nearbyData.items) {
+    const key = item.category === 'cafe' ? 'cafe'
+      : ['canteen', 'food_court'].includes(item.category) ? 'canteen' : 'off_campus';
+    categories[key].push(item);
+  }
+  const lot = { ...nearbyData, verified: true, categories, nearby: true };
+  return { shelf: data?.verified ? data : null, lot };
+}
+
 /* Pure helpers + renderer for Day 30 "附近吃什么" (FoodShelf) on /campus/{id}. */
 export const FOOD_CATEGORIES = ['canteen', 'off_campus', 'cafe'];
 export const MAX_VISIBLE_ROWS = 5;
@@ -150,13 +171,19 @@ function extLink(url, label, className) {
 export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
   if (!container) return;
   const copy = labelsFor(language);
-  let data;
-  try {
-    const res = await fetch(`/campus/food/${encodeURIComponent(schoolId)}`);
-    if (!res.ok) return;
-    data = await res.json();
-  } catch {
-    return;
+  const url = `/static/data/${encodeURIComponent(schoolId)}-food.json`;
+  const [legacy, local] = await Promise.all([
+    fetch(`/campus/food/${encodeURIComponent(schoolId)}`)
+      .then(res => res.ok ? res.json() : null).catch(() => null),
+    foodUrls.has(url) ? nearby.loadNearbyFood(url) : null,
+  ]);
+  const { shelf, lot } = resolveHubFood(schoolId, legacy, local);
+  // Some early schools have no dedicated nearby card in the hub.
+  const data = shelf ?? (document.getElementById(schoolId + '-food') ? null : lot);
+  if (!data) {
+    container.hidden = true;
+    container.replaceChildren();
+    return lot;
   }
 
   container.hidden = false;
@@ -177,7 +204,7 @@ export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
   head.append(meta);
 
   if (!data.verified) {
-    const pilotCount = Array.isArray(data.pilot_schools) ? data.pilot_schools.length : 5;
+    const pilotCount = foodUrls.size || data.pilot_schools?.length || 0;
     container.replaceChildren(head, makeEl('p', 'empty', copy.unverified.replace('{n}', String(pilotCount))));
     return;
   }
@@ -259,5 +286,5 @@ export async function mountFoodShelf(container, schoolId, language = 'zh-CN') {
   controls.append(chipGroup, randomBtn);
   container.replaceChildren(head, controls, list);
   render();
-  return data;
+  return lot;
 }
