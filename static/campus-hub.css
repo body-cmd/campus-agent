@@ -3729,3 +3729,15 @@
 #gdut-resources small { margin-left: .75rem; color: var(--accent, #923726); }
 #gdut-resources p { margin: .3rem 0; font-size: .92rem; }
 #gdut-resources footer { margin-top: .5rem; font-size: .82rem; color: var(--muted); }
+
+#gdut-calendar time { font-size: .9rem; font-weight: 400; margin-left: .6rem; }
+#gdut-calendar dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+#gdut-calendar dt { color: var(--muted); font-size: .9rem; }
+#gdut-calendar dd { margin: .4rem 0 0; font-size: 1.1rem; font-weight: 600; }
+#gdut-calendar a { color: var(--accent, #923726); text-decoration: underline; }
