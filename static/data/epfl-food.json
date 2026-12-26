@@ -1,0 +1,689 @@
+{
+  "school_id": "epfl",
+  "campus": "洛桑联邦理工学院（主校区 Écublens / Esplanade）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 46.520278,
+  "origin_lon": 6.565556,
+  "radius_m": 3000,
+  "distance_method": "主校区 Esplanade 与 Rolex Learning Center 一带（46.520278, 6.565556）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "L'esplanade",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5201327,
+      "lon": 6.5654592,
+      "distance_m": 18,
+      "walk_minutes": 0,
+      "osm_url": "https://www.openstreetmap.org/node/330358519",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27esplanade%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27esplanade%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27esplanade&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Cafétéria NIKI",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5196529,
+      "lon": 6.5647162,
+      "distance_m": 95,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/415933197",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9t%C3%A9ria%20NIKI%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9t%C3%A9ria%20NIKI%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9t%C3%A9ria%20NIKI&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Cafétéria Giacometti",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 46.520747,
+      "lon": 6.5644918,
+      "distance_m": 97,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/2123865072",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9t%C3%A9ria%20Giacometti%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9t%C3%A9ria%20Giacometti%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9t%C3%A9ria%20Giacometti&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Piano",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.520841,
+      "lon": 6.5643819,
+      "distance_m": 109,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/334500409",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Piano%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Piano%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Piano&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Ginko",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5204437,
+      "lon": 6.567002,
+      "distance_m": 112,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/1973868411",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Ginko%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Ginko%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Ginko&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Alpine, Foodlab",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5203721,
+      "lon": 6.5672157,
+      "distance_m": 127,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/334500410",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Alpine%2C%20Foodlab%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Alpine%2C%20Foodlab%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Alpine%2C%20Foodlab&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Cyber Café SV",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5200213,
+      "lon": 6.5638979,
+      "distance_m": 130,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1978496518",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cyber%20Caf%C3%A9%20SV%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cyber%20Caf%C3%A9%20SV%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cyber%20Caf%C3%A9%20SV&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "L'Ornithorynque",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5200508,
+      "lon": 6.5636699,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/1978496514",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27Ornithorynque%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27Ornithorynque%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27Ornithorynque&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Le Native, Foodlab",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.520374,
+      "lon": 6.5675081,
+      "distance_m": 150,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/334500411",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Native%2C%20Foodlab%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Native%2C%20Foodlab%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Native%2C%20Foodlab&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Cafétéria MX",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5191968,
+      "lon": 6.5636255,
+      "distance_m": 190,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/2123860085",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9t%C3%A9ria%20MX%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9t%C3%A9ria%20MX%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9t%C3%A9ria%20MX&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Holy Cow !",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 46.5223581,
+      "lon": 6.5657325,
+      "distance_m": 232,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2489849785",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Holy%20Cow%20%21%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Holy%20Cow%20%21%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Holy%20Cow%20%21&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Gina Ristorante",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5225192,
+      "lon": 6.5657129,
+      "distance_m": 249,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2776732754",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gina%20Ristorante%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gina%20Ristorante%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gina%20Ristorante&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Le Copernic",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.520333,
+      "lon": 6.5688234,
+      "distance_m": 250,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/334500412",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Copernic%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Copernic%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Copernic&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Cafétéria ZAHA",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5185684,
+      "lon": 6.56336,
+      "distance_m": 254,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/2123860084",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9t%C3%A9ria%20ZAHA%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9t%C3%A9ria%20ZAHA%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9t%C3%A9ria%20ZAHA&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "L'Epicure",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5196747,
+      "lon": 6.5688004,
+      "distance_m": 257,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4447700832",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27Epicure%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27Epicure%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27Epicure&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Montreux Jazz Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5178487,
+      "lon": 6.5658619,
+      "distance_m": 271,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/4859743100",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Montreux%20Jazz%20Caf%C3%A9%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Montreux%20Jazz%20Caf%C3%A9%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Montreux%20Jazz%20Caf%C3%A9&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "L'Arcadie",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.520415,
+      "lon": 6.5694217,
+      "distance_m": 296,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/2123887098",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27Arcadie%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27Arcadie%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27Arcadie&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Paul Klee",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5182086,
+      "lon": 6.5680231,
+      "distance_m": 298,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/1978496509",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Paul%20Klee%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Paul%20Klee%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Paul%20Klee&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Self-service Hopper",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5183541,
+      "lon": 6.5620608,
+      "distance_m": 342,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/423801204",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Self-service%20Hopper%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Self-service%20Hopper%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Self-service%20Hopper&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Puur Innovation",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5163226,
+      "lon": 6.5621224,
+      "distance_m": 512,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/1978513795",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Puur%20Innovation%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Puur%20Innovation%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Puur%20Innovation&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Caféteria Amphimax",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5211797,
+      "lon": 6.5740002,
+      "distance_m": 654,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/417877588",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9teria%20Amphimax%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9teria%20Amphimax%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9teria%20Amphimax&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Le Motty – Auberge Communale",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5257853,
+      "lon": 6.5612222,
+      "distance_m": 696,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/way/37064457",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Motty%20%E2%80%93%20Auberge%20Communale%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Motty%20%E2%80%93%20Auberge%20Communale%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Motty%20%E2%80%93%20Auberge%20Communale&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "L'Abordage",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5138873,
+      "lon": 6.5707702,
+      "distance_m": 815,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/9632650256",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=L%27Abordage%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=L%27Abordage%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=L%27Abordage&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Vortex",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 46.5248245,
+      "lon": 6.5757013,
+      "distance_m": 926,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/9250432908",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Vortex%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Vortex%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Vortex&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "holly food burger",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 46.5278396,
+      "lon": 6.5709971,
+      "distance_m": 938,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/10219487235",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=holly%20food%20burger%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=holly%20food%20burger%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=holly%20food%20burger&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Le Café de Chavannes",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5276435,
+      "lon": 6.5725565,
+      "distance_m": 979,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/way/44359353",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Le%20Caf%C3%A9%20de%20Chavannes%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Le%20Caf%C3%A9%20de%20Chavannes%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Le%20Caf%C3%A9%20de%20Chavannes&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    },
+    {
+      "name": "Indian Zayeka",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 46.5268058,
+      "lon": 6.5741632,
+      "distance_m": 980,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/way/35543387",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Indian%20Zayeka%20Lausanne%20Switzerland"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Indian%20Zayeka%20Lausanne"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Indian%20Zayeka&find_loc=Lausanne%2C%20Switzerland"
+        }
+      ]
+    }
+  ]
+}

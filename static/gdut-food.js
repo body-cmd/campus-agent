@@ -88,6 +88,7 @@ export const UNSW_FOOD_DATA_URL = '/static/data/unsw-food.json';
 export const WASEDA_FOOD_DATA_URL = '/static/data/waseda-food.json';
 export const KEIO_FOOD_DATA_URL = '/static/data/keio-food.json';
 export const TUM_FOOD_DATA_URL = '/static/data/tum-food.json';
+export const EPFL_FOOD_DATA_URL = '/static/data/epfl-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1516,6 +1517,21 @@ export async function mountTumFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '慕尼黑工业大学市中心校区附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountEpflFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'epfl') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: EPFL_FOOD_DATA_URL,
+    expectedSchoolId: 'epfl',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '洛桑联邦理工学院附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
