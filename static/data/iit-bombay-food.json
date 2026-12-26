@@ -1,0 +1,689 @@
+{
+  "school_id": "iit-bombay",
+  "campus": "印度理工学院孟买分校（Powai 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 19.133636,
+  "origin_lon": 72.915358,
+  "radius_m": 3000,
+  "distance_method": "Powai 主校区中央图书馆与主楼一带（19.133636, 72.915358）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "dhaba",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1334245,
+      "lon": 72.9147178,
+      "distance_m": 71,
+      "walk_minutes": 1,
+      "osm_url": "https://www.openstreetmap.org/node/5304409435",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=dhaba%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=dhaba%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=dhaba&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Civil Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1326212,
+      "lon": 72.9164192,
+      "distance_m": 159,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/5107315433",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Civil%20Caf%C3%A9%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Civil%20Caf%C3%A9%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Civil%20Caf%C3%A9&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Chaayos @ Shack",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1320508,
+      "lon": 72.9155172,
+      "distance_m": 177,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/13873411104",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chaayos%20%40%20Shack%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chaayos%20%40%20Shack%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chaayos%20%40%20Shack&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "कॅफे '९२",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1320704,
+      "lon": 72.9158969,
+      "distance_m": 183,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/9935560217",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E0%A4%95%E0%A5%85%E0%A4%AB%E0%A5%87%20%27%E0%A5%AF%E0%A5%A8%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E0%A4%95%E0%A5%85%E0%A4%AB%E0%A5%87%20%27%E0%A5%AF%E0%A5%A8%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E0%A4%95%E0%A5%85%E0%A4%AB%E0%A5%87%20%27%E0%A5%AF%E0%A5%A8&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "H1: Canteen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1362888,
+      "lon": 72.9142729,
+      "distance_m": 316,
+      "walk_minutes": 4,
+      "osm_url": "https://www.openstreetmap.org/node/5584919105",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=H1%3A%20Canteen%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=H1%3A%20Canteen%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=H1%3A%20Canteen&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Gulmohar",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.129793,
+      "lon": 72.9151419,
+      "distance_m": 428,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/1608381874",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gulmohar%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gulmohar%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gulmohar&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "H2 Canteen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1362149,
+      "lon": 72.9123022,
+      "distance_m": 430,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/way/1474136691",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=H2%20Canteen%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=H2%20Canteen%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=H2%20Canteen&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "H3 canteen",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1363856,
+      "lon": 72.911287,
+      "distance_m": 526,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/5878271913",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=H3%20canteen%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=H3%20canteen%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=H3%20canteen&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "आय. आय. टी (मुंबई) ग्राहक सहकारी संस्था मर्यादित मिल्क अँड स्नॅक्स सेन्टर",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1291629,
+      "lon": 72.919432,
+      "distance_m": 656,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/13895987790",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E0%A4%86%E0%A4%AF.%20%E0%A4%86%E0%A4%AF.%20%E0%A4%9F%E0%A5%80%20%28%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%88%29%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%95%20%E0%A4%B8%E0%A4%B9%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%BF%E0%A4%A4%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%85%E0%A4%81%E0%A4%A1%20%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%85%E0%A4%95%E0%A5%8D%E0%A4%B8%20%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%9F%E0%A4%B0%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E0%A4%86%E0%A4%AF.%20%E0%A4%86%E0%A4%AF.%20%E0%A4%9F%E0%A5%80%20%28%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%88%29%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%95%20%E0%A4%B8%E0%A4%B9%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%BF%E0%A4%A4%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%85%E0%A4%81%E0%A4%A1%20%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%85%E0%A4%95%E0%A5%8D%E0%A4%B8%20%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%9F%E0%A4%B0%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E0%A4%86%E0%A4%AF.%20%E0%A4%86%E0%A4%AF.%20%E0%A4%9F%E0%A5%80%20%28%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%88%29%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%95%20%E0%A4%B8%E0%A4%B9%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%20%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%BF%E0%A4%A4%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%85%E0%A4%81%E0%A4%A1%20%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%85%E0%A4%95%E0%A5%8D%E0%A4%B8%20%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%9F%E0%A4%B0&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "आहार वेल्फेअर सोसायटी",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1291647,
+      "lon": 72.9194661,
+      "distance_m": 658,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/13895987791",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E0%A4%86%E0%A4%B9%E0%A4%BE%E0%A4%B0%20%E0%A4%B5%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%AB%E0%A5%87%E0%A4%85%E0%A4%B0%20%E0%A4%B8%E0%A5%8B%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%9F%E0%A5%80%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E0%A4%86%E0%A4%B9%E0%A4%BE%E0%A4%B0%20%E0%A4%B5%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%AB%E0%A5%87%E0%A4%85%E0%A4%B0%20%E0%A4%B8%E0%A5%8B%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%9F%E0%A5%80%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E0%A4%86%E0%A4%B9%E0%A4%BE%E0%A4%B0%20%E0%A4%B5%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%AB%E0%A5%87%E0%A4%85%E0%A4%B0%20%E0%A4%B8%E0%A5%8B%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%9F%E0%A5%80&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Om Sai food stall",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1278471,
+      "lon": 72.9193138,
+      "distance_m": 766,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6801919216",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Om%20Sai%20food%20stall%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Om%20Sai%20food%20stall%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Om%20Sai%20food%20stall&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Hostel-9 Canteen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.135783,
+      "lon": 72.9084012,
+      "distance_m": 769,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/4228622740",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Hostel-9%20Canteen%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Hostel-9%20Canteen%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Hostel-9%20Canteen&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Om Mook Ambika Prasanna",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1277017,
+      "lon": 72.9192075,
+      "distance_m": 774,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6801919215",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Om%20Mook%20Ambika%20Prasanna%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Om%20Mook%20Ambika%20Prasanna%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Om%20Mook%20Ambika%20Prasanna&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Tiwari Tea Stall",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1275446,
+      "lon": 72.9192498,
+      "distance_m": 791,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6801919210",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Tiwari%20Tea%20Stall%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Tiwari%20Tea%20Stall%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Tiwari%20Tea%20Stall&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Anna Juice Centre",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1275148,
+      "lon": 72.9192427,
+      "distance_m": 794,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6801919208",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Anna%20Juice%20Centre%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Anna%20Juice%20Centre%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Anna%20Juice%20Centre&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "A one juice",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1273764,
+      "lon": 72.9192072,
+      "distance_m": 805,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6804290542",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=A%20one%20juice%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=A%20one%20juice%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=A%20one%20juice&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Maddu Mess",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1272826,
+      "lon": 72.9191817,
+      "distance_m": 813,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6804290537",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Maddu%20Mess%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Maddu%20Mess%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Maddu%20Mess&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Kebab and Biryani Station",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1272199,
+      "lon": 72.9192179,
+      "distance_m": 821,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/6804290535",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kebab%20and%20Biryani%20Station%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kebab%20and%20Biryani%20Station%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kebab%20and%20Biryani%20Station&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "mom's kitchen",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 19.1266976,
+      "lon": 72.9187556,
+      "distance_m": 850,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/6804290506",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=mom%27s%20kitchen%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=mom%27s%20kitchen%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=mom%27s%20kitchen&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Laxmi Next",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1245179,
+      "lon": 72.9158267,
+      "distance_m": 1015,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/12651982279",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Laxmi%20Next%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Laxmi%20Next%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Laxmi%20Next&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Mantra",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.123761,
+      "lon": 72.9131305,
+      "distance_m": 1123,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/1855761130",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mantra%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mantra%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mantra&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Eve Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1235827,
+      "lon": 72.9130941,
+      "distance_m": 1143,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/12594199242",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Eve%20Cafe%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Eve%20Cafe%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Eve%20Cafe&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Pizza Hut",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1235847,
+      "lon": 72.912496,
+      "distance_m": 1157,
+      "walk_minutes": 14,
+      "osm_url": "https://www.openstreetmap.org/node/1855761135",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pizza%20Hut%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Pizza%20Hut%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Pizza%20Hut&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Eve's Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 19.1234697,
+      "lon": 72.9124892,
+      "distance_m": 1170,
+      "walk_minutes": 15,
+      "osm_url": "https://www.openstreetmap.org/node/12594220154",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Eve%27s%20Cafe%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Eve%27s%20Cafe%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Eve%27s%20Cafe&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "मामलेदार मिसळ",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1282701,
+      "lon": 72.9263229,
+      "distance_m": 1297,
+      "walk_minutes": 16,
+      "osm_url": "https://www.openstreetmap.org/node/14134678589",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E0%A4%AE%E0%A4%BE%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B3%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%E0%A4%AE%E0%A4%BE%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B3%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%E0%A4%AE%E0%A4%BE%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B3&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Lake View Cafe",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1344729,
+      "lon": 72.9016991,
+      "distance_m": 1438,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/12706725248",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lake%20View%20Cafe%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lake%20View%20Cafe%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lake%20View%20Cafe&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    },
+    {
+      "name": "Mayouchi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 19.1344133,
+      "lon": 72.9015742,
+      "distance_m": 1451,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/12707269500",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mayouchi%20Mumbai%20India"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mayouchi%20Mumbai"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mayouchi&find_loc=Mumbai%2C%20India"
+        }
+      ]
+    }
+  ]
+}
