@@ -1,0 +1,689 @@
+{
+  "school_id": "tudelft",
+  "campus": "代尔夫特理工大学（Mekelweg 主校区）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-26",
+  "origin_lat": 51.9986323,
+  "origin_lon": 4.3764583,
+  "radius_m": 3000,
+  "distance_method": "Mekelweg 主校区（51.9986323, 4.3764583）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "The Hangout",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0001181,
+      "lon": 4.3763289,
+      "distance_m": 165,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4515664847",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Hangout%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Hangout%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Hangout&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Food Station",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0001718,
+      "lon": 4.3765288,
+      "distance_m": 171,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4515664848",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Food%20Station%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Food%20Station%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Food%20Station&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Café Labs",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0002855,
+      "lon": 4.3760605,
+      "distance_m": 186,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4515664845",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Labs%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Caf%C3%A9%20Labs%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Caf%C3%A9%20Labs&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Coffee & Co",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.998788,
+      "lon": 4.3734215,
+      "distance_m": 209,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/5974272969",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20%26%20Co%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee%20%26%20Co%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee%20%26%20Co&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Cafe X",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.995343,
+      "lon": 4.3758823,
+      "distance_m": 368,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/4443279832",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafe%20X%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafe%20X%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafe%20X&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Lemons & beans",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0009223,
+      "lon": 4.3718698,
+      "distance_m": 404,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/13994584201",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lemons%20%26%20beans%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Lemons%20%26%20beans%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Lemons%20%26%20beans&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Restaurant Aula",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0022675,
+      "lon": 4.3739528,
+      "distance_m": 439,
+      "walk_minutes": 5,
+      "osm_url": "https://www.openstreetmap.org/node/553454854",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Aula%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Restaurant%20Aula%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Restaurant%20Aula&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Coffee-star",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0025905,
+      "lon": 4.375218,
+      "distance_m": 448,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/2065418308",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Coffee-star%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Coffee-star%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Coffee-star&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Faculty Club",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0024918,
+      "lon": 4.3739902,
+      "distance_m": 461,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/3064383215",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Faculty%20Club%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Faculty%20Club%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Faculty%20Club&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Nomnom",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0016635,
+      "lon": 4.3712341,
+      "distance_m": 491,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6960648947",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nomnom%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nomnom%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nomnom&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Sapori di Casa Vegetarian",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0015853,
+      "lon": 4.3709374,
+      "distance_m": 501,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6960648946",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sapori%20di%20Casa%20Vegetarian%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sapori%20di%20Casa%20Vegetarian%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sapori%20di%20Casa%20Vegetarian&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Curry & Chips",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0015147,
+      "lon": 4.3706868,
+      "distance_m": 509,
+      "walk_minutes": 6,
+      "osm_url": "https://www.openstreetmap.org/node/6960648945",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chicken%20Curry%20%26%20Chips%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chicken%20Curry%20%26%20Chips%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chicken%20Curry%20%26%20Chips&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "FoodSquare",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.001411,
+      "lon": 4.3698124,
+      "distance_m": 550,
+      "walk_minutes": 7,
+      "osm_url": "https://www.openstreetmap.org/node/2065418432",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=FoodSquare%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=FoodSquare%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=FoodSquare&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Experiment Delft",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.9955015,
+      "lon": 4.3691095,
+      "distance_m": 612,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/4210285292",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Experiment%20Delft%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Experiment%20Delft%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Experiment%20Delft&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "TB-Café",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0023676,
+      "lon": 4.3688576,
+      "distance_m": 666,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/13943001642",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=TB-Caf%C3%A9%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=TB-Caf%C3%A9%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=TB-Caf%C3%A9&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "La Piazza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0023241,
+      "lon": 4.3686953,
+      "distance_m": 672,
+      "walk_minutes": 8,
+      "osm_url": "https://www.openstreetmap.org/node/13943001637",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=La%20Piazza%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=La%20Piazza%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=La%20Piazza&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Fortune",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0050104,
+      "lon": 4.3744053,
+      "distance_m": 723,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/545060439",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fortune%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Fortune%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Fortune&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Brasserie1653",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0014273,
+      "lon": 4.3665979,
+      "distance_m": 743,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/12439024413",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Brasserie1653%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Brasserie1653%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Brasserie1653&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "De Sol",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.994697,
+      "lon": 4.3675749,
+      "distance_m": 749,
+      "walk_minutes": 9,
+      "osm_url": "https://www.openstreetmap.org/node/10186076824",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=De%20Sol%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=De%20Sol%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=De%20Sol&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "'t Oekie",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0055191,
+      "lon": 4.3783359,
+      "distance_m": 776,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/2596101192",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%27t%20Oekie%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=%27t%20Oekie%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=%27t%20Oekie&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Sodexo",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0053607,
+      "lon": 4.3709389,
+      "distance_m": 838,
+      "walk_minutes": 10,
+      "osm_url": "https://www.openstreetmap.org/node/2065418399",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sodexo%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sodexo%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sodexo&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Sapori di Casa",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 51.9905131,
+      "lon": 4.37759,
+      "distance_m": 906,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/11271291178",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sapori%20di%20Casa%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sapori%20di%20Casa%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sapori%20di%20Casa&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Espressobar",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 52.0062294,
+      "lon": 4.3713742,
+      "distance_m": 914,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/5537186785",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Espressobar%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Espressobar%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Espressobar&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Kong Kee",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": 52.0065743,
+      "lon": 4.3800345,
+      "distance_m": 916,
+      "walk_minutes": 11,
+      "osm_url": "https://www.openstreetmap.org/node/553454868",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Kong%20Kee%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Kong%20Kee%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Kong%20Kee&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Domino's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0068488,
+      "lon": 4.3782462,
+      "distance_m": 922,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/2596107547",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Domino%27s%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Domino%27s%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Domino%27s&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "AE Cafeteria",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": 51.9901565,
+      "lon": 4.3758813,
+      "distance_m": 943,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/13460944288",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=AE%20Cafeteria%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=AE%20Cafeteria%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=AE%20Cafeteria&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    },
+    {
+      "name": "Cafetaria Shirley´s",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": 52.0071794,
+      "lon": 4.3767535,
+      "distance_m": 951,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/2596741667",
+      "checked": "2026-12-26",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Cafetaria%20Shirley%C2%B4s%20Delft%20Netherlands"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Cafetaria%20Shirley%C2%B4s%20Delft"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Cafetaria%20Shirley%C2%B4s&find_loc=Delft%2C%20Netherlands"
+        }
+      ]
+    }
+  ]
+}
