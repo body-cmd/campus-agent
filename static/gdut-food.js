@@ -90,6 +90,7 @@ export const KEIO_FOOD_DATA_URL = '/static/data/keio-food.json';
 export const TUM_FOOD_DATA_URL = '/static/data/tum-food.json';
 export const EPFL_FOOD_DATA_URL = '/static/data/epfl-food.json';
 export const IIT_BOMBAY_FOOD_DATA_URL = '/static/data/iit-bombay-food.json';
+export const SORBONNE_FOOD_DATA_URL = '/static/data/sorbonne-food.json';
 export const INITIAL_VISIBLE_COUNT = 6;
 export const FORBIDDEN_FIELDS = Object.freeze(['rating', 'ratings', 'score', 'rank', 'ranking', 'stars', 'price']);
 
@@ -1548,6 +1549,21 @@ export async function mountIitBombayFoodCard(container, options = {}) {
   });
   if (!result) {
     container.textContent = '印度理工学院孟买分校附近吃什么 · 暂无已核验的店铺';
+    container.hidden = false;
+  }
+  return result;
+}
+
+export async function mountSorbonneFoodCard(container, options = {}) {
+  if (container?.dataset?.schoolId !== 'sorbonne') return null;
+  const result = await mountNearbyFoodCard(container, {
+    ...options,
+    dataUrl: SORBONNE_FOOD_DATA_URL,
+    expectedSchoolId: 'sorbonne',
+    showHubLink: false,
+  });
+  if (!result) {
+    container.textContent = '索邦大学附近吃什么 · 暂无已核验的店铺';
     container.hidden = false;
   }
   return result;
