@@ -1,0 +1,689 @@
+{
+  "school_id": "uct",
+  "campus": "开普敦大学（Rondebosch Upper Campus）",
+  "source": "OpenStreetMap Overpass",
+  "license": "ODbL",
+  "checked": "2026-12-27",
+  "origin_lat": -33.9581127,
+  "origin_lon": 18.4601847,
+  "radius_m": 3000,
+  "distance_method": "Rondebosch Upper Campus（-33.9581127, 18.4601847）3 公里内 · Haversine 直线距离，步行按 80 米/分钟估算",
+  "uses_user_location": false,
+  "items": [
+    {
+      "name": "Food And Connect",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9592778,
+      "lon": 18.4601402,
+      "distance_m": 130,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/4273025389",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Food%20And%20Connect%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Food%20And%20Connect%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Food%20And%20Connect&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Varsity Fast Food",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9568452,
+      "lon": 18.4606558,
+      "distance_m": 147,
+      "walk_minutes": 2,
+      "osm_url": "https://www.openstreetmap.org/node/250039914",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Varsity%20Fast%20Food%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Varsity%20Fast%20Food%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Varsity%20Fast%20Food&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Jean's Kitchen",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9599975,
+      "lon": 18.4594155,
+      "distance_m": 221,
+      "walk_minutes": 3,
+      "osm_url": "https://www.openstreetmap.org/node/12328657601",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Jean%27s%20Kitchen%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Jean%27s%20Kitchen%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Jean%27s%20Kitchen&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "McDonald's",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9602178,
+      "lon": 18.4703473,
+      "distance_m": 966,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/385184790",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=McDonald%27s%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=McDonald%27s&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Nando's",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9601074,
+      "lon": 18.4704017,
+      "distance_m": 968,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/2969419367",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nando%27s%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Nando%27s%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Nando%27s&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Hussar Grill",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9590784,
+      "lon": 18.4706442,
+      "distance_m": 971,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/767466977",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Hussar%20Grill%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Hussar%20Grill%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Hussar%20Grill&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Senhor Calistos",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9596923,
+      "lon": 18.4706143,
+      "distance_m": 978,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/4288386095",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Senhor%20Calistos%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Senhor%20Calistos%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Senhor%20Calistos&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Vida e Caffè",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9595824,
+      "lon": 18.4707216,
+      "distance_m": 985,
+      "walk_minutes": 12,
+      "osm_url": "https://www.openstreetmap.org/node/4286177694",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Vida%20e%20Caff%C3%A8%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Vida%20e%20Caff%C3%A8%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Vida%20e%20Caff%C3%A8&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Debonairs Pizza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9617835,
+      "lon": 18.4702013,
+      "distance_m": 1010,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/9942971193",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Debonairs%20Pizza%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Debonairs%20Pizza%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Debonairs%20Pizza&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "RocoMamas",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.962084,
+      "lon": 18.4700627,
+      "distance_m": 1012,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/9812345819",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=RocoMamas%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=RocoMamas%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=RocoMamas&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Starbucks",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9622125,
+      "lon": 18.4700554,
+      "distance_m": 1018,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/9924878634",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Starbucks%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Steers",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9612428,
+      "lon": 18.4709056,
+      "distance_m": 1048,
+      "walk_minutes": 13,
+      "osm_url": "https://www.openstreetmap.org/node/2969419368",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Steers%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Steers%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Steers&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Picnic Cafe and Deli",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9699591,
+      "lon": 18.4576191,
+      "distance_m": 1338,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/8757538564",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Picnic%20Cafe%20and%20Deli%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Picnic%20Cafe%20and%20Deli%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Picnic%20Cafe%20and%20Deli&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Licken",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9506055,
+      "lon": 18.4716251,
+      "distance_m": 1345,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/10170088954",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chicken%20Licken%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Chicken%20Licken%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Chicken%20Licken&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Gardener's Cottage",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9700977,
+      "lon": 18.457064,
+      "distance_m": 1363,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/11061344271",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Gardener%27s%20Cottage%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Gardener%27s%20Cottage%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Gardener%27s%20Cottage&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "KFC",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9507747,
+      "lon": 18.4722441,
+      "distance_m": 1379,
+      "walk_minutes": 17,
+      "osm_url": "https://www.openstreetmap.org/node/10174369859",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=KFC%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=KFC%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=KFC&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Mowbray Halaal Foods Take-Aways",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9495416,
+      "lon": 18.4719633,
+      "distance_m": 1445,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/6065590585",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Mowbray%20Halaal%20Foods%20Take-Aways%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Mowbray%20Halaal%20Foods%20Take-Aways%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Mowbray%20Halaal%20Foods%20Take-Aways&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Trufood Station",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9707925,
+      "lon": 18.4647458,
+      "distance_m": 1471,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/12860330005",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Trufood%20Station%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Trufood%20Station%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Trufood%20Station&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "The Creamery Café Newlands",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9710551,
+      "lon": 18.4637367,
+      "distance_m": 1476,
+      "walk_minutes": 18,
+      "osm_url": "https://www.openstreetmap.org/node/4030081905",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=The%20Creamery%20Caf%C3%A9%20Newlands%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=The%20Creamery%20Caf%C3%A9%20Newlands%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=The%20Creamery%20Caf%C3%A9%20Newlands&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Thaiyashi",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9711615,
+      "lon": 18.4638353,
+      "distance_m": 1490,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/10042577617",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Thaiyashi%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Thaiyashi%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Thaiyashi&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Gangstar Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9478937,
+      "lon": 18.4706841,
+      "distance_m": 1493,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/way/1073089386",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Gangstar%20Cafe%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Gangstar%20Cafe%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Gangstar%20Cafe&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Activist Cafe",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9476478,
+      "lon": 18.4706851,
+      "distance_m": 1514,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/9848138224",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Activist%20Cafe%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Activist%20Cafe%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Activist%20Cafe&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Sunrise Chip 'N Ranch",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9479986,
+      "lon": 18.4712598,
+      "distance_m": 1519,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/12145485401",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Sunrise%20Chip%20%27N%20Ranch%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Sunrise%20Chip%20%27N%20Ranch%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Sunrise%20Chip%20%27N%20Ranch&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Bootlegger Coffee Company",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9714206,
+      "lon": 18.4639464,
+      "distance_m": 1520,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/13031051816",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bootlegger%20Coffee%20Company%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Bootlegger%20Coffee%20Company%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bootlegger%20Coffee%20Company&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Seam",
+      "category": "cafe",
+      "category_label": "咖啡",
+      "lat": -33.9714767,
+      "lon": 18.4644352,
+      "distance_m": 1537,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/9924109118",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Seam%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Seam%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Seam&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Taiping",
+      "category": "restaurant",
+      "category_label": "餐厅",
+      "lat": -33.9715703,
+      "lon": 18.4643954,
+      "distance_m": 1546,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/4652771389",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Taiping%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Taiping%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Taiping&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    },
+    {
+      "name": "Butler's Pizza",
+      "category": "fast_food",
+      "category_label": "快餐",
+      "lat": -33.9715108,
+      "lon": 18.4649139,
+      "distance_m": 1552,
+      "walk_minutes": 19,
+      "osm_url": "https://www.openstreetmap.org/node/4652768166",
+      "checked": "2026-12-27",
+      "links": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=Butler%27s%20Pizza%20Cape%20Town%20South%20Africa"
+        },
+        {
+          "label": "TripAdvisor",
+          "url": "https://www.tripadvisor.com/Search?q=Butler%27s%20Pizza%20Cape%20Town"
+        },
+        {
+          "label": "Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Butler%27s%20Pizza&find_loc=Cape%20Town%2C%20South%20Africa"
+        }
+      ]
+    }
+  ]
+}
