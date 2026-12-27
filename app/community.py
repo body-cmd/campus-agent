@@ -4,7 +4,7 @@ from datetime import date
 from time import time
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 
 from .accounts import (
     AccountBody, _database, _error, _guard, _reply, _require_session,
@@ -195,7 +195,8 @@ def report(school: str, entry_id: int, writer: Writer, body: AccountBody):
 
 
 @router.get("/{school}/reviews")
-def reviews(school: str, writer: Writer, hidden: bool = False):
+def reviews(school: str, writer: Writer, hidden: bool = False,
+            limit: int = Query(500, ge=1, le=500), offset: int = Query(0, ge=0, le=1000000)):
     _school(school)
     with _database() as db:
         uid = _require_session(db, writer[0])["id"]
@@ -210,8 +211,8 @@ def reviews(school: str, writer: Writer, hidden: bool = False):
                LEFT JOIN campus_listings l ON l.entry_id=e.id
                WHERE e.school=? AND r.state=? AND e.account_id!=? AND e.kind IN ('event','topic','reply') AND e.body!=''
                  AND (e.parent IS NULL OR e.parent IN (SELECT id FROM visible_entries WHERE kind='topic'))
-               GROUP BY e.id ORDER BY min(r.created),e.id""",
-            (school, "hidden" if hidden else "pending", uid),
+               GROUP BY e.id ORDER BY min(r.created),e.id LIMIT ? OFFSET ?""",
+            (school, "hidden" if hidden else "pending", uid, limit, offset),
         )
         return _reply({"items": [dict(row) for row in rows]})
 

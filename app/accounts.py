@@ -42,6 +42,18 @@ _SCHEMA = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
 
 @contextmanager
 def _database() -> Iterator[sqlite3.Connection]:
+    try:
+        with _connection() as db:
+            yield db
+    except sqlite3.OperationalError as exc:
+        # SQLite already waited for its busy timeout. Never replay a write.
+        if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            raise _error(503, "database_busy", retry_after=2) from exc
+        raise
+
+
+@contextmanager
+def _connection() -> Iterator[sqlite3.Connection]:
     path = (_PROJECT_ROOT / (os.environ.get("CAMPUS_DB_PATH") or _DEFAULT_DB)).resolve()
     if path not in _INITIALIZED:
         with _DB_INIT_LOCK:

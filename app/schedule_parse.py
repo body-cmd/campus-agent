@@ -347,6 +347,8 @@ async def _parse_with_llm(
     response.raise_for_status()
     content = response.json()["choices"][0]["message"]["content"]
     raw = json.loads(content)
+    if not isinstance(raw, dict) or not isinstance(raw.get("candidates"), list):
+        raise ValueError("invalid schedule response")
     parsed = [ParsedCourse.model_validate(item) for item in raw.get("candidates", [])[:MAX_CANDIDATES]]
     return parsed, analyze_candidates(parsed, existing), verified
 

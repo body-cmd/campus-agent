@@ -25,7 +25,7 @@ from anyio import CancelScope, create_task_group
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
+from fastapi.responses import JSONResponse, FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.types import Receive, Scope, Send
@@ -218,7 +218,38 @@ class _SecurityHeadersMiddleware:
         await self.app(scope, receive, send_with_headers)
 
 
+class _JsonBodyLimit:
+    """Bound raw input before framework JSON decoding, including chunked requests."""
+    LIMIT = 1024 * 1024
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"].rstrip("/") not in ("/chat", "/planner/parse-schedule"):
+            return await self.app(scope, receive, send)
+        length = dict(scope["headers"]).get(b"content-length", b"0")
+        if not length.isdigit():
+            return await JSONResponse({"detail": "invalid_length"}, 400)(scope, receive, send)
+        digits = length.lstrip(b"0") or b"0"
+        if len(digits) > 7 or int(digits) > self.LIMIT:
+            return await JSONResponse({"detail": "payload_too_large"}, 413)(scope, receive, send)
+
+        remaining = self.LIMIT
+
+        async def bounded_receive():
+            nonlocal remaining
+            message = await receive()
+            remaining -= len(message.get("body", b""))
+            if remaining < 0:
+                raise HTTPException(413, "payload_too_large")
+            return message
+
+        await self.app(scope, bounded_receive, send)
+
+
 app = FastAPI(title="campus-agent", version="0.2.0", lifespan=lifespan)
+app.add_middleware(_JsonBodyLimit)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(_DisablePathSendForGzip)
 app.add_middleware(_SecurityHeadersMiddleware)
@@ -479,6 +510,8 @@ _chat_requests: dict[str, deque[float]] = {}
 
 def reset_chat_rate_limit() -> None:
     """Clear rate-limit state (used by tests)."""
+    global _next_sweep
+    _next_sweep = 0
     _chat_requests.clear()
     _parse_requests.clear()
 
@@ -487,8 +520,23 @@ PARSE_RATE_LIMIT_PER_MINUTE = int(os.environ.get("PARSE_RATE_LIMIT_PER_MINUTE", 
 _parse_requests: dict[str, deque[float]] = {}
 
 
+_next_sweep = 0.0
+
+
+def _expire_request_keys(now: float) -> None:
+    global _next_sweep
+    if now < _next_sweep:
+        return
+    _next_sweep = now + _CHAT_WINDOW_SECONDS
+    for buckets in (_chat_requests, _parse_requests):
+        for key, times in list(buckets.items()):
+            if not times or times[-1] <= now - _CHAT_WINDOW_SECONDS:
+                del buckets[key]
+
+
 def _check_parse_rate_limit(request: Request) -> None:
     now = time.monotonic()
+    _expire_request_keys(now)
     ip = _client_ip(request)
     seen = _parse_requests.setdefault(ip, deque())
     while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
@@ -510,6 +558,7 @@ def _client_ip(request: Request) -> str:
 
 def _check_chat_rate_limit(request: Request) -> None:
     now = time.monotonic()
+    _expire_request_keys(now)
     ip = _client_ip(request)
     seen = _chat_requests.setdefault(ip, deque())
     while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
@@ -606,7 +655,7 @@ async def planner_parse_schedule(request: Request):
     except Exception as exc:
         from pydantic import ValidationError
         if isinstance(exc, ValidationError):
-            raise HTTPException(status_code=422, detail=exc.errors(include_url=False)) from exc
+            raise HTTPException(status_code=422, detail=exc.errors(include_url=False, include_context=False, include_input=False)) from exc
         raise
     return (await parse_schedule(req, getattr(app.state, "http", None))).model_dump()
 

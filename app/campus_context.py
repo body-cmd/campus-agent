@@ -128,7 +128,9 @@ async def _fetch_weather(school_id: str, http_client: httpx.AsyncClient | None) 
                 resp = await client.get(OPEN_METEO_URL, params=params)
         resp.raise_for_status()
         payload = resp.json()
-        current = payload.get("current") or {}
+        if not isinstance(payload, dict) or not isinstance(payload.get("current"), dict):
+            raise ValueError("invalid weather response")
+        current = payload["current"]
         code = current.get("weather_code")
         code_int = int(code) if isinstance(code, (int, float)) else None
         condition, label_zh, label_en = wmo_condition(code_int)
@@ -149,7 +151,7 @@ async def _fetch_weather(school_id: str, http_client: httpx.AsyncClient | None) 
         }
         _weather_cache.put(school_id, result)
         return result
-    except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+    except (httpx.HTTPError, ValueError, TypeError, KeyError, OverflowError) as exc:
         logger.warning("weather fetch failed school=%s error=%s", school_id, type(exc).__name__)
         return {
             "status": "unavailable",

@@ -3833,3 +3833,10 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }
 #school-aid .aid-list .aid-empty { grid-column: 1 / -1; margin: 0; }
 /* Post titles are written by members, so they cannot all be in the display font's character set: use the plain serif for them. */
 #school-aid .aid-card h3 { font-family: var(--cb-text); font-weight: 700; font-size: 1.02rem; }
+
+#hub-content > #hub-switch { max-width: min(270px, calc(100% - 112px)); margin-right: 12px; }
+#hub-content > a[href="/schools"], #hub-content > a[href="/trust"], #hub-content > a[href="/watch"] {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+}

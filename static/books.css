@@ -498,3 +498,5 @@ html[data-books-boot] .books-workspace {
     transition: none;
   }
 }
+
+#book-search-form button[type="submit"]:hover { color: var(--cb-paper) !important; }

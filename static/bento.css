@@ -168,3 +168,11 @@
 #board .qa-desc,#board .qa-support-card p{width:auto;max-width:none;text-wrap:pretty;line-break:strict;overflow-wrap:break-word}
 #board .ph{display:inline-block;max-width:100%}
 #board .ph + .ph{margin-left:.2em}
+
+#directory .rail-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; }
+#directory .rail-head > p { flex-basis: 100%; }
+#entry .entry-chip-tag { flex: none; white-space: nowrap; }
+@media (max-width: 380px) {
+  #entry #headline:lang(zh) { font-size: 9vw; text-wrap: balance; }
+  #entry .entry-chip:lang(zh) { padding-inline: 6px; gap: 5px; text-wrap: balance; }
+}
