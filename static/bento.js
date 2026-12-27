@@ -1,4 +1,5 @@
 import { agendaFor } from './agenda.js';
+import { newsForDisplay } from './news-display.js';
 import { fetchDirectWeather } from './morning-brief.js';
 import {
   buildFactQuestion, downloadPostcard, hasStamp, loadCampusPhotoElement,
@@ -9,6 +10,18 @@ import { buildCompareDeepLink, resolveComparePair } from './compare-deeplink.js'
 
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+
+/** Fill `target` with `text`, keeping each clause together so lines break between phrases, not inside them. */
+export function setPhrases(target, text) {
+  const parts = String(text).split(/( · )|(?<=[，。；：、！？])|(?=（)|(?<=[\u4e00-\u9fff] )(?=[\u4e00-\u9fff])/);
+  target.replaceChildren(...parts.filter(part => part).map(part => {
+    if (part === ' · ') return document.createTextNode(part);
+    const span = document.createElement('span');
+    span.className = 'ph';
+    span.textContent = part;
+    return span;
+  }));
+}
 
 const lang = document.documentElement.lang.split('-')[0];
 const zh = lang === 'zh';
@@ -258,6 +271,7 @@ function weatherSvg(condition) {
   return svg;
 }
 
+
 function renderMorningBriefSkeleton() {
   const root = el('morning-brief-body');
   if (!root) return;
@@ -307,9 +321,10 @@ function renderMorningBrief(ctx, dashboardData = null) {
   }
   const n = ctx?.news;
   if (n?.status === 'ok' && n.items?.length) {
-    for (const item of n.items.slice(0, nextCal ? 1 : 2)) {
+    for (const item of newsForDisplay(n.items, zh).slice(0, nextCal ? 1 : 2)) {
       const li = document.createElement('li');
-      const a = Object.assign(node('a', item.title), { href: item.url, target: '_blank', rel: 'noopener' });
+      const a = Object.assign(node('a', item.label), { href: item.url, target: '_blank', rel: 'noopener' });
+      if (item.label !== item.title) a.title = item.title;
       li.append(a);
       if (item.date) li.append(node('small', ` · ${item.date}`));
       ul.append(li);
@@ -715,7 +730,8 @@ function mountHomeBento(choice, enter, schools = []) {
   trustHead.append(node('h3', zh ? '100 校核实覆盖' : 'Verified coverage'));
   const trustStat = node('strong', '99 / 100');
   trustStat.className = 'qa-stat';
-  const trustDesc = node('p', zh ? '74 校两项齐全 · 14 仅图书馆 · 11 仅校历 · 1 未核实' : '74 both · 14 library · 11 calendar · 1 unverified');
+  const trustDesc = node('p', '');
+  setPhrases(trustDesc, zh ? '74 校两项齐全 · 14 仅图书馆 · 11 仅校历 · 1 未核实' : '74 both · 14 library · 11 calendar · 1 unverified');
   trustDesc.className = 'qa-desc';
   const trustLink = node('a', zh ? '查看数据可信度 ↗' : 'View trust report ↗');
   trustLink.href = '/trust';
@@ -729,7 +745,8 @@ function mountHomeBento(choice, enter, schools = []) {
   duelHead.append(node('h3', zh ? '热门双校对决' : 'Featured duel'));
   const duelPair = node('strong', zh ? '广工 vs 华工' : 'GDUT vs SCUT');
   duelPair.className = 'qa-stat-sm';
-  const duelDesc = node('p', zh ? '基于已核实官方来源对比图书馆时段与校历节点。' : 'Compare library hours and calendar dates with citations.');
+  const duelDesc = node('p', '');
+  setPhrases(duelDesc, zh ? '基于已核实官方来源对比图书馆时段与校历节点。' : 'Compare library hours and calendar dates with citations.');
   duelDesc.className = 'qa-desc';
   const duelBtn = node('button', zh ? '问 AI 对比 →' : 'Ask AI to compare →');
   duelBtn.type = 'button';
@@ -770,9 +787,9 @@ function mountHomeBento(choice, enter, schools = []) {
       const tot = data?.totals;
       if (!tot) return;
       trustStat.textContent = `${tot.verified_any} / ${tot.schools}`;
-      trustDesc.textContent = zh
+      setPhrases(trustDesc, zh
         ? `${tot.verified_both} 校两项齐全 · ${tot.library_only} 仅图书馆 · ${tot.calendar_only} 仅校历 · ${tot.unverified} 未核实`
-        : `${tot.verified_both} both · ${tot.library_only} library · ${tot.calendar_only} calendar · ${tot.unverified} unverified`;
+        : `${tot.verified_both} both · ${tot.library_only} library · ${tot.calendar_only} calendar · ${tot.unverified} unverified`);
       if (tot.photos) {
         const sub = tilePassport.querySelector('small');
         if (sub) {
@@ -797,7 +814,7 @@ function mountHomeBento(choice, enter, schools = []) {
       const citeCount = data.verdict.reduce((n, item) => n + (Array.isArray(item.citations) ? item.citations.length : 0), 0);
       const first = data.verdict[0]?.summary || '';
       if (first) {
-        duelDesc.textContent = zh ? `${first} 共 ${citeCount} 条官方引用。` : `${first} (${citeCount} official citations)`;
+        setPhrases(duelDesc, zh ? `${first} 共 ${citeCount} 条官方引用。` : `${first} (${citeCount} official citations)`);
       }
     })
     .catch(() => {});
