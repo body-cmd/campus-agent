@@ -1,12 +1,14 @@
-"""Rebuild the Ma Shan Zheng display subsets and the matching @font-face block.
+"""Rebuild the Ma Shan Zheng display font and the matching @font-face block in static/glass.css.
 
-Usage: python3 scripts/build_display_font.py /path/to/MaShanZheng-Regular.ttf
+Usage:
+  python3 scripts/collect_display_chars.py /path/to/MaShanZheng-Regular.ttf   # refresh the character list
+  python3 scripts/build_display_font.py /path/to/MaShanZheng-Regular.ttf       # build woff2 + CSS
 (font source: https://github.com/google/fonts/tree/main/ofl/mashanzheng, SIL OFL 1.1)
 
-Each slice in scripts/font-slices/*.txt lists the CJK characters it must cover.
-Slices are served by unicode-range, so a page only downloads the slices holding
-characters it actually shows. Latin letters, digits and typographic punctuation
-are left out on purpose: they fall back to the serif stack.
+One file holds every Han character the site can show in the display font. A title therefore
+comes from a single download: it is either all brush or all fallback, never split across
+several slices. Latin letters, digits and typographic punctuation are left out on purpose
+(unicode-range): they fall back to the serif stack.
 """
 import os
 import re
@@ -14,7 +16,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SLICES = ('common', 'hubs', 'more')
+NAME = 'ma-shan-zheng-display.woff2'
 
 
 def ranges(chars):
@@ -30,20 +32,19 @@ def ranges(chars):
 
 
 def main(font):
-    blocks = []
-    for name in SLICES:
-        text = open(os.path.join(ROOT, 'scripts/font-slices', name + '.txt'), encoding='utf8').read().strip()
-        out = os.path.join(ROOT, 'static/fonts/ma-shan-zheng-%s.woff2' % name)
-        subprocess.run(['pyftsubset', font, '--text=' + text, '--output-file=' + out, '--flavor=woff2',
-                        '--layout-features=', '--no-hinting', '--desubroutinize'], check=True)
-        blocks.append('@font-face{font-family:"Ma Shan Zheng";src:url("./fonts/ma-shan-zheng-%s.woff2") format("woff2");'
-                      'font-weight:400;font-display:swap;unicode-range:%s}' % (name, ranges(text)))
-        print(name, len(text), os.path.getsize(out))
+    text = open(os.path.join(ROOT, 'scripts/font-slices/display.txt'), encoding='utf8').read().strip()
+    out = os.path.join(ROOT, 'static/fonts', NAME)
+    subprocess.run(['pyftsubset', font, '--text=' + text, '--output-file=' + out, '--flavor=woff2',
+                    '--layout-features=', '--no-hinting', '--desubroutinize'], check=True)
+    print(len(text), 'characters,', os.path.getsize(out), 'bytes')
+    block = ('/* Ma Shan Zheng display font: one file, Han characters only (Latin falls back to the serif stack).\n'
+             '   Regenerate with scripts/collect_display_chars.py + scripts/build_display_font.py */\n'
+             '@font-face{font-family:"Ma Shan Zheng";src:url("./fonts/%s") format("woff2");'
+             'font-weight:400;font-display:swap;unicode-range:%s}\n' % (NAME, ranges(text)))
     css = os.path.join(ROOT, 'static/glass.css')
     source = open(css, encoding='utf8').read()
-    source = re.sub(r'(?s)^/\* Ma Shan Zheng display subsets.*?\*/\n(@font-face\{[^\n]*\}\n)+', '', source)
-    header = '/* Ma Shan Zheng display subsets: CJK headings only (Latin falls back to the serif stack).\n   Regenerate with scripts/build_display_font.py */\n'
-    open(css, 'w', encoding='utf8').write(header + '\n'.join(blocks) + '\n' + source)
+    source = re.sub(r'(?s)^/\* Ma Shan Zheng display.*?\*/\n(@font-face\{[^\n]*\}\n)+', '', source)
+    open(css, 'w', encoding='utf8').write(block + source)
 
 
 if __name__ == '__main__':

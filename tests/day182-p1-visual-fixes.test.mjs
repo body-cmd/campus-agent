@@ -52,27 +52,24 @@ test('group 2: the cat is parked bottom-right instead of on the logo and back li
 
 // ---------------------------------------------------------------- group 3: display font
 
-test('group 3: Ma Shan Zheng ships as CJK-only slices and no page pulls the Latin brush face', () => {
+test('group 3: Ma Shan Zheng ships as one CJK-only file and no page pulls the Latin brush face', () => {
   const css = read('static/glass.css');
   const faces = [...css.matchAll(/@font-face\{font-family:"Ma Shan Zheng";src:url\("\.\/fonts\/(ma-shan-zheng-\w+\.woff2)"\)[^}]*unicode-range:([^}]*)\}/g)];
-  assert.equal(faces.length, 3);
+  assert.equal(faces.length, 1, 'one file keeps a title from being split across downloads');
   assert.doesNotMatch(read('static/ink-entry.css'), /@font-face/);
-  let total = 0;
-  for (const [, name, ranges] of faces) {
-    const spans = ranges.split(',').map(r => r.trim().slice(2).split('-').map(h => parseInt(h, 16)));
-    assert.ok(spans.every(([a]) => a >= 0x2E80), name + ' must not claim Latin, digits or typographic punctuation');
-    const slice = name.match(/ma-shan-zheng-(\w+)\.woff2/)[1];
-    const chars = [...read(`scripts/font-slices/${slice}.txt`).trim()];
-    for (const char of chars) {
-      const code = char.codePointAt(0);
-      assert.ok(spans.some(([a, b = a]) => code >= a && code <= b), `${char} is outside the ${slice} range`);
-    }
-    total += statSync(file('static/fonts/' + name)).size;
+  const [, name, ranges] = faces[0];
+  const spans = ranges.split(',').map(r => r.trim().slice(2).split('-').map(h => parseInt(h, 16)));
+  assert.ok(spans.every(([a]) => a >= 0x2E80), 'must not claim Latin, digits or typographic punctuation');
+  const chars = [...read('scripts/font-slices/display.txt').trim()];
+  for (const char of chars) {
+    const code = char.codePointAt(0);
+    assert.ok(spans.some(([a, b = a]) => code >= a && code <= b), `${char} is outside the unicode-range`);
   }
-  assert.ok(total < 260 * 1024, 'all slices together stay under 260 KB, got ' + total);
+  const size = statSync(file('static/fonts/' + name)).size;
+  assert.ok(size < 450 * 1024, 'the display font stays under 450 KB, got ' + size);
   assert.equal(existsSync(file('static/fonts/ma-shan-zheng-entry.ttf')), false);
-  for (const name of readdirSync(file('static')).filter(n => n.endsWith('.html'))) {
-    assert.doesNotMatch(read('static/' + name), /fonts\.googleapis\.com[^"']*Ma\+Shan\+Zheng/, name);
+  for (const page of readdirSync(file('static')).filter(n => n.endsWith('.html'))) {
+    assert.doesNotMatch(read('static/' + page), /fonts\.googleapis\.com[^"']*Ma\+Shan\+Zheng/, page);
   }
   assert.match(read('static/ink-entry.css'), /:root:lang\(zh\)\{--display:"Ma Shan Zheng",Georgia,"Noto Serif SC",serif\}/);
   assert.match(read('static/ink-entry.css'), /:root:lang\(zh-TW\)[^{]*\{--display:"Noto Serif TC"/);
