@@ -236,7 +236,8 @@ body.aux-hidden .qa-history,body.aux-hidden .related-questions,body.aux-hidden #
 .gf-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .gf-link{font-size:12px;color:var(--dark);text-underline-offset:3px;white-space:nowrap}
 body.aux-hidden #gdut-food{display:none!important}
-@media(max-width:850px){.gf-grid{grid-template-columns:1fr;gap:8px}}
+@media(max-width:850px){.gf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:600px){.gf-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gf-more-btn{transition:none}}
 /* Day 63: Direct Open-Meteo school weather card */
 .school-weather{margin:0 0 24px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:#fbf8f0;color:var(--dark)}
@@ -297,7 +298,8 @@ body.aux-hidden #gzhu-food{display:none!important}
 #entry .td-empty{margin:0;font-size:13px;line-height:1.5;color:#595245;max-width:none;width:auto}
 .td-link{font-size:12px;color:var(--dark);text-underline-offset:3px;white-space:nowrap}
 body.aux-hidden #today-desk{display:none!important}
-@media(max-width:850px){.td-grid{grid-template-columns:1fr;gap:8px}}
+@media(max-width:850px){.td-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.td-grid>:nth-child(3){grid-column:1/-1}}
+@media(max-width:600px){.td-grid{grid-template-columns:1fr;gap:6px}.today-desk{padding:8px}.td-head{margin-bottom:8px}.td-col{padding:8px 10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.today-desk,.td-week-select{transition:none;animation:none}}
 /* Day 72: Today Desk v2 tomorrow preview & 7-day week overview strip */
 .td-subgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;margin-top:12px}
@@ -311,7 +313,8 @@ body.aux-hidden #today-desk{display:none!important}
 .td-wd-count{font-size:12px;color:#595245;font-variant-numeric:tabular-nums;line-height:1.2}
 .td-day-detail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule);display:flex;flex-direction:column;gap:4px}
 #entry .td-detail-title{margin:0;font-size:12px;font-weight:600;color:#595245;max-width:none;width:auto}
-@media(max-width:850px){.td-subgrid{grid-template-columns:1fr;gap:8px;margin-top:8px}}
+@media(max-width:850px){.td-subgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;margin-top:8px;align-items:start}}
+@media(max-width:600px){.td-subgrid{grid-template-columns:1fr;gap:6px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.td-week-day{transition:none}}
 /* Day 73: Custom important dates inline form & item actions in Today Desk */
 .td-mini-btn{min-height:28px;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;background:#fbf8f0;color:var(--dark);font:inherit;font-size:12px;line-height:1.2;cursor:pointer;box-shadow:none;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease}
@@ -337,3 +340,19 @@ body.aux-hidden #today-desk{display:none!important}
 .td-food-panel{margin-top:12px}
 @media(max-width:850px){.td-switcher{padding:8px}.td-food-panel{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.td-school-chip{transition:none}}
+
+/* Day 184: feather the home illustration into the paper instead of ending on a hard rectangle. */
+.intro img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* Day 184: the Q&A panel gets more of the screen on narrow viewports (it was 41% of a 540x900 phone). */
+@media(max-width:850px){
+  body .card.chat{height:clamp(34rem,calc(100dvh - 7rem),72rem)}
+  body .card.chat .hero{padding:.75rem 4%}
+}
+/* Day 184: the school list stays a native <select size> (search, arrows and typing still work) but wears the paper-and-ink dropdown look. */
+#directory #school-picker{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;padding:4px;border:1px solid var(--rule);border-radius:6px;background:#fffaf0;color:var(--dark);font:inherit;font-size:14px;line-height:1.4;scrollbar-width:thin;scrollbar-color:#b6ab98 transparent}
+#directory #school-picker:focus-visible{outline:2px solid var(--dark);outline-offset:1px}
+#directory #school-picker optgroup{padding:8px 8px 4px;font:600 12px/1.3 var(--display);color:#595245;background:transparent}
+#directory #school-picker option{padding:6px 8px;margin:1px 0;border-radius:4px;color:var(--dark);font:400 14px/1.4 Georgia,"Noto Serif SC",serif}
+#directory #school-picker option:hover{background:#ebddc3}
+#directory #school-picker option:checked{background:var(--dark) linear-gradient(var(--dark),var(--dark));color:#fffaf0}

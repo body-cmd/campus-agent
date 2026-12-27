@@ -72,6 +72,15 @@
       flex: 1 1 auto;
       min-height: 0;
     }
+    /* Day 184: the game lays its cards out at 40px each, which left the board a small island on the screen.
+       Scale the card field up around its centre; clicks still land on the right card. */
+    #app div:has(> .card) {
+      transform: scale(var(--xlegex-scale, 2.1));
+      transform-origin: 50% 49%;
+    }
+    #app { overflow-x: clip; }
+    @media (max-width: 600px) { :root { --xlegex-scale: 2.3; } }
+    @media (min-height: 1000px) { :root { --xlegex-scale: 3; } }
     .oneko-footer-wrap {
       width: 100%;
       flex: none;

@@ -4,12 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高校目录 · 校园助手</title>
+<link rel="stylesheet" href="/static/planner.css">
 <link rel="stylesheet" href="/static/glass.css">
 <link rel="stylesheet" href="/static/ink-entry.css">
 <link rel="stylesheet" href="/static/school-atlas.css">
+<script src="/static/nav-menu.js"></script>
 <script type="module" src="/static/school-atlas.js"></script>
 </head>
 <body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">校</span><span>高校校园助手</span></a>
+    <div class="masthead-tools">
+      <nav aria-label="主导航">
+        <a href="/">校园问答</a>
+        <a href="/campus">校园广场</a>
+        <a href="/life">生活工具</a>
+        <a href="/learn">学习中心</a>
+        <a href="/studio">学习工坊</a>
+        <a href="/planner">学生工作台</a>
+        <a href="/degree">学分追踪</a>
+        <a href="/books">找书</a>
+        <a href="https://github.com/body-cmd/campus-agent/issues/new" class="feedback-link" target="_blank" rel="noopener" data-feedback="true">反馈 / Feedback</a>
+      </nav>
+    </div>
+  </div>
+</header>
 <main id="atlas">
   <nav><a href="/">← 校园助手</a><a href="/trust">数据可信度</a><a href="/?school=">校园问答 →</a></nav>
   <header><h1>高校目录</h1><span id="total" role="status">加载中…</span></header>

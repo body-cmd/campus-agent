@@ -177,6 +177,13 @@
       touch-action: manipulation;
     }
     .tet-touch button:hover { background: #ebddc3; }
+    /* Day 184: on narrow screens the touch pad sits right under the board, the stats panel comes after it. */
+    @media (max-width: 760px) {
+      .tet-layout { display: contents; }
+      .tet-board-wrap { order: 1; }
+      .tet-touch { order: 2; margin-top: -4px; }
+      .tet-side { order: 3; flex: 0 0 auto; width: min(360px, 100%); min-width: 0; }
+    }
     .oneko-footer-wrap {
       width: 100%;
       flex: none;

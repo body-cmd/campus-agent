@@ -160,3 +160,11 @@
 
 /* Day 182: Georgia defaults to old-style figures; keep numerals on the line (font shorthands reset inheritance). */
 #board, #board * { font-variant-numeric: lining-nums; }
+
+/* Day 184: the three home support cards share one paper ground and break lines between phrases. */
+#board .qa-support-card,#board .qa-support-card.olive{background:#fbf8f0;border:1px solid #62553c38}
+#board .qa-support-card.tea{background:#fbf8f0 url("./ink-campus.svg") right bottom/75% auto no-repeat;background-blend-mode:soft-light}
+/* the page-wide `#entry p{width:45%}` squeezed these paragraphs to 150px, which is what made them wrap one word per line */
+#board .qa-desc,#board .qa-support-card p{width:auto;max-width:none;text-wrap:pretty;line-break:strict;overflow-wrap:break-word}
+#board .ph{display:inline-block;max-width:100%}
+#board .ph + .ph{margin-left:.2em}
