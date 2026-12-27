@@ -1,5 +1,5 @@
 // Bump for every Day release (188, 189, ...); increment the suffix for hotfixes.
-const VERSION = '187.1';
+const VERSION = '187.2';
 const PREFIX = 'campus-agent-shell-';
 const CACHE = PREFIX + VERSION;
 const OFFLINE = '/static/pwa/offline.html';
@@ -47,6 +47,15 @@ self.addEventListener('fetch', event => {
   if (origin !== self.location.origin) return;
   if (request.method !== 'GET' || /^\/(api|chat)(\/|$)/.test(pathname)) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+  // Landing depends on this public directory. Keep language-specific keys.
+  if (pathname === '/campus/schools' && request.mode !== 'navigate') {
+    event.respondWith(download(request, false).catch(async error => {
+      const hit = await caches.match(request, { cacheName: CACHE });
+      if (hit) return hit;
+      throw error;
+    }));
     return;
   }
   if (request.mode === 'navigate') event.respondWith(page(request));

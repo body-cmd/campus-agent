@@ -372,3 +372,32 @@ def test_stream_includes_every_visible_gdut_post_even_without_an_author(world):
     assert post_id in {p["id"] for p in feed}
     assert feed == board
     assert all(p["school"] == "gdut" and p["school_name"] == "广东工业大学" for p in feed)
+
+
+def test_concurrent_first_visit_seeds_once(world):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as pool:
+        counts = list(pool.map(lambda _: len(world["guest"].get(BASE).json()["entries"]), range(6)))
+    assert counts == [3] * 6
+
+
+def test_rejected_reported_post_closes_reports(world):
+    post = submit(world["alice"], "alice").json()["id"]
+    assert review(world["mod"], post, "approve").is_success
+    for name in ("bob", "carol", "dave"):
+        assert world[name].post(f"{BASE}/posts/{post}/report", headers=HEADERS,
+                                json={"username": name, "reason": "spam"}).is_success
+    assert review(world["mod"], post, "reject", note="重复广告").is_success
+    with accounts._database() as db:
+        assert db.execute("SELECT count(*) FROM aid_reports WHERE post_id=? AND state='upheld' AND reviewer IS NOT NULL AND reviewed IS NOT NULL", (post,)).fetchone()[0] == 3
+
+
+def test_aid_bad_fields_domains_and_queue_pages(world):
+    for fields in ({"category": []}, {"campus": {}}, {"body": "请看example.dev链接"}, {"body": "bad.site/path"}):
+        assert submit(world["alice"], "alice", **fields).status_code == 400
+    for name in ("alice", "bob"):
+        assert submit(world[name], name).is_success
+    url = "/api/aid/admin/queue?limit=1&offset="
+    pages = [world["mod"].get(url + str(i)).json()["pending"] for i in (0, 1)]
+    assert len(pages[0]) == len(pages[1]) == 1 and pages[0] != pages[1]
+    assert world["mod"].get(url + "-1").status_code == 422

@@ -13,7 +13,7 @@ from time import time
 from typing import Annotated
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 
 from .accounts import AccountBody, _database, _error, _guard, _reply, _require_session, _session, _session_digest, _write_session
 from .campus import SCHOOLS
@@ -55,7 +55,7 @@ RISK_WORDS = (
     "买答案", "卖答案", "高薪日结", "博彩", "二维码", "扫码", "扫描二维码",
 )
 _URL = re.compile(r"https?://[^\s<>\"'，。；、）)】]+|www\.[^\s<>\"'，。；、）)】]+", re.I)
-_BARE_DOMAIN = re.compile(r"(?<![\w.@-])[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|cn|cc|top|xyz|me|io|co|tv|info|vip|ltd)\b", re.I)
+_BARE_DOMAIN = re.compile(r"(?<![a-z0-9.@-])(?:[a-z0-9][a-z0-9-]*\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![a-z0-9-])", re.I)
 _MARKUP = re.compile(r"<\s*/?\s*[a-z!]|!\[|\]\(|data:|javascript:", re.I)
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]")
 
@@ -161,6 +161,10 @@ def _fingerprint(title: str, body: str) -> str:
 
 
 def _ensure_samples(db, now: int) -> None:
+    if db.execute("SELECT 1 FROM aid_posts WHERE school=? AND is_sample=1 LIMIT 1", (SAMPLE_SCHOOL,)).fetchone():
+        return
+    db.execute("BEGIN IMMEDIATE")
+    # A concurrent first visitor may have seeded while we waited.
     if db.execute("SELECT 1 FROM aid_posts WHERE school=? AND is_sample=1 LIMIT 1", (SAMPLE_SCHOOL,)).fetchone():
         return
     expires = (datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date() + timedelta(days=90)).isoformat()
@@ -270,9 +274,9 @@ def submit(school: str, writer: Writer, body: AccountBody):
     if body.get("username") != username:
         raise _error(409, "account_changed")
     category, campus = body.get("category"), body.get("campus", "all")
-    if category not in CATEGORIES:
+    if not isinstance(category, str) or category not in CATEGORIES:
         raise _error(400, "invalid_category")
-    if campus not in _campuses(school):
+    if not isinstance(campus, str) or campus not in _campuses(school):
         raise _error(400, "invalid_campus")
     valid_days = body.get("valid_days", 30)
     if type(valid_days) is not int or valid_days not in VALID_DAYS:
@@ -382,7 +386,8 @@ def _school_filter(school: str | None, scope):
 
 
 @router.get("/admin/queue")
-def queue(writer: Writer, school: str | None = None):
+def queue(writer: Writer, school: str | None = None,
+          limit: int = Query(500, ge=1, le=500), offset: int = Query(0, ge=0, le=1000000)):
     with _database() as db:
         _, scope = _require_moderator(db, writer)
         only = _school_filter(school, scope)
@@ -395,14 +400,14 @@ def queue(writer: Writer, school: str | None = None):
                        (SELECT group_concat(r.reason) FROM aid_reports r WHERE r.post_id=p.id AND r.state='pending') AS reasons
                 FROM aid_posts p JOIN accounts a ON a.id=p.account_id
                 WHERE p.status='pending' AND (? IS NULL OR p.school=?){scoped}
-                ORDER BY (p.flags!='') DESC, p.id""",
-            [only, only, *args],
+                ORDER BY (p.flags!='') DESC, p.id LIMIT ? OFFSET ?""",
+            [only, only, *args, limit, offset],
         ).fetchall()
         reported = db.execute(
             f"""SELECT p.*, a.username AS author, count(r.reporter) AS reports, group_concat(r.reason) AS reasons
                 FROM aid_posts p JOIN accounts a ON a.id=p.account_id JOIN aid_reports r ON r.post_id=p.id AND r.state='pending'
-                WHERE p.status='approved' AND (? IS NULL OR p.school=?){scoped} GROUP BY p.id ORDER BY count(r.reporter) DESC, p.id""",
-            [only, only, *args],
+                WHERE p.status='approved' AND (? IS NULL OR p.school=?){scoped} GROUP BY p.id ORDER BY count(r.reporter) DESC, p.id LIMIT ? OFFSET ?""",
+            [only, only, *args, limit, offset],
         ).fetchall()
         counts = {
             row["school"]: row["n"] for row in db.execute(
@@ -473,6 +478,7 @@ def review(post_id: int, writer: Writer, body: AccountBody):
             if post["status"] != "pending":
                 raise _error(409, "review_changed")
             db.execute("UPDATE aid_posts SET status='rejected', reviewed_by=?, reviewed_at=?, review_note=? WHERE id=?", (uid, now, note, post_id))
+            db.execute("UPDATE aid_reports SET state='upheld', reviewer=?, reviewed=? WHERE post_id=? AND state='pending'", (uid, now, post_id))
         elif action == "remove":
             if post["status"] in ("removed", "rejected"):
                 raise _error(409, "review_changed")

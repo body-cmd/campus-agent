@@ -134,3 +134,25 @@ def test_parse_schedule_rate_limit(monkeypatch):
         assert client.post("/planner/parse-schedule", json={"text": "周一 08:00-09:00 高数"}).status_code == 200
     blocked = client.post("/planner/parse-schedule", json={"text": "周一 08:00-09:00 高数"})
     assert blocked.status_code == 429 and blocked.headers["Retry-After"] == "60"
+
+
+def test_non_object_model_response_falls_back(monkeypatch):
+    monkeypatch.setattr(llm, "API_KEY", "test-key")
+    reply = {"choices": [{"message": {"content": "[]"}}]}
+    transport = httpx.MockTransport(lambda req: httpx.Response(200, json=reply))
+    monkeypatch.setattr(app.state, "http", httpx.AsyncClient(transport=transport), raising=False)
+    result = client.post("/planner/parse-schedule", json={"text": "周二 19:00-20:35 编译原理 @教三201"})
+    assert result.json()["mode"] == "rules" and result.json()["candidates"]
+
+
+def test_reverse_existing_slot_is_serializable_422():
+    slot = dict(name="x", weekday=1, start="11:00", end="10:00")
+    response = client.post("/planner/parse-schedule", json={"text": "x", "existing": [slot]})
+    assert response.status_code == 422 and response.json()["detail"][0]["loc"] == ["existing", 0]
+
+
+@pytest.mark.parametrize("path", ["/chat", "/planner/parse-schedule"])
+def test_raw_body_bounded_before_json(path):
+    large = b"x" * (1024 * 1024 + 1)
+    for data in (large, iter([large])):
+        assert client.post(path, content=data, headers={"content-type": "application/json"}).status_code == 413

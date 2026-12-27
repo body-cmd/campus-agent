@@ -39,3 +39,5 @@
 @media(max-width:580px){.trust-cards,.trust-missing{grid-template-columns:1fr}#source-filter{grid-template-columns:1fr}.trust-table th,.trust-table td{padding:10px 8px;font-size:14px}.trust-source dl{grid-template-columns:1fr}.trust-source dt{margin-top:4px}}
 .trust-table+p{margin-top:14px}
 #partial{margin:16px 0 8px}
+
+#trust nav a { padding: .5rem .75rem; box-sizing: border-box; }
