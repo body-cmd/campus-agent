@@ -212,21 +212,34 @@ def _mine(db, uid, school: str | None = None) -> list[dict]:
     ]
 
 
+def _visible_posts(db, now, category, school=None):
+    if school in (None, SAMPLE_SCHOOL):
+        _ensure_samples(db, now)
+    # The stream is the union of the visible boards, not a global top 100.
+    return db.execute(
+        """WITH visible AS (
+               SELECT p.*, a.username AS author,
+                      ROW_NUMBER() OVER (PARTITION BY p.school ORDER BY p.is_sample, p.id DESC) AS position
+               FROM aid_posts p LEFT JOIN accounts a ON a.id=p.account_id
+               WHERE (:school IS NULL OR p.school=:school)
+                 AND p.status='approved' AND p.expires_on>=:today
+                 AND (:category IS NULL OR p.category=:category)
+           )
+           SELECT * FROM visible WHERE position <= 200
+           ORDER BY CASE WHEN :school IS NOT NULL THEN is_sample END, id DESC""",
+        {"school": school, "today": _today(now), "category": category},
+    ).fetchall()
+
+
 @router.get("/all")
 def stream(request: Request, category: str | None = None):
-    """Approved, unexpired posts from every school as one stream, newest first. Examples are left out."""
+    """Approved, unexpired posts from every school as one stream, newest first."""
     if category is not None and category not in CATEGORIES:
         raise _error(400, "invalid_category")
     now = _now()
     with _database() as db:
         user, uid = _visitor(db, request)
-        rows = db.execute(
-            """SELECT p.*, a.username AS author FROM aid_posts p JOIN accounts a ON a.id=p.account_id
-               WHERE p.status='approved' AND p.is_sample=0 AND p.expires_on>=:today
-                 AND (:category IS NULL OR p.category=:category)
-               ORDER BY p.id DESC LIMIT 100""",
-            {"today": _today(now), "category": category},
-        ).fetchall()
+        rows = _visible_posts(db, now, category)
         return _reply({
             "open": True, "scope": "all", "username": user["username"] if user else None,
             "moderator": bool(uid and _moderator(db, uid)), **_settings(None),
@@ -241,16 +254,8 @@ def board(school: str, request: Request, category: str | None = None):
         raise _error(400, "invalid_category")
     now = _now()
     with _database() as db:
-        if school == SAMPLE_SCHOOL:
-            _ensure_samples(db, now)
         user, uid = _visitor(db, request)
-        rows = db.execute(
-            """SELECT p.*, a.username AS author FROM aid_posts p LEFT JOIN accounts a ON a.id=p.account_id
-               WHERE p.school=:school AND p.status='approved' AND p.expires_on>=:today
-                 AND (:category IS NULL OR p.category=:category)
-               ORDER BY p.is_sample ASC, p.id DESC LIMIT 200""",
-            {"school": school, "today": _today(now), "category": category},
-        ).fetchall()
+        rows = _visible_posts(db, now, category, school)
         return _reply({
             "open": True, "scope": school, "school": school, "school_name": SCHOOLS[school].name,
             "username": user["username"] if user else None, "moderator": bool(uid and _moderator(db, uid)),

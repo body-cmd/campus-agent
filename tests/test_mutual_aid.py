@@ -220,21 +220,22 @@ def test_approved_posts_are_readable_from_any_school_and_in_one_stream(world, cl
     pku = submit(bob, "bob", "pku", title="北大交流", body="想找人一起练英语口语。").json()["id"]
     waiting = submit(world["carol"], "carol", "fudan", title="还在审核", body="这条还没有通过审核。").json()["id"]
     assert titles(guest, "tsinghua") == titles(guest, "pku") == titles(guest, "fudan") == []
-    assert guest.get("/api/aid/all").json()["entries"] == [], "pending posts are in no public view"
+    assert titles(guest, "all") == [], "pending posts are in no public view"
     assert review(mod, tsinghua, "approve").is_success
     clock["now"] += 10
     assert review(mod, pku, "approve").is_success
     assert titles(guest, "tsinghua") == ["清华求助"] and titles(guest, "pku") == ["北大交流"]
     assert titles(guest, "fudan") == [], "each school keeps its own section"
     stream = guest.get("/api/aid/all").json()
-    assert [(e["title"], e["school"], e["school_name"]) for e in stream["entries"]] == [("北大交流", "pku", "北京大学"), ("清华求助", "tsinghua", "清华大学")]
-    assert all(not e["sample"] for e in stream["entries"]), "example posts stay out of the cross-school stream"
-    assert [e["title"] for e in guest.get("/api/aid/all", params={"category": "study"}).json()["entries"]] == []
+    assert [(e["title"], e["school"], e["school_name"]) for e in stream["entries"] if not e["sample"]] == [("北大交流", "pku", "北京大学"), ("清华求助", "tsinghua", "清华大学")]
+    assert [e for e in stream["entries"] if e["sample"]] == guest.get(BASE).json()["entries"]
+    titles_study = [e["title"] for e in stream["entries"] if e["category"] == "study"]
+    assert [e["title"] for e in guest.get("/api/aid/all", params={"category": "study"}).json()["entries"]] == titles_study
     assert waiting not in [e["id"] for e in stream["entries"]]
     assert review(mod, waiting, "reject", note="不合适").is_success
-    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"]] == ["pku", "tsinghua"]
+    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"] if not e["sample"]] == ["pku", "tsinghua"]
     assert review(mod, tsinghua, "remove", note="已失效").is_success
-    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"]] == ["pku"]
+    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"] if not e["sample"]] == ["pku"]
 
 
 def test_posting_to_another_school_lands_in_that_schools_queue(world):
@@ -356,3 +357,18 @@ def test_validation_of_fields_and_expiry(world, clock):
     solved = alice.post(f"{BASE}/posts/{post}/solved", headers=HEADERS, json={"username": "alice", "solved": True})
     assert solved.is_success
     assert world["bob"].post(f"{BASE}/posts/{post}/solved", headers=HEADERS, json={"username": "bob", "solved": True}).status_code == 404
+
+
+def test_stream_includes_every_visible_gdut_post_even_without_an_author(world):
+    guest = world["guest"]
+    first = guest.get("/api/aid/all").json()["entries"]
+    samples = guest.get(BASE).json()["entries"]
+    assert len(samples) == 3
+    assert first == samples
+    post_id = submit(world["alice"], "alice").json()["id"]
+    assert review(world["mod"], post_id, "approve").is_success
+    board = guest.get(BASE).json()["entries"]
+    feed = guest.get("/api/aid/all").json()["entries"]
+    assert post_id in {p["id"] for p in feed}
+    assert feed == board
+    assert all(p["school"] == "gdut" and p["school_name"] == "广东工业大学" for p in feed)
