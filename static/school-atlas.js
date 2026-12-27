@@ -41,15 +41,21 @@ function art(school, country, photo, full) {
   figure.style.setProperty('--tone', country.hue);
   const caption = make('figcaption', placeLabel(school) + ' · 地区纹样');
   figure.dataset.mark = school.id.toUpperCase();
-  figure.append(caption);
-  if (photo && (full || photo.local)) {
+  const mark = make('span', school.id.toUpperCase());
+  mark.className = 'atlas-mark';
+  mark.setAttribute('aria-hidden', 'true');
+  figure.append(mark, caption);
+  // Cards use a small local thumbnail that loads lazily; the profile page keeps the full local photo.
+  const src = full ? photo?.local || photo?.url : photo?.thumb || photo?.local;
+  if (src) {
     const img = new Image();
     img.alt = school.name + ' · ' + photo.caption;
-    img.onload = () => {
-      figure.prepend(img);
-      caption.replaceChildren(source(photo.author + ' · ' + photo.license, photo.page));
-    };
-    img.src = photo.local || photo.url;
+    img.loading = full ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.onload = () => caption.replaceChildren(source(photo.author + ' · ' + photo.license, photo.page));
+    img.onerror = () => img.remove();
+    img.src = src;
+    figure.prepend(img);
   }
   return figure;
 }

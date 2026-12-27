@@ -1,4 +1,4 @@
-html,body{overflow-x:clip}
+/* overflow-x:clip removed in Day 182: no element exceeds the viewport (tests/day182) */
 body { color:var(--cb-ink,#211d18); background-color:var(--cb-paper,#f3ede1) }
 .workspace { width:min(69rem,calc(100% - 2rem)) }
 .overview { align-items:center }
@@ -97,5 +97,9 @@ article.closed .listing-detail { background:var(--cb-paper,#f3ede1); color:var(-
   nav a { padding:.5rem; font-size:.8rem }
 }
 
-.campus-hero{margin:1rem 0}.hero-photo-frame{background:#f7efd9;padding:.7rem;border:1px solid #b79b6a;box-shadow:0 5px 16px #49351f33;max-width:62rem;margin:auto}.hero-photo-frame img{display:block;width:100%;max-height:28rem;object-fit:cover;background:var(--cb-paper-deep,#e6dccb);aspect-ratio:4/3}.hero-photo-frame p{margin:.45rem 0 0;font-size:.78rem;color:#493f32}.campus-hero{position:relative}.campus-hero:before{content:"";position:absolute;inset:-2rem -10vw;z-index:-1;background-image:linear-gradient(#fff8,#fff8),var(--school-photo);background-size:cover;background-position:center;filter:saturate(.7);opacity:.38}
+.campus-hero{margin:1rem 0}.hero-photo-frame{background:#f7efd9;padding:.7rem;border:1px solid #b79b6a;box-shadow:0 5px 16px #49351f33;max-width:62rem;margin:auto}.hero-photo-frame img{display:block;width:100%;max-height:28rem;object-fit:cover;background:var(--cb-paper-deep,#e6dccb);aspect-ratio:4/3}.hero-photo-frame p{margin:.45rem 0 0;font-size:.78rem;color:#493f32}.campus-hero{position:relative}
 @media(max-width:420px){.workspace{width:calc(100% - 1rem)}.sections{grid-template-columns:repeat(2,minmax(0,1fr))}.sections a{min-width:0;overflow:hidden;text-overflow:ellipsis}.board{min-width:0}.planner-panel{min-width:0}.toolbar{min-width:0}input,select,textarea{max-width:100%}.hero-photo-frame{padding:.4rem}.hero-photo-frame img{max-height:18rem}}
+
+/* Day 182: vermilion marks the page's one primary action (post); other actions are paper-and-ink outlines. */
+#lookup button,#locate button,#events > button,#journal > button { background:#fbf8f2; color:var(--cb-ink,#211d18); border:1px solid var(--cb-line,#b9aa95); box-shadow:none }
+#lookup button:hover,#locate button:hover,#events > button:hover,#journal > button:hover { background:var(--cb-paper-deep,#e6dccb); border-color:var(--cb-ink,#211d18); text-decoration:underline }

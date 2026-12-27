@@ -1,5 +1,5 @@
-@font-face{font-family:"Ma Shan Zheng";src:url("./fonts/ma-shan-zheng-entry.ttf") format("truetype");font-weight:400;font-display:swap}
-:root:lang(zh){--display:"Ma Shan Zheng","Noto Serif SC",serif}
+:root:lang(zh){--display:"Ma Shan Zheng",Georgia,"Noto Serif SC",serif}
+:root:lang(zh-TW),:root:lang(zh-HK),:root:lang(zh-Hant){--display:"Noto Serif TC","Songti TC","Noto Serif SC",serif}
 :root:lang(ja){--display:"Noto Serif JP",serif}
 :root:lang(ko){--display:"Noto Serif KR",serif}
 :root{--display:"Cormorant Garamond",serif;--dark:#292720;--rule:#b6ab98}

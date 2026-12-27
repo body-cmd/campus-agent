@@ -80,7 +80,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  align-items: start;
+  align-items: stretch;
 }
 .hub-card-wide {
   grid-column: 1 / -1;
@@ -132,6 +132,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: .75rem;
+  align-items: stretch;
 }
 .hub-link-card {
   display: grid;
@@ -3779,3 +3780,6 @@
 #gdut-essentials .gdut-tools { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
 #gdut-essentials .gdut-tools a { color: var(--cb-accent); text-decoration: underline; }
 #gdut-essentials ~ #bento-root #board > :is(.timetable-today,.today-seal-card,.olive,.tea) { display: none; }
+
+/* Day 182: hub numerals sit on the line (Georgia defaults to old-style figures). */
+body { font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }

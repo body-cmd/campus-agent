@@ -72,17 +72,37 @@
     document.querySelectorAll('script[data-oneko-runtime="true"]').forEach(s => s.remove());
   }
 
+  // Top-left corner holds the logo, back link and menu button on every page.
+  const PROTECTED_X = 360;
+  const PROTECTED_Y = 140;
+
+  function parkOneko() {
+    const x = Math.max(PROTECTED_X, window.innerWidth - 48);
+    const y = Math.max(PROTECTED_Y, window.innerHeight - 48);
+    try {
+      window.localStorage.setItem('oneko', JSON.stringify({
+        nekoPosX: x, nekoPosY: y, mousePosX: x, mousePosY: y,
+        frameCount: 0, idleTime: 0, idleAnimation: null, idleAnimationFrame: 0,
+        bgPos: '-96px -96px',
+      }));
+    } catch {
+      // Storage unavailable: the cat falls back to its default spot.
+    }
+  }
+
   function mountOneko() {
     if (!isEnvironmentAllowed() || document.getElementById('oneko')) return;
     // Guard vendored oneko.js JSON.parse against any corrupted localStorage state.
+    // The vendored cat starts at (32, 32), on top of the logo and back links, so a
+    // fresh visitor (or a saved spot in the top-left corner) is parked bottom-right.
     try {
       const raw = window.localStorage.getItem('oneko');
-      if (raw !== null) {
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object') window.localStorage.removeItem('oneko');
-      }
+      const parsed = raw === null ? null : JSON.parse(raw);
+      if (raw !== null && (!parsed || typeof parsed !== 'object')) window.localStorage.removeItem('oneko');
+      else if (!parsed || (parsed.nekoPosX < PROTECTED_X && parsed.nekoPosY < PROTECTED_Y)) parkOneko();
     } catch {
       try { window.localStorage.removeItem('oneko'); } catch {}
+      parkOneko();
     }
     const runtime = document.createElement('script');
     runtime.src = onekoSrc;

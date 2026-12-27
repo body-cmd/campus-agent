@@ -1,0 +1,394 @@
+[
+ {
+  "id": "tsinghua",
+  "name": "清华大学",
+  "english_name": "Tsinghua University",
+  "names": {
+   "zh-TW": "清華大學",
+   "ja": "清華大学",
+   "ko": "칭화 대학교",
+   "es": "Universidad Tsinghua",
+   "fr": "Université Tsinghua"
+  },
+  "region": "中国内地",
+  "area": {
+   "name": "北京",
+   "en": "Beijing",
+   "zone": "Asia/Shanghai"
+  },
+  "aliases": [
+   "清华",
+   "清華大學",
+   "Tsinghua",
+   "THU"
+  ],
+  "services": {
+   "homepage": "https://www.tsinghua.edu.cn/",
+   "library": "https://lib.tsinghua.edu.cn/",
+   "library_hours": "https://lib.tsinghua.edu.cn/kgsj.htm",
+   "calendar": "https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm",
+   "portal": "https://info.tsinghua.edu.cn/"
+  },
+  "resources": [
+   {
+    "title": "清华大学官网",
+    "url": "https://www.tsinghua.edu.cn/",
+    "description": "查看学校概况、新闻及校内机构链接。"
+   },
+   {
+    "title": "清华大学图书馆",
+    "url": "https://lib.tsinghua.edu.cn/",
+    "description": "查找馆藏、电子资源及读者服务。"
+   },
+   {
+    "title": "清华大学图书馆开馆时间",
+    "url": "https://lib.tsinghua.edu.cn/kgsj.htm",
+    "description": "查询各分馆及服务区的开放时间。"
+   },
+   {
+    "title": "清华大学校历",
+    "url": "https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm",
+    "description": "查看学校发布的学年校历。"
+   },
+   {
+    "title": "清华大学信息门户",
+    "url": "https://info.tsinghua.edu.cn/",
+    "description": "学校信息门户入口，访问时跳转至清华电子身份认证。"
+   }
+  ]
+ },
+ {
+  "id": "whu",
+  "name": "武汉大学",
+  "english_name": "Wuhan University",
+  "names": {
+   "zh-TW": "武漢大學",
+   "ja": "武漢大学",
+   "ko": "우한 대학교",
+   "es": "Universidad de Wuhan",
+   "fr": "Université de Wuhan"
+  },
+  "region": "中国内地",
+  "area": {
+   "name": "湖北",
+   "en": "Hubei",
+   "zone": "Asia/Shanghai"
+  },
+  "aliases": [
+   "武大",
+   "武漢大學",
+   "WHU"
+  ],
+  "services": {
+   "homepage": "https://www.whu.edu.cn/",
+   "library": "https://www.lib.whu.edu.cn/",
+   "teaching": "https://uc.whu.edu.cn/",
+   "calendar": "https://uc.whu.edu.cn/xl.htm"
+  },
+  "resources": [
+   {
+    "title": "武汉大学官网",
+    "url": "https://www.whu.edu.cn/",
+    "description": "查看学校概况、院系和校园资讯。"
+   },
+   {
+    "title": "武汉大学图书馆",
+    "url": "https://www.lib.whu.edu.cn/",
+    "description": "查找馆藏、数字资源和读者服务。"
+   },
+   {
+    "title": "武汉大学本科生院",
+    "url": "https://uc.whu.edu.cn/",
+    "description": "查看武汉大学本科教学和教务通知。"
+   },
+   {
+    "title": "武汉大学校历",
+    "url": "https://uc.whu.edu.cn/xl.htm",
+    "description": "查看本科生院发布的各学年校历。"
+   }
+  ]
+ },
+ {
+  "id": "scu",
+  "name": "四川大学",
+  "english_name": "Sichuan University",
+  "names": {
+   "zh-TW": "四川大學",
+   "ja": "四川大学",
+   "ko": "쓰촨 대학교",
+   "es": "Universidad de Sichuan",
+   "fr": "Université du Sichuan"
+  },
+  "region": "中国内地",
+  "area": {
+   "name": "四川",
+   "en": "Sichuan",
+   "zone": "Asia/Shanghai"
+  },
+  "aliases": [
+   "川大",
+   "四川大學",
+   "SCU"
+  ],
+  "services": {
+   "homepage": "https://www.scu.edu.cn/",
+   "library": "https://lib.scu.edu.cn/",
+   "teaching": "https://jwc.scu.edu.cn/",
+   "calendar": "https://jwc.scu.edu.cn/cdxl.htm",
+   "portal": "https://my.scu.edu.cn/"
+  },
+  "resources": [
+   {
+    "title": "四川大学官网",
+    "url": "https://www.scu.edu.cn/",
+    "description": "查看学校概况、院系和校园资讯。"
+   },
+   {
+    "title": "四川大学图书馆",
+    "url": "https://lib.scu.edu.cn/",
+    "description": "查找馆藏、电子资源和各分馆服务。"
+   },
+   {
+    "title": "四川大学教务处",
+    "url": "https://jwc.scu.edu.cn/",
+    "description": "查看本科教学和教务服务通知。"
+   },
+   {
+    "title": "四川大学校历",
+    "url": "https://jwc.scu.edu.cn/cdxl.htm",
+    "description": "查看教务处发布的学期和学年安排。"
+   },
+   {
+    "title": "云上川大·服务大厅",
+    "url": "https://my.scu.edu.cn/",
+    "description": "四川大学网上办事入口。"
+   }
+  ]
+ },
+ {
+  "id": "szu",
+  "name": "深圳大学",
+  "english_name": "Shenzhen University",
+  "names": {
+   "zh-TW": "深圳大學",
+   "ja": "深圳大学",
+   "ko": "선전 대학교",
+   "es": "Universidad de Shenzhen",
+   "fr": "Université de Shenzhen"
+  },
+  "region": "中国内地",
+  "area": {
+   "name": "广东",
+   "en": "Guangdong",
+   "zone": "Asia/Shanghai"
+  },
+  "aliases": [
+   "深大",
+   "SZU"
+  ],
+  "services": {
+   "homepage": "https://www.szu.edu.cn/",
+   "library": "https://www.lib.szu.edu.cn/",
+   "library_hours": "https://www.lib.szu.edu.cn/services/hours",
+   "calendar": "https://www.szu.edu.cn/xxgk/xl.htm"
+  },
+  "resources": [
+   {
+    "title": "深圳大学官网",
+    "url": "https://www.szu.edu.cn/",
+    "description": "学校主页、公告及校园服务。"
+   },
+   {
+    "title": "深圳大学图书馆",
+    "url": "https://www.lib.szu.edu.cn/",
+    "description": "查询图书馆信息及馆藏服务。"
+   },
+   {
+    "title": "深圳大学图书馆开放时间",
+    "url": "https://www.lib.szu.edu.cn/services/hours",
+    "description": "查看分馆开放安排，注意节假日调整。"
+   },
+   {
+    "title": "深圳大学校历",
+    "url": "https://www.szu.edu.cn/xxgk/xl.htm",
+    "description": "查看学校的教学安排和重要日期。"
+   }
+  ]
+ },
+ {
+  "id": "gdut",
+  "name": "广东工业大学",
+  "english_name": "Guangdong University of Technology",
+  "names": {
+   "zh-TW": "廣東工業大學",
+   "ja": "広東工業大学",
+   "ko": "광둥공업대학교",
+   "es": "Universidad Tecnológica de Guangdong",
+   "fr": "Université de technologie du Guangdong"
+  },
+  "region": "中国内地",
+  "area": {
+   "name": "广东",
+   "en": "Guangdong",
+   "zone": "Asia/Shanghai"
+  },
+  "aliases": [
+   "广工",
+   "广东工大",
+   "GDUT"
+  ],
+  "services": {
+   "homepage": "https://www.gdut.edu.cn/",
+   "teaching": "https://jxfw.gdut.edu.cn/",
+   "calendar": "https://jwc.gdut.edu.cn/jxrl.htm",
+   "library": "https://library.gdut.edu.cn/",
+   "library_hours": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+   "card": "https://nic.gdut.edu.cn/xykgl.htm",
+   "student_affairs": "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+   "portal": "https://ehall.gdut.edu.cn/",
+   "careers": "https://career.gdut.edu.cn/"
+  },
+  "resources": [
+   {
+    "title": "广东工业大学官网",
+    "url": "https://www.gdut.edu.cn/",
+    "description": "查看学校概况、新闻和公开信息。"
+   },
+   {
+    "title": "广工本科教务系统",
+    "url": "https://jxfw.gdut.edu.cn/",
+    "description": "选课、个人课表和成绩查询。请在学校统一身份认证页面登录。"
+   },
+   {
+    "title": "广工教学日历",
+    "url": "https://jwc.gdut.edu.cn/jxrl.htm",
+    "description": "教务处按学年发布的教学日历。教学周以当期公告为准。"
+   },
+   {
+    "title": "广工图书馆",
+    "url": "https://library.gdut.edu.cn/",
+    "description": "查找馆藏、电子资源和借阅服务。"
+   },
+   {
+    "title": "广工图书馆开放时间",
+    "url": "https://library.gdut.edu.cn/bggk/kfsj.htm",
+    "description": "查看各校区图书馆的开放时间。节假日开放安排以馆方公告为准。"
+   },
+   {
+    "title": "广工校园卡服务",
+    "url": "https://nic.gdut.edu.cn/xykgl.htm",
+    "description": "查看校园卡申请、充值、挂失和解挂的官方指引。"
+   },
+   {
+    "title": "广工教务处办事指南",
+    "url": "https://jwc.gdut.edu.cn/dbdh/bszn/xssw1.htm",
+    "description": "查看教务处发布的本科生事务办理指南。"
+   },
+   {
+    "title": "广工融合门户",
+    "url": "https://ehall.gdut.edu.cn/",
+    "description": "登录后查看可用的校内服务。"
+   },
+   {
+    "title": "广工学生就业指导中心",
+    "url": "https://career.gdut.edu.cn/",
+    "description": "查看宣讲会、招聘会、职位信息和就业手续指引。"
+   }
+  ]
+ },
+ {
+  "id": "harvard",
+  "name": "哈佛大学",
+  "english_name": "Harvard University",
+  "names": {
+   "zh-TW": "哈佛大學",
+   "ja": "ハーバード大学",
+   "ko": "하버드 대학교",
+   "es": "Universidad Harvard",
+   "fr": "Université Harvard"
+  },
+  "region": "北美洲",
+  "area": {
+   "name": "美国",
+   "en": "United States",
+   "zone": "America/New_York"
+  },
+  "aliases": [
+   "哈佛",
+   "Harvard"
+  ],
+  "services": {
+   "homepage": "https://www.harvard.edu/",
+   "library": "https://library.harvard.edu/",
+   "library_hours": "https://library.harvard.edu/libraries",
+   "calendar": "https://events.college.harvard.edu/academic_calendar/"
+  },
+  "resources": [
+   {
+    "title": "哈佛大学官网",
+    "url": "https://www.harvard.edu/",
+    "description": "查看学校概况、院系、学术动态和校园新闻。"
+   },
+   {
+    "title": "哈佛大学图书馆",
+    "url": "https://library.harvard.edu/",
+    "description": "检索馆藏，查看图书馆服务与研究指南。"
+   },
+   {
+    "title": "哈佛大学图书馆开放时间",
+    "url": "https://library.harvard.edu/libraries",
+    "description": "按分馆查看开放时间与地点。"
+   },
+   {
+    "title": "哈佛学院校历",
+    "url": "https://events.college.harvard.edu/academic_calendar/",
+    "description": "查看哈佛学院本科教学日程、假期和重要截止日期。"
+   }
+  ]
+ },
+ {
+  "id": "cambridge",
+  "name": "剑桥大学",
+  "english_name": "University of Cambridge",
+  "names": {
+   "zh-TW": "劍橋大學",
+   "ja": "ケンブリッジ大学",
+   "ko": "케임브리지 대학교",
+   "es": "Universidad de Cambridge",
+   "fr": "Université de Cambridge"
+  },
+  "region": "欧洲",
+  "area": {
+   "name": "英国",
+   "en": "United Kingdom",
+   "zone": "Europe/London"
+  },
+  "aliases": [
+   "剑桥",
+   "Cambridge",
+   "Cambridge University"
+  ],
+  "services": {
+   "homepage": "https://www.cam.ac.uk/",
+   "library": "https://www.libraries.cam.ac.uk/",
+   "calendar": "https://www.cam.ac.uk/about-the-university/term-dates-and-calendars"
+  },
+  "resources": [
+   {
+    "title": "剑桥大学官网",
+    "url": "https://www.cam.ac.uk/",
+    "description": "查看学校概况、学院、课程和研究信息。"
+   },
+   {
+    "title": "剑桥大学图书馆与档案馆",
+    "url": "https://www.libraries.cam.ac.uk/",
+    "description": "查找各图书馆及档案馆，了解馆藏与使用服务。"
+   },
+   {
+    "title": "剑桥大学学期日期",
+    "url": "https://www.cam.ac.uk/about-the-university/term-dates-and-calendars",
+    "description": "查看正式学期日期及学年日程说明。"
+   }
+  ]
+ }
+]
