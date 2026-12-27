@@ -34,6 +34,7 @@ load_dotenv()
 
 from .accounts import router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
+from .mutual_aid import router as mutual_aid_router  # noqa: E402
 from .campus import (  # noqa: E402
     DEFAULT_SCHOOL, SCHOOLS, campus_location_label, chat_school, local_resources, resolve_school_mentions, resources_for,
     school_area, school_choices, school_directory, school_display_name, school_hub,
@@ -223,6 +224,7 @@ app.add_middleware(_DisablePathSendForGzip)
 app.add_middleware(_SecurityHeadersMiddleware)
 app.include_router(accounts_router)
 app.include_router(community_router)
+app.include_router(mutual_aid_router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

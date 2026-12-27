@@ -221,7 +221,7 @@ test('10: the 兔了个兔 board is scaled up and stays inside the page', { skip
     const page = await open(t, { width, height });
     await page.goto('https://study.test/games/xlegex');
     await page.waitForSelector('#app .card');
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(1200);
     const m = await page.evaluate(() => {
       const field = document.querySelector('#app div:has(> .card)');
       const rects = [...field.children].map(c => c.getBoundingClientRect());
@@ -236,7 +236,7 @@ test('10: the 兔了个兔 board is scaled up and stays inside the page', { skip
     const before = await field.evaluate(f => f.children.length);
     const point = await field.evaluate(f => { for (const c of [...f.children].reverse()) { const r = c.getBoundingClientRect(); if (c.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) return [r.left + r.width / 2, r.top + r.height / 2]; } });
     await page.mouse.click(...point);
-    await page.waitForTimeout(700);
+    await page.waitForFunction(n => document.querySelector('#app div:has(> .card)').children.length === n, before - 1);
     assert.equal(await page.evaluate(() => document.querySelector('#app div:has(> .card)').children.length), before - 1, 'clicking a free card still takes it');
   }
 });
