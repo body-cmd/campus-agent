@@ -3783,3 +3783,44 @@
 
 /* Day 182: hub numerals sit on the line (Georgia defaults to old-style figures). */
 body { font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }
+
+/* Day 185: GDUT mutual-aid board (pilot). Paper and ink; vermilion only on the submit and approve actions. */
+#gdut-aid { display: grid; gap: .8rem; }
+#gdut-aid h2, #gdut-aid h3, #gdut-aid h4 { margin: 0; }
+#gdut-aid .aid-note { margin: 0; font-size: .88rem; color: var(--cb-muted); }
+#gdut-aid .aid-chips, #gdut-aid .aid-toolbar, #gdut-aid .aid-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#gdut-aid button, #gdut-aid select, #gdut-aid input[type=text], #gdut-aid textarea { font: inherit; font-size: .9rem; color: var(--cb-ink); background: #fffaf0; border: 1px solid var(--cb-line); border-radius: var(--cb-radius); padding: .4rem .7rem; min-height: 2.4rem; box-shadow: none; }
+#gdut-aid button { cursor: pointer; }
+#gdut-aid button:hover { background: var(--cb-paper-deep); border-color: var(--cb-ink); }
+#gdut-aid .aid-chips button[aria-pressed="true"] { background: var(--cb-ink); color: #fffaf0; border-color: var(--cb-ink); }
+#gdut-aid .aid-primary { background: var(--cb-accent); color: #fffaf0; border-color: var(--cb-accent-dark); }
+#gdut-aid .aid-primary:hover { background: var(--cb-accent-dark); }
+#gdut-aid .aid-status { margin: 0; min-height: 1.4em; font-size: .9rem; }
+#gdut-aid .aid-status[data-bad="1"] { color: var(--cb-accent-dark); }
+#gdut-aid .aid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+#gdut-aid .aid-card { display: grid; gap: .5rem; align-content: start; padding: .9rem 1rem; border: 1px solid var(--cb-line); border-radius: var(--cb-radius); background: #fffdf9; min-width: 0; overflow-wrap: anywhere; }
+#gdut-aid .aid-card.is-sample { border-style: dashed; background: #f6f0e3; }
+#gdut-aid .aid-card header { display: flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: baseline; }
+#gdut-aid .aid-card h3 { flex: 1 1 100%; font-size: 1.05rem; }
+#gdut-aid .aid-card p { margin: 0; font-size: .92rem; line-height: 1.6; white-space: pre-wrap; }
+#gdut-aid .aid-card a { color: var(--cb-accent-dark); }
+#gdut-aid .aid-card footer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .82rem; color: var(--cb-muted); }
+#gdut-aid .aid-card footer select, #gdut-aid .aid-card footer button { min-height: 2rem; font-size: .82rem; padding: .2rem .5rem; }
+#gdut-aid .aid-tag { padding: .05rem .45rem; border: 1px solid var(--cb-line); border-radius: 3px; background: var(--cb-paper-deep); font-size: .74rem; color: var(--cb-muted); }
+#gdut-aid .aid-sample { border: 1px dashed var(--cb-ink); color: var(--cb-ink); background: #fffaf0; font-weight: 700; }
+#gdut-aid .aid-solved { border-color: var(--cb-ink); color: var(--cb-ink); }
+#gdut-aid .aid-flag { border-color: var(--cb-accent); color: var(--cb-accent-dark); background: #fffaf0; }
+#gdut-aid .aid-form { display: grid; gap: .6rem; padding: 1rem; border: 1px solid var(--cb-ink); border-radius: var(--cb-radius); background: #fffdf9; }
+#gdut-aid .aid-form label { display: grid; gap: .25rem; font-size: .88rem; font-weight: 600; }
+#gdut-aid .aid-form textarea { resize: vertical; min-height: 7rem; }
+#gdut-aid .aid-rules { margin: 0; font-size: .84rem; color: var(--cb-muted); line-height: 1.55; }
+#gdut-aid .aid-mine { font-size: .9rem; }
+#gdut-aid .aid-mine summary { cursor: pointer; font-weight: 600; }
+#gdut-aid .aid-mine p { margin: .3rem 0; }
+#gdut-aid .aid-admin { display: grid; gap: .6rem; padding-top: 1rem; border-top: 2px solid var(--cb-ink); }
+#gdut-aid .aid-admin > div { display: grid; gap: .6rem; }
+#gdut-aid .aid-admin h4 { font-size: .95rem; margin-top: .4rem; }
+#gdut-aid .aid-admin > div p { font-size: .84rem; margin: 0; }
+#gdut-aid .aid-queue { border-left: 3px solid var(--cb-accent); }
+#gdut-aid .aid-ack { display: flex; gap: .4rem; align-items: center; font-size: .85rem; font-weight: 400; }
+#gdut-aid .aid-empty { color: var(--cb-muted); font-size: .9rem; }

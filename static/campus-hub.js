@@ -2,6 +2,7 @@ import { mountGdutClassTimes } from './timetable-gdut.js';
 import { mountGdutLibrary } from './gdut-library.js';
 import { mountGdutCalendar } from './gdut-calendar.js';
 import { mountGdutResources } from './gdut-resources.js';
+import { mountGdutAid } from './gdut-aid.js';
 import { mountScauFoodCard, mountGdufsFoodCard, mountJnuFoodCard, mountScnuFoodCard, mountSzuFoodCard, mountSustechFoodCard, mountZjuFoodCard, mountNjuFoodCard, mountWhuFoodCard, mountUstcFoodCard, mountHustFoodCard, mountFudanFoodCard, mountSjtuFoodCard, mountTongjiFoodCard, mountEcnuFoodCard, mountPkuFoodCard, mountTsinghuaFoodCard, mountRucFoodCard, mountBuaaFoodCard, mountBnuFoodCard, mountBitCnFoodCard, mountCauFoodCard, mountXjtuFoodCard, mountHitFoodCard, mountNankaiFoodCard, mountTjuFoodCard, mountXmuFoodCard, mountScuFoodCard, mountSduFoodCard, mountJluFoodCard, mountLzuFoodCard, mountCquFoodCard, mountDlutFoodCard, mountNwpuFoodCard, mountUestcFoodCard, mountCuhkFoodCard, mountHkuFoodCard, mountHkustFoodCard, mountPolyuFoodCard, mountUmacauFoodCard, mountNtuTaiwanFoodCard, mountNusFoodCard, mountNtuSgFoodCard, mountOxfordFoodCard, mountCambridgeFoodCard, mountStanfordFoodCard, mountMitFoodCard, mountHarvardFoodCard, mountCaltechFoodCard, mountColumbiaFoodCard, mountCornellFoodCard, mountPrincetonFoodCard, mountYaleFoodCard, mountTokyoFoodCard, mountKyotoUFoodCard, mountKaistFoodCard, mountSnuFoodCard, mountYonseiFoodCard, mountUChicagoFoodCard, mountBerkeleyFoodCard, mountUclaFoodCard, mountUPennFoodCard, mountTorontoFoodCard, mountUBCFoodCard, mountMcGillFoodCard, mountUWaterlooFoodCard, mountUCLFoodCard, mountImperialFoodCard, mountETHZurichFoodCard, mountMelbourneFoodCard, mountUSydFoodCard, mountNYUFoodCard, mountUMichFoodCard, mountEdinburghFoodCard, mountBrownFoodCard, mountDartmouthFoodCard, mountAnuFoodCard, mountLseFoodCard, mountKclFoodCard, mountUnswFoodCard, mountWasedaFoodCard, mountKeioFoodCard, mountTumFoodCard, mountEpflFoodCard, mountIitBombayFoodCard, mountSorbonneFoodCard, mountTudelftFoodCard, mountUbaFoodCard, mountUchileFoodCard, mountUmMyFoodCard, mountUnamFoodCard, mountUoaNzFoodCard, mountUonbiFoodCard, mountUspFoodCard, mountWitsFoodCard, mountUctFoodCard } from './gdut-food.js';
 import { fillPicker } from "./school-atlas.js";
 import { isFavorite, toggleFavorite, updateFavoriteButton } from "./school-favorites.js";
@@ -307,6 +308,7 @@ async function init() {
       const libraryReady = mountGdutLibrary(document.getElementById('gdut-library'));
       const timesReady = mountGdutClassTimes(document.getElementById('gdut-class-times'));
       mountGdutResources(document.getElementById('gdut-resources'));
+      mountGdutAid(document.getElementById('gdut-aid'));
       Promise.all([calendarReady, libraryReady, timesReady]).then(() => {
         if (['#gdut-class-times', '#gdut-library'].includes(location.hash)) {
           document.querySelector(location.hash)?.scrollIntoView();
