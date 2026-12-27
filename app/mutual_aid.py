@@ -1,11 +1,13 @@
-"""GDUT mutual-aid board (pilot): text-only, school-scoped, every post reviewed before it is public.
+"""Mutual-aid board: one section per school, readable by everyone, text-only, every post reviewed first.
 
-Rules live here, on the server. The page only reflects them.
+GDUT was the pilot (Day 185); since Day 186 every school in the registry has its own section and a signed-in
+member may post to any of them. Rules live here, on the server. The page only reflects them.
 """
 from __future__ import annotations
 
 import hashlib
 import re
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from time import time
 from typing import Annotated
@@ -14,11 +16,13 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Depends, Request
 
 from .accounts import AccountBody, _database, _error, _guard, _reply, _require_session, _session, _session_digest, _write_session
+from .campus import SCHOOLS
 
 router = APIRouter(prefix="/api/aid", dependencies=[Depends(_guard)])
 Writer = Annotated[tuple[bytes, str], Depends(_write_session)]
 
-PILOT_SCHOOLS = {"gdut"}
+SAMPLE_SCHOOL = "gdut"          # the only section with seeded example posts
+ALL_CAMPUSES = {"all": "不限校区"}  # schools other than GDUT have no campus list in the registry
 CATEGORIES = {"help": "校园求助", "study": "学习交流", "tips": "校园经验", "events": "活动信息"}
 CAMPUSES = {
     "all": "不限校区", "university-town": "大学城校区", "longdong": "龙洞校区",
@@ -37,7 +41,7 @@ DAY_SECONDS = 24 * 3600
 MIN_POST_INTERVAL = 60           # seconds between two submissions of one account
 REPORTS_PER_MINUTE = 10
 REPORTS_TO_REQUEUE = 3           # distinct reporters that send an approved post back to review
-ALLOWED_LINK_HOSTS = ("gdut.edu.cn", "gov.cn")
+ALLOWED_LINK_HOSTS = ("gov.cn",)  # every school adds its own registry hosts on top, see official_hosts()
 
 _CONTACT = (
     re.compile(r"(?<!\d)1[3-9]\d[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)"),
@@ -71,16 +75,46 @@ def _today(now: int) -> str:
 
 
 def _open_school(school: str) -> None:
-    if school not in PILOT_SCHOOLS:
-        raise _error(403, "pilot_not_open")
+    if school not in SCHOOLS:
+        raise _error(404, "unknown_school")
+
+
+def _campuses(school: str) -> dict:
+    return CAMPUSES if school == SAMPLE_SCHOOL else ALL_CAMPUSES
+
+
+@lru_cache(maxsize=None)
+def official_hosts(school: str) -> tuple[str, ...]:
+    """Link hosts a post to `school` may use: the hosts of that school's registry links (and their subdomains)
+    plus gov.cn. Nothing is invented; a school with no usable registry link would keep only gov.cn."""
+    hosts = set(ALLOWED_LINK_HOSTS)
+    for resource in SCHOOLS[school].resources.values():
+        try:
+            host = (urlsplit(resource.url).hostname or "").lower()
+        except ValueError:
+            continue
+        if host:
+            hosts.add(host[4:] if host.startswith("www.") else host)
+    return tuple(sorted(hosts))
+
+
+def _scope(db, uid):
+    """None = may review every school; otherwise the set of schools this account moderates."""
+    rows = {row[0] for row in db.execute("SELECT school FROM campus_moderators WHERE account_id=?", (uid,))}
+    return None if "*" in rows else rows
 
 
 def _moderator(db, uid) -> bool:
-    return db.execute("SELECT 1 FROM campus_moderators WHERE school='gdut' AND account_id=?", (uid,)).fetchone() is not None
+    scope = _scope(db, uid)
+    return scope is None or bool(scope)
 
 
-def check_links(text: str) -> None:
-    """Only gdut.edu.cn and .gov.cn https links are allowed; anything link-like or markup-like is refused."""
+def _may_review(scope, school: str) -> bool:
+    return scope is None or school in scope
+
+
+def check_links(text: str, hosts: tuple[str, ...] = ALLOWED_LINK_HOSTS) -> None:
+    """Only https links on the given hosts (and their subdomains) are allowed; anything else link-like is refused."""
     if _MARKUP.search(text):
         raise _error(400, "markup_not_allowed")
     for match in _URL.finditer(text):
@@ -93,7 +127,7 @@ def check_links(text: str) -> None:
         except ValueError:
             raise _error(400, "link_not_allowed") from None
         if url.scheme != "https" or url.username or url.password or not any(
-            host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_LINK_HOSTS
+            host == allowed or host.endswith("." + allowed) for allowed in hosts
         ):
             raise _error(400, "link_not_allowed")
     remainder = _URL.sub(" ", text)
@@ -127,39 +161,89 @@ def _fingerprint(title: str, body: str) -> str:
 
 
 def _ensure_samples(db, now: int) -> None:
-    if db.execute("SELECT 1 FROM aid_posts WHERE school='gdut' AND is_sample=1 LIMIT 1").fetchone():
+    if db.execute("SELECT 1 FROM aid_posts WHERE school=? AND is_sample=1 LIMIT 1", (SAMPLE_SCHOOL,)).fetchone():
         return
     expires = (datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date() + timedelta(days=90)).isoformat()
     for category, campus, title, body, _days in SAMPLES:
         db.execute(
             """INSERT INTO aid_posts(school,account_id,category,campus,title,body,expires_on,status,flags,created,fingerprint,is_sample)
-               VALUES('gdut',NULL,?,?,?,?,?,'approved','',?,?,1)""",
-            (category, campus, title, body, expires, now, _fingerprint(title, body)),
+               VALUES(?,NULL,?,?,?,?,?,'approved','',?,?,1)""",
+            (SAMPLE_SCHOOL, category, campus, title, body, expires, now, _fingerprint(title, body)),
         )
 
 
 def _public(row, mine_id=None) -> dict:
     return {
-        "id": row["id"], "category": row["category"], "campus": row["campus"], "title": row["title"],
+        "id": row["id"], "school": row["school"], "school_name": SCHOOLS[row["school"]].name,
+        "category": row["category"], "campus": row["campus"], "title": row["title"],
         "body": row["body"], "expires_on": row["expires_on"], "solved": bool(row["solved"]),
         "created": row["created"], "sample": bool(row["is_sample"]),
         "author": "示例（非真实发言）" if row["is_sample"] else row["author"],
         "mine": mine_id is not None and row["account_id"] == mine_id,
+        "link_hosts": list(official_hosts(row["school"])),
     }
+
+
+def _settings(school: str | None) -> dict:
+    return {
+        "categories": CATEGORIES, "campuses": _campuses(school or SAMPLE_SCHOOL), "gdut_campuses": CAMPUSES,
+        "valid_days": list(VALID_DAYS),
+        "link_hosts": list(official_hosts(school)) if school else list(ALLOWED_LINK_HOSTS),
+        "limits": {"title": TITLE_MAX, "body": BODY_MAX, "daily_new": NEW_ACCOUNT_DAILY_LIMIT, "daily_trusted": TRUSTED_DAILY_LIMIT},
+    }
+
+
+def _visitor(db, request):
+    digest = _session_digest(request)
+    user = _session(db, digest) if digest else None
+    return user, (user["id"] if user else None)
+
+
+def _mine(db, uid, school: str | None = None) -> list[dict]:
+    if uid is None:
+        return []
+    rows = db.execute(
+        "SELECT id,school,title,category,status,flags,created,review_note FROM aid_posts WHERE account_id=? ORDER BY id DESC LIMIT 20", (uid,)
+    )
+    return [
+        {"id": r["id"], "school": r["school"], "school_name": SCHOOLS[r["school"]].name, "title": r["title"], "category": r["category"],
+         "status": r["status"], "flags": [f for f in r["flags"].split(",") if f], "created": r["created"], "note": r["review_note"]}
+        for r in rows
+    ]
+
+
+@router.get("/all")
+def stream(request: Request, category: str | None = None):
+    """Approved, unexpired posts from every school as one stream, newest first. Examples are left out."""
+    if category is not None and category not in CATEGORIES:
+        raise _error(400, "invalid_category")
+    now = _now()
+    with _database() as db:
+        user, uid = _visitor(db, request)
+        rows = db.execute(
+            """SELECT p.*, a.username AS author FROM aid_posts p JOIN accounts a ON a.id=p.account_id
+               WHERE p.status='approved' AND p.is_sample=0 AND p.expires_on>=:today
+                 AND (:category IS NULL OR p.category=:category)
+               ORDER BY p.id DESC LIMIT 100""",
+            {"today": _today(now), "category": category},
+        ).fetchall()
+        return _reply({
+            "open": True, "scope": "all", "username": user["username"] if user else None,
+            "moderator": bool(uid and _moderator(db, uid)), **_settings(None),
+            "entries": [_public(r, uid) for r in rows], "mine": _mine(db, uid),
+        })
 
 
 @router.get("/{school}")
 def board(school: str, request: Request, category: str | None = None):
-    if school not in PILOT_SCHOOLS:
-        return _reply({"open": False, "message": "互助区试点中，暂仅对广东工业大学开放", "entries": []})
+    _open_school(school)
     if category is not None and category not in CATEGORIES:
         raise _error(400, "invalid_category")
     now = _now()
-    digest = _session_digest(request)
     with _database() as db:
-        _ensure_samples(db, now)
-        user = _session(db, digest) if digest else None
-        uid = user["id"] if user else None
+        if school == SAMPLE_SCHOOL:
+            _ensure_samples(db, now)
+        user, uid = _visitor(db, request)
         rows = db.execute(
             """SELECT p.*, a.username AS author FROM aid_posts p LEFT JOIN accounts a ON a.id=p.account_id
                WHERE p.school=:school AND p.status='approved' AND p.expires_on>=:today
@@ -167,21 +251,10 @@ def board(school: str, request: Request, category: str | None = None):
                ORDER BY p.is_sample ASC, p.id DESC LIMIT 200""",
             {"school": school, "today": _today(now), "category": category},
         ).fetchall()
-        mine = []
-        if uid is not None:
-            mine = [
-                {"id": r["id"], "title": r["title"], "category": r["category"], "status": r["status"],
-                 "flags": [f for f in r["flags"].split(",") if f], "created": r["created"], "note": r["review_note"]}
-                for r in db.execute(
-                    "SELECT id,title,category,status,flags,created,review_note FROM aid_posts WHERE school=? AND account_id=? ORDER BY id DESC LIMIT 20",
-                    (school, uid),
-                )
-            ]
         return _reply({
-            "open": True, "username": user["username"] if user else None, "moderator": bool(uid and _moderator(db, uid)),
-            "categories": CATEGORIES, "campuses": CAMPUSES, "valid_days": list(VALID_DAYS),
-            "limits": {"title": TITLE_MAX, "body": BODY_MAX, "daily_new": NEW_ACCOUNT_DAILY_LIMIT, "daily_trusted": TRUSTED_DAILY_LIMIT},
-            "entries": [_public(r, uid) for r in rows], "mine": mine,
+            "open": True, "scope": school, "school": school, "school_name": SCHOOLS[school].name,
+            "username": user["username"] if user else None, "moderator": bool(uid and _moderator(db, uid)),
+            **_settings(school), "entries": [_public(r, uid) for r in rows], "mine": _mine(db, uid),
         })
 
 
@@ -191,24 +264,26 @@ def submit(school: str, writer: Writer, body: AccountBody):
     digest, username = writer
     if body.get("username") != username:
         raise _error(409, "account_changed")
-    category, campus = body.get("category"), body.get("campus")
+    category, campus = body.get("category"), body.get("campus", "all")
     if category not in CATEGORIES:
         raise _error(400, "invalid_category")
-    if campus not in CAMPUSES:
+    if campus not in _campuses(school):
         raise _error(400, "invalid_campus")
     valid_days = body.get("valid_days", 30)
     if type(valid_days) is not int or valid_days not in VALID_DAYS:
         raise _error(400, "invalid_validity")
     title = _clean(body.get("title"), TITLE_MAX, "invalid_title")
     text = _clean(body.get("body"), BODY_MAX, "invalid_body")
-    check_links(title)
-    check_links(text)
+    hosts = official_hosts(school)
+    check_links(title, hosts)
+    check_links(text, hosts)
     flags = risk_flags(title, text)
     now = _now()
     print_ = _fingerprint(title, text)
     with _database() as db:
         db.execute("BEGIN IMMEDIATE")
         uid = _require_session(db, digest)["id"]
+        # Every limit below counts the account's posts in ALL sections together, never per school.
         recent = db.execute("SELECT max(created) FROM aid_posts WHERE account_id=?", (uid,)).fetchone()[0]
         if recent is not None and now - recent < MIN_POST_INTERVAL:
             raise _error(429, "post_cooldown", retry_after=MIN_POST_INTERVAL - (now - recent))
@@ -225,7 +300,7 @@ def submit(school: str, writer: Writer, body: AccountBody):
                VALUES(?,?,?,?,?,?,?,'pending',?,?,?)""",
             (school, uid, category, campus, title, text, expires, ",".join(flags), now, print_),
         )
-    return _reply({"id": cursor.lastrowid, "status": "pending", "flags": flags}, 201)
+    return _reply({"id": cursor.lastrowid, "status": "pending", "flags": flags, "school": school, "school_name": SCHOOLS[school].name}, 201)
 
 
 @router.post("/{school}/posts/{post_id}/solved")
@@ -282,59 +357,84 @@ def report(school: str, post_id: int, writer: Writer, body: AccountBody):
     return _reply({"reported": True, "duplicate": not created}, 201 if created else 200)
 
 
-def _require_moderator(db, writer) -> int:
+# ---- one review queue for every school -------------------------------------------------------------------------
+def _require_moderator(db, writer):
     uid = _require_session(db, writer[0])["id"]
-    if not _moderator(db, uid):
+    scope = _scope(db, uid)
+    if scope is not None and not scope:
         raise _error(403, "forbidden")
-    return uid
+    return uid, scope
 
 
-@router.get("/{school}/admin/queue")
-def queue(school: str, writer: Writer):
-    _open_school(school)
+def _school_filter(school: str | None, scope):
+    if school in (None, ""):
+        return None
+    if school not in SCHOOLS:
+        raise _error(404, "unknown_school")
+    if not _may_review(scope, school):
+        raise _error(403, "forbidden")
+    return school
+
+
+@router.get("/admin/queue")
+def queue(writer: Writer, school: str | None = None):
     with _database() as db:
-        _require_moderator(db, writer)
+        _, scope = _require_moderator(db, writer)
+        only = _school_filter(school, scope)
+        mine = ",".join("?" * len(scope)) if scope is not None else ""
+        scoped = f" AND p.school IN ({mine})" if scope is not None else ""
+        args = list(scope) if scope is not None else []
         pending = db.execute(
-            """SELECT p.*, a.username AS author,
-                      (SELECT count(*) FROM aid_reports r WHERE r.post_id=p.id AND r.state='pending') AS reports,
-                      (SELECT group_concat(r.reason) FROM aid_reports r WHERE r.post_id=p.id AND r.state='pending') AS reasons
-               FROM aid_posts p JOIN accounts a ON a.id=p.account_id
-               WHERE p.school=? AND p.status='pending' ORDER BY (p.flags!='') DESC, p.id""",
-            (school,),
+            f"""SELECT p.*, a.username AS author,
+                       (SELECT count(*) FROM aid_reports r WHERE r.post_id=p.id AND r.state='pending') AS reports,
+                       (SELECT group_concat(r.reason) FROM aid_reports r WHERE r.post_id=p.id AND r.state='pending') AS reasons
+                FROM aid_posts p JOIN accounts a ON a.id=p.account_id
+                WHERE p.status='pending' AND (? IS NULL OR p.school=?){scoped}
+                ORDER BY (p.flags!='') DESC, p.id""",
+            [only, only, *args],
         ).fetchall()
         reported = db.execute(
-            """SELECT p.*, a.username AS author, count(r.reporter) AS reports, group_concat(r.reason) AS reasons
-               FROM aid_posts p JOIN accounts a ON a.id=p.account_id JOIN aid_reports r ON r.post_id=p.id AND r.state='pending'
-               WHERE p.school=? AND p.status='approved' GROUP BY p.id ORDER BY count(r.reporter) DESC, p.id""",
-            (school,),
+            f"""SELECT p.*, a.username AS author, count(r.reporter) AS reports, group_concat(r.reason) AS reasons
+                FROM aid_posts p JOIN accounts a ON a.id=p.account_id JOIN aid_reports r ON r.post_id=p.id AND r.state='pending'
+                WHERE p.status='approved' AND (? IS NULL OR p.school=?){scoped} GROUP BY p.id ORDER BY count(r.reporter) DESC, p.id""",
+            [only, only, *args],
         ).fetchall()
+        counts = {
+            row["school"]: row["n"] for row in db.execute(
+                f"SELECT school, count(*) AS n FROM aid_posts p WHERE status='pending'{scoped} GROUP BY school", args)
+        }
+
         def item(row):
             return {
-                "id": row["id"], "title": row["title"], "body": row["body"], "category": row["category"], "campus": row["campus"],
+                "id": row["id"], "school": row["school"], "school_name": SCHOOLS[row["school"]].name,
+                "title": row["title"], "body": row["body"], "category": row["category"], "campus": row["campus"],
                 "author": row["author"], "created": row["created"], "expires_on": row["expires_on"], "status": row["status"],
                 "flags": [f for f in row["flags"].split(",") if f], "reports": row["reports"],
                 "reasons": sorted(set((row["reasons"] or "").split(","))) if row["reasons"] else [],
             }
-        return _reply({"pending": [item(r) for r in pending], "reported": [item(r) for r in reported]})
+        return _reply({
+            "pending": [item(r) for r in pending], "reported": [item(r) for r in reported],
+            "counts": counts, "all_schools": scope is None, "schools": sorted(scope) if scope is not None else None,
+        })
 
 
-@router.get("/{school}/admin/log")
-def review_log(school: str, writer: Writer):
-    _open_school(school)
+@router.get("/admin/log")
+def review_log(writer: Writer, school: str | None = None):
     with _database() as db:
-        _require_moderator(db, writer)
+        _, scope = _require_moderator(db, writer)
+        only = _school_filter(school, scope)
+        scoped = f" AND p.school IN ({','.join('?' * len(scope))})" if scope is not None else ""
         rows = db.execute(
-            """SELECT l.id,l.post_id,l.action,l.note,l.created,l.flags,m.username AS moderator,p.title
-               FROM aid_reviews l JOIN accounts m ON m.id=l.moderator_id JOIN aid_posts p ON p.id=l.post_id
-               WHERE p.school=? ORDER BY l.id DESC LIMIT 100""",
-            (school,),
+            f"""SELECT l.id,l.post_id,l.action,l.note,l.created,l.flags,m.username AS moderator,p.title,p.school
+                FROM aid_reviews l JOIN accounts m ON m.id=l.moderator_id JOIN aid_posts p ON p.id=l.post_id
+                WHERE (? IS NULL OR p.school=?){scoped} ORDER BY l.id DESC LIMIT 100""",
+            [only, only, *(scope if scope is not None else [])],
         ).fetchall()
-        return _reply({"items": [dict(r) for r in rows]})
+        return _reply({"items": [{**dict(r), "school_name": SCHOOLS[r["school"]].name} for r in rows]})
 
 
-@router.post("/{school}/admin/posts/{post_id}/review")
-def review(school: str, post_id: int, writer: Writer, body: AccountBody):
-    _open_school(school)
+@router.post("/admin/posts/{post_id}/review")
+def review(post_id: int, writer: Writer, body: AccountBody):
     if body.get("username") != writer[1]:
         raise _error(409, "account_changed")
     action = body.get("action")
@@ -349,9 +449,9 @@ def review(school: str, post_id: int, writer: Writer, body: AccountBody):
     now = _now()
     with _database() as db:
         db.execute("BEGIN IMMEDIATE")
-        uid = _require_moderator(db, writer)
-        post = db.execute("SELECT * FROM aid_posts WHERE id=? AND school=? AND is_sample=0", (post_id, school)).fetchone()
-        if post is None:
+        uid, scope = _require_moderator(db, writer)
+        post = db.execute("SELECT * FROM aid_posts WHERE id=? AND is_sample=0", (post_id,)).fetchone()
+        if post is None or not _may_review(scope, post["school"]):
             raise _error(404, "not_found")
         if post["account_id"] == uid:
             raise _error(409, "own_post")
