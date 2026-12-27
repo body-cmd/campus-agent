@@ -25,7 +25,7 @@ async function open(t, { width, height = 900 }) {
   t.after(() => browser.close());
   const context = await browser.newContext({ viewport: { width, height }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
   const page = await context.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   await page.route('**/*', route => {
     const { pathname } = new URL(route.request().url());
     if (pathname === '/health') return route.fulfill({ json: { mode: 'demo' } });

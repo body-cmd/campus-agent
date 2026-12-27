@@ -1,4 +1,4 @@
-"""GDUT mutual-aid pilot: pre-moderation, spam rules, reports and school isolation."""
+"""Mutual-aid board: pre-moderation, global spam rules, reports, cross-school viewing and one review queue."""
 import pytest
 from fastapi.testclient import TestClient
 
@@ -22,14 +22,15 @@ def clock(monkeypatch):
 @pytest.fixture
 def world(tmp_path, monkeypatch, clock):
     monkeypatch.setenv("CAMPUS_DB_PATH", str(tmp_path / "aid.db"))
-    names = ["alice", "bob", "carol", "dave", "erin", "mod"]
+    names = ["alice", "bob", "carol", "dave", "erin", "mod", "gmod"]
     people = {n: TestClient(app, base_url=ORIGIN) for n in names}
     for name, client in people.items():
         assert client.post("/api/account/register", headers=HEADERS, json={"username": name, "password": PASSWORD}).is_success
     people["guest"] = TestClient(app, base_url=ORIGIN)
-    with accounts._database() as db:
-        uid = db.execute("SELECT id FROM accounts WHERE username='mod'").fetchone()["id"]
-        db.execute("INSERT INTO campus_moderators(school,account_id) VALUES('gdut',?)", (uid,))
+    with accounts._database() as db:  # "mod" reviews every school, "gmod" only GDUT
+        for name, scope in (("mod", "*"), ("gmod", "gdut")):
+            uid = db.execute("SELECT id FROM accounts WHERE username=?", (name,)).fetchone()["id"]
+            db.execute("INSERT INTO campus_moderators(school,account_id) VALUES(?,?)", (scope, uid))
     yield people
     for client in people.values():
         client.close()
@@ -41,16 +42,22 @@ def draft(**changes):
     return body
 
 
-def submit(client, name, **changes):
-    return client.post(f"{BASE}/posts", headers=HEADERS, json={"username": name, **draft(**changes)})
+def submit(client, name, school="gdut", **changes):
+    if school != "gdut":  # only GDUT has a campus list
+        changes.setdefault("campus", "all")
+    return client.post(f"/api/aid/{school}/posts", headers=HEADERS, json={"username": name, **draft(**changes)})
 
 
-def review(client, post_id, action, **extra):
-    return client.post(f"{BASE}/admin/posts/{post_id}/review", headers=HEADERS, json={"username": "mod", "action": action, **extra})
+def review(client, post_id, action, name="mod", **extra):
+    return client.post(f"/api/aid/admin/posts/{post_id}/review", headers=HEADERS, json={"username": name, "action": action, **extra})
+
+
+def titles(client, school="gdut"):
+    return [e["title"] for e in client.get(f"/api/aid/{school}").json()["entries"] if not e["sample"]]
 
 
 def public_titles(client):
-    return [e["title"] for e in client.get(BASE).json()["entries"] if not e["sample"]]
+    return titles(client)
 
 
 def test_new_post_waits_for_review_and_only_shows_after_approval(world):
@@ -62,7 +69,7 @@ def test_new_post_waits_for_review_and_only_shows_after_approval(world):
     assert public_titles(guest) == [] and public_titles(alice) == []
     mine = alice.get(BASE).json()["mine"]
     assert [(m["id"], m["status"]) for m in mine] == [(post_id, "pending")]
-    assert [p["id"] for p in mod.get(f"{BASE}/admin/queue").json()["pending"]] == [post_id]
+    assert [p["id"] for p in mod.get("/api/aid/admin/queue").json()["pending"]] == [post_id]
     assert review(mod, post_id, "approve").is_success
     assert public_titles(guest) == ["借一本高数教材"]
     entry = guest.get(BASE).json()["entries"][0]
@@ -83,9 +90,9 @@ def test_rejected_and_removed_posts_never_become_public(world):
     assert review(mod, second, "approve").is_success and public_titles(guest) == ["转让二手台灯"]
     assert review(mod, second, "remove", note="已失效").is_success
     assert public_titles(guest) == []
-    log = mod.get(f"{BASE}/admin/log").json()["items"]
+    log = mod.get("/api/aid/admin/log").json()["items"]
     assert [(i["post_id"], i["action"], i["moderator"]) for i in log] == [(second, "remove", "mod"), (second, "approve", "mod"), (first, "reject", "mod")]
-    assert world["alice"].get(f"{BASE}/admin/log").status_code == 403
+    assert world["alice"].get("/api/aid/admin/log").status_code == 403
 
 
 def test_new_accounts_get_two_posts_a_day(world, clock):
@@ -121,7 +128,7 @@ def test_contact_details_and_risk_words_are_flagged_and_need_acknowledgement(wor
     risky = submit(world["dave"], "dave", title="兼职", body="校园贷返利，扫码加入").json()
     assert phone["flags"] == ["contact"] and wechat["flags"] == ["contact"] and clean["flags"] == []
     assert set(risky["flags"]) == {"risk_word"}
-    queue = mod.get(f"{BASE}/admin/queue").json()["pending"]
+    queue = mod.get("/api/aid/admin/queue").json()["pending"]
     assert [p["id"] for p in queue][:3].count(clean["id"]) == 0, "flagged posts are listed before clean ones"
     assert queue[-1]["id"] == clean["id"] and queue[-1]["flags"] == []
     for post in (phone, wechat, risky):
@@ -178,11 +185,11 @@ def test_reports_are_deduplicated_and_three_reporters_send_a_post_back_to_review
     with accounts._database() as db:
         assert db.execute("SELECT count(*) FROM aid_reports WHERE post_id=?", (post,)).fetchone()[0] == 1
     assert public_titles(guest) == ["借一本高数教材"]
-    queue = mod.get(f"{BASE}/admin/queue").json()
+    queue = mod.get("/api/aid/admin/queue").json()
     assert queue["pending"] == [] and queue["reported"][0]["reports"] == 1
     assert send(carol, "carol").status_code == 201 and send(dave, "dave").status_code == 201
     assert public_titles(guest) == [], "three distinct reporters pull the post back into the queue"
-    queue = mod.get(f"{BASE}/admin/queue").json()
+    queue = mod.get("/api/aid/admin/queue").json()
     assert [p["id"] for p in queue["pending"]] == [post] and "reported" in queue["pending"][0]["flags"]
     assert review(mod, post, "approve").status_code == 409
     assert review(mod, post, "approve", acknowledge=True, note="已核实").is_success
@@ -190,28 +197,132 @@ def test_reports_are_deduplicated_and_three_reporters_send_a_post_back_to_review
     assert send(erin, "erin").status_code == 201, "an approved post can be reported again"
 
 
-def test_only_gdut_has_a_board_and_other_schools_see_nothing_of_it(world):
-    alice, mod, guest = world["alice"], world["mod"], world["guest"]
-    post = submit(alice, "alice").json()["id"]
-    assert review(mod, post, "approve").is_success
-    other = guest.get("/api/aid/pku").json()
-    assert other["open"] is False and other["entries"] == [] and "仅对广东工业大学开放" in other["message"]
-    assert guest.get("/api/aid/scut").json()["entries"] == []
-    denied = alice.post("/api/aid/pku/posts", headers=HEADERS, json={"username": "alice", **draft()})
-    assert denied.status_code == 403 and denied.json()["detail"] == "pilot_not_open"
-    assert mod.get("/api/aid/pku/admin/queue").status_code == 403
-    assert guest.get("/api/campus/pku", params={"month": "2027-01"}).json()["entries"] == []
+def test_every_school_has_its_own_board_and_only_gdut_has_example_posts(world):
+    guest = world["guest"]
+    from app.campus import SCHOOLS
+    for school in SCHOOLS:
+        board = guest.get(f"/api/aid/{school}")
+        assert board.status_code == 200, school
+        data = board.json()
+        assert data["open"] is True and data["school"] == school and data["school_name"] == SCHOOLS[school].name
+        if school != "gdut":
+            assert data["entries"] == [], f"{school} must start empty, with no invented posts"
+            assert data["campuses"] == {"all": "不限校区"}
+    assert guest.get("/api/aid/atlantis").status_code == 404
+    assert len([e for e in guest.get(BASE).json()["entries"] if e["sample"]]) == 3
+    assert guest.get("/api/aid/tsinghua").json()["entries"] == []
     assert guest.get("/api/campus/gdut", params={"month": "2027-01"}).json()["entries"] == [], "the older community feed is untouched"
-    assert [e["title"] for e in guest.get(BASE).json()["entries"] if not e["sample"]] == ["借一本高数教材"]
+
+
+def test_approved_posts_are_readable_from_any_school_and_in_one_stream(world, clock):
+    alice, bob, mod, guest = world["alice"], world["bob"], world["mod"], world["guest"]
+    tsinghua = submit(alice, "alice", "tsinghua", title="清华求助", body="清华园里哪里能借到羽毛球拍？").json()["id"]
+    pku = submit(bob, "bob", "pku", title="北大交流", body="想找人一起练英语口语。").json()["id"]
+    waiting = submit(world["carol"], "carol", "fudan", title="还在审核", body="这条还没有通过审核。").json()["id"]
+    assert titles(guest, "tsinghua") == titles(guest, "pku") == titles(guest, "fudan") == []
+    assert guest.get("/api/aid/all").json()["entries"] == [], "pending posts are in no public view"
+    assert review(mod, tsinghua, "approve").is_success
+    clock["now"] += 10
+    assert review(mod, pku, "approve").is_success
+    assert titles(guest, "tsinghua") == ["清华求助"] and titles(guest, "pku") == ["北大交流"]
+    assert titles(guest, "fudan") == [], "each school keeps its own section"
+    stream = guest.get("/api/aid/all").json()
+    assert [(e["title"], e["school"], e["school_name"]) for e in stream["entries"]] == [("北大交流", "pku", "北京大学"), ("清华求助", "tsinghua", "清华大学")]
+    assert all(not e["sample"] for e in stream["entries"]), "example posts stay out of the cross-school stream"
+    assert [e["title"] for e in guest.get("/api/aid/all", params={"category": "study"}).json()["entries"]] == []
+    assert waiting not in [e["id"] for e in stream["entries"]]
+    assert review(mod, waiting, "reject", note="不合适").is_success
+    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"]] == ["pku", "tsinghua"]
+    assert review(mod, tsinghua, "remove", note="已失效").is_success
+    assert [e["school"] for e in guest.get("/api/aid/all").json()["entries"]] == ["pku"]
+
+
+def test_posting_to_another_school_lands_in_that_schools_queue(world):
+    alice, mod, gmod, guest = world["alice"], world["mod"], world["gmod"], world["guest"]
+    post = submit(alice, "alice", "pku", title="想了解北大图书馆", body="外校同学能进馆自习吗？").json()
+    assert post["school"] == "pku" and post["school_name"] == "北京大学"
+    assert titles(guest, "pku") == [] and titles(alice, "pku") == []
+    queue = mod.get("/api/aid/admin/queue").json()
+    assert [(p["id"], p["school"], p["author"]) for p in queue["pending"]] == [(post["id"], "pku", "alice")]
+    assert mod.get("/api/aid/admin/queue", params={"school": "pku"}).json()["pending"][0]["school_name"] == "北京大学"
+    assert mod.get("/api/aid/admin/queue", params={"school": "gdut"}).json()["pending"] == []
+    assert gmod.get("/api/aid/admin/queue").json()["pending"] == [], "a GDUT-only moderator does not see other schools"
+    assert gmod.get("/api/aid/admin/queue", params={"school": "pku"}).status_code == 403
+    assert review(gmod, post["id"], "approve", name="gmod").status_code == 404
+    assert review(mod, post["id"], "approve").is_success
+    entry = guest.get("/api/aid/pku").json()["entries"][0]
+    assert (entry["author"], entry["school_name"], entry["title"]) == ("alice", "北京大学", "想了解北大图书馆")
+    assert alice.get("/api/aid/gdut").json()["mine"][0]["school_name"] == "北京大学"
+
+
+def test_the_daily_limit_cooldown_and_duplicates_count_across_all_sections(world, clock):
+    alice, bob = world["alice"], world["bob"]
+    assert submit(alice, "alice", "gdut", title="第一条", body="发给广工的内容").status_code == 201
+    quick = submit(alice, "alice", "pku", title="第二条", body="发给北大的内容")
+    assert quick.status_code == 429 and quick.json()["detail"] == "post_cooldown", "the cooldown is shared by every school"
+    clock["now"] += 61
+    assert submit(alice, "alice", "pku", title="第二条", body="发给北大的内容").status_code == 201
+    clock["now"] += 61
+    third = submit(alice, "alice", "tsinghua", title="第三条", body="发给清华的内容")
+    assert third.status_code == 429 and third.json()["detail"] == "daily_limit", "two posts in two sections already used the new-account cap"
+    assert submit(bob, "bob", "tsinghua", title="别人的", body="别人发给清华的内容").status_code == 201, "the cap belongs to the account"
+    clock["now"] += mutual_aid.DAY_SECONDS
+    assert submit(alice, "alice", "fudan", title="复旦", body="一条只发复旦的内容").status_code == 201
+    clock["now"] += 61
+    copy = submit(alice, "alice", "sjtu", title="复旦", body="一条只发复旦的内容")
+    assert copy.status_code == 409 and copy.json()["detail"] == "duplicate_post", "the same text is not accepted again for another school"
+
+
+def test_links_follow_the_target_schools_registry_hosts(world, clock):
+    alice = world["alice"]
+    from app.campus import SCHOOLS
+    from urllib.parse import urlsplit
+    assert "tsinghua.edu.cn" in mutual_aid.official_hosts("tsinghua")
+    assert "gdut.edu.cn" in mutual_aid.official_hosts("gdut") and "gov.cn" in mutual_aid.official_hosts("gdut")
+    assert "tsinghua.edu.cn" not in mutual_aid.official_hosts("gdut")
+    for school, record in SCHOOLS.items():
+        registry = {(urlsplit(r.url).hostname or "").removeprefix("www.") for r in record.resources.values()}
+        assert registry <= set(mutual_aid.official_hosts(school)), f"{school}: every registry host is allowed"
+        assert set(mutual_aid.official_hosts(school)) <= registry | {"gov.cn"}, f"{school}: nothing else is invented"
+    ok = submit(alice, "alice", "tsinghua", body="招生信息见 https://www.tsinghua.edu.cn/ 以官方为准")
+    assert ok.status_code == 201
+    clock["now"] += mutual_aid.DAY_SECONDS
+    wrong = submit(alice, "alice", "gdut", title="换个学校", body="招生信息见 https://www.tsinghua.edu.cn/ 以官方为准")
+    assert wrong.status_code == 400 and wrong.json()["detail"] == "link_not_allowed"
+    clock["now"] += mutual_aid.DAY_SECONDS
+    assert submit(alice, "alice", "gdut", title="政府链接", body="政策见 https://www.gov.cn/zhengce/ 可核对").status_code == 201
+
+
+def test_campus_choices_exist_only_for_gdut(world):
+    alice = world["alice"]
+    assert submit(alice, "alice", "pku", campus="university-town").status_code == 400
+    assert submit(alice, "alice", "pku", campus="all").status_code == 201
+
+
+def test_moderator_scopes_and_the_review_log_across_schools(world, clock):
+    alice, bob, mod, gmod = world["alice"], world["bob"], world["mod"], world["gmod"]
+    first = submit(alice, "alice", "pku", title="北大一", body="北大的内容一").json()["id"]
+    second = submit(bob, "bob", "gdut", title="广工一", body="广工的内容一").json()["id"]
+    queue = mod.get("/api/aid/admin/queue").json()
+    assert queue["counts"] == {"pku": 1, "gdut": 1} and queue["all_schools"] is True
+    scoped = gmod.get("/api/aid/admin/queue").json()
+    assert [p["id"] for p in scoped["pending"]] == [second] and scoped["all_schools"] is False and scoped["schools"] == ["gdut"]
+    assert review(gmod, second, "approve", name="gmod").is_success
+    assert review(mod, first, "reject", note="重复话题").is_success
+    log = mod.get("/api/aid/admin/log").json()["items"]
+    assert [(i["school"], i["action"], i["moderator"]) for i in log] == [("pku", "reject", "mod"), ("gdut", "approve", "gmod")]
+    assert [i["school"] for i in mod.get("/api/aid/admin/log", params={"school": "gdut"}).json()["items"]] == ["gdut"]
+    assert gmod.get("/api/aid/admin/log").json()["items"][0]["school"] == "gdut" and len(gmod.get("/api/aid/admin/log").json()["items"]) == 1
+    assert mod.get("/api/aid/admin/queue", params={"school": "atlantis"}).status_code == 404
 
 
 def test_only_moderators_review_and_nobody_reviews_their_own_post(world):
     alice, mod, guest = world["alice"], world["mod"], world["guest"]
     post = submit(alice, "alice").json()["id"]
-    assert guest.get(f"{BASE}/admin/queue").status_code == 401
-    assert alice.get(f"{BASE}/admin/queue").status_code == 403
-    assert alice.post(f"{BASE}/admin/posts/{post}/review", headers=HEADERS, json={"username": "alice", "action": "approve"}).status_code == 403
-    assert mod.post(f"{BASE}/admin/posts/{post}/review", headers=HEADERS, json={"username": "mod", "action": "bogus"}).status_code == 400
+    assert guest.get("/api/aid/admin/queue").status_code == 401
+    assert alice.get("/api/aid/admin/queue").status_code == 403
+    assert alice.post(f"/api/aid/admin/posts/{post}/review", headers=HEADERS, json={"username": "alice", "action": "approve"}).status_code == 403
+    assert mod.post(f"/api/aid/admin/posts/{post}/review", headers=HEADERS, json={"username": "mod", "action": "bogus"}).status_code == 400
     mine = submit(mod, "mod", title="版主自己的帖子", body="版主也不能自己审自己").json()["id"]
     assert review(mod, mine, "approve").status_code == 409
     assert public_titles(guest) == []

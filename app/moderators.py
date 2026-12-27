@@ -11,7 +11,7 @@ def main():
     load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["grant", "revoke"])
-    parser.add_argument("school", choices=sorted(SCHOOLS))
+    parser.add_argument("school", choices=sorted(SCHOOLS) + ["*"], help="a school id, or * for the mutual-aid queue of every school")
     parser.add_argument("username")
     args = parser.parse_args()
     with _database() as db:
