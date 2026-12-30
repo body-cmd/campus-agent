@@ -53,7 +53,10 @@ def assert_error(response, status, detail):
 
 
 def test_anonymous_planner_needs_session_without_initializing_database(database):
-    with browser() as client:
+    # Exercise the router alone: the application lifespan now initializes SQLite.
+    app = FastAPI()
+    app.include_router(accounts.router)
+    with browser(app) as client:
         assert client.get("/api/account").json() == {"username": None}
         assert_error(client.get("/api/planner"), 401, "unauthenticated")
         assert_error(put_section(client, "alice", "mit", "deadlines", 0, []), 401, "unauthenticated")
