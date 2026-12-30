@@ -227,3 +227,4 @@
     transition: none;
   }
 }
+.watch-chips[hidden] { display:none }

@@ -14,7 +14,7 @@ test('bilingual community search, activity and browser saves', {skip: !chromium 
   t.after(() => browser.close());
   const page = await browser.newPage({viewport:{width:360,height:800}});
   page.setDefaultTimeout(4000);
-  const schools = ['one','two'].map(id => ({
+  const schools = ['gdut','two'].map(id => ({
     id, name:id, english_name:id, aliases:[], region:'Japan', area:{name:'日本',en:'Japan'},
     services:{library:'https://example.org',homepage:'https://example.org'}
   }));
@@ -36,14 +36,14 @@ test('bilingual community search, activity and browser saves', {skip: !chromium 
   });
   const topics = page.locator('#topics > article');
   const select = value => page.selectOption('#topic-filter',value);
-  await page.goto('https://campus.test/demo?lang=zh-CN');
+  await page.goto('https://campus.test/demo?lang=zh-CN&school=two');
   await page.fill('#topic-search','图书馆 假期');
   assert.equal(await topics.count(),1);
   await page.click('.topic-save');
   await page.reload();
   await select('saved');
   assert.match(await topics.innerText(),/已收藏/);
-  await page.selectOption('#school','two');
+  await page.selectOption('#school','gdut');
   assert.equal(await topics.count(),0);
   assert.ok(await page.locator('#studio-community').evaluate(el => el.scrollWidth <= el.clientWidth));
   await page.goto('https://campus.test/campus?lang=en');

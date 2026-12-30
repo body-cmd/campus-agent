@@ -1,3 +1,4 @@
+import { visibleSchools } from './entry-config.js';
 import { mountGdutClassTimes } from './timetable-gdut.js';
 import { mountGdutLibrary } from './gdut-library.js';
 import { mountGdutCalendar } from './gdut-calendar.js';
@@ -26,7 +27,6 @@ installLanguagePicker($('planner-language'));
 const statusEl = $('hub-status');
 const loadingEl = $('hub-loading');
 const contentEl = $('hub-content');
-const backWrap = $('hub-back-wrap');
 
 function safeHttpsUrl(value) {
   try {
@@ -172,7 +172,6 @@ function renderHub(data) {
 
   loadingEl.hidden = true;
   contentEl.hidden = false;
-  backWrap.hidden = false;
 }
 
 async function init() {
@@ -180,7 +179,6 @@ async function init() {
   if (!id) {
     loadingEl.hidden = true;
     statusEl.textContent = t('notFound');
-    backWrap.hidden = false;
     return;
   }
   statusEl.textContent = t('loading');
@@ -189,7 +187,6 @@ async function init() {
     if (response.status === 404) {
       loadingEl.hidden = true;
       statusEl.textContent = t('notFound');
-      backWrap.hidden = false;
       return;
     }
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -337,7 +334,6 @@ async function init() {
     loadingEl.hidden = true;
     statusEl.setAttribute('data-error', '');
     statusEl.textContent = t('loadError');
-    backWrap.hidden = false;
   }
 }
 
@@ -347,11 +343,11 @@ async function setupSchoolSwitch() {
   const picker = $('hub-switch');
   const response = await fetch('/campus/schools?lang=' + encodeURIComponent(language));
   if (!response.ok) return;
-  const entries = await response.json();
+  const entries = visibleSchools(await response.json(), schoolIdFromPath(location.pathname));
   fillPicker(picker, entries);
   picker.value = schoolIdFromPath(location.pathname);
   picker.setAttribute('aria-label', t('hubLabel'));
   picker.onchange = () => location.assign('/campus/' + encodeURIComponent(picker.value) + location.search);
-  picker.hidden = false;
+  picker.hidden = entries.length < 2;
 }
 setupSchoolSwitch().catch(() => { $('hub-switch').hidden = true; });

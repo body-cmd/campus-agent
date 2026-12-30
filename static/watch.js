@@ -1,3 +1,4 @@
+import { entry, entrySchool, visibleSchools } from './entry-config.js';
 /* Day 31 VideoShelf ("校园画卷 · 视频架") — click-to-load official embeds only. */
 export const IFRAME_SANDBOX = 'allow-scripts allow-same-origin allow-presentation';
 
@@ -161,8 +162,7 @@ async function init() {
   const gridEl = document.getElementById('watch-grid');
   if (!gridEl || !chipsEl) return;
 
-  const params = new URLSearchParams(location.search);
-  let activeSchool = params.get('school') || '';
+  let activeSchool = entrySchool() || entry.defaultSchool;
 
   let payload;
   try {
@@ -175,13 +175,13 @@ async function init() {
   }
 
   const allVideos = Array.isArray(payload.videos) ? payload.videos : [];
-  const schools = Array.isArray(payload.schools) ? payload.schools : [];
+  const schools = visibleSchools(payload.schools ?? [], activeSchool);
 
   function render() {
     for (const btn of chipsEl.querySelectorAll('button')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.school === activeSchool));
     }
-    const filtered = activeSchool ? allVideos.filter(v => v.school_id === activeSchool) : allVideos;
+    const filtered = allVideos.filter(v => v.school_id === activeSchool);
     if (statusEl) {
       statusEl.textContent = filtered.length
         ? `已核实 ${schools.length} 所重点校 · 共 ${filtered.length} 条视频（点击封面后才加载第三方播放器）`
@@ -194,14 +194,7 @@ async function init() {
     gridEl.replaceChildren(...filtered.map(renderPosterCard));
   }
 
-  const allBtn = makeEl('button', 'ws-chip', `全部 (${allVideos.length})`);
-  allBtn.type = 'button';
-  allBtn.dataset.school = '';
-  allBtn.onclick = () => {
-    activeSchool = '';
-    render();
-  };
-  chipsEl.append(allBtn);
+  chipsEl.hidden = schools.length < 2;
 
   for (const s of schools) {
     const btn = makeEl('button', 'ws-chip', `${s.name} (${s.count})`);

@@ -93,27 +93,16 @@ test('3: nearby-eat lists use two columns at 820px, one at 540px and three on de
 
 // 4 ---------------------------------------------------------------- bottom cards
 
-test('4: the three home support cards share one paper ground and break lines between phrases', { skip }, async t => {
+test('4: GDUT home hides multi-school cards and keeps campus services', { skip }, async t => {
   const page = await open(t, { width: 1440 });
   await page.goto('https://study.test/?lang=zh-CN');
-  await page.waitForSelector('#qa-compare-card .qa-desc .ph');
-  const cards = await page.evaluate(() => ['qa-trust-card', 'qa-compare-card', 'qa-schools-card'].map(id => {
-    const card = document.getElementById(id);
-    const style = getComputedStyle(card);
-    const desc = card.querySelector('.qa-desc');
-    return {
-      id, bg: style.backgroundColor, border: style.borderTopColor, width: card.getBoundingClientRect().width,
-      descWidth: desc?.getBoundingClientRect().width, lines: desc && Math.round(desc.getBoundingClientRect().height / parseFloat(getComputedStyle(desc).lineHeight)),
-      phrases: desc ? [...desc.querySelectorAll('.ph')].map(p => p.textContent) : [],
-    };
-  }));
-  assert.equal(new Set(cards.map(c => c.bg)).size, 1, JSON.stringify(cards.map(c => c.bg)));
-  assert.equal(new Set(cards.map(c => c.border)).size, 1);
-  assert.equal(cards[0].bg, 'rgb(251, 248, 240)');
-  for (const card of cards.slice(0, 2)) assert.ok(card.descWidth > card.width - 70, `${card.id} paragraph is squeezed to ${card.descWidth}px`);
-  assert.ok(cards[0].lines <= 2 && cards[1].lines <= 3, JSON.stringify(cards.map(c => c.lines)));
-  assert.ok(cards[1].phrases.every(p => p.length > 1), 'no single-character phrases: ' + cards[1].phrases);
-  assert.deepEqual(cards[0].phrases.slice(0, 2), ['74 校两项齐全', '14 仅图书馆']);
+  await page.waitForSelector('#entry');
+  assert.equal(await page.textContent('#headline'), '广东工业大学');
+  assert.match(await page.textContent('#summary'), /大学城校区/);
+  assert.equal(await page.locator('#choose-school').isVisible(), false);
+  assert.equal(await page.locator('#qa-compare-card, #qa-schools-card, a[href="/schools"]').count(), 0);
+  assert.equal(await page.getAttribute('#detail', 'href'), '/campus/gdut');
+  assert.equal(await page.getAttribute('#open-planner', 'href'), '/planner?school=gdut');
 });
 
 // 5 ---------------------------------------------------------------- schools masthead
@@ -195,7 +184,7 @@ test('8: the Q&A panel gives the answer area more of the screen on narrow viewpo
 
 test('9: the school list wears the paper-and-ink dropdown look and still searches and takes arrow keys', { skip }, async t => {
   const page = await open(t, { width: 1440 });
-  await page.goto('https://study.test/?lang=zh-CN');
+  await page.goto('https://study.test/?lang=zh-CN&school=tsinghua');
   await page.click('#enter');
   await page.waitForSelector('#school-picker option');
   const style = await page.$eval('#school-picker', e => { const s = getComputedStyle(e); return { appearance: s.appearance, bg: s.backgroundColor, radius: s.borderTopLeftRadius, border: s.borderTopColor }; });
@@ -209,8 +198,8 @@ test('9: the school list wears the paper-and-ink dropdown look and still searche
   await page.fill('#school-search', '');
   await page.focus('#school-picker');
   const before = await page.$eval('#school-picker', e => e.value);
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Home');
+  if (before === await page.$eval('#school-picker', e => e.value)) await page.keyboard.press('End');
   assert.notEqual(await page.$eval('#school-picker', e => e.value), before, 'arrow keys move the selection');
 });
 

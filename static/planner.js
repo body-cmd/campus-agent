@@ -1,3 +1,4 @@
+import { entrySchool, entry } from './entry-config.js';
 import { campusClock, gdutToday, loadGdutToday, localGdutCourses } from './gdut-today.js';
 import { mountTimetable } from './timetable.js';
 import { mountDeadlines } from './deadlines.js';
@@ -234,13 +235,14 @@ schoolPicker.addEventListener('change', () => {
 });
 
 async function loadSchools() {
-  const requested = requestedSchool();
+  const requested = entrySchool(requestedSchool());
   try {
     const response = await fetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
     if (!response.ok) throw new Error('School directory unavailable');
     const groups = new Map();
     for (const school of await response.json()) {
       schools.set(school.id, school);
+      if (school.id !== requested && !entry.publicSchools.includes(school.id)) continue;
       if (!groups.has(school.region)) {
         const group = document.createElement('optgroup');
         group.label = regionName(school.region);

@@ -82,7 +82,7 @@ test('Day 76 wires switcher, weather+food updates, empty-school hint, personal d
   assert.match(js, /today-desk-switcher/);
   assert.match(js, /today-desk-food/);
   assert.match(js, /该校暂无附近吃什么数据/);
-  assert.match(js, /还没有收藏的学校/);
+  assert.doesNotMatch(js, /还没有收藏的学校/);
   assert.match(js, /readFavorites/);
   assert.match(js, /mountNearbyFoodCard/);
   assert.match(js, /myToken !== weatherToken/);

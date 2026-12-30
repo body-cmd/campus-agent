@@ -103,3 +103,4 @@ article.closed .listing-detail { background:var(--cb-paper,#f3ede1); color:var(-
 /* Day 182: vermilion marks the page's one primary action (post); other actions are paper-and-ink outlines. */
 #lookup button,#locate button,#events > button,#journal > button { background:#fbf8f2; color:var(--cb-ink,#211d18); border:1px solid var(--cb-line,#b9aa95); box-shadow:none }
 #lookup button:hover,#locate button:hover,#events > button:hover,#journal > button:hover { background:var(--cb-paper-deep,#e6dccb); border-color:var(--cb-ink,#211d18); text-decoration:underline }
+.switch[hidden] { display:none }

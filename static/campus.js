@@ -1,3 +1,4 @@
+import { entrySchool, visibleSchools } from './entry-config.js';
 import {language, languages, schoolName, regionName, areaName, schoolKeywords, normalizeSchoolQuery} from './i18n.js';
 import {localDateISO} from './calendar.js';
 import {requestedSchool, schoolPreference} from './school-choice.js';
@@ -1168,12 +1169,13 @@ try {
     .catch(() => {});
   if (Object.keys(initialPhotos).length) schoolPhotos = initialPhotos;
   const res = await fetch(demo ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`);
-  schools = await res.json();
+  const requested = entrySchool(requestedSchool());
+  schools = visibleSchools(await res.json(), requested);
+  document.querySelector('.switch').hidden = schools.length < 2;
   if (!Object.keys(initialPhotos).length) await photosPromise;
   for (const item of schools) item.searchText = schoolKeywords(item);
   for (const region of new Set(schools.map(s=>s.region))) $('continent').add(new Option(regionName(region),region));
   updateAreas();
-  const requested = requestedSchool();
   school = schools.find(s => s.id === requested) || schools[0];
   filter();
   if ($('campus-loading')) $('campus-loading').hidden = true;
