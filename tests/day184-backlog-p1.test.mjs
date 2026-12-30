@@ -100,7 +100,6 @@ test('4: GDUT home hides multi-school cards and keeps campus services', { skip }
     route.fulfill({ contentType: 'text/javascript', body: 'throw Error("stale module")' }));
   await page.goto('https://study.test/?lang=zh-CN');
   await page.waitForSelector('#entry');
-  assert.equal(await page.textContent('#school-opening-note'), '其他学校陆续开通中');
   assert.doesNotMatch(await page.innerText('#entry'), /学校名录|快速选校直达|全部\s*100\s*校|100\s*校核实覆盖|99\s*\/\s*100/);
   assert.equal(await page.locator('#today-desk .td-col').count() > 0, true);
   assert.equal(await page.textContent('#headline'), '广东工业大学');

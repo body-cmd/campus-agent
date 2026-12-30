@@ -306,7 +306,6 @@ if (!document.documentElement.lang.startsWith('zh')) {
   <section class="sysu-food" id="sysu-food" hidden aria-label="中大南校园附近吃什么"></section>
   <section class="gzhu-food" id="gzhu-food" hidden aria-label="广大大学城附近吃什么"></section>
   <div id="bento-root"></div>
-  <p id="school-opening-note" class="entry-cite-note" hidden></p>
 </section>
 <main class="workspace">
   <section class="card coming-up" id="coming-up" hidden></section>
@@ -668,7 +667,7 @@ function renderQaHistoryWidgets() {
 function historySchoolLabel(schoolId, savedName) {
   if (schoolId && schools.has(schoolId)) return schoolName(schools.get(schoolId));
   if (schoolId) return savedName || schoolId;
-  return t('allSchools');
+  return entry.publicSchools.length === 1 ? t('chat') : t('allSchools');
 }
 function setupEntry() {
   const quick = byId('quick-school');
@@ -813,12 +812,7 @@ function setupEntry() {
   if (entry.publicSchools.includes('scut')) mountScutFoodCard(byId('scut-food'));
   if (entry.publicSchools.includes('sysu')) mountSysuFoodCard(byId('sysu-food'));
   if (entry.publicSchools.includes('gzhu')) mountGzhuFoodCard(byId('gzhu-food'));
-  mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
-  if (entry.publicSchools.length === 1) {
-    const note = byId('school-opening-note');
-    note.textContent = zh ? '其他学校陆续开通中' : 'More universities coming soon.';
-    note.hidden = false;
-  }
+  mountBento(choice, enter, { mode: 'home', schools: entry.publicSchools.length > 1 ? [...schools.values()] : [] });
   frontDoor.hidden = false;
   document.body.classList.add('front');
 }
