@@ -1,3 +1,4 @@
+import { entrySchool, visibleSchools } from './entry-config.js';
 import {robustFetch} from './fetch-utils.js';
 import {installLanguagePicker, language, schoolName} from './i18n.js';
 import {requestedSchool} from './school-choice.js';
@@ -8,7 +9,7 @@ import { studentTranslator, localizePage } from './student-copy.js';
 
 const $ = id => document.getElementById(id);
 const t = studentTranslator(language);
-const school = requestedSchool();
+const school = entrySchool(requestedSchool());
 const key = lifeKey(school);
 let today = localDateISO();
 const categories = t('餐饮|交通|学习|住宿|购物|娱乐|其他','Meals|Travel|Study|Housing|Shopping|Fun|Other').split('|');
@@ -42,7 +43,7 @@ $('school').add(new Option(t('个人工作区','Personal'), ''));
 if (school) $('school').add(new Option(school,school,true,true));
 robustFetch(document.body.hasAttribute('data-demo') ? './schools.json' : `/campus/schools?lang=${encodeURIComponent(language)}`)
   .then(response=>response.json()).then(items=>{
-    for (const item of items) {
+    for (const item of visibleSchools(items, school)) {
       if (item.id === school) $('school').options[1].textContent = schoolName(item);
       else $('school').add(new Option(schoolName(item),item.id));
     }

@@ -1,3 +1,4 @@
+import { entrySchool, visibleSchools } from './entry-config.js';
 import { canonicalSemesterKey, degreeCopy, formatDegreeSummary, formatSemester, parseSemesterSeason } from './degree-copy.js';
 import {
   computeCreditSummary,
@@ -83,7 +84,7 @@ function syncNavLinks() {
     if (!['/', '/campus', '/life', '/learn', '/studio', '/planner', '/degree', '/books'].includes(link.pathname)) continue;
     const url = new URL(link.href);
     if (school) url.searchParams.set('school', school);
-    else url.searchParams.delete('school');
+    else url.searchParams.set('school', '');
     link.href = url.pathname + url.search;
   }
 }
@@ -421,18 +422,18 @@ semesterList.addEventListener('click', event => {
 schoolPicker.addEventListener('change', () => {
   const url = new URL(location.href);
   if (schoolPicker.value) url.searchParams.set('school', schoolPicker.value);
-  else url.searchParams.delete('school');
+  else url.searchParams.set('school', '');
   history.replaceState(null, '', url);
   loadWorkspace();
 });
 
 async function init() {
-  const requested = requestedSchool();
+  const requested = entrySchool(requestedSchool());
   try {
     const response = await fetch(`/campus/schools?lang=${encodeURIComponent(language)}`);
     if (response.ok) {
       const groups = new Map();
-      for (const school of await response.json()) {
+      for (const school of visibleSchools(await response.json(), requested)) {
         if (!groups.has(school.region)) {
           const group = document.createElement('optgroup');
           group.label = regionName(school.region);

@@ -1,3 +1,4 @@
+import { entrySchool } from './entry-config.js';
 import { robustFetch } from './fetch-utils.js';
 import { installLanguagePicker, language, schoolName, translate } from './i18n.js';
 import { plannerCopy } from './planner-copy.js';
@@ -12,7 +13,7 @@ import { requestedSchool } from './school-choice.js';
 const el = id => document.getElementById(id);
 const text = studentTranslator(language);
 const notes = el('notes');
-const school = requestedSchool();
+const school = entrySchool(requestedSchool());
 if (school || new URLSearchParams(location.search).has('school')) {
   for (const a of document.querySelectorAll('.masthead a')) {
     const url = new URL(a.href);

@@ -5,6 +5,7 @@ planner.css
 glass.css
 i18n.js
 school-choice.js
+entry-config.js
 calendar.js
 learn.js
 learn.css

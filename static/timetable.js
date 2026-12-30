@@ -1,3 +1,4 @@
+import { entrySchool, entry } from './entry-config.js';
 import { periodTimes, gdutPasteText, gdutSlot, gdutWarnings } from './timetable-gdut.js';
 import { calendarText, calendarTimestamp, downloadFile, localDateISO, parseCalendarDate, serializeCalendar } from "./calendar.js";
 import { formatDateInput, language, normalizeTimeInput, parseDateInput, translate } from "./i18n.js";
@@ -417,11 +418,13 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
         Object.assign(data.gdut, { verified: true, source: gdut.times.source_url, note: gdut.times.source_desc });
       }
       presets = data;
+      const querySchool = entrySchool();
+      const allowed = entry.publicSchools;
       for (const [code, entry] of Object.entries(data)) {
+        if (code !== querySchool && !allowed.includes(code)) continue;
         const tag = entry.verified ? txt.verified : txt.unverified;
         presetSelect.append(new Option(`${entry.name}（${tag}）`, code));
       }
-      const querySchool = new URLSearchParams(location.search).get("school") ?? "";
       if (querySchool && data[querySchool]) presetSelect.value = querySchool;
       updatePresetMeta();
     })
@@ -649,7 +652,7 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
 }
 
 function mountTimetableImport(root, store, persist) {
-  const isGdut = new URLSearchParams(location.search).get('school') === 'gdut';
+  const isGdut = entrySchool() === 'gdut';
   const context = isGdut ? gdutContext() : Promise.resolve({});
   let periods = [];
   const zh = language.startsWith("zh");
@@ -1058,7 +1061,7 @@ export function mountTimetable(root, store) {
   const exportButton = exportForm.querySelector('[data-action="export"]');
   const exportStatus = root.querySelector("[data-timetable-export-status]");
   const doc = root.ownerDocument;
-  const gdut = new URLSearchParams(location.search).get("school") === "gdut";
+  const gdut = entrySchool() === "gdut";
   const termSelect = doc.createElement("select");
   let exportContext;
   if (gdut) {

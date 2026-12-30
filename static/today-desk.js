@@ -337,16 +337,8 @@ export function mountTodayDesk(container, options = {}) {
   }
 
   function renderSwitcher() {
-    if (!favoriteSchools.length) {
-      const hint = el(
-        'p',
-        'td-empty td-switcher-empty',
-        zh ? '还没有收藏的学校，去' : 'No saved schools yet. Star schools in ',
-      );
-      const dirLink = el('a', 'td-link', zh ? '学校名录' : 'the directory');
-      dirLink.href = '/schools';
-      hint.append(dirLink, zh ? '收藏后可在此一键切换' : ' to switch here.');
-      switcherRow.replaceChildren(hint);
+    if (favoriteSchools.length < 2) {
+      switcherRow.replaceChildren();
       return;
     }
 
@@ -659,10 +651,15 @@ export function mountTodayDesk(container, options = {}) {
 
   async function loadNearbyFood(targetSchool) {
     const myToken = ++foodToken;
+    if (options.dedicatedFood?.includes(targetSchool?.id)) {
+      foodPanel.remove();
+      return;
+    }
     if (!targetSchool?.id) {
       renderFoodEmpty(null, zh ? '选择学校后显示附近吃什么' : 'Select a school to see nearby food');
       return;
     }
+    if (!foodPanel.parentNode) container.append(foodPanel);
     const cfg = getNearbyFoodConfig(targetSchool.id);
     if (!cfg) {
       renderFoodEmpty(targetSchool, zh ? '该校暂无附近吃什么数据' : 'No nearby food data for this school yet');

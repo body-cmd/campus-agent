@@ -356,3 +356,5 @@ body.aux-hidden #today-desk{display:none!important}
 #directory #school-picker option{padding:6px 8px;margin:1px 0;border-radius:4px;color:var(--dark);font:400 14px/1.4 Georgia,"Noto Serif SC",serif}
 #directory #school-picker option:hover{background:#ebddc3}
 #directory #school-picker option:checked{background:var(--dark) linear-gradient(var(--dark),var(--dark));color:#fffaf0}
+.td-switcher:empty{display:none}
+.td-grid,.td-subgrid{align-items:start}

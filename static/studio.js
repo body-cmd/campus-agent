@@ -1,3 +1,4 @@
+import { entrySchool } from './entry-config.js';
 import { robustFetch } from './fetch-utils.js';
 import { studioTranslator } from './studio-copy.js';
 import { installLanguagePicker, language as preferredLanguage, languages } from './i18n.js';
@@ -9,7 +10,7 @@ import { mountGrid } from './studio-grid.js';
 import { mountTutor } from './studio-tutor.js';
 
 const el = id => document.getElementById(id);
-const school = requestedSchool();
+const school = entrySchool(requestedSchool());
 // Older Studio links used ?ui=en or ?ui=zh. Consume it once so the picker can take over.
 const url = new URL(location.href);
 const legacy = url.searchParams.get('ui');

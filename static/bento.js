@@ -1,3 +1,4 @@
+import { entry, visibleSchools } from './entry-config.js';
 import { agendaFor } from './agenda.js';
 import { newsForDisplay } from './news-display.js';
 import { fetchDirectWeather } from './morning-brief.js';
@@ -622,35 +623,18 @@ function mountHomeBento(choice, enter, schools = []) {
     return a;
   };
 
-  const stamped = stampCount(readPassport(localStorage));
-  const tileCompare = makeTile({
-    id: 'qa-fun-compare',
-    svg: compareSvg(),
-    label: zh ? '双校对决' : 'Compare',
-    metric: zh ? '99/100 校已核实引用' : '99/100 cited schools',
-    href: '/campus/gdut#compare-title',
-  });
-  const tilePassport = makeTile({
-    id: 'qa-fun-passport',
-    svg: passportSvg(),
-    label: zh ? '校园护照' : 'Passport',
-    metric: zh
-      ? (stamped > 0 ? `100/100 张照片 · 已盖 ${stamped} 章` : '100/100 张校园照片')
-      : (stamped > 0 ? `100/100 photos · ${stamped} stamped` : '100/100 campus photos'),
-    href: '/campus/gdut#passport-title',
-  });
   const tileLot = makeTile({
     id: 'qa-fun-lot',
     svg: tubeSmallSvg(),
     label: zh ? '校园签筒' : 'Food lot',
-    metric: zh ? '5 校 111 处 OSM 地点' : '5 schools · 111 OSM spots',
+    metric: zh ? '附近吃什么' : 'Nearby food',
     href: '/campus/gdut#hub-lot-card',
   });
   const tileWatch = makeTile({
     id: 'qa-fun-watch',
     svg: playSmallSvg(),
     label: zh ? '视频架' : 'Watch',
-    metric: zh ? '10 校 32 条官方播放器' : '10 schools · 32 videos',
+    metric: zh ? '校园视频' : 'Campus videos',
     href: '/watch',
   });
   const tileXlegex = makeTile({
@@ -709,115 +693,19 @@ function mountHomeBento(choice, enter, schools = []) {
     metric: zh ? 'MIT · 梗词库' : 'MIT · Joke commits',
     href: '/games/commitment',
   });
-  funRow.append(tileCompare, tilePassport, tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper, tileLunar, tileCommitment);
+  funRow.append(tileLot, tileWatch, tileXlegex, tileWheel, tilePacman, tile2048, tileTetris, tileMinesweeper, tileLunar, tileCommitment);
   funCard.append(funHead, funRow);
 
   function syncFunLinks() {
-    const sid = choice?.value || 'gdut';
-    tileCompare.href = `/campus/${encodeURIComponent(sid)}#compare-title`;
-    tilePassport.href = `/campus/${encodeURIComponent(sid)}#passport-title`;
+    const sid = choice?.value || entry.defaultSchool;
     tileLot.href = `/campus/${encodeURIComponent(FOOD_PILOT_IDS.has(sid) ? sid : 'gdut')}#hub-lot-card`;
     tileWatch.href = VIDEO_SCHOOL_IDS.has(sid) ? `/watch?school=${encodeURIComponent(sid)}` : '/watch';
   }
   syncFunLinks();
   choice?.addEventListener?.('change', syncFunLinks);
 
-  // Card 2: 100-school verification coverage (live from /campus/trust)
-  const trustCard = document.createElement('section');
-  trustCard.id = 'qa-trust-card';
-  trustCard.className = 'qa-support-card olive';
-  const trustHead = document.createElement('header');
-  trustHead.append(node('h3', zh ? '100 校核实覆盖' : 'Verified coverage'));
-  const trustStat = node('strong', '99 / 100');
-  trustStat.className = 'qa-stat';
-  const trustDesc = node('p', '');
-  setPhrases(trustDesc, zh ? '74 校两项齐全 · 14 仅图书馆 · 11 仅校历 · 1 未核实' : '74 both · 14 library · 11 calendar · 1 unverified');
-  trustDesc.className = 'qa-desc';
-  const trustLink = node('a', zh ? '查看数据可信度 ↗' : 'View trust report ↗');
-  trustLink.href = '/trust';
-  trustCard.append(trustHead, trustStat, trustDesc, trustLink);
-
-  // Card 3: Featured cited duel (live from /campus/compare?a=gdut&b=scut)
-  const duelCard = document.createElement('section');
-  duelCard.id = 'qa-compare-card';
-  duelCard.className = 'qa-support-card tea';
-  const duelHead = document.createElement('header');
-  duelHead.append(node('h3', zh ? '热门双校对决' : 'Featured duel'));
-  const duelPair = node('strong', zh ? '广工 vs 华工' : 'GDUT vs SCUT');
-  duelPair.className = 'qa-stat-sm';
-  const duelDesc = node('p', '');
-  setPhrases(duelDesc, zh ? '基于已核实官方来源对比图书馆时段与校历节点。' : 'Compare library hours and calendar dates with citations.');
-  duelDesc.className = 'qa-desc';
-  const duelBtn = node('button', zh ? '问 AI 对比 →' : 'Ask AI to compare →');
-  duelBtn.type = 'button';
-  duelBtn.className = 'qa-inline-cta';
-  duelBtn.onclick = () => enter(zh ? '对比广东工业大学和华南理工大学的图书馆开放时间' : 'Compare GDUT and SCUT library hours');
-  duelCard.append(duelHead, duelPair, duelDesc, duelBtn);
-
-  // Card 4: Quick-jump global schools
-  const schoolsCard = document.createElement('section');
-  schoolsCard.id = 'qa-schools-card';
-  schoolsCard.className = 'qa-support-card';
-  const schoolsHead = document.createElement('header');
-  schoolsHead.append(node('h3', zh ? '快速选校直达' : 'Quick school hubs'));
-  const picksWrap = document.createElement('div');
-  picksWrap.className = 'qa-school-picks';
-  const featuredIds = ['gdut', 'scut', 'tsinghua', 'pku', 'oxford', 'mit'];
-  const bySchoolId = new Map(schools.map(s => [s.id, s]));
-  const pickList = featuredIds.map(id => bySchoolId.get(id)).filter(Boolean);
-  if (!pickList.length) pickList.push(...schools.slice(0, 6));
-  for (const s of pickList.slice(0, 6)) {
-    const a = document.createElement('a');
-    a.className = 'qa-school-chip';
-    a.href = `/campus/${encodeURIComponent(s.id)}`;
-    a.textContent = zh ? (s.name || s.id) : (s.english_name || s.name || s.id);
-    picksWrap.append(a);
-  }
-  const dirLink = node('a', zh ? '全部 100 校 ↗' : 'All 100 schools ↗');
-  dirLink.href = '/schools';
-  schoolsCard.append(schoolsHead, picksWrap, dirLink);
-
-  board.append(funCard, trustCard, duelCard, schoolsCard);
+  board.append(funCard);
   root.replaceChildren(board);
-
-  // Hydrate live verified counts without blocking first paint
-  fetch('/campus/trust')
-    .then(r => (r.ok ? r.json() : null))
-    .then(data => {
-      const tot = data?.totals;
-      if (!tot) return;
-      trustStat.textContent = `${tot.verified_any} / ${tot.schools}`;
-      setPhrases(trustDesc, zh
-        ? `${tot.verified_both} 校两项齐全 · ${tot.library_only} 仅图书馆 · ${tot.calendar_only} 仅校历 · ${tot.unverified} 未核实`
-        : `${tot.verified_both} both · ${tot.library_only} library · ${tot.calendar_only} calendar · ${tot.unverified} unverified`);
-      if (tot.photos) {
-        const sub = tilePassport.querySelector('small');
-        if (sub) {
-          sub.textContent = zh
-            ? (stamped > 0 ? `${tot.photos}/${tot.schools} 张照片 · 已盖 ${stamped} 章` : `${tot.photos}/${tot.schools} 张校园照片`)
-            : (stamped > 0 ? `${tot.photos}/${tot.schools} photos · ${stamped} stamped` : `${tot.photos}/${tot.schools} campus photos`);
-        }
-      }
-      const compareSub = tileCompare.querySelector('small');
-      if (compareSub) {
-        compareSub.textContent = zh
-          ? `${tot.verified_any}/${tot.schools} 校已核实引用`
-          : `${tot.verified_any}/${tot.schools} cited schools`;
-      }
-    })
-    .catch(() => {});
-
-  fetch('/campus/compare?a=gdut&b=scut')
-    .then(r => (r.ok ? r.json() : null))
-    .then(data => {
-      if (!data?.verdict?.length) return;
-      const citeCount = data.verdict.reduce((n, item) => n + (Array.isArray(item.citations) ? item.citations.length : 0), 0);
-      const first = data.verdict[0]?.summary || '';
-      if (first) {
-        setPhrases(duelDesc, zh ? `${first} 共 ${citeCount} 条官方引用。` : `${first} (${citeCount} official citations)`);
-      }
-    })
-    .catch(() => {});
 }
 
 function mountCompareCard(choice) {
@@ -933,7 +821,8 @@ function mountCompareCard(choice) {
     selA.dataset.ready = '1';
     fetch(`/campus/schools?lang=${encodeURIComponent(language)}`)
       .then(r => (r.ok ? r.json() : []))
-      .then(schools => {
+      .then(items => {
+        const schools = location.hash.startsWith('#compare') ? items : visibleSchools(items, choice.value);
         for (const s of schools) {
           const label = zh ? s.name : (s.english_name || s.name);
           selA.append(new Option(label, s.id));
@@ -1201,7 +1090,9 @@ export function mountBento(choice, enter, options = {}) {
       }
       renderTodayCards(data, choice.value);
       renderPassportCard(choice, data, null);
-      mountCompareCard(choice);
+      const compare = board.querySelector('.compare-card');
+      compare.hidden = entry.publicSchools.length < 2 && !location.hash.startsWith('#compare');
+      if (!compare.hidden) mountCompareCard(choice);
       renderMorningBriefSkeleton();
       el('board').classList.remove('waiting');
       fetch('/campus/context/' + encodeURIComponent(choice.value) + '?include_weather=false', {signal: request.signal})
