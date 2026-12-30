@@ -600,7 +600,7 @@ function schoolContext(school) {
 }
 
 import { fillPicker } from "/static/school-atlas.js";
-import { mountBento, exampleQuestions } from "/static/bento.js";
+import { mountBento, exampleQuestions } from "/static/bento.js?v=188.1";
 import {
   buildSchoolDeepLink,
   copyTextSafe,
@@ -616,7 +616,7 @@ import { mountTodayCampus } from "/static/today-campus.js";
 import { mountImportantDates } from "/static/important-dates.js";
 import { mountGdutFoodCard, mountScutFoodCard, mountSysuFoodCard, mountGzhuFoodCard } from "/static/gdut-food.js";
 import { mountSchoolWeatherCard } from "/static/school-weather.js";
-import { mountTodayDesk } from "/static/today-desk.js";
+import { mountTodayDesk } from "/static/today-desk.js?v=188.1";
 import { applyAuxVisibility, readUiPrefs, setUiPref } from "/static/qa-prefs.js";
 (function wireDay58Prefs() {
   const auxBtn = byId('toggle-aux');
@@ -667,7 +667,7 @@ function renderQaHistoryWidgets() {
 function historySchoolLabel(schoolId, savedName) {
   if (schoolId && schools.has(schoolId)) return schoolName(schools.get(schoolId));
   if (schoolId) return savedName || schoolId;
-  return t('allSchools');
+  return entry.publicSchools.length === 1 ? t('chat') : t('allSchools');
 }
 function setupEntry() {
   const quick = byId('quick-school');
@@ -812,7 +812,7 @@ function setupEntry() {
   if (entry.publicSchools.includes('scut')) mountScutFoodCard(byId('scut-food'));
   if (entry.publicSchools.includes('sysu')) mountSysuFoodCard(byId('sysu-food'));
   if (entry.publicSchools.includes('gzhu')) mountGzhuFoodCard(byId('gzhu-food'));
-  mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
+  mountBento(choice, enter, { mode: 'home', schools: entry.publicSchools.length > 1 ? [...schools.values()] : [] });
   frontDoor.hidden = false;
   document.body.classList.add('front');
 }
