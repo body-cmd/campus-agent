@@ -17,6 +17,13 @@ test('studio mobile handoff, exports, persistence and school isolation', {skip:!
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', async route => {
     const path = new URL(route.request().url()).pathname;
+    if (route.request().url().startsWith('https://fonts.googleapis.com/css2?')) {
+      return route.fulfill({ contentType: 'text/css', body: '' });
+    }
+    if (['/demo/static/fonts/ma-shan-zheng-display.woff2', '/demo/static/vendor/oneko/oneko.js',
+         '/demo/static/vendor/oneko/oneko.gif'].includes(path)) {
+      return route.fulfill({path:fileURLToPath(new URL('..'+path.slice(5),import.meta.url))});
+    }
     if (path === '/demo/studio.html') {
       const html = await readFile(new URL('../static/studio.html', import.meta.url),'utf8');
       return route.fulfill({contentType:'text/html',body:html.replace('<body>','<body data-demo>').replaceAll('/static/','./static/')});

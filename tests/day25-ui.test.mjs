@@ -20,7 +20,7 @@ test('Day 25 planner keeps 48px/30min week view, 44px mobile chips, and no passw
   const plannerCss = read('planner.css');
   const plannerHtml = read('planner.html');
   assert.ok(timetable.includes('pxPer30 = 48'));
-  assert.ok(timetable.includes('/planner/parse-schedule'));
+  assert.ok(!timetable.includes('/planner/parse-schedule'));
   assert.ok(plannerCss.includes('min-height: 44px'));
   assert.ok(plannerCss.includes('prefers-reduced-motion: reduce'));
   const navLinks = plannerHtml.match(/<nav[\s\S]*?<\/nav>/)[0].match(/<a /g).length;
