@@ -32,7 +32,8 @@ from starlette.types import Receive, Scope, Send
 
 load_dotenv()
 
-from .accounts import router as accounts_router  # noqa: E402
+from .db_backup import backup_loop  # noqa: E402
+from .accounts import initialize_database, router as accounts_router  # noqa: E402
 from .community import router as community_router  # noqa: E402
 from .mutual_aid import router as mutual_aid_router  # noqa: E402
 from .campus import (  # noqa: E402
@@ -143,7 +144,13 @@ async def lifespan(app: FastAPI):
     async with httpx.AsyncClient(trust_env=False) as client:
         app.state.http = client
         app.state.chat_cache = ResponseCache()
-        yield
+        path = await asyncio.to_thread(initialize_database)
+        async with create_task_group() as tasks:
+            tasks.start_soon(backup_loop, path)
+            try:
+                yield
+            finally:
+                tasks.cancel_scope.cancel()
 
 
 class _DisablePathSendForGzip:

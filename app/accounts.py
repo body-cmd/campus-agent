@@ -52,9 +52,12 @@ def _database() -> Iterator[sqlite3.Connection]:
         raise
 
 
-@contextmanager
-def _connection() -> Iterator[sqlite3.Connection]:
-    path = (_PROJECT_ROOT / (os.environ.get("CAMPUS_DB_PATH") or _DEFAULT_DB)).resolve()
+def database_path() -> Path:
+    return (_PROJECT_ROOT / (os.environ.get("CAMPUS_DB_PATH") or _DEFAULT_DB)).resolve()
+
+
+def initialize_database() -> Path:
+    path = database_path()
     if path not in _INITIALIZED:
         with _DB_INIT_LOCK:
             if path not in _INITIALIZED:
@@ -66,8 +69,16 @@ def _connection() -> Iterator[sqlite3.Connection]:
                 else:
                     os.close(fd)
                 with closing(sqlite3.connect(path)) as db:
+                    if db.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
+                        raise RuntimeError("SQLite WAL unavailable")
                     db.executescript(_SCHEMA)
                 _INITIALIZED.add(path)
+    return path
+
+
+@contextmanager
+def _connection() -> Iterator[sqlite3.Connection]:
+    path = initialize_database()
     with closing(sqlite3.connect(path)) as db, db:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys = ON")
