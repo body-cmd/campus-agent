@@ -1,5 +1,5 @@
 // Bump for every Day release (188, 189, ...); increment the suffix for hotfixes.
-const VERSION = '187.2';
+const VERSION = '187.3';
 const PREFIX = 'campus-agent-shell-';
 const CACHE = PREFIX + VERSION;
 const OFFLINE = '/static/pwa/offline.html';

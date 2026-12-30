@@ -8,7 +8,7 @@ import {
   CALENDAR_DAYS, MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, isTime, isWeekday,
   parseIcsText, parseTimetableImport, previewImportRows, scheduleOverlaps,
 } from "./timetable-import.js";
-import { courseDedupeKey, isDuplicateCourse, parseScheduleViaChat } from "./timetable-chat-parse.js";
+import { courseDedupeKey, isDuplicateCourse, parseSchedule } from "./timetable-parse.js";
 import { mountMonthCalendar } from "./month-calendar.js";
 
 const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
@@ -289,19 +289,17 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
   const zh = language.startsWith("zh");
   const txt = zh ? {
     heading: "粘贴课表智能解析",
-    privacy: "仅解析本次粘贴的文本，不索要教务密码或 Cookie，不写入服务端；预览确认后才保存到浏览器本地。",
+    privacy: "仅在浏览器本地解析，不上传课表，不索要教务密码或 Cookie，不写入服务端；预览确认后才保存到浏览器本地。",
     preset: "上课时间预设",
     placeholder: "例如：\n周一 08:30-10:05 物理实验（单周） @实验楼301\n周二 第1-2节 计算机网络 @理教201\n周三 19:00-21:35 软件工程 @教二101",
     inputLabel: "粘贴课表文本",
     parseBtn: "解析预览",
-    parseChatBtn: "用 /chat 模型解析",
     confirmBtn: "添加选中课程",
     cancelBtn: "取消预览",
     emptyText: "请先粘贴课表文本。",
     parsing: "正在解析…",
-    error: "解析服务暂不可用，请稍后重试。",
+    error: "无法解析，请只粘贴课表或改用文件导入。",
     summary: "解析方式：{mode} · 候选 {c} 条 · 警告 {w} 条（未写入服务端）",
-    modeLlm: "模型解析",
     modeRules: "规则解析",
     dupBadge: "重复课程（已跳过）",
     editName: "课程名",
@@ -320,19 +318,17 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
     autoNone: "不指定学校预设（直接识别 HH:MM）",
   } : {
     heading: "Paste & parse schedule",
-    privacy: "Only the pasted text is parsed. No passwords or cookies are requested and nothing is saved on the server; save to localStorage only after preview confirmation.",
+    privacy: "Parsed locally in this browser. No passwords or cookies are requested and nothing is saved on the server; save to localStorage only after preview confirmation.",
     preset: "Bell-schedule preset",
     placeholder: "Example:\nMon 08:30-10:05 Physics Lab (odd) @Lab 301\nTue 19:00-21:35 Software Engineering @Room 101",
     inputLabel: "Schedule text",
     parseBtn: "Parse preview",
-    parseChatBtn: "Parse via /chat LLM",
     confirmBtn: "Add selected",
     cancelBtn: "Cancel preview",
     emptyText: "Paste schedule text first.",
     parsing: "Parsing…",
-    error: "Parsing service is unavailable. Please try again later.",
+    error: "Paste only schedule rows or use file import.",
     summary: "Mode: {mode} · {c} candidate(s) · {w} warning(s) (not persisted server-side)",
-    modeLlm: "LLM",
     modeRules: "Rules",
     dupBadge: "Duplicate (skipped)",
     editName: "Course",
@@ -364,7 +360,6 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
       </label>
       <div class="toolbar">
         <button type="submit" data-action="parse-preview">${txt.parseBtn}</button>
-        <button type="button" class="secondary" data-action="parse-chat-preview">${txt.parseChatBtn}</button>
       </div>
     </form>
     <p class="status" data-parse-status role="status"></p>
@@ -389,7 +384,6 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
   const summary = root.querySelector("[data-parse-summary]");
   const warningList = root.querySelector("[data-parse-warnings]");
   const list = root.querySelector("[data-parse-list]");
-  const chatBtn = root.querySelector('[data-action="parse-chat-preview"]');
   const confirm = root.querySelector('[data-action="parse-confirm"]');
   const cancel = root.querySelector('[data-action="parse-cancel"]');
   const compareButton = doc.createElement("button");
@@ -455,7 +449,7 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
     let dupCount = 0;
 
     summary.textContent = txt.summary
-      .replace("{mode}", data.mode === "llm" ? txt.modeLlm : txt.modeRules)
+      .replace("{mode}", txt.modeRules)
       .replace("{c}", String(candidates.length))
       .replace("{w}", String(warnings.length));
     warningList.replaceChildren(...warnings.map(w => {
@@ -567,55 +561,14 @@ function mountTimetableParse(root, store, persist, getEntries, compare) {
     }));
     try {
       const school = presetSelect.value;
-      const response = await fetch("/planner/parse-schedule", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: school === "gdut" && gdut ? gdutPasteText(raw, gdut.periods) : raw,
-          school: school || null,
-          existing,
-          language,
-        }),
-      });
-      if (response.status === 429) {
-        showStatus(status, zh ? "解析请求太频繁，请稍后再试。" : "Too many parse requests. Please wait.", true);
-        return;
-      }
-      if (!response.ok) throw new Error(String(response.status));
-      const data = await response.json();
+      const text = school === "gdut" && gdut ? gdutPasteText(raw, gdut.periods) : raw;
+      const data = parseSchedule(text, presets[school], existing, zh);
       if (gdut && school === "gdut") {
         data.warnings = gdutWarnings(data.warnings, gdut.periods, zh);
       }
       renderParsedPreview(data);
     } catch {
       showStatus(status, txt.error, true);
-    }
-  });
-
-  chatBtn.addEventListener("click", async () => {
-    const raw = textField.value.trim();
-    hide();
-    if (!raw) {
-      showStatus(status, txt.emptyText, true);
-      textField.focus();
-      return;
-    }
-    showStatus(status, txt.parsing);
-    chatBtn.disabled = true;
-    try {
-      const result = await parseScheduleViaChat(raw, {
-        school: presetSelect.value || null,
-        language,
-      });
-      if (!result.ok) {
-        showStatus(status, result.error || txt.error, true);
-        return;
-      }
-      renderParsedPreview(result);
-    } catch (error) {
-      showStatus(status, error?.message || txt.error, true);
-    } finally {
-      chatBtn.disabled = false;
     }
   });
 

@@ -15,12 +15,11 @@ def test_bad_weather_shapes_are_unavailable(monkeypatch):
         asyncio.run(check(payload))
 
 
-def test_expired_keys_swept_from_both_limiters(monkeypatch):
+def test_expired_keys_swept_from_chat_limiter(monkeypatch):
     monkeypatch.setattr(main, "_next_sweep", 0)
-    for name in ("_chat_requests", "_parse_requests"):
-        monkeypatch.setattr(main, name, {"old": deque([1]), "live": deque([199])})
+    monkeypatch.setattr(main, "_chat_requests", {"old": deque([1]), "live": deque([199])})
     main._expire_request_keys(200)
-    assert list(main._chat_requests) == list(main._parse_requests) == ["live"]
+    assert list(main._chat_requests) == ["live"]
 
 
 def test_sqlite_busy_returns_retryable_failure(tmp_path, monkeypatch):

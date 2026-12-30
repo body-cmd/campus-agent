@@ -226,7 +226,7 @@ class _JsonBodyLimit:
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send):
-        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"].rstrip("/") not in ("/chat", "/planner/parse-schedule"):
+        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"].rstrip("/") != "/chat":
             return await self.app(scope, receive, send)
         length = dict(scope["headers"]).get(b"content-length", b"0")
         if not length.isdigit():
@@ -513,11 +513,6 @@ def reset_chat_rate_limit() -> None:
     global _next_sweep
     _next_sweep = 0
     _chat_requests.clear()
-    _parse_requests.clear()
-
-
-PARSE_RATE_LIMIT_PER_MINUTE = int(os.environ.get("PARSE_RATE_LIMIT_PER_MINUTE", "12"))
-_parse_requests: dict[str, deque[float]] = {}
 
 
 _next_sweep = 0.0
@@ -528,22 +523,9 @@ def _expire_request_keys(now: float) -> None:
     if now < _next_sweep:
         return
     _next_sweep = now + _CHAT_WINDOW_SECONDS
-    for buckets in (_chat_requests, _parse_requests):
-        for key, times in list(buckets.items()):
-            if not times or times[-1] <= now - _CHAT_WINDOW_SECONDS:
-                del buckets[key]
-
-
-def _check_parse_rate_limit(request: Request) -> None:
-    now = time.monotonic()
-    _expire_request_keys(now)
-    ip = _client_ip(request)
-    seen = _parse_requests.setdefault(ip, deque())
-    while seen and seen[0] <= now - _CHAT_WINDOW_SECONDS:
-        seen.popleft()
-    if len(seen) >= PARSE_RATE_LIMIT_PER_MINUTE:
-        raise HTTPException(status_code=429, headers={"Retry-After": "60"}, detail="解析请求太频繁，请稍后再试。")
-    seen.append(now)
+    for key, times in list(_chat_requests.items()):
+        if not times or times[-1] <= now - _CHAT_WINDOW_SECONDS:
+            del _chat_requests[key]
 
 
 def _client_ip(request: Request) -> str:
@@ -642,22 +624,9 @@ async def chat(req: ChatRequest, request: Request) -> StreamingResponse:
     )
 
 
-@app.post("/planner/parse-schedule")
-async def planner_parse_schedule(request: Request):
-    from .schedule_parse import ParseScheduleRequest, parse_schedule
-    _check_parse_rate_limit(request)
-    try:
-        payload = await request.json()
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail="请求 JSON 无效。") from exc
-    try:
-        req = ParseScheduleRequest.model_validate(payload)
-    except Exception as exc:
-        from pydantic import ValidationError
-        if isinstance(exc, ValidationError):
-            raise HTTPException(status_code=422, detail=exc.errors(include_url=False, include_context=False, include_input=False)) from exc
-        raise
-    return (await parse_schedule(req, getattr(app.state, "http", None))).model_dump()
+@app.post("/planner/parse-schedule", include_in_schema=False)
+async def planner_parse_schedule():
+    raise HTTPException(status_code=410, detail="课表仅支持浏览器本地解析，请刷新页面。")
 
 
 if __name__ == "__main__":  # python -m app.main also works
