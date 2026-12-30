@@ -306,6 +306,7 @@ if (!document.documentElement.lang.startsWith('zh')) {
   <section class="sysu-food" id="sysu-food" hidden aria-label="中大南校园附近吃什么"></section>
   <section class="gzhu-food" id="gzhu-food" hidden aria-label="广大大学城附近吃什么"></section>
   <div id="bento-root"></div>
+  <p id="school-opening-note" class="entry-cite-note" hidden></p>
 </section>
 <main class="workspace">
   <section class="card coming-up" id="coming-up" hidden></section>
@@ -600,7 +601,7 @@ function schoolContext(school) {
 }
 
 import { fillPicker } from "/static/school-atlas.js";
-import { mountBento, exampleQuestions } from "/static/bento.js";
+import { mountBento, exampleQuestions } from "/static/bento.js?v=188.1";
 import {
   buildSchoolDeepLink,
   copyTextSafe,
@@ -616,7 +617,7 @@ import { mountTodayCampus } from "/static/today-campus.js";
 import { mountImportantDates } from "/static/important-dates.js";
 import { mountGdutFoodCard, mountScutFoodCard, mountSysuFoodCard, mountGzhuFoodCard } from "/static/gdut-food.js";
 import { mountSchoolWeatherCard } from "/static/school-weather.js";
-import { mountTodayDesk } from "/static/today-desk.js";
+import { mountTodayDesk } from "/static/today-desk.js?v=188.1";
 import { applyAuxVisibility, readUiPrefs, setUiPref } from "/static/qa-prefs.js";
 (function wireDay58Prefs() {
   const auxBtn = byId('toggle-aux');
@@ -813,6 +814,11 @@ function setupEntry() {
   if (entry.publicSchools.includes('sysu')) mountSysuFoodCard(byId('sysu-food'));
   if (entry.publicSchools.includes('gzhu')) mountGzhuFoodCard(byId('gzhu-food'));
   mountBento(choice, enter, { mode: 'home', schools: [...schools.values()] });
+  if (entry.publicSchools.length === 1) {
+    const note = byId('school-opening-note');
+    note.textContent = zh ? '其他学校陆续开通中' : 'More universities coming soon.';
+    note.hidden = false;
+  }
   frontDoor.hidden = false;
   document.body.classList.add('front');
 }

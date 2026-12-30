@@ -95,8 +95,14 @@ test('3: nearby-eat lists use two columns at 820px, one at 540px and three on de
 
 test('4: GDUT home hides multi-school cards and keeps campus services', { skip }, async t => {
   const page = await open(t, { width: 1440 });
+  // Simulate a returning browser whose cache still serves pre-GDUT modules.
+  await page.route(/\/static\/(bento|today-desk)\.js$/, route =>
+    route.fulfill({ contentType: 'text/javascript', body: 'throw Error("stale module")' }));
   await page.goto('https://study.test/?lang=zh-CN');
   await page.waitForSelector('#entry');
+  assert.equal(await page.textContent('#school-opening-note'), '其他学校陆续开通中');
+  assert.doesNotMatch(await page.innerText('#entry'), /学校名录|快速选校直达|全部\s*100\s*校|100\s*校核实覆盖|99\s*\/\s*100/);
+  assert.equal(await page.locator('#today-desk .td-col').count() > 0, true);
   assert.equal(await page.textContent('#headline'), '广东工业大学');
   assert.match(await page.textContent('#summary'), /大学城校区/);
   assert.equal(await page.locator('#choose-school').isVisible(), false);
