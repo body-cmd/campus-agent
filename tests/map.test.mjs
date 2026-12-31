@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
+import {sceneFeatures} from '../static/map-view.js';
 import {directory,search} from '../static/map-search.js';
 
 const read = path => readFileSync(new URL('../static/'+path,import.meta.url));
@@ -41,6 +42,7 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
   page.on('pageerror',err => t.diagnostic(err.message));
   page.on('console',msg => {if(msg.type()==='error') t.diagnostic(msg.text().slice(0,180));});
   page.setDefaultTimeout(15000);
+  await page.addInitScript(() => Object.defineProperty(navigator,'hardwareConcurrency',{value:2}));
   await page.goto(origin+'/map');
   await page.waitForSelector('#labels span');
   await page.evaluate(() => {
@@ -48,6 +50,7 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
     const set = proto.setFeatureState;
     proto.setFeatureState = function(target, state) {
       const result = set.call(this,target,state);
+      window.scene = this;
       window.selected = this.getFeatureState(target).selected;
       return result;
     };
@@ -59,6 +62,37 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
   assert.match(await page.textContent('#card h2'),/图书馆/);
   assert.ok(await page.isDisabled('#to'));
   await page.waitForFunction(() => window.selected === true);
+  const link = page.url();
+  assert.equal(await page.getAttribute('#dimension','aria-pressed'),'false');
+  await page.click('#dimension');
+  await page.waitForFunction(() => scene.getPitch() >= 44.99 && scene.loaded());
+  assert.ok(await page.isVisible('#height-note'));
+  assert.ok(await page.isVisible('#slow'));
+  assert.equal(page.url(),link);
+  assert.match(await page.textContent('#card h2'),/图书馆/);
+  // Hit a visible library extrusion through the real canvas, not the search control.
+  const point = await page.evaluate(() => {
+    const key = new URLSearchParams(location.hash.slice(1)).get('place');
+    const canvas = scene.getCanvas().getBoundingClientRect();
+    for (let dy=-80;dy<=80;dy+=5) {
+      const x=canvas.width/2, y=canvas.height/2+dy;
+      const hit=scene.queryRenderedFeatures([x,y],{layers:['volumes']})[0];
+      if (hit?.properties.key === key && hit.state.selected) return [canvas.left+x,canvas.top+y];
+    }
+  });
+  assert.ok(point);
+  const camera = await page.evaluate(() => ({center:scene.getCenter().toArray(),zoom:scene.getZoom(),pitch:scene.getPitch()}));
+  await page.click('#close');
+  assert.equal(await page.isVisible('#card'),false);
+  await page.evaluate(camera => scene.jumpTo(camera) && true, camera);
+  await page.waitForFunction(() => scene.loaded());
+  await page.mouse.click(...point);
+  await page.waitForSelector('#card:not([hidden])');
+  await page.click('#flat');
+  await page.waitForFunction(() => scene.getPitch() === 0);
+  assert.equal(await page.isVisible('#height-note'),false);
+  assert.equal(page.url(),link);
+  assert.match(await page.textContent('#card h2'),/图书馆/);
   await page.waitForFunction(() => document.querySelector('#offline').textContent.includes('已就绪'));
   await page.evaluate(() => fetch('/static/data/gdut-class-times.json'));
   assert.equal(await page.evaluate(async () => Boolean(await caches.match('/static/data/gdut-class-times.json'))),false);
@@ -82,4 +116,19 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
   await page.press('input','Enter');
   await page.waitForFunction(() => document.querySelector('#card h2').textContent === '第一饭堂');
   assert.deepEqual(external,[]);
+});
+
+test('only known volumes rise above the floor or parent roof', () => {
+  const features = sceneFeatures(JSON.parse(read(dataURL)));
+  const main = features.filter(f => f.properties.group === 'building');
+  assert.equal(main.filter(f => !('h' in f.properties)).length,10);
+  const parts = features.filter(f => f.properties.group === 'part');
+  assert.equal(parts.length,33);
+  for (const {properties:p} of parts) {
+    assert.equal(p.base,main.find(f => f.properties.key === p.key).properties.h);
+    assert.ok(p.h > p.base);
+  }
+  const base = {id:'b',properties:{kind:'building',height_m:8,base_m:0}};
+  const raised = {properties:{kind:'part',parent_id:'b',base_m:12,height_m:16}};
+  assert.equal(sceneFeatures({features:[base,raised]})[1].properties.base,12);
 });
