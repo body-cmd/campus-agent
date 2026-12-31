@@ -15,6 +15,11 @@
 <aside>
 <form role="search"><input type="search" aria-label="搜索建筑或店铺" placeholder="搜楼名、简称、食堂或店铺" disabled><button>搜索</button></form>
 <div id="filters" aria-label="地点分类"></div>
+<details id="walk"><summary>步行路线</summary>
+<label>起点<select id="start"></select></label>
+<label>终点<select id="end"></select></label>
+<div class="actions"><button id="swap">交换起终点</button><button id="share">复制路线链接</button><button id="clear">清除</button></div>
+<p role="status" id="distance"></p></details>
 <section id="card" hidden aria-live="polite">
 <button id="close" aria-label="关闭地点信息">×</button><h2></h2>
 <dl></dl>
@@ -34,7 +39,7 @@
 </section>
 </div>
 <footer><h2>地图数据说明</h2>
-<p>校内自用 · OpenStreetMap 快照 <time></time> · WGS-84。建筑轮廓与地点信息仅供辨识，出入口和通行情况以现场为准。当前不提供路线规划。</p>
+<p>校内自用 · OpenStreetMap 快照 <time></time> · WGS-84。建筑轮廓与地点信息仅供辨识，出入口和通行情况以现场为准。步行路线仅限已核实的入口，时间按每分钟 80 米估算。</p>
 <p><a href="https://www.openstreetmap.org/relation/13970407">校区边界</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · <span id="offline">离线资源尚未就绪</span></p></footer>
 </main>
 <script src="/static/oneko-toggle.js" data-oneko-src="/static/vendor/oneko/oneko.js" data-cat="/static/vendor/oneko/oneko.gif" defer></script></body></html>

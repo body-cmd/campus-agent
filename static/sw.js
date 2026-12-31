@@ -1,5 +1,5 @@
 // Bump for every Day release (188, 189, ...); increment the suffix for hotfixes.
-const VERSION = '192.0';
+const VERSION = '193.0';
 const PREFIX = 'campus-agent-shell-';
 const CACHE = PREFIX + VERSION;
 const OFFLINE = '/static/pwa/offline.html';
@@ -74,7 +74,7 @@ self.addEventListener('message', event => {
   const {type, dataURL} = event.data || {};
   if (type !== 'cache-map' || !/^\/static\/data\/gdut-map\/campus\.[a-f0-9]+\.geojson$/.test(dataURL)) return;
   event.waitUntil((async () => {
-    const files = ['/map', '/static/map.js', '/static/map-view.js', '/static/map-search.js',
+    const files = ['/map', '/static/map.js', '/static/map-view.js', '/static/map-search.js', '/static/map-routing.js',
       '/static/map.css', '/static/pwa/register.js', dataURL,
       '/static/oneko-toggle.js', '/static/vendor/oneko/oneko.js', '/static/vendor/oneko/oneko.gif',
       ...['maplibre-gl.css','maplibre-gl-csp.js','maplibre-gl-csp-worker.js'].map(f => '/static/vendor/maplibre/'+f)];

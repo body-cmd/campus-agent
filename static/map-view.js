@@ -131,6 +131,32 @@ export function render(data, rows, select, engine, worker) {
       annotate();
     }
   }
+  let routePoints;
+  function path(points) {
+    const changed = routePoints || points;
+    routePoints = points;
+    if (!changed) return;
+    if (fallback) {
+      const svg = host.querySelector('svg');
+      svg?.querySelector('polyline')?.remove();
+      if (!svg || !points) return;
+      const line = document.createElementNS(svg.namespaceURI,'polyline');
+      line.setAttribute('points',points.map(([x,y]) => [(x-west)*920000,(north-y)*1000000]).join(' '));
+      line.setAttribute('fill','none');
+      line.setAttribute('stroke',colors.selected);
+      line.setAttribute('stroke-width',42);
+      line.style.pointerEvents = 'none';
+      svg.append(line);
+    } else if (ready) {
+      map.getSource('walk').setData({type:'FeatureCollection',features:points ?
+        [{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:points}}] : []});
+      if (points) {
+        const bounds = new window.maplibregl.LngLatBounds();
+        for (const point of points) bounds.extend(point);
+        map.fitBounds(bounds,{padding:55,maxZoom:18,duration:0,pitch:three ? 45 : 0});
+      }
+    }
+  }
   function simple() {
     if (fallback) return;
     fallback = true;
@@ -165,6 +191,7 @@ export function render(data, rows, select, engine, worker) {
         svg.append(node);
       }
       host.append(svg);
+      path(routePoints);
       focus(current);
     } catch {
       host.closest('.frame').classList.add('directory-only');
@@ -192,9 +219,11 @@ export function render(data, rows, select, engine, worker) {
           'fill-extrusion-vertical-gradient':true
         }});
       add('place','circle',{'circle-color':['case',selected,colors.selected,'#4b4238'],'circle-radius':['case',selected,8,4]});
+      layers.push({id:'walking',source:'walk',type:'line',layout:{'line-join':'round','line-cap':'round'},
+        paint:{'line-color':colors.selected,'line-width':5}});
       map = new gl.Map({container:host,bounds,fitBoundsOptions:{padding:38},maxZoom:20,
         dragRotate:false,maxPitch:45,attributionControl:false,style:{version:8,
-          sources:{campus:{type:'geojson',data:{type:'FeatureCollection',features}}},
+          sources:{walk:{type:'geojson',data:{type:'FeatureCollection',features:[]}},campus:{type:'geojson',data:{type:'FeatureCollection',features}}},
           layers:[{id:'paper',type:'background',paint:{'background-color':'#f5f0e7'}},...layers]}});
       map.touchZoomRotate.disableRotation();
       map.touchPitch.disable();
@@ -206,6 +235,7 @@ export function render(data, rows, select, engine, worker) {
         ready=true;
         toggle.hidden=false;
         focus(current);
+        path(routePoints);
         map.on('movestart',() => labels.replaceChildren());
         map.on('moveend',annotate);
         map.on('resize',annotate);
@@ -223,5 +253,5 @@ export function render(data, rows, select, engine, worker) {
   script.onload = init;
   script.onerror = simple;
   document.head.append(script);
-  return {focus};
+  return {focus,path};
 }

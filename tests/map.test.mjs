@@ -61,6 +61,7 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
   assert.match(page.url(),/#place=gdut-dxc-b-/);
   assert.match(await page.textContent('#card h2'),/图书馆/);
   assert.ok(await page.isDisabled('#to'));
+  assert.ok(await page.isHidden('#to'));
   await page.waitForFunction(() => window.selected === true);
   const link = page.url();
   assert.equal(await page.getAttribute('#dimension','aria-pressed'),'false');
@@ -115,6 +116,45 @@ test('local WebGL selection, first visit SW cache, offline reload and SVG fallba
   await page.fill('input','第一饭堂');
   await page.press('input','Enter');
   await page.waitForFunction(() => document.querySelector('#card h2').textContent === '第一饭堂');
+  // Test-only response. The released snapshot has no field-verified entrances.
+  const demo = await browser.newContext({serviceWorkers:'block'});
+  const sample = JSON.parse(read(dataURL));
+  const pair = sample.features.filter(f => f.properties.kind==='building' && f.properties.searchable).slice(0,2);
+  const [a,b] = pair.map(f => f.id);
+  const [x,y] = pair[0].properties.label;
+  const coords = [[x,y],[x+0.001,y],[x+0.001,y+0.001]];
+  pair.forEach((f,i) => {
+    const id='test-entry-'+i;
+    Object.assign(f.properties,{navigable:true,entrance_ids:[id]});
+    sample.features.push({id,properties:{kind:'entrance',verified:true,building_id:f.id,osm_ref:'node/'+(1+i*2)}});
+  });
+  sample.features.push({id:'test-road',properties:{kind:'highway',node_ids:[1,2,3],walk_segments:[0,1]},
+    geometry:{type:'LineString',coordinates:coords}});
+  await demo.route('**/*.geojson',r => r.fulfill({json:sample}));
+  const testPage = await demo.newPage();
+  testPage.setDefaultTimeout(15000);
+  await testPage.goto(origin+'/map#from='+a+'&to='+b);
+  await testPage.waitForSelector('#dimension:visible');
+  assert.match(await testPage.textContent('#distance'),/214 米 · 预计步行 3 分钟/);
+  await testPage.evaluate(() => {
+    const proto = window.maplibregl.GeoJSONSource.prototype;
+    const setData = proto.setData;
+    proto.setData = function(data) {
+      if (this.id === 'walk') window.drawn = data.features;
+      return setData.call(this,data);
+    };
+  });
+  await testPage.click('#dimension');
+  await testPage.click('#swap');
+  await testPage.waitForURL('**/map#from='+b+'&to='+a);
+  assert.equal(await testPage.getAttribute('#dimension','aria-pressed'),'true');
+  await testPage.waitForFunction(() => window.drawn?.length === 1);
+  assert.deepEqual(await testPage.evaluate(() => window.drawn[0].geometry.coordinates),[...coords].reverse());
+  await testPage.goto(origin+'/map#from='+a+'&to=invalid');
+  await testPage.waitForFunction(() => document.querySelector('#distance').textContent.includes('无可用路径'));
+  assert.ok(await testPage.isDisabled('#share'));
+  assert.deepEqual(await testPage.evaluate(() => window.drawn),[]);
+  await demo.close();
   assert.deepEqual(external,[]);
 });
 

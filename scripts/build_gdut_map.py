@@ -8,7 +8,7 @@ from pyproj import Transformer
 from shapely.geometry import mapping
 from shapely import LineString, Point, Polygon, make_valid, get_parts, orient_polygons
 from shapely.ops import polygonize, unary_union
-from shapely import transform
+from shapely import transform, STRtree, prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/gdut/map"
@@ -79,6 +79,42 @@ def height(tags, rate, override=None):
         if 0 < n < float('inf'):
             return round(n * rate if source == 'levels' else n, 2), source
     return None, 'unknown'
+
+
+def walking_filter(geo, campus, entries):
+    """Only original, unbroken outdoor road segments; never snap to nearby ways."""
+    verified = {e['osm_ref'] for e in entries if e['verified']}
+    barriers, interiors = [], []
+    for ref_id, (tags, geom) in geo.items():
+        if tags.get('building') not in (None, 'roof') or tags.get('natural') == 'water':
+            interiors.append(geom)
+        if tags.get('barrier') not in (None, 'kerb', 'bollard') and ref_id not in verified:
+            barriers.append(geom)
+        if geom.geom_type == 'Point' and (tags.get('foot') in ('private', 'no') or
+                tags.get('access') in ('private', 'no') or ('entrance' in tags and ref_id not in verified)):
+            barriers.append(geom)
+    walls, areas = STRtree(barriers), STRtree(interiors)
+    prepare(campus)
+
+    def segments(tags, line):
+        if tags.get('highway') not in ('footway', 'path', 'steps', 'pedestrian', 'service', 'residential',
+                                       'living_street', 'unclassified'):
+            return []
+        if (tags.get('access', 'yes') not in ('yes', 'public', 'permissive') or
+                tags.get('foot', 'yes') not in ('yes', 'designated', 'permissive') or
+                tags.get('indoor', 'no') != 'no' or tags.get('area') == 'yes' or
+                'construction' in tags or 'access:conditional' in tags or 'foot:conditional' in tags):
+            return []
+        valid = []
+        for i, (a, b) in enumerate(zip(line.coords, list(line.coords)[1:])):
+            edge = LineString([a, b])
+            if a == b or not campus.covers(edge) or len(walls.query(edge, predicate='intersects')):
+                continue
+            if any(edge.relate_pattern(interiors[j], 'T********') for j in areas.query(edge)):
+                continue
+            valid.append(i)
+        return valid
+    return segments
 
 
 def build():
@@ -154,6 +190,7 @@ def build():
     for row in places:
         category, name, point = foods[row['osm_ref']]
         add(row['id'], 'place', point, **row, category=category, name=name)
+    walk = walking_filter(geo, campus, entries)
     keep = 'highway foot access surface layer bridge tunnel barrier oneway:foot steps area natural landuse leisure waterway'.split()
     for r, (t, x) in sorted(geo.items()):
         if r in objects or r == meta['relation'] or not extent.intersects(x):
@@ -164,9 +201,11 @@ def build():
             topology = {}
             if kind == 'highway' and r in nodes and x.geom_type == 'LineString' and extent.covers(x):
                 topology['node_ids'] = nodes[r]
+                topology['walk_segments'] = walk(t, x)
             add(r, 'context' if kind == 'building' else kind, x if topology else x.intersection(extent), **topology,
                 **{k: t[k] for k in keep if k in t})
-    return dict(type='FeatureCollection', snapshot_at=stamp, attribution=meta['attribution'],
+    speed = json.loads((ROOT / 'app/nearby_food.json').read_bytes())['walk_speed_m_per_min']
+    return dict(type='FeatureCollection', walk_speed_m_per_min=speed, snapshot_at=stamp, attribution=meta['attribution'],
                 features=features)
 
 

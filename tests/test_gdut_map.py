@@ -64,3 +64,17 @@ def test_height_priority():
     assert compiler.height({'building:levels': '2'}, 3.9, 15) == (7.8, 'levels')
     assert compiler.height({}, 3.9, 15) == (15, 'override')
     assert compiler.height({}, 3.9) == (None, 'unknown')
+
+
+def test_walk_segments_do_not_bridge_barriers_or_restricted_roads():
+    from shapely.geometry import LineString, Polygon
+    campus = Polygon([(0, 0), (4, 0), (4, 4), (0, 4)])
+    line = LineString([(0, 1), (1, 1), (2, 1), (3, 1), (5, 1)])
+    geo = {
+        'way/1': ({'barrier': 'wall'}, LineString([(1.5, 0), (1.5, 2)])),
+        'way/2': ({'building': 'yes'}, Polygon([(2.1, 0), (2.9, 0), (2.9, 2), (2.1, 2)])),
+    }
+    allowed = compiler.walking_filter(geo, campus, [])
+    assert allowed({'highway': 'footway'}, line) == [0]
+    for extra in [{'access': 'private'}, {'foot': 'no'}, {'indoor': 'yes'}, {'highway': 'construction'}]:
+        assert not allowed({'highway': 'footway', **extra}, line)
