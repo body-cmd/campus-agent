@@ -1,7 +1,7 @@
 use super::*;
 use std::collections::{HashMap, HashSet};
 
-const SECTIONS: [&str; 3] = ["timetable", "deadlines", "bookmarks"];
+const SECTIONS: [&str; 2] = ["deadlines", "bookmarks"];
 
 fn text(v: &Value, max: usize) -> bool {
     v.as_str()
@@ -33,13 +33,6 @@ fn date(v: &Value) -> bool {
         _ => return false,
     };
     year > 0 && (1..=max).contains(&s[8..].parse::<u32>().unwrap())
-}
-fn time(s: &str) -> bool {
-    matches!(
-        s.as_bytes(),
-        [b'0'..=b'1', b'0'..=b'9', b':', b'0'..=b'5', b'0'..=b'9']
-            | [b'2', b'0'..=b'3', b':', b'0'..=b'5', b'0'..=b'9']
-    )
 }
 fn bookmark(s: &str) -> bool {
     if s.len() > 8192
@@ -86,39 +79,20 @@ fn valid(section: &str, items: &Value) -> bool {
             if !text(&row["id"], 128) || !seen.insert(row["id"].as_str().unwrap()) {
                 return false;
             }
-            if section == "timetable" {
-                let (Some(start), Some(end)) = (row["start"].as_str(), row["end"].as_str()) else {
-                    return false;
-                };
-                obj.keys().all(|k| {
-                    matches!(
-                        k.as_str(),
-                        "id" | "name" | "weekday" | "start" | "end" | "location"
-                    )
-                }) && text(&row["name"], 512 * 1024)
-                    && matches!(row["weekday"].as_u64(), Some(1..=7))
-                    && time(start)
-                    && time(end)
-                    && start < end
-                    && obj
-                        .get("location")
-                        .is_none_or(|v| v.as_str().is_some_and(|s| s.len() <= 512 * 1024))
-            } else {
-                obj.keys().all(|k| {
-                    matches!(
-                        k.as_str(),
-                        "id" | "title" | "dueDate" | "category" | "completed" | "reminderLeadDays"
-                    )
-                }) && text(&row["title"], 16384)
-                    && date(&row["dueDate"])
-                    && row["completed"].is_boolean()
-                    && matches!(
-                        row["category"].as_str(),
-                        Some("作业" | "考试" | "报名" | "其他")
-                    )
-                    && (row["reminderLeadDays"].is_null()
-                        || matches!(row["reminderLeadDays"].as_u64(), Some(0 | 1 | 3 | 7)))
-            }
+            obj.keys().all(|k| {
+                matches!(
+                    k.as_str(),
+                    "id" | "title" | "dueDate" | "category" | "completed" | "reminderLeadDays"
+                )
+            }) && text(&row["title"], 16384)
+                && date(&row["dueDate"])
+                && row["completed"].is_boolean()
+                && matches!(
+                    row["category"].as_str(),
+                    Some("作业" | "考试" | "报名" | "其他")
+                )
+                && (row["reminderLeadDays"].is_null()
+                    || matches!(row["reminderLeadDays"].as_u64(), Some(0 | 1 | 3 | 7)))
         })
 }
 
@@ -134,7 +108,7 @@ pub(super) fn read(db: &Connection, key: &[u8]) -> Result<Response> {
     let tx = db.unchecked_transaction()?;
     let (id, name) = active(&tx, key)?;
     let mut stmt =
-        tx.prepare("SELECT scope,section,revision,items FROM planner_sections WHERE account_id=?")?;
+        tx.prepare("SELECT scope,section,revision,items FROM planner_sections WHERE account_id=? AND section != 'timetable'")?;
     let mut rows = stmt.query([id])?;
     let mut saved = HashMap::new();
     while let Some(row) = rows.next()? {
@@ -222,9 +196,7 @@ mod tests {
     use super::*;
     #[test]
     fn reject_invalid_schedule_and_duplicate_entries() {
-        assert!(time("23:59"));
-        assert!(!time("24:00"));
-        assert!(!time("09:60"));
+        assert!(!SECTIONS.contains(&"timetable"));
         assert!(date(&json!("2000-02-29")));
         assert!(!date(&json!("2100-02-29")));
         assert!(!date(&json!("2027-04-31")));

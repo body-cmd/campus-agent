@@ -134,6 +134,7 @@ export function createPlannerSync({
       workspace.phase = 'expired';
     } else if (username === workspace.username && Array.isArray(data?.sections) && data.sections.every(isSectionSnapshot)) {
       for (const snapshot of data.sections) {
+        if (snapshot.section === 'timetable') continue;
         const record = getSection(workspace, snapshot.scope, snapshot.section);
         if (!workspace.loaded) record.base = snapshot;
         else if (snapshot.revision > (record.remote ?? record.base).revision) stage(record, snapshot);
@@ -261,6 +262,7 @@ export function createPlannerSync({
   }
 
   function store(scope, section) {
+    if (section === 'timetable') throw new Error('Device-only timetable');
     const workspace = active;
     if (workspace?.phase !== 'ready') throw new Error('Planner workspace is unavailable');
     const record = getSection(workspace, scope || 'personal', section);
@@ -331,6 +333,7 @@ export function createPlannerSync({
     if (workspace?.phase !== 'ready') return { queued: 0, skipped: entries.length };
     const changed = [];
     for (const { scope, section, items } of entries) {
+      if (section === 'timetable') continue;
       const record = getSection(workspace, scope, section);
       if (!items.length || record.draft !== null || record.remote || record.base.items.length) continue;
       record.draft = structuredClone(items);

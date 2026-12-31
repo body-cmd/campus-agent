@@ -80,7 +80,7 @@ def test_shared_planner(tmp_path, monkeypatch):
     monkeypatch.setenv("CAMPUS_DB_PATH", str(tmp_path / "planner.sqlite3"))
     with rust_server() as origin, TestClient(app, base_url=origin, client=("127.0.0.1", 4040)) as py, \
             httpx.Client(base_url=origin, trust_env=False, timeout=30) as rust:
-        url = "/api/planner/mit/timetable"
+        url = "/api/planner/mit/deadlines"
         assert rust.get("/api/planner").status_code == 401
         assert rust.put(url, json={}).status_code == 403
         py.headers.update({"Origin": origin})
@@ -88,12 +88,13 @@ def test_shared_planner(tmp_path, monkeypatch):
         assert rust.put(url, json={}).status_code == 401
         assert py.post("/api/account/register", json={"username":"alice","password":"school-test-password"}).is_success
         rust.cookies.update(py.cookies)
-        course = dict(id="abc", name="物理", start="09:30", end="10:00", weekday=3)
-        body = dict(username="alice", revision=0, items=[course])
+        task = dict(id="abc", title="物理", category="考试", dueDate="", completed=False)
+        body = dict(username="alice", revision=0, items=[task])
+        assert rust.put("/api/planner/mit/timetable", json=body).status_code == 404
         assert rust.put(url, json=body, headers={"Origin":"https://example.org"}).status_code == 403
         assert rust.put(url, json={**body,"username":"bob"}).status_code == 409
-        assert rust.put(url, json={**body,"items":[course,course]}).status_code == 400
-        assert rust.put(url, json={**body,"items":[{**course,"weekday":True}]}).status_code == 400
+        assert rust.put(url, json={**body,"items":[task,task]}).status_code == 400
+        assert rust.put(url, json={**body,"items":[{**task,"completed":1}]}).status_code == 400
         with ThreadPoolExecutor(2) as pool:
             responses = list(pool.map(lambda c:c.put(url, json=body), [rust,py]))
         winner, conflict = sorted(responses, key=lambda r:r.status_code)

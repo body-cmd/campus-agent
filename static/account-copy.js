@@ -14,7 +14,7 @@ export const accountCopy = {
     pending: '请先同步或处理未保存的更改。', same: '请登录 {username} 以恢复此标签页的未同步更改。',
     discardConfirm: '放弃此标签页全部未同步的更改？', replaceConfirm: '确定使用本机版本替换此栏目的服务器版本？',
     drafts: '加载后将清除当前表单尚未提交的内容。继续？',
-    privacy: '已登录的课表、待办和收藏保存到该账号。此浏览器的访客记录可单独导入。',
+    privacy: '课表只保存在此设备。登录后可同步待办和收藏。',
   },
   'zh-TW': {
     manage: '管理登入工作階段', feedback: '回饋',
@@ -31,7 +31,7 @@ export const accountCopy = {
     pending: '請先同步或處理未儲存的變更。', same: '請登入 {username} 以復原此分頁未同步的變更。',
     discardConfirm: '確定捨棄此分頁所有未同步的變更？', replaceConfirm: '確定以本機版本取代此欄目的伺服器版本？',
     drafts: '載入後將清除目前表單尚未送出的內容。要繼續嗎？',
-    privacy: '登入後的課表、待辦和收藏會儲存到該帳號。此瀏覽器的訪客紀錄可另外匯入。',
+    privacy: '課表只儲存在此裝置。登入後可同步待辦和收藏。',
   },
   en: {
     manage: 'Manage sessions', feedback: 'Feedback',
@@ -48,7 +48,7 @@ export const accountCopy = {
     pending: 'Sync or resolve unsaved changes first.', same: 'Sign in as {username} to recover this tab’s unsynced changes.',
     discardConfirm: 'Discard all unsynced changes in this tab?', replaceConfirm: 'Replace the server version of this section with this device’s version?',
     drafts: 'Loading updates clears unfinished form entries. Continue?',
-    privacy: 'Signed-in classes, tasks and bookmarks are saved to your account. You can import guest records from this browser.',
+    privacy: 'Classes stay on this device. Sign in to sync tasks and bookmarks.',
   },
   ja: {
     manage: 'セッションを管理', feedback: 'フィードバック',
@@ -65,7 +65,7 @@ export const accountCopy = {
     pending: '未保存の変更を同期するか解決してください。', same: '{username} としてログインするとこのタブの未同期の変更を復元できます。',
     discardConfirm: 'このタブの未同期の変更をすべて破棄しますか？', replaceConfirm: 'サーバーの版をこの端末の版に置き換えますか？',
     drafts: '更新を読み込むと未送信の入力が消えます。続行しますか？',
-    privacy: 'ログイン中の時間割、タスク、ブックマークはアカウントに保存されます。このブラウザーのゲスト記録も取り込めます。',
+    privacy: '時間割はこの端末にのみ保存されます。ログインするとタスクとブックマークを同期できます。',
   },
   ko: {
     manage: '세션 관리', feedback: '피드백',
@@ -82,7 +82,7 @@ export const accountCopy = {
     pending: '저장되지 않은 변경을 먼저 동기화하거나 해결하세요.', same: '{username}(으)로 로그인하면 이 탭의 미동기화 변경을 복구할 수 있습니다.',
     discardConfirm: '이 탭의 동기화하지 못한 변경을 모두 취소할까요?', replaceConfirm: '이 섹션의 서버 버전을 이 기기 버전으로 바꿀까요?',
     drafts: '업데이트를 불러오면 입력 중인 내용이 사라집니다. 계속할까요?',
-    privacy: '로그인 중의 시간표, 할 일과 즐겨찾기는 계정에 저장됩니다. 이 브라우저의 비회원 기록을 가져올 수 있습니다.',
+    privacy: '시간표는 이 기기에만 저장됩니다. 로그인하면 할 일과 즐겨찾기가 동기화됩니다.',
   },
   es: {
     manage: 'Administrar sesiones', feedback: 'Comentarios',
@@ -99,7 +99,7 @@ export const accountCopy = {
     pending: 'Primero sincroniza o resuelve los cambios pendientes.', same: 'Inicia sesión como {username} para recuperar los cambios pendientes de esta pestaña.',
     discardConfirm: '¿Descartar todos los cambios sin sincronizar de esta pestaña?', replaceConfirm: '¿Sustituir la versión del servidor por la de este dispositivo?',
     drafts: 'La carga de actualizaciones elimina los datos sin enviar del formulario. ¿Continuar?',
-    privacy: 'Tus clases, tareas y favoritos se guardan en tu cuenta al iniciar sesión. Puedes importar datos locales de este navegador.',
+    privacy: 'El horario se guarda solo en este dispositivo. Inicia sesión para sincronizar tareas y favoritos.',
   },
   fr: {
     manage: 'Gérer les sessions', feedback: 'Commentaires',
@@ -116,6 +116,6 @@ export const accountCopy = {
     pending: 'Synchronisez ou résolvez d’abord les modifications en attente.', same: 'Connectez-vous en tant que {username} pour retrouver les modifications non synchronisées de cet onglet.',
     discardConfirm: 'Abandonner toutes les modifications non synchronisées de cet onglet ?', replaceConfirm: 'Remplacer la version du serveur par celle de cet appareil ?',
     drafts: 'Le chargement efface les saisies du formulaire. Continuer ?',
-    privacy: 'Une fois connecté, vos cours, vos tâches et vos favoris sont enregistrés dans votre compte. Vous pouvez importer les données locales de ce navigateur.',
+    privacy: 'Les cours restent sur cet appareil. Connectez-vous pour synchroniser les tâches et les favoris.',
   },
 };

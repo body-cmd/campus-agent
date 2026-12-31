@@ -5,6 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from http.cookies import SimpleCookie
 from threading import Barrier
 
+import sqlite3
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -69,14 +71,6 @@ def test_sync_shares_sections_and_keeps_other_accounts_isolated(database):
         assert credentials(laptop, "login", "ALICE").json() == {"username": "alice"}
         assert credentials(other, "register", "bob").json() == {"username": "bob"}
 
-        assert snapshot(laptop, "personal", "timetable") == {
-            "scope": "personal", "section": "timetable", "revision": 0, "items": [],
-        }
-        course = put_section(phone, "alice", "personal", "timetable", 0, [COURSE])
-        assert course.status_code == 200
-        assert snapshot(laptop, "personal", "timetable") == {
-            "scope": "personal", "section": "timetable", "revision": 1, "items": [COURSE],
-        }
         tasks = [LEGACY_TASK, {
             "id": "task-2", "title": "Choisir un sujet", "dueDate": "", "category": "其他",
             "completed": True, "reminderLeadDays": None,
@@ -86,7 +80,6 @@ def test_sync_shares_sections_and_keeps_other_accounts_isolated(database):
         assert put_section(phone, "alice", "gdut", "bookmarks", 0, bookmarks).status_code == 200
         assert snapshot(phone, "mit", "deadlines")["items"] == tasks
         assert snapshot(laptop, "gdut", "bookmarks")["items"] == bookmarks
-        assert snapshot(laptop, "mit", "timetable")["revision"] == 0
         assert snapshot(laptop, "personal", "deadlines")["revision"] == 0
 
         assert other.get("/api/planner").json()["username"] == "bob"
@@ -241,14 +234,6 @@ def test_rate_limit_covers_both_auth_endpoints_and_expires(database, monkeypatch
 def test_planner_validates_existing_shapes_without_replacing_saved_data(database):
     with browser() as client:
         assert credentials(client, "register", "alice").status_code == 200
-        assert put_section(client, "alice", "personal", "timetable", 0, [COURSE]).status_code == 200
-        for change in ({"weekday": True}, {"weekday": 8}, {"start": "9:00"}, {"end": "08:00"}, {"id": "课" * 80}):
-            item = COURSE | change
-            assert_error(put_section(client, "alice", "personal", "timetable", 1, [item]), 400, "invalid_input")
-        invalid = put_section(client, "alice", "personal", "timetable", 1, [COURSE, COURSE])
-        assert_error(invalid, 400, "invalid_input")
-        assert snapshot(client, "personal", "timetable")["items"] == [COURSE]
-        assert_error(put_section(client, "alice", "personal", "timetable", True, [COURSE]), 400, "invalid_input")
         for change in ({"dueDate": "2027-02-29"}, {"category": ["作业"]}, {"completed": 1}, {"reminderLeadDays": True}):
             item = LEGACY_TASK | change
             assert_error(put_section(client, "alice", "mit", "deadlines", 0, [item]), 400, "invalid_input")
@@ -257,17 +242,16 @@ def test_planner_validates_existing_shapes_without_replacing_saved_data(database
         assert_error(put_section(client, "alice", "unknown", "bookmarks", 0, []), 404, "invalid_input")
 
 
-def test_timetable_accepts_more_records_than_one_full_import(database):
-    def clock(minutes):
-        return f"{minutes // 60:02}:{minutes % 60:02}"
-
-    # Put 500 imported classes alongside a previously saved class.
-    courses = [
-        COURSE | {"id": f"course-{index}", "weekday": index // 80 + 1,
-                  "start": clock(index % 80 * 15), "end": clock((index % 80 + 1) * 15)}
-        for index in range(501)
-    ]
+def test_timetable_is_never_an_account_section(database):
     with browser() as client:
         assert credentials(client, "register", "alice").status_code == 200
-        assert put_section(client, "alice", "personal", "timetable", 0, courses).status_code == 200
-        assert snapshot(client, "personal", "timetable")["items"] == courses
+        for scope in ("personal", "gdut", "mit"):
+            assert_error(put_section(client, "alice", scope, "timetable", 0, [COURSE]), 404, "invalid_input")
+        with sqlite3.connect(database) as db:
+            assert db.execute("SELECT COUNT(*) FROM planner_sections").fetchone() == (0,)
+            # Even unreadable pre-upgrade rows must stay out of the sync response.
+            db.execute("INSERT INTO planner_sections SELECT id, 'personal', 'timetable', 1, ? FROM accounts",
+                       (b"legacy",))
+        response = client.get("/api/planner")
+        assert response.status_code == 200
+        assert {s["section"] for s in response.json()["sections"]} == {"bookmarks", "deadlines"}
