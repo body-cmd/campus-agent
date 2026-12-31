@@ -1,2 +1,6 @@
 -r requirements.txt
 pytest==8.3.4
+
+# Offline GDUT map compiler only
+shapely==2.2.0
+pyproj==3.8.0
