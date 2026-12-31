@@ -286,6 +286,17 @@ def changelog_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "changelog.html")
 
 
+@app.get("/competitions", include_in_schema=False)
+def competitions_page():
+    return FileResponse(STATIC_DIR / "competitions.html")
+
+
+@app.get("/api/competitions")
+def competition_index():
+    from .rag.competitions import listing
+    return listing()
+
+
 @app.get("/schools", include_in_schema=False)
 def schools_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "schools.html")

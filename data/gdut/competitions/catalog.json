@@ -1,0 +1,3448 @@
+[
+  {
+    "id": "1",
+    "name": "中国国际大学生创新大赛",
+    "organizer": "教育部、中央网络安全和信息化委员会办公室、国家发展和改革委员会、工业和信息化部、人力资源和社会保障部、农业农村部、中国科学院、中国工程院、国家知识产权局、国务院扶贫开发领导小组办公室（现国家乡村振兴局）、共青团中央等",
+    "level": "特级竞赛",
+    "regional": "中国国际大学生创新大赛广东省分赛",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "1",
+      "P-1"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "2",
+    "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+    "organizer": "共青团中央、中国科协、教育部、全国学联",
+    "level": "特级竞赛",
+    "regional": "“挑战杯”广东大学生课外学术科技作品竞赛",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "2",
+      "P-2"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "3",
+    "name": "“挑战杯”中国大学生创业计划大赛",
+    "organizer": "共青团中央、教育部、人社部、中国科协、全国学联",
+    "level": "特级竞赛",
+    "regional": "“挑战杯”广东大学生创业计划竞赛",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "3",
+      "P-3"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "4",
+    "name": "ACM-ICPC国际大学生程序设计竞赛",
+    "organizer": "国际计算机协会（ACM）",
+    "level": "特级竞赛",
+    "regional": "ACM-ICPC国际大学生程序设计大赛亚洲区决赛",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "4",
+      "P-4"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "5",
+    "name": "全国大学生数学建模竞赛",
+    "organizer": "中国工业与应用数学学会、教育部高等教育司",
+    "level": "特级竞赛",
+    "regional": "广东省大学生数学建模竞赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "5",
+      "P-5"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "6",
+    "name": "亚太大学生机器人大赛（ABU RoboCon）",
+    "organizer": "RoboMaster：大疆创新；RoboCon：共青团中央、全国学联、中央广播电视总台",
+    "level": "特级竞赛",
+    "regional": "全国大学生机器人大赛-①RoboMaster、②RoboCon",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "6",
+      "P-6-1",
+      "P-6-2"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "11月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "7",
+    "name": "RoboCup机器人世界杯",
+    "organizer": "RoboCup竞赛组委会",
+    "level": "特级竞赛",
+    "regional": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+    "regional_level": "一级竞赛",
+    "note": "",
+    "cards": [
+      "7",
+      "P-7"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "未公开"
+    ],
+    "prep_months": []
+  },
+  {
+    "id": "8",
+    "name": "全国大学生电子设计竞赛",
+    "organizer": "教育部高等教育司、工信部人事教育司",
+    "level": "一级竞赛",
+    "regional": "广东省大学生电子设计大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "8",
+      "P-8"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "9",
+    "name": "中国大学生医学技术技能大赛",
+    "organizer": "教育部临床医学专业认证工作委员会、教育部高等学校临床医学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定临床医学/中医学/预防医学/护理学等专业毕业实习阶段本科生,自动化无法参加",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "10",
+    "name": "全国大学生机械创新设计大赛",
+    "organizer": "教育部机械基础课程教学指导分委员会、中国工程院教育委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生机械创新设计大赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "10",
+      "P-10"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "11",
+    "name": "全国大学生结构设计竞赛",
+    "organizer": "中国高等教育学会工程教育专业委员会、高等学校土木工程学科专业指导委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生结构设计竞赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "11",
+      "P-11"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "12",
+    "name": "全国大学生广告艺术大赛",
+    "organizer": "中国高等教育学会广告教育专业委员会、全国大学生广告艺术大赛组委会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生广告艺术大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "12",
+      "P-12"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "13",
+    "name": "全国大学生智能汽车竞赛",
+    "organizer": "教育部自动化类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生智能汽车华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "13",
+      "P-13"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "14",
+    "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+    "organizer": "全国电子商务产教融合创新联盟、中国电子商务协会（现中国电子商会）",
+    "level": "一级竞赛",
+    "regional": "全国大学生电子商务“三创”挑战赛广东省选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "14",
+      "P-14"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "15",
+    "name": "中国大学生工程实践与创新能力大赛",
+    "organizer": "教育部工程训练教学指导委员会、教育部机械类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生工程实践与创新能力大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "15",
+      "P-15"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "12月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "16",
+    "name": "全国大学生物流设计大赛",
+    "organizer": "中国物流与采购联合会、教育部物流管理与工程类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生物流设计大赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "16",
+      "P-16"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "17",
+    "name": "外研社全国大学生英语系列赛-①英语演讲、②英语辩论、③英语写作、④英语阅读",
+    "organizer": "外语教学与研究出版社、教育部大学外语教学指导委员会、教育部英语专业教学指导分委员会",
+    "level": "一级竞赛",
+    "regional": "外研社全国大学生英语系列赛广东赛区/华南赛区选拔赛-①英语演讲、②英语辩论、③英语写作、④英语阅读",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "17-1",
+      "17-2",
+      "17-3",
+      "17-4",
+      "P-17-1",
+      "P-17-2",
+      "P-17-3",
+      "P-17-4"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月",
+      "6月"
+    ],
+    "prep_months": [
+      2,
+      4,
+      11
+    ]
+  },
+  {
+    "id": "18",
+    "name": "两岸新锐设计竞赛·华灿奖",
+    "organizer": "中国高等教育学会、民革中央、中华中山文化交流协会",
+    "level": "一级竞赛",
+    "regional": "两岸新锐设计竞赛·华灿奖华南赛区选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "18",
+      "P-18"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "19",
+    "name": "全国大学生创新创业训练计划年会展示",
+    "organizer": "教育部高等教育司、教育部创新创业教育指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "19"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "20",
+    "name": "全国大学生化工设计竞赛",
+    "organizer": "中国化工学会、中国化工教育协会、教育部化工类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生化工实验大赛广东省选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "20",
+      "P-20"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "21",
+    "name": "全国大学生市场调查与分析大赛",
+    "organizer": "中国商业统计学会、教育部统计学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生市场调查与分析大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "21",
+      "P-21"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "22",
+    "name": "全国大学生先进成图技术与产品信息建模创新大赛",
+    "organizer": "教育部工程图学课程教学指导委员会、中国图学学会",
+    "level": "一级竞赛",
+    "regional": "全国大学生先进成图技术与产品信息建模创新大赛广东省预选赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "22",
+      "P-22"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "23",
+    "name": "全国三维数字化创新设计大赛",
+    "organizer": "全国三维数字化技术推广服务与教育培训联盟、国家制造业信息化培训中心",
+    "level": "一级竞赛",
+    "regional": "全国三维数字化创新设计大赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "23",
+      "P-23"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "24",
+    "name": "“西门子杯”中国智能制造挑战赛",
+    "organizer": "教育部国际合作与交流司、西门子（中国）、中国仿真学会",
+    "level": "一级竞赛",
+    "regional": "“西门子杯”中国智能制造挑战赛全国初赛（华南赛区）",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "24",
+      "P-24"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "25",
+    "name": "中国大学生服务外包创新创业大赛",
+    "organizer": "教育部、商务部、无锡市人民政府",
+    "level": "一级竞赛",
+    "regional": "中国大学生服务外包创新创业大赛中部区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "25",
+      "P-25"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "2月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "26",
+    "name": "中国大学生计算机设计大赛",
+    "organizer": "教育部计算机类专业教学指导委员会、软件工程教学指导委员会、大学计算机课程教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生计算机设计大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "26",
+      "P-26"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "27",
+    "name": "中国高校计算机大赛-①大数据挑战赛、②团体程序设计天梯赛、③ 移动应用创新赛、④网络技术挑战赛、⑤人工智能创意赛",
+    "organizer": "全国高等学校计算机教育研究会、教育部计算机类专业教学指导委员会、软件工程教学指导委员会、大学计算机课程教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "中国高校计算机大赛华南赛区（各分赛）",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "27-1",
+      "27-2",
+      "27-3",
+      "27-4",
+      "27-5",
+      "P-27"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "2月",
+      "3月",
+      "5月",
+      "7月",
+      "未公开"
+    ],
+    "prep_months": [
+      1,
+      5,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "28",
+    "name": "蓝桥杯全国大学生软件和信息技术大赛",
+    "organizer": "国信蓝桥教育科技股份有限公司",
+    "level": "一级竞赛",
+    "regional": "蓝桥杯全国大学生软件和信息技术大赛广东省赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "28",
+      "P-28"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "29",
+    "name": "米兰设计周--中国高校设计学科师生优秀作品展",
+    "organizer": "中国高等教育学会、中国教育国际交流协会",
+    "level": "一级竞赛",
+    "regional": "米兰设计周--中国高校设计学科师生优秀作品展广东区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "29",
+      "P-29"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "30",
+    "name": "全国大学生地质技能竞赛",
+    "organizer": "中国地质学会、教育部地质学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生地质技能竞赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "30",
+      "P-30"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "31",
+    "name": "全国大学生光电设计竞赛",
+    "organizer": "中国光学学会、教育部光电信息科学与工程专业教学指导分委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生光电设计竞赛东南区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "31",
+      "P-31"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "32",
+    "name": "全国大学生集成电路创新创业大赛",
+    "organizer": "工信部人才交流中心、教育部电子信息类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生集成电路创新创业大赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "32",
+      "P-32"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "33",
+    "name": "全国大学生金相技能大赛",
+    "organizer": "教育部高等学校材料类专业教学指导委员会、中国体视学学会",
+    "level": "一级竞赛",
+    "regional": "广东省大学生金相技能",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "33",
+      "P-33"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "34",
+    "name": "全国大学生信息安全竞赛",
+    "organizer": "教育部高等学校网络空间安全专业教学指导委员会、中国互联网发展基金会",
+    "level": "一级竞赛",
+    "regional": "全国大学生信息安全竞赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "34",
+      "P-34"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "35",
+    "name": "未来设计师·全国高校数字艺术设计大赛",
+    "organizer": "工信部人才交流中心、中国通信学会",
+    "level": "一级竞赛",
+    "regional": "未来设计师·全国高校数字艺术设计大赛广东赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "35",
+      "P-35"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "36",
+    "name": "全国周培源大学生力学竞赛",
+    "organizer": "中国力学学会、周培源基金会、教育部力学基础课程教学指导分委员会",
+    "level": "一级竞赛",
+    "regional": "全国周培源大学生力学竞赛广东区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "36",
+      "P-36"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "37",
+    "name": "中国大学生机械工程创新创意大赛",
+    "organizer": "中国机械工程学会、教育部机械类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "中国大学生机械工程创新创意大赛省赛或区域选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "37",
+      "P-37"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "38",
+    "name": "“中国软件杯”大学生软件设计大赛",
+    "organizer": "工信部、教育部、江苏省人民政府",
+    "level": "一级竞赛",
+    "regional": "“中国软件杯”大学生软件设计大赛南部赛区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "38",
+      "P-38"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "39",
+    "name": "中美青年创客大赛",
+    "organizer": "教育部国际合作与交流司、教育部留学服务中心",
+    "level": "一级竞赛",
+    "regional": "中美青年创客大赛中国赛区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "39",
+      "P-39"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "40",
+    "name": "睿抗机器人开发者大赛（RAICOM）",
+    "organizer": "工信部人才交流中心、RoboCom国际公开赛组委会",
+    "level": "一级竞赛",
+    "regional": "睿抗机器人开发者大赛（RAICOM）广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "40",
+      "P-40"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "41",
+    "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
+    "organizer": "工信部人才交流中心、中国通信企业协会",
+    "level": "一级竞赛",
+    "regional": "“大唐杯”全国大学生新一代信息通信技术大赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "41",
+      "P-41"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "2月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "42",
+    "name": "华为ICT大赛",
+    "organizer": "华为技术有限公司、华为ICT学院联盟",
+    "level": "一级竞赛",
+    "regional": "华为ICT大赛中国区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "42",
+      "P-42"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "43",
+    "name": "全国大学生嵌入式芯片与系统设计竞赛",
+    "organizer": "教育部电子信息类专业教学指导委员会、中国电子教育学会",
+    "level": "一级竞赛",
+    "regional": "全国大学生嵌入式芯片与系统设计竞赛南部赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "43",
+      "P-43"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "44",
+    "name": "全国大学生生命科学竞赛（CULSC）",
+    "organizer": "教育部生物科学类专业教学指导委员会、生物技术类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生生命科学竞赛（CULSC）广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "44",
+      "P-44"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "45",
+    "name": "全国大学生物理实验竞赛",
+    "organizer": "教育部大学物理课程教学指导委员会、物理学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生物理实验竞赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "45",
+      "P-45"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "46",
+    "name": "全国高校BIM毕业设计创新大赛",
+    "organizer": "中国土木工程学会建筑市场与招标投标研究分会、广联达科技股份有限公司",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定建筑类相关专业在籍学生,自动化无法参加",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "47",
+    "name": "全国高校商业精英挑战赛-①品牌策划竞赛、②会展专业创新创业实 践竞赛、③国际贸易竞赛、④创新创业竞赛、⑤会计与商业管理案例竞赛",
+    "organizer": "中国国际贸易促进委员会商业行业委员会、中国国际商会商业行业商会",
+    "level": "一级竞赛",
+    "regional": "全国高校商业精英挑战赛广东省选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "47-1",
+      "47-2",
+      "47-3",
+      "47-4",
+      "47-5",
+      "P-47"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月",
+      "3月",
+      "4月",
+      "9月"
+    ],
+    "prep_months": [
+      1,
+      2,
+      7,
+      11
+    ]
+  },
+  {
+    "id": "48",
+    "name": "“学创杯”全国大学生创业综合模拟大赛",
+    "organizer": "高等学校国家级实验教学示范中心联席会、中国高等教育学会创新创业教育分会",
+    "level": "一级竞赛",
+    "regional": "“学创杯”全国大学生创业综合模拟大赛广东省选拔赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "48",
+      "P-48"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "49",
+    "name": "中国高校智能机器人创意大赛",
+    "organizer": "教育部机械类专业教学指导委员会、中国人工智能学会",
+    "level": "一级竞赛",
+    "regional": "中国高校智能机器人创意大赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "49",
+      "P-49"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "50",
+    "name": "中国好创意暨全国数字艺术设计大赛",
+    "organizer": "中国电子视像行业协会、中国数字艺术设计专家委员会",
+    "level": "一级竞赛",
+    "regional": "中国好创意暨全国数字艺术设计大赛广东省分区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "50",
+      "P-50"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "51",
+    "name": "中国机器人及人工智能大赛",
+    "organizer": "中国人工智能学会、教育部计算机课程教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "中国机器人及人工智能大赛广东区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "51",
+      "P-51"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "52",
+    "name": "全国大学生节能减排社会实践与科技竞赛",
+    "organizer": "教育部高等教育司、教育部能源动力类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "52"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "53",
+    "name": "“21世纪杯”全国英语演讲比赛",
+    "organizer": "中国日报社、21世纪英语教育传媒",
+    "level": "一级竞赛",
+    "regional": "“21世纪杯”全国英语演讲比赛广东省决赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "53",
+      "P-53"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "54",
+    "name": "iCAN大学生创新创业大赛",
+    "organizer": "教育部创新创业教育指导委员会、北京大学",
+    "level": "一级竞赛",
+    "regional": "iCAN大学生创新创业大赛华南赛区决赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "54",
+      "P-54"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "55",
+    "name": "“工行杯”全国大学生金融科技创新大赛",
+    "organizer": "中国工商银行、教育部金融类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "“工行杯”全国大学生金融科技创新大赛广东区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "55",
+      "P-55"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "56",
+    "name": "“外教社杯”全国高校学生跨文化能力大赛",
+    "organizer": "中国教育国际交流协会、上海外国语大学、上海外语教育出版社、中国外语教材与教法研究中心",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "56"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "57",
+    "name": "百度之星·程序设计大赛",
+    "organizer": "百度在线网络技术（北京）有限公司",
+    "level": "一级竞赛",
+    "regional": "百度之星·程序设计大赛广东区赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "57",
+      "P-57"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "58",
+    "name": "全国大学生工业设计大赛",
+    "organizer": "教育部工业设计专业教学指导分委员会、中国工业设计协会",
+    "level": "一级竞赛",
+    "regional": "广东省高等学校大学生工业设计大赛",
+    "regional_level": "二级竞赛",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "58",
+      "P-58"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "59",
+    "name": "全国大学生水利创新设计大赛",
+    "organizer": "中国水利教育协会、教育部水利类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "59"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "60",
+    "name": "全国大学生化工实验大赛",
+    "organizer": "教育部化工类专业教学指导委员会、中国化工教育协会",
+    "level": "一级竞赛",
+    "regional": "全国大学生化工实验大赛中南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "60",
+      "P-60"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "61",
+    "name": "全国大学生化学实验创新设计大赛",
+    "organizer": "中国化学会、教育部化学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "61"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "62",
+    "name": "全国大学生计算机系统能力大赛",
+    "organizer": "教育部计算机类专业教学指导委员会、系统能力培养研究专家组",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "62"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "63",
+    "name": "全国大学生花园设计建造竞赛",
+    "organizer": "中国风景园林学会、国际竹藤组织、中国风景园林学会教育工作委员会、北京林业大学、成都市公园城市建设管理局",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "63"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "2月"
+    ],
+    "prep_months": [
+      10
+    ]
+  },
+  {
+    "id": "64",
+    "name": "全国大学生物联网设计竞赛",
+    "organizer": "教育部计算机类专业教学指导委员会、华为技术有限公司",
+    "level": "一级竞赛",
+    "regional": "全国大学生物联网设计竞赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "64",
+      "P-64"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "65",
+    "name": "全国大学生信息安全与对抗技术竞赛",
+    "organizer": "中国兵工学会、教育部信息安全专业教学指导委员会、公安部网络安全保卫局",
+    "level": "一级竞赛",
+    "regional": "全国大学生信息安全与对抗技术竞赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "65",
+      "P-65"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "66",
+    "name": "全国大学生测绘学科创新创业智能大赛",
+    "organizer": "中国测绘学会教育工作委员会、教育部测绘类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "66"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "67",
+    "name": "全国大学生统计建模大赛",
+    "organizer": "中国统计教育学会、教育部统计学类专业教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生统计建模大赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "67",
+      "P-67"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "68",
+    "name": "全国大学生能源经济学术创意大赛",
+    "organizer": "中国优选法统筹法与经济数学研究会、中国科学院大学经济与管理学院",
+    "level": "一级竞赛",
+    "regional": "全国大学生能源经济学术创意大赛粤港澳区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "68",
+      "P-68"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "69",
+    "name": "全国大学生基础医学创新研究暨实验设计论坛（大赛）",
+    "organizer": "教育部基础医学类专业教学指导委员会、中国高等教育学会医学教育专业委员会",
+    "level": "一级竞赛",
+    "regional": "全国大学生基础医学创新研究暨实验设计论坛（大赛）中南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "69",
+      "P-69"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "70",
+    "name": "全国大学生数字媒体科技作品及创意竞赛",
+    "organizer": "中国人工智能学会与全国大学生数字媒体科技作品及创意竞赛组委会",
+    "level": "一级竞赛",
+    "regional": "全国大学生数字媒体科技作品及创意竞赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "70",
+      "P-70"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "71",
+    "name": "全国本科院校税收风险管控案例大赛",
+    "organizer": "全国本科院校税收风险管控案例大赛组委会、浙江省注册税务师协会",
+    "level": "一级竞赛",
+    "regional": "全国本科院校税收风险管控案例大赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "71",
+      "P-71"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "72",
+    "name": "全国企业竞争模拟大赛",
+    "organizer": "中国管理现代化研究会、高等学校国家级实验教学示范中心联席会",
+    "level": "一级竞赛",
+    "regional": "全国企业竞争模拟大赛区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "72",
+      "P-72"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "73",
+    "name": "全国高等院校数智化企业经营沙盘大赛",
+    "organizer": "中国高等教育学会、新道科技股份有限公司",
+    "level": "一级竞赛",
+    "regional": "全国高等院校数智化企业经营沙盘大赛广东省区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "73",
+      "P-73"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "74",
+    "name": "全国数字建筑创新应用大赛",
+    "organizer": "中国建设教育协会、广联达科技股份有限公司",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "74"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "75",
+    "name": "全球校园人工智能算法精英大赛",
+    "organizer": "中国人工智能学会、江苏省人工智能学会",
+    "level": "一级竞赛",
+    "regional": "全球校园人工智能算法精英大赛广东省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "75",
+      "P-75"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "76",
+    "name": "国际大学生智能农业装备创新大赛",
+    "organizer": "国际农业与生物系统工程委员会（CIGR）、中国农业机械学会、中国农业工程学会、省部共建现代农业装备与技术协同创新中心（江苏大学）、农业工程大学国际联盟",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "76"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "11月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "77",
+    "name": "“科云杯”全国大学生财会职业能力大赛",
+    "organizer": "中国商业会计学会、中国高等教育学会高等财经教育分会",
+    "level": "一级竞赛",
+    "regional": "“科云杯”全国大学生财会职业能力大赛华南赛区区域赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "77",
+      "P-77"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "78",
+    "name": "全国大学生机器人大赛-RoboTac",
+    "organizer": "中国人工智能学会、教育部创新方法教学指导委员会",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "78"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "79",
+    "name": "码蹄杯全国大学生程序设计大赛",
+    "organizer": "全国高等院校计算机基础教育研究会、码蹄科技（北京）有限公司",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "79"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "80",
+    "name": "全国大学生数学竞赛",
+    "organizer": "中国数学会",
+    "level": "一级竞赛",
+    "regional": "全国大学生数学竞赛广东省省赛",
+    "regional_level": "二级竞赛",
+    "note": "",
+    "cards": [
+      "80",
+      "P-80"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "81",
+    "name": "昇腾AI创新大赛",
+    "organizer": "华为技术有限公司",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "81"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "82",
+    "name": "中国大学生方程式系列赛事",
+    "organizer": "中国汽车工程学会（SAE-CHINA）",
+    "level": "一级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "82"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "83",
+    "name": "全国大学生职业规划大赛",
+    "organizer": "教育部、湖南省人民政府",
+    "level": "二级竞赛",
+    "regional": "全国大学生职业规划大赛广东省分赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "83",
+      "P-83"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "84",
+    "name": "鲲鹏应用创新大赛",
+    "organizer": "华为技术有限公司",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "84"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "85",
+    "name": "华为开发者大赛",
+    "organizer": "华为技术有限公司",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "85"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "未公开"
+    ],
+    "prep_months": []
+  },
+  {
+    "id": "86",
+    "name": "华为软件精英挑战赛",
+    "organizer": "华为技术有限公司",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "86"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "87",
+    "name": "HarmonyOS创新赛",
+    "organizer": "华为技术有限公司",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "87"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "88",
+    "name": "国际基因工程机器竞赛(iGEM)",
+    "organizer": "麻省理工、中国科学院生命科学与生物技术局",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "88"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "89",
+    "name": "IF概念奖",
+    "organizer": "iF International Forum Design GmbH | iF DESIGN TALENTS GmbH",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定设计相关专业在读学生及毕业两年内新卒,自动化无法参加",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "90",
+    "name": "IDEA设计奖",
+    "organizer": "美国商业周刊（BusinessWeek）",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "90"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "91",
+    "name": "RED DOT设计奖",
+    "organizer": "Zentrum Nordhein Westfalen（德国）",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "91"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "12月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "92",
+    "name": "中国（国际）传感器创新创业大赛",
+    "organizer": "中国仪器仪表学会与教育部高等学校仪器类专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "中国（国际）传感器创新创业大赛华南赛区区域赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "92",
+      "P-92"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "93",
+    "name": "全国大学生网络与信息技术大赛",
+    "organizer": "教育部高等学校电子信息类专业教学指导委员会、中国通信学会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "原全国大学生电子信息类创新能力大赛-通信工程应用竞赛",
+    "cards": [
+      "93"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "94",
+    "name": "“南方泵业杯”全国泵与泵站知识竞赛",
+    "organizer": "全国高等学校给排水科学与工程专业指导委员会、《中国给水排水》杂志社、浙江省城市水业协会、浙江工业大学",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定给排水科学与工程专业,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "95",
+    "name": "金砖国家青年创客大赛",
+    "organizer": "金砖国家工商理事会（BRICS BC）、一带一路暨金砖国家技能发展国际联盟（IASDBR）、中国教育部高等学校工程训练教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "95"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "96",
+    "name": "全国土地资源管理专业大学生不动产估价技能大赛",
+    "organizer": "全国土地资源管理专业大学生不动产估价技能大赛组委会（教育部公共管理类教学指导委员会土地资源管理分委员会）",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定土地资源管理/资产评估等专业,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "97",
+    "name": "全国大学生“茅以升公益桥——小桥工程”设计大赛",
+    "organizer": "教育部高等学校交通运输类专业教学指导委员会、交通运输部直属机关团委、北京茅以升科技教育基金会联合主办",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "97"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "98",
+    "name": "全国大学生创新方法应用大赛",
+    "organizer": "教育部创新方法教学指导分委会、中国高校创新创业学院联盟主办",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "98"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "99",
+    "name": "中国制冷空调行业大学生科技竞赛",
+    "organizer": "中国制冷空调工业协会，教育部高等学校能源动力类专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "99"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "100",
+    "name": "全国并行应用挑战赛PAC（Parallel Application Challenge）",
+    "organizer": "英特尔中国主办，北京并行科技股份有限公司承办",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "100"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "101",
+    "name": "全国大学生化工安全设计大赛",
+    "organizer": "教育部高等学校化工类专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定全日制化工类在校本科生,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "102",
+    "name": "谷雨杯全国大学生可持续建筑设计竞赛",
+    "organizer": "中国高校数字建造联盟",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "102"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "103",
+    "name": "WUPENiCity城市设计学生作业国际竞赛 & 城市可持续调研报告国际竞赛",
+    "organizer": "世界规划教育组织（World Urban Planning Education Network）、联合国教科文组织iCity网站（UNESCO-iCity Website）、Guihua 杂志、同济大学",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "103"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "104",
+    "name": "全国商务英语实践大赛",
+    "organizer": "广东外语外贸大学、教育部高等学校英语类专业教学指导分委员会、中国国际贸易学会国际商务英语研究会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定商务英语/英语(商务方向)本科专业2022级,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "105",
+    "name": "全国大学生软件测试大赛",
+    "organizer": "教育部软件工程专业教学指导委员会、全国高等院校计算机基础教育研究会、中国计算机学会软件工程专业委员会、中国软件测评机构联盟、中国计算机学会系统软件专业委员会、中国计算机学会容错计算专业委员会",
+    "level": "二级竞赛",
+    "regional": "全国大学生软件测试大赛华南赛区区域赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "105",
+      "P-105"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "106",
+    "name": "全国高校EVC企业价值创造实战竞赛",
+    "organizer": "教育部会计学专业教学指导分委会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "106"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "107",
+    "name": "全国安全工程大学生实践与创新作品大赛",
+    "organizer": "教育部安全工程专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "107"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "108",
+    "name": "全国高等学校人工环境学科奖",
+    "organizer": "高等学校建筑环境与能源应用工程学科专业指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定建筑环境与能源应用工程及同类专业(须修完传热学等四门),无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "109",
+    "name": "国际用户体验创新大赛",
+    "organizer": "UXPA中国（用户体验专业协会），教育部高等学校工业设计专业教学指导分委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "109"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "110",
+    "name": "中国人居环境设计学年奖",
+    "organizer": "清华大学、教育部高等学校设计学类专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛范围限定城乡规划/建筑学/风景园林/环境设计等相关专业+课程作品,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "111",
+    "name": "全国大学生制药工程设计竞赛",
+    "organizer": "教育部高等学校药学类专业教学指导委员会",
+    "level": "二级竞赛",
+    "regional": "全国大学生制药工程设计大赛华南赛区区域赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "111",
+      "P-111"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      11
+    ]
+  },
+  {
+    "id": "112",
+    "name": "“中金所杯”全国大学生金融知识大赛",
+    "organizer": "中国金融期货交易所和中国期货业协会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "112"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "113",
+    "name": "广东省工科大学生实验综合技能竞赛",
+    "organizer": "广东省教育厅",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "113"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "114",
+    "name": "广东省大学生外语能力大赛",
+    "organizer": "广东省教育厅",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "114"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "115",
+    "name": "广东省大学生生物化学实验技能大赛",
+    "organizer": "广东省教育厅、团省委、广东省科学技术厅、广东省学生联合会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "广东省本科高校大学生学科竞赛赛项。",
+    "cards": [
+      "115"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "116",
+    "name": "广东“众创杯”创业创新大赛",
+    "organizer": "广东省人力资源和社会保障厅、广东省发展和改革委员会、广东省教育厅、广东省科学技术厅、广东省工业和信息化厅、广东省财政厅、广东省农村农业厅、广东省人民政府港澳事务办公室、广东省人民政府台湾事务办公室、共青团广东省委员会、广东省妇女联合会、广东省残疾人联合会、中国邮政储蓄银行广东省分行",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "116"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "117",
+    "name": "南粤古驿道文化创意大赛",
+    "organizer": "广东省住房城乡建设厅、省教育厅、省文化厅、省体育局、省旅游局。",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "117"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "118",
+    "name": "广东省高校美术作品双年展",
+    "organizer": "广东省教育厅、广东省美术家协会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "118"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "119",
+    "name": "广东省高校设计作品学院奖双年展",
+    "organizer": "广东省教育厅，广东省美术家协会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "119"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "120",
+    "name": "广东大学生企业经营模拟沙盘大赛",
+    "organizer": "共青团广东省委员会 、广东省教育厅",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "120"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "121",
+    "name": "“越来越好”国际设计大赛",
+    "organizer": "广州市工业和信息化局",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "原“省长杯”工业设计大赛",
+    "cards": [
+      "121"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "122",
+    "name": "“长风杯”全国大学生大数据分析与挖掘竞赛",
+    "organizer": "中国电子学会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "122"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "11月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "123",
+    "name": "“深水杯”全国大学生给排水科技创新大赛",
+    "organizer": "中国城镇供水排水协会科技创新委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定给排水科学与工程及相关专业,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "124",
+    "name": "“北控水务杯”中国“互联网+”生态环境创新创业大赛",
+    "organizer": "中国生态环境产教联盟、北控水务集团、哈尔滨工业大学、同济大学、南京大学、中关村国联绿色产业服务创新联盟\n全国高校创新创业投资服务联盟",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "124"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "125",
+    "name": "中国高校计算机大赛——微信小程序应用开发赛",
+    "organizer": "清华大学与腾讯公司微信事业群联合主办",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "125"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "126",
+    "name": "全国大学生国土空间规划技能大赛",
+    "organizer": "教育部高校公共管理类学科专业教学指导委员会、全国高校土地资源管理院长（系主任）联席会、中国土地学会土地规划分会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定土地资源管理/城乡规划/地理科学/农村区域发展/建筑学及相关专业本科,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "127",
+    "name": "中国大学生程序设计竞赛（CCPC）",
+    "organizer": "中国大学生程序设计竞赛组委会",
+    "level": "二级竞赛",
+    "regional": "中国大学生程序设计竞赛（CCPC）分站赛",
+    "regional_level": "三A级竞赛",
+    "note": "",
+    "cards": [
+      "127",
+      "P-127"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "128",
+    "name": "广东省“强网杯”网络安全大赛",
+    "organizer": "广东省委网信办、广东省教育厅、广东省科技厅、广东省工业和信息化厅、广东省公安厅、广东省通信管理局、广东省政务服务数据管理局",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "128"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "129",
+    "name": "全国高校经济决策虚仿实验大赛",
+    "organizer": "中国数量经济协会博弈论与实验经济学专业委员会、虚拟仿真实验教学创新联盟文科类工作委员会经管工作组",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "129"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "130",
+    "name": "全国大学生结构设计信息技术大赛",
+    "organizer": "中国土木工程学会教育工作委员会、清华大学土木水利学院",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "130"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "131",
+    "name": "CFA协会投资分析比赛（华南区）",
+    "organizer": "CFA协会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "131"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "132",
+    "name": "大学生新文科实践创新大赛",
+    "organizer": "教育部高等教育司指导、大学生新文科实践创新大赛组织委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "132"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      5
+    ]
+  },
+  {
+    "id": "133",
+    "name": "全国大学生化学实验竞赛",
+    "organizer": "教育部高等学校化学教育研究中心和教育部高等学校国家\n级实验教学示范中心联席会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "133"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "5月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "134",
+    "name": "全国大学生交通科技大赛",
+    "organizer": "教育部高等学校交通运输与工程学科教学指导委员会、交通工程教学指导分委员会",
+    "level": "二级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "134"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "2月"
+    ],
+    "prep_months": [
+      12
+    ]
+  },
+  {
+    "id": "135",
+    "name": "亚洲设计学年奖",
+    "organizer": "亚洲设计学年奖组委会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛院校限定开设城乡规划/建筑/景观/风景园林/环境/室内/艺术/工业设计等相关专业+课程毕业设计作品",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "136",
+    "name": "ELITE model look世界精英模特大赛",
+    "organizer": "精英模特公司（Elite Model Management）",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "身高硬门槛(女172cm+/男183cm+)+职业模特选拔,属表演类",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "137",
+    "name": "“园冶杯”风景园林（毕业作品、论文）国际竞赛",
+    "organizer": "中国建设教育协会、中国花卉园艺与园林绿化行业协会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定风景园林/城乡规划/建筑等相关专业+专业设计作品(毕业设计/论文限应届)",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "138",
+    "name": "“金蝶杯”全国大学生创业大赛",
+    "organizer": "教育部教育管理信息中心 中国教育信息化理事会",
+    "level": "三A级竞赛",
+    "regional": "“金蝶杯”全国大学生创业大赛广东省决赛",
+    "regional_level": "三B级竞赛",
+    "note": "",
+    "cards": [
+      "138",
+      "P-138"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "139",
+    "name": "中华全国日语演讲大赛",
+    "organizer": "中国教育国际交流协会、日本经济新闻社、中日学术交流中心（日本华人教授会议）联合主办",
+    "level": "三A级竞赛",
+    "regional": "中华全国日语演讲大赛华南赛区区域赛",
+    "regional_level": "三B级竞赛",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛资格限定在籍日语专业本专科学生,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "140",
+    "name": "“中译杯”全国口译大赛",
+    "organizer": "中国翻译协会、中国翻译研究院",
+    "level": "三A级竞赛",
+    "regional": "“中译杯”全国口译大赛华南赛区区域赛/广东省赛",
+    "regional_level": "三B级竞赛",
+    "note": "",
+    "cards": [
+      "140",
+      "P-140"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "12月"
+    ],
+    "prep_months": [
+      8
+    ]
+  },
+  {
+    "id": "141",
+    "name": "中国教育机器人大赛",
+    "organizer": "中国自动化学会机器人竞赛工作委员会、中国人工智能学会智能机器人专业委员会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "141"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "142",
+    "name": "全国高等院校学生“斯维尔杯”BIM-CIM 创新大赛",
+    "organizer": "中国建设教育协会、深圳市斯维尔科技股份有限公司",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定建筑相关专业全日制在校学生,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "143",
+    "name": "《英语世界》杯翻译大赛",
+    "organizer": "商务印书馆《英语世界》杂志社",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "143"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "144",
+    "name": "艾景奖",
+    "organizer": "中国建筑文化研究会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "144"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "145",
+    "name": "全国大学生物联网技术与应用“三创”大赛",
+    "organizer": "中国通信学会、中国电子学会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "145"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "146",
+    "name": "全国高等院校大学生乡村规划方案竞赛",
+    "organizer": "中国城市规划学会乡村规划与建设分会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "146"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "147",
+    "name": "数码港大湾区青年创业计划",
+    "organizer": "香港数码港、广东软件行业协会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "147"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "148",
+    "name": "泛珠三角+大学生计算机作品赛总决赛",
+    "organizer": "各省计算机学会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "148"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "149",
+    "name": "广东省“联盟杯”本科高校英语写作大赛",
+    "organizer": "广东省本科高校外语类专业教学指导委员会、广东省本科高校大学英语课程教学指导委员会、中国高校英语写作教学联盟",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "149"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "150",
+    "name": "广东大学生材料创新大赛",
+    "organizer": "广东省材料研究学会，广东省科学技术协会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "150"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "7月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "151",
+    "name": "广东省“合泰杯”单片机设计大赛",
+    "organizer": "广东省机械教学指导委员会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "151"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "11月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "152",
+    "name": "广东省大学生物理实验设计大赛",
+    "organizer": "广东省物理学会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "152"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "6月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "153",
+    "name": "广东省本科高校模拟法庭竞赛",
+    "organizer": "广东省法学会法学教育研究会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定法学专业学生,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "154",
+    "name": "“筑觉杯”广东省大学生建筑设计竞赛",
+    "organizer": "广东工业大学",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "154"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      6
+    ]
+  },
+  {
+    "id": "155",
+    "name": "DiD Award东莞杯国际工业设计大赛",
+    "organizer": "广东省东莞市人民政府和中国工业设计协会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "155"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "8月"
+    ],
+    "prep_months": [
+      4
+    ]
+  },
+  {
+    "id": "156",
+    "name": "中南地区大学生结构力学竞赛",
+    "organizer": "广东省力学学会、广西力学学会、湖南省力学学会、湖北省力学学会、河南省力学学会、福建省力学学会、海南省土木建筑学会、山东土木建筑学会联合主办",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "面向土木/力学/铁道等专业,自动化无参赛通道",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "157",
+    "name": "全国大学生GIS应用技能大赛",
+    "organizer": "中国地理信息产业协会、中国地理学会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "157"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "158",
+    "name": "中国软件开源创新大赛",
+    "organizer": "中国计算机学会、绿色计算产业联盟和CCF开源发展委员会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "158"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月"
+    ],
+    "prep_months": [
+      1
+    ]
+  },
+  {
+    "id": "159",
+    "name": "人民中国杯日语国际翻译大赛",
+    "organizer": "中国外文局 人民中国杂志社中国日语教学研究会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "159"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "9月"
+    ],
+    "prep_months": [
+      7
+    ]
+  },
+  {
+    "id": "160",
+    "name": "中国大学生广告艺术节学院奖",
+    "organizer": "中国广告协会主办",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "160"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "3月/10月（春秋两届）"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "161",
+    "name": "东南•中国建筑新人赛",
+    "organizer": "东南大学建筑学院、东南大学建筑设计研究院有限公司、《建筑学报》",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "参赛对象限定建筑类专业本科一至三年级学生,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "162",
+    "name": "“赢在广州”暨粤港澳大湾区大学生创业大赛",
+    "organizer": "广州市人力资源和社会保障局",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "162"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      2
+    ]
+  },
+  {
+    "id": "163",
+    "name": "广东省高校经济学综合博弈实验大赛",
+    "organizer": "广东省本科高校经济学类专业教学指导委员会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "163"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "10月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "164",
+    "name": "“外教社·词达人杯”全国高校大学生英语词汇能力大赛",
+    "organizer": "中国外语教材与教法研究中心，上海外语教育出版社",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [
+      "164"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "4月"
+    ],
+    "prep_months": [
+      3
+    ]
+  },
+  {
+    "id": "165",
+    "name": "“广州国际轻纺城杯”广东大学生优秀服装设计大赛",
+    "organizer": "广东省服装服饰行业协会，广州国际轻纺城",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": "限纺织服装院校服装设计专业应届毕业生经院校推选参赛,无开放组别",
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "166",
+    "name": "美国大学生数学建模竞赛（MCM）和交叉学科建模竞赛（ICM）",
+    "organizer": "美国数学及其应用联合会",
+    "level": "三A级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "仅限O奖、F奖、M奖",
+    "cards": [
+      "166"
+    ],
+    "old_pass": null,
+    "historical_months": [
+      "1月"
+    ],
+    "prep_months": [
+      9
+    ]
+  },
+  {
+    "id": "167",
+    "name": "全国高校商业精英挑战赛商务会奖旅游策划竞赛",
+    "organizer": "中国国际商会商业行业商会、中国国际贸易促进委员会商业行业分会及中国会展经济研究会等机构",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "168",
+    "name": "全国高校学生钢结构创新竞赛",
+    "organizer": "中国钢结构协会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "169",
+    "name": "全国高校城市地下空间工程专业大学生模型设计竞赛",
+    "organizer": "中国岩石力学与工程学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "170",
+    "name": "广东省大学生计算机创新作品赛",
+    "organizer": "广东省计算机学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "171",
+    "name": "全国大学生房地产策划大赛",
+    "organizer": "中国建设教育协会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "172",
+    "name": "中国包装创意设计大赛",
+    "organizer": "中国包装联合会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "173",
+    "name": "中国之星设计奖",
+    "organizer": "中国包装联合会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "174",
+    "name": "广东省行业企业职业技能竞赛—广东省CAD图形设计职业技能竞赛",
+    "organizer": "广东省工程图学学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "175",
+    "name": "广州大学城校际实验技能邀请赛",
+    "organizer": "华南理工大学、广东工业大学、广州大学轮流主办",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "176",
+    "name": "广州地区大学生日语演讲比赛",
+    "organizer": "广东外语外贸大学、广州日本商工会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "177",
+    "name": "“华炬杯”粤东西北创新创业大赛",
+    "organizer": "广东省科学技术厅、清远高新区管委会、清远市科学技术局、广东省科技企业孵化器协会、华炬国家级孵化器、华大国家级孵化器、华园研究院",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "178",
+    "name": "全国大学生土地国情调查大赛",
+    "organizer": "教育部公共管理类教学指导委员会、中国土地学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "179",
+    "name": "全国无人机创新技能大赛",
+    "organizer": "中国光学工程学会，中国无人机产业创新联盟、北京日星宇软件有限公司、北京航空航天大学、北京通用航空产业基地管理委员会、贵州省教育厅",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "180",
+    "name": "粤港澳大湾区新能源动力艇挑战赛",
+    "organizer": "国家体育总局水上运动管理中心",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "181",
+    "name": "“汉帛奖”中国国际青年设计师时装作品大赛",
+    "organizer": "中国服装设计师协会和汉帛国际集团共同主办",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "182",
+    "name": "中国（大朗）毛织服装设计大赛",
+    "organizer": "中国毛纺织行业协会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "183",
+    "name": "虎门杯国际青年设计(女装)大赛/童装大赛",
+    "organizer": "广东省服装服饰行业协会、省服装设计师协会和虎门镇镇政府联合主办",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "184",
+    "name": "“创青春”中国青年创新创业大赛",
+    "organizer": "共青团中央",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "185",
+    "name": "人工智能经济分析全国高校大学生竞赛",
+    "organizer": "广东工业大学数字经济与数据治理重点实验室、粤港澳大湾区人工智能与自动化学会、广东省本科高校经济学类专业教学指导委员会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "186",
+    "name": "广东省“燕兴杯”大学英语应用能力竞赛",
+    "organizer": "广东省本科高校大学英语课程教学指导委员会、广东省高等教育学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "187",
+    "name": "台达杯国际太阳能建筑设计竞赛",
+    "organizer": "国际太阳能学会、中国可再生能源学会、中国建设科技集团中央研究院、中国建筑设计研究院有限公司、全国高等学校建筑学学科专业指导委员会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "188",
+    "name": "全国大学生生物医学工程创新设计竞赛",
+    "organizer": "中国生物医学工程学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "189",
+    "name": "“创青春”粤港澳大湾区青年创新创业大赛",
+    "organizer": "共青团广东省委员会、广东省教育厅、广东省科技厅、广东省人力资源与社会保障厅、广东省农业农村厅、广东省市场监管局、广东省金融监管局、广东省青年联合会、广东省学生联合会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  },
+  {
+    "id": "190",
+    "name": "广东省大学生力学竞赛",
+    "organizer": "广东省力学学会",
+    "level": "三B级竞赛",
+    "regional": "-",
+    "regional_level": "-",
+    "note": "",
+    "cards": [],
+    "old_pass": null,
+    "historical_months": [],
+    "prep_months": []
+  }
+]

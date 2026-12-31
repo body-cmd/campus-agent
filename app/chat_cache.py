@@ -9,7 +9,10 @@ _DYNAMIC = re.compile(r"现在|当前|今天|明天|最近|最新|几点|新闻|
 
 
 def cache_key(message, school, language, history, model):
-    if history or _DYNAMIC.search(message):
+    from .rag import competitions
+    if not history and competitions.INTENT.search(message):
+        model = [model, competitions.now().date().isoformat(), competitions.META["version"]]
+    elif history or _DYNAMIC.search(message):
         return None
     raw = json.dumps([message, school, language, model], ensure_ascii=False)
     return sha256(raw.encode()).digest()
