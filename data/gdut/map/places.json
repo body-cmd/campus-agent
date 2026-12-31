@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gdut-dxc-p-0001",
+    "osm_ref": "node/12622998340"
+  },
+  {
+    "id": "gdut-dxc-p-0002",
+    "osm_ref": "node/12623090879"
+  },
+  {
+    "id": "gdut-dxc-p-0003",
+    "osm_ref": "node/13229682200"
+  },
+  {
+    "id": "gdut-dxc-p-0004",
+    "osm_ref": "node/13249405359"
+  },
+  {
+    "id": "gdut-dxc-p-0005",
+    "osm_ref": "node/13249405360"
+  },
+  {
+    "id": "gdut-dxc-p-0006",
+    "osm_ref": "node/13249405361"
+  },
+  {
+    "id": "gdut-dxc-p-0007",
+    "osm_ref": "node/13329765704"
+  },
+  {
+    "id": "gdut-dxc-p-0008",
+    "osm_ref": "node/13837927773"
+  },
+  {
+    "id": "gdut-dxc-p-0009",
+    "osm_ref": "node/13837927774"
+  },
+  {
+    "id": "gdut-dxc-p-0010",
+    "osm_ref": "relation/18802514"
+  },
+  {
+    "id": "gdut-dxc-p-0011",
+    "osm_ref": "way/316015566"
+  },
+  {
+    "id": "gdut-dxc-p-0012",
+    "osm_ref": "way/316015568"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "OpenStreetMap",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "relation": "relation/13970407",
+  "snapshot": "gdut-dxc-2026-12-31.osm.json.gz",
+  "snapshot_date": "2026-12-31",
+  "crs": "WGS-84",
+  "buffer_m": 200,
+  "attribution": "© OpenStreetMap contributors · ODbL",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "review": "每学期开学前复核，新楼启用、校门调整或施工时专项更新。",
+  "height_notice": "建筑高度按层数估算，仅供校园辨识。",
+  "retired_ids": []
+}

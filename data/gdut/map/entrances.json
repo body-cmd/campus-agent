@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "gdut-dxc-e-0001",
+    "osm_ref": "node/12624733439",
+    "building_id": null,
+    "name": "广工南门（正门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0002",
+    "osm_ref": "node/12624733441",
+    "building_id": null,
+    "name": "广工东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0003",
+    "osm_ref": "node/12624733446",
+    "building_id": null,
+    "name": "广工东区西门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0004",
+    "osm_ref": "node/12624733447",
+    "building_id": null,
+    "name": "广工东区东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0005",
+    "osm_ref": "node/12628944907",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0006",
+    "osm_ref": "node/12628944909",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0007",
+    "osm_ref": "node/12628944911",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0008",
+    "osm_ref": "node/12628944913",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0009",
+    "osm_ref": "node/12628944915",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0010",
+    "osm_ref": "node/12628944919",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0011",
+    "osm_ref": "node/12628944920",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0012",
+    "osm_ref": "node/12635886849",
+    "building_id": "gdut-dxc-b-0056",
+    "name": "1号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0013",
+    "osm_ref": "node/12635886850",
+    "building_id": "gdut-dxc-b-0056",
+    "name": "2号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0014",
+    "osm_ref": "node/12635886851",
+    "building_id": "gdut-dxc-b-0056",
+    "name": "3号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0015",
+    "osm_ref": "node/12635886852",
+    "building_id": "gdut-dxc-b-0056",
+    "name": "4号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0016",
+    "osm_ref": "node/12635886853",
+    "building_id": "gdut-dxc-b-0056",
+    "name": "5号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0017",
+    "osm_ref": "node/12637887813",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0018",
+    "osm_ref": "node/12640853063",
+    "building_id": null,
+    "name": "北门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0019",
+    "osm_ref": "node/12640853068",
+    "building_id": null,
+    "name": "西门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0020",
+    "osm_ref": "node/12640853070",
+    "building_id": null,
+    "name": "西门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0021",
+    "osm_ref": "node/12640853088",
+    "building_id": null,
+    "name": "西门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0022",
+    "osm_ref": "node/12640853089",
+    "building_id": null,
+    "name": "北门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0023",
+    "osm_ref": "node/12640853090",
+    "building_id": null,
+    "name": "北门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0024",
+    "osm_ref": "node/12640853091",
+    "building_id": null,
+    "name": "东门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0025",
+    "osm_ref": "node/12640853092",
+    "building_id": null,
+    "name": "东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0026",
+    "osm_ref": "node/12640853093",
+    "building_id": null,
+    "name": "东门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0027",
+    "osm_ref": "node/12640853094",
+    "building_id": null,
+    "name": "南门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0028",
+    "osm_ref": "node/12640853095",
+    "building_id": null,
+    "name": "南门（侧门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0029",
+    "osm_ref": "node/12640931905",
+    "building_id": null,
+    "name": "南门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0030",
+    "osm_ref": "node/12640931927",
+    "building_id": "gdut-dxc-b-0002",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0031",
+    "osm_ref": "node/12641031495",
+    "building_id": "gdut-dxc-b-0109",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0032",
+    "osm_ref": "node/12641031497",
+    "building_id": "gdut-dxc-b-0109",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0033",
+    "osm_ref": "node/12641031500",
+    "building_id": "gdut-dxc-b-0106",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0034",
+    "osm_ref": "node/12641031502",
+    "building_id": "gdut-dxc-b-0106",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0035",
+    "osm_ref": "node/12641031513",
+    "building_id": "gdut-dxc-b-0109",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0036",
+    "osm_ref": "node/12641031515",
+    "building_id": "gdut-dxc-b-0106",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0037",
+    "osm_ref": "node/12641031520",
+    "building_id": "gdut-dxc-b-0107",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0038",
+    "osm_ref": "node/12641031523",
+    "building_id": "gdut-dxc-b-0107",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0039",
+    "osm_ref": "node/12641031525",
+    "building_id": "gdut-dxc-b-0108",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0040",
+    "osm_ref": "node/12641031545",
+    "building_id": "gdut-dxc-b-0099",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0041",
+    "osm_ref": "node/12641031553",
+    "building_id": "gdut-dxc-b-0099",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0042",
+    "osm_ref": "node/12641031571",
+    "building_id": "gdut-dxc-b-0108",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0043",
+    "osm_ref": "node/12641031573",
+    "building_id": "gdut-dxc-b-0107",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0044",
+    "osm_ref": "node/12647707897",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0045",
+    "osm_ref": "node/12647708501",
+    "building_id": null,
+    "name": "生活西区西门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0046",
+    "osm_ref": "node/12647708782",
+    "building_id": "gdut-dxc-b-0028",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0047",
+    "osm_ref": "node/12647708783",
+    "building_id": "gdut-dxc-b-0028",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0048",
+    "osm_ref": "node/12647708784",
+    "building_id": "gdut-dxc-b-0028",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0049",
+    "osm_ref": "node/12647708785",
+    "building_id": "gdut-dxc-b-0028",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0050",
+    "osm_ref": "node/12647708841",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0051",
+    "osm_ref": "node/12648183004",
+    "building_id": null,
+    "name": "教学区西北门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0052",
+    "osm_ref": "node/12648183016",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0053",
+    "osm_ref": "node/12649574733",
+    "building_id": "gdut-dxc-b-0069",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0054",
+    "osm_ref": "node/12649574735",
+    "building_id": "gdut-dxc-b-0069",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0055",
+    "osm_ref": "node/12650296901",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0056",
+    "osm_ref": "node/12666591204",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0057",
+    "osm_ref": "node/12666591205",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0058",
+    "osm_ref": "node/12666591206",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0059",
+    "osm_ref": "node/12679987311",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0060",
+    "osm_ref": "node/12686364926",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0061",
+    "osm_ref": "node/12686364929",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0062",
+    "osm_ref": "node/12686745659",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0063",
+    "osm_ref": "node/12686745660",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0064",
+    "osm_ref": "node/12686745665",
+    "building_id": "gdut-dxc-b-0108",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0065",
+    "osm_ref": "node/12686760840",
+    "building_id": "gdut-dxc-b-0107",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0066",
+    "osm_ref": "node/12686760841",
+    "building_id": "gdut-dxc-b-0108",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0067",
+    "osm_ref": "node/12687866455",
+    "building_id": null,
+    "name": "广工东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0068",
+    "osm_ref": "node/12687866614",
+    "building_id": null,
+    "name": "广工南门（正门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0069",
+    "osm_ref": "node/12687866615",
+    "building_id": null,
+    "name": "广工南门（正门）",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0070",
+    "osm_ref": "node/12687866644",
+    "building_id": null,
+    "name": "广工东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0071",
+    "osm_ref": "node/12687866645",
+    "building_id": null,
+    "name": "广工东门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0072",
+    "osm_ref": "node/12701708766",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0073",
+    "osm_ref": "node/12708111715",
+    "building_id": null,
+    "name": "广工东区西门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0074",
+    "osm_ref": "node/12708111730",
+    "building_id": null,
+    "name": "广工东区西门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0075",
+    "osm_ref": "node/12709406921",
+    "building_id": "gdut-dxc-b-0104",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0076",
+    "osm_ref": "node/12709406924",
+    "building_id": "gdut-dxc-b-0088",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0077",
+    "osm_ref": "node/12709406925",
+    "building_id": "gdut-dxc-b-0088",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0078",
+    "osm_ref": "node/12709406929",
+    "building_id": "gdut-dxc-b-0088",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0079",
+    "osm_ref": "node/12709406934",
+    "building_id": "gdut-dxc-b-0089",
+    "name": "3号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0080",
+    "osm_ref": "node/12709406944",
+    "building_id": "gdut-dxc-b-0089",
+    "name": "2号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0081",
+    "osm_ref": "node/12709406963",
+    "building_id": "gdut-dxc-b-0089",
+    "name": "1号门",
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0082",
+    "osm_ref": "node/12722502250",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0083",
+    "osm_ref": "node/12722502251",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0084",
+    "osm_ref": "node/12732766983",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0085",
+    "osm_ref": "node/12732766984",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0086",
+    "osm_ref": "node/12732766985",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0087",
+    "osm_ref": "node/12732766986",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0088",
+    "osm_ref": "node/12732766987",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0089",
+    "osm_ref": "node/12732766988",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0090",
+    "osm_ref": "node/12732766989",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0091",
+    "osm_ref": "node/12732766990",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0092",
+    "osm_ref": "node/12732766991",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0093",
+    "osm_ref": "node/12732766992",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0094",
+    "osm_ref": "node/12732766993",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0095",
+    "osm_ref": "node/12732766994",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0096",
+    "osm_ref": "node/12732766995",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0097",
+    "osm_ref": "node/12732766996",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0098",
+    "osm_ref": "node/12732766999",
+    "building_id": "gdut-dxc-b-0089",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0099",
+    "osm_ref": "node/12736609613",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0100",
+    "osm_ref": "node/12736609614",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0101",
+    "osm_ref": "node/12736609615",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0102",
+    "osm_ref": "node/12736609616",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0103",
+    "osm_ref": "node/12736609624",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0104",
+    "osm_ref": "node/12736609625",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0105",
+    "osm_ref": "node/12739169411",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0106",
+    "osm_ref": "node/12739169418",
+    "building_id": "gdut-dxc-b-0088",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0107",
+    "osm_ref": "node/12775686967",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0108",
+    "osm_ref": "node/12775686972",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0109",
+    "osm_ref": "node/12775686980",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0110",
+    "osm_ref": "node/12775686986",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0111",
+    "osm_ref": "node/12775686989",
+    "building_id": "gdut-dxc-b-0043",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0112",
+    "osm_ref": "node/12775686992",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0113",
+    "osm_ref": "node/12775686996",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0114",
+    "osm_ref": "node/12775687000",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0115",
+    "osm_ref": "node/12775690509",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0116",
+    "osm_ref": "node/12787761996",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0117",
+    "osm_ref": "node/12787779604",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0118",
+    "osm_ref": "node/12787779605",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0119",
+    "osm_ref": "node/12787779607",
+    "building_id": "gdut-dxc-b-0005",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0120",
+    "osm_ref": "node/12787783780",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0121",
+    "osm_ref": "node/12787783781",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0122",
+    "osm_ref": "node/12787783782",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0123",
+    "osm_ref": "node/12787783783",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0124",
+    "osm_ref": "node/12787783784",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0125",
+    "osm_ref": "node/12787783785",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0126",
+    "osm_ref": "node/12787783786",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0127",
+    "osm_ref": "node/12787783787",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0128",
+    "osm_ref": "node/12787783788",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0129",
+    "osm_ref": "node/12787783789",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0130",
+    "osm_ref": "node/12787783790",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0131",
+    "osm_ref": "node/12787783791",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0132",
+    "osm_ref": "node/12787783792",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0133",
+    "osm_ref": "node/12787783793",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0134",
+    "osm_ref": "node/12787783794",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0135",
+    "osm_ref": "node/12787783795",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0136",
+    "osm_ref": "node/12787783796",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0137",
+    "osm_ref": "node/12787783797",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0138",
+    "osm_ref": "node/12791408402",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0139",
+    "osm_ref": "node/12791408403",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0140",
+    "osm_ref": "node/12791408411",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0141",
+    "osm_ref": "node/12798065865",
+    "building_id": "gdut-dxc-b-0023",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0142",
+    "osm_ref": "node/12798065876",
+    "building_id": "gdut-dxc-b-0022",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0143",
+    "osm_ref": "node/12798114162",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0144",
+    "osm_ref": "node/12816695391",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0145",
+    "osm_ref": "node/12816695392",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0146",
+    "osm_ref": "node/12836474713",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-g-0147",
+    "osm_ref": "node/12836474714",
+    "building_id": null,
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0148",
+    "osm_ref": "node/2485918315",
+    "building_id": "gdut-dxc-b-0085",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  },
+  {
+    "id": "gdut-dxc-e-0149",
+    "osm_ref": "node/3221340852",
+    "building_id": "gdut-dxc-b-0088",
+    "name": null,
+    "verified": false,
+    "verified_at": null
+  }
+]
