@@ -286,6 +286,11 @@ def changelog_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "changelog.html")
 
 
+@app.get("/map", include_in_schema=False)
+def map_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "map.html")
+
+
 @app.get("/competitions", include_in_schema=False)
 def competitions_page():
     return FileResponse(STATIC_DIR / "competitions.html")
