@@ -1,5 +1,5 @@
 // Bump for every Day release (188, 189, ...); increment the suffix for hotfixes.
-const VERSION = '190.0';
+const VERSION = '191.0';
 const PREFIX = 'campus-agent-shell-';
 const CACHE = PREFIX + VERSION;
 const OFFLINE = '/static/pwa/offline.html';
@@ -59,7 +59,32 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (request.mode === 'navigate') event.respondWith(page(request));
+  else if (mapAsset(pathname)) event.respondWith(asset(request));
   else if (pathname.startsWith('/static/') && /\.(css|js|mjs|woff2?|ttf|otf|png|jpe?g|svg|webp|gif|ico|avif)$/i.test(pathname)) {
     event.respondWith(asset(request));
   }
+});
+
+function mapAsset(path) {
+  return /^\/static\/data\/gdut-map\/[\w.-]+\.(geojson|json)$/.test(path) ||
+    path.startsWith('/static/vendor/maplibre/');
+}
+
+self.addEventListener('message', event => {
+  const {type, dataURL} = event.data || {};
+  if (type !== 'cache-map' || !/^\/static\/data\/gdut-map\/campus\.[a-f0-9]+\.geojson$/.test(dataURL)) return;
+  event.waitUntil((async () => {
+    const files = ['/map', '/static/map.js', '/static/map-view.js', '/static/map-search.js',
+      '/static/map.css', '/static/pwa/register.js', dataURL,
+      '/static/oneko-toggle.js', '/static/vendor/oneko/oneko.js', '/static/vendor/oneko/oneko.gif',
+      ...['maplibre-gl.css','maplibre-gl-csp.js','maplibre-gl-csp-worker.js'].map(f => '/static/vendor/maplibre/'+f)];
+    let complete = false;
+    try {
+      const cache = await caches.open(CACHE);
+      await Promise.all(files.map(async path => {
+        if (!await cache.match(path)) await download(new Request(new URL(path,self.location.origin)),path === '/map');
+      }));
+      complete = (await Promise.all(files.map(path => cache.match(path)))).every(Boolean);
+    } finally { event.ports[0]?.postMessage(complete); }
+  })());
 });
