@@ -587,6 +587,12 @@ def find_resources(
     selected = mentions.named
     if not selected and not mentions.unlisted and school in SCHOOLS:
         selected = (SCHOOLS[school],)
+    from .rag.competitions import INTENT, lookup, records
+    if INTENT.search(text):
+        # Full event titles can contain school aliases, e.g. 机器人大赛 contains 人大.
+        title_match = school in (None, "gdut") and any(e["title"] in text for e in records())
+        if title_match or (not mentions.unlisted and (not selected or [s.id for s in selected] == ["gdut"])):
+            return lookup(text)
     if not selected:
         return ()
     query, *history = _resolved_history([query, *recent_questions])
@@ -618,6 +624,9 @@ def local_resources(text, school=None, *, mentions=None, recent_questions=(), la
     mentions = mentions or resolve_school_mentions(text)
     history = tuple(recent_questions)
     fallback = find_resources(text, school, mentions=mentions, recent_questions=history, language=language)
+    from .rag.competitions import PREFIX
+    if fallback and fallback[0].title.startswith(PREFIX):
+        return fallback
     if mentions.ambiguous or mentions.unlisted or len(mentions.named) > 1:
         return fallback
     selected = mentions.named[0].id if mentions.named else school

@@ -112,6 +112,9 @@ def local_reply(
     language: ChatLanguage | None = None,
 ) -> str:
     """Reply using local tools and the official resource directory."""
+    from .rag.competitions import PREFIX
+    if resources and resources[0].title.startswith(PREFIX):
+        return "\n\n".join(r.title+"\n"+r.description+"\n"+r.url for r in resources)
     from .rag.handbook import URL as handbook_url
 
     parts = []
@@ -568,11 +571,22 @@ async def chat_with_model(
         lookup_school = named[0].id if len(named) == 1 else None
     recent_questions = [item["content"] for item in reversed(history) if item["role"] == "user"]
     matches = find_resources(message, school, recent_questions=recent_questions, language=language)
-    try:
-        async with asyncio.timeout(15):
-            evidence = await _search_context(message, SCHOOLS.get(lookup_school), matches)
-    except (TimeoutError, ValueError, OverflowError, RecursionError):
-        evidence = ""
+    from .rag.competitions import PREFIX
+    competition = bool(matches and matches[0].title.startswith(PREFIX))
+    evidence = ""
+    if competition:
+        if matches[0].title == PREFIX + "未命中":
+            yield {"content": matches[0].description}
+            return
+        yield {"content": matches[0].description.split("，")[0] + "。\n"}
+        context += "\n仅依据下列竞赛资料回答，注明核查日和资格限制，不推测日期，不使用其他工具。\n"
+        context += "\n".join(r.title + " " + r.description + " " + r.url for r in matches)
+    else:
+        try:
+            async with asyncio.timeout(15):
+                evidence = await _search_context(message, SCHOOLS.get(lookup_school), matches)
+        except (TimeoutError, ValueError, OverflowError, RecursionError):
+            evidence = ""
     if hours := _gdut_hours(message, matches):
         context += (
             " Official GDUT timetable follows. Cite its URL and verification date. "
@@ -596,7 +610,7 @@ async def chat_with_model(
     tools = openai_tools_schema()
     sources = {}
     for round_number in range(MAX_TOOL_ROUNDS + 1):
-        tools_enabled = round_number < MAX_TOOL_ROUNDS
+        tools_enabled = not competition and round_number < MAX_TOOL_ROUNDS
         payload = {"model": MODEL, "messages": messages, "stream": True}
         if tools_enabled:
             payload.update(tools=tools, tool_choice="auto")
