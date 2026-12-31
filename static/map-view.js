@@ -11,23 +11,91 @@ function layer({properties:p, geometry:g}) {
     || ['pitch','garden','park','track'].includes(p.leisure)) return 'land';
 }
 
+// The compiler resolves measured height, levels and overrides. Never invent
+// missing heights here. Partial upper floors share the parent's selection.
+export function sceneFeatures(data) {
+  const features = [];
+  const parents = new Map();
+  for (const item of data.features) {
+    const group = layer(item);
+    if (!group) continue;
+    const properties = {group,key:item.id};
+    if (group === 'building') {
+      const {height_m:h,base_m:base} = item.properties;
+      if (Number.isFinite(h) && base >= 0 && h > base) {
+        Object.assign(properties,{h,base});
+        parents.set(item.id,h);
+      }
+    }
+    features.push({type:'Feature',geometry:item.geometry,id:features.length,properties});
+  }
+  for (const {geometry,properties:p} of data.features) {
+    if (p.kind !== 'part' || !parents.has(p.parent_id)) continue;
+    // Omit overlap with the solid parent, retaining any real gap above it.
+    const base = Math.max(parents.get(p.parent_id),p.base_m);
+    if (Number.isFinite(p.height_m) && p.height_m > base) {
+      features.push({type:'Feature',geometry,id:features.length,
+        properties:{group:'part',key:p.parent_id,h:p.height_m,base}});
+    }
+  }
+  return features;
+}
+
 export function render(data, rows, select, engine, worker) {
   const host = document.querySelector('#map'), labels = document.querySelector('#labels');
   const ids = new Map(rows.map(r => [r.id,r]));
-  const features = [];
-  for (const item of data.features) {
-    const group = layer(item);
-    if (group) features.push({type:'Feature',geometry:item.geometry, id:features.length,
-      properties:{group,key:item.id}});
+  const features = sceneFeatures(data);
+  const index = new Map();
+  for (const {id, properties:{key}} of features) {
+    if (!index.has(key)) index.set(key,[]);
+    index.get(key).push(id);
   }
-  const index = new Map(features.map(f => [f.properties.key,f.id]));
   const boundary = features.find(f => f.properties.group === 'boundary').geometry;
   const coords = boundary.coordinates.flat(boundary.type === 'Polygon' ? 1 : 2);
   const xs = coords.map(p => p[0]), ys = coords.map(p => p[1]);
   const west = Math.min(...xs), east = Math.max(...xs), south = Math.min(...ys), north = Math.max(...ys);
   const bounds = [[west,south],[east,north]];
   let current, map, ready=false, fallback=false, previous, timer;
-  const light = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+  const weak = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+  const light = matchMedia('(prefers-reduced-motion: reduce)').matches || weak;
+  const toggle = document.querySelector('#dimension');
+  const notice = document.querySelector('#height-note');
+  const slow = document.querySelector('#slow');
+  let three = false, started, frames;
+  // Sample a bounded period of actual map rendering, not idle time between gestures.
+  function sample() {
+    if (!three || fallback || document.hidden) {
+      map.off('render',sample);
+      return;
+    }
+    const now = performance.now();
+    started ??= now;
+    const elapsed = now - started;
+    if (elapsed < 1000) {
+      frames++;
+      map.triggerRepaint();
+    } else {
+      map.off('render',sample);
+      if (frames * 1000 / elapsed < 30) slow.hidden = false;
+    }
+  }
+  function dimension(enabled) {
+    three = enabled;
+    toggle.textContent = three ? '2D' : '3D';
+    toggle.setAttribute('aria-pressed',String(three));
+    notice.hidden = !three;
+    slow.hidden = !three || !weak;
+    map.off('render',sample);
+    map.setLayoutProperty('volumes','visibility',three ? 'visible' : 'none');
+    map.easeTo({pitch:three ? 45 : 0,bearing:0,duration:light ? 0 : 300});
+    if (three && !weak) {
+      started = undefined;
+      frames = 0;
+      map.on('render',sample);
+    }
+  }
+  toggle.onclick = () => dimension(!three);
+  document.querySelector('#flat').onclick = () => dimension(false);
   function annotate() {
     if (!ready || fallback) return;
     const boxes = [], nodes = [];
@@ -54,10 +122,10 @@ export function render(data, rows, select, engine, worker) {
       host.querySelector('.selected')?.classList.remove('selected');
       if (row) host.querySelector('[data-id="'+row.id+'"]')?.classList.add('selected');
     } else if (ready) {
-      if (previous != null) map.removeFeatureState({source:'campus',id:previous},'selected');
+      for (const id of previous ?? []) map.removeFeatureState({source:'campus',id},'selected');
       previous = index.get(row?.id);
       if (row) {
-        map.setFeatureState({source:'campus',id:previous},{selected:true});
+        for (const id of previous) map.setFeatureState({source:'campus',id},{selected:true});
         map.easeTo({center:row.label,zoom:17.5,duration:light ? 0 : 300});
       } else map.fitBounds(bounds,{padding:38,duration:0});
       annotate();
@@ -66,6 +134,7 @@ export function render(data, rows, select, engine, worker) {
   function simple() {
     if (fallback) return;
     fallback = true;
+    toggle.hidden = notice.hidden = slow.hidden = true;
     clearTimeout(timer);
     labels.replaceChildren();
     map?.remove();
@@ -116,24 +185,33 @@ export function render(data, rows, select, engine, worker) {
       add('boundary','line',{'line-color':'#847963','line-width':1.5,'line-dasharray':[4,3]});
       add('building','fill',{'fill-color':['case',selected,colors.selected,colors.building]});
       add('building','line',{'line-color':colors.edge,'line-width':1});
+      layers.push({id:'volumes',type:'fill-extrusion',source:'campus',
+        filter:['has','h'],layout:{visibility:'none'},paint:{
+          'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','base'],
+          'fill-extrusion-color':['case',selected,colors.selected,colors.building],
+          'fill-extrusion-vertical-gradient':true
+        }});
       add('place','circle',{'circle-color':['case',selected,colors.selected,'#4b4238'],'circle-radius':['case',selected,8,4]});
       map = new gl.Map({container:host,bounds,fitBoundsOptions:{padding:38},maxZoom:20,
-        dragRotate:false,maxPitch:0,attributionControl:false,style:{version:8,
+        dragRotate:false,maxPitch:45,attributionControl:false,style:{version:8,
           sources:{campus:{type:'geojson',data:{type:'FeatureCollection',features}}},
           layers:[{id:'paper',type:'background',paint:{'background-color':'#f5f0e7'}},...layers]}});
       map.touchZoomRotate.disableRotation();
+      map.touchPitch.disable();
+      map.keyboard.disableRotation();
       map.addControl(new gl.NavigationControl({showCompass:false}));
       map.on('webglcontextlost',simple);
       map.on('load',() => {
         clearTimeout(timer);
         ready=true;
+        toggle.hidden=false;
         focus(current);
         map.on('movestart',() => labels.replaceChildren());
         map.on('moveend',annotate);
         map.on('resize',annotate);
       });
       map.on('click',event => {
-        const hit = map.queryRenderedFeatures(event.point,{layers:['building-fill','place-circle']})
+        const hit = map.queryRenderedFeatures(event.point,{layers:['volumes','building-fill','place-circle']})
           .find(f => ids.has(f.properties.key));
         if (hit) select(hit.properties.key);
       });

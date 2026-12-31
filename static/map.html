@@ -26,7 +26,10 @@
 </aside>
 <section class="frame" aria-label="大学城校区平面图">
 <div id="map"></div><div id="labels" aria-hidden="true"></div>
-<button id="reset">回到全校</button>
+<div class="map-tools"><button id="reset">回到全校</button>
+<button id="dimension" hidden aria-pressed="false" aria-label="三维地图">3D</button></div>
+<div id="height-note" hidden>高度按层数估算</div>
+<div id="slow" role="status" hidden>设备可能较慢 <button id="flat">返回 2D</button></div>
 <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>
 </section>
 </div>
