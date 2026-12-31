@@ -8,17 +8,11 @@ from urllib.parse import urlsplit
 from .campus import SCHOOLS
 
 SCOPES = ("personal", *SCHOOLS)
-SECTIONS = ("timetable", "deadlines", "bookmarks")
+SECTIONS = ("deadlines", "bookmarks")
 MAX_ITEMS = 2_000
-# A single timetable field can fill an imported 512 KiB file.
-TIMETABLE_TEXT_BYTES = 512 * 1024
-
-_TIME = re.compile(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]")
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _CATEGORIES = {"作业", "考试", "报名", "其他"}
 _REMINDER_LEADS = {0, 1, 3, 7}
-_COURSE_REQUIRED = {"id", "name", "weekday", "start", "end"}
-_COURSE_FIELDS = _COURSE_REQUIRED | {"location"}
 _TASK_REQUIRED = {"id", "title", "dueDate", "category", "completed"}
 _TASK_FIELDS = _TASK_REQUIRED | {"reminderLeadDays"}
 
@@ -44,10 +38,6 @@ def _https_url(value: object) -> bool:
         return False
 
 
-def _time(value: object) -> bool:
-    return isinstance(value, str) and _TIME.fullmatch(value) is not None
-
-
 def _date(value: object) -> bool:
     if value == "":
         return True
@@ -58,17 +48,6 @@ def _date(value: object) -> bool:
         return True
     except ValueError:
         return False
-
-
-def _course(item: dict) -> bool:
-    fields = item.keys()
-    return (
-        _COURSE_REQUIRED <= fields <= _COURSE_FIELDS
-        and _text(item["name"], TIMETABLE_TEXT_BYTES)
-        and type(item["weekday"]) is int and 1 <= item["weekday"] <= 7
-        and _time(item["start"]) and _time(item["end"]) and item["start"] < item["end"]
-        and _text(item.get("location", ""), TIMETABLE_TEXT_BYTES, allow_empty=True)
-    )
 
 
 def _task(item: dict) -> bool:
@@ -90,10 +69,11 @@ def valid_items(section: str, items: object) -> bool:
     if section == "bookmarks":
         return all(_https_url(item) for item in items) and len(set(items)) == len(items)
 
-    valid_item = _course if section == "timetable" else _task
+    if section != "deadlines":
+        return False
     ids = set()
     for item in items:
-        if not isinstance(item, dict) or not _text(item.get("id"), 128) or item["id"] in ids or not valid_item(item):
+        if not isinstance(item, dict) or not _text(item.get("id"), 128) or item["id"] in ids or not _task(item):
             return False
         ids.add(item["id"])
     return True

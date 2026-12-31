@@ -390,7 +390,7 @@ def planner(request: Request) -> JSONResponse:
     with _database() as db:
         active = _require_session(db, digest)
         rows = db.execute(
-            "SELECT scope, section, revision, items FROM planner_sections WHERE account_id = ?", (active["id"],),
+            "SELECT scope, section, revision, items FROM planner_sections WHERE account_id = ? AND section != 'timetable'", (active["id"],),
         )
         saved = {
             (scope, section): _snapshot(scope, section, revision, json.loads(items))

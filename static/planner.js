@@ -37,7 +37,7 @@ let formDefaults = [];
 
 function scopedStore(section) {
   const local = plannerStore(localStorage, schoolPicker.value, section);
-  const store = schoolPicker.value === 'gdut' && section === 'timetable'
+  const store = section === 'timetable'
     ? local : account.store(schoolPicker.value, section) ?? local;
   if (section === 'bookmarks') return store;
   return {
@@ -91,7 +91,7 @@ function readGuest() {
   const entries = [];
   for (const school of ['', ...schools.keys()]) {
     for (const section of sections) {
-      if (school === 'gdut' && section === 'timetable') continue;
+      if (section === 'timetable') continue;
       const items = plannerStore(localStorage, school, section).read();
       if (items.length) entries.push({ scope: school || 'personal', section, items });
     }

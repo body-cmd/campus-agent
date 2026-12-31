@@ -1,3 +1,4 @@
+import { courseDedupeKey, activeWeeks, MAX_WEEK, canonicalCourse, COURSE_PROPERTY, readCourseExtension } from './course-model.js';
 import { campusDay } from './gdut-calendar.js';
 import { parseCalendarDate } from "./calendar.js";
 
@@ -17,7 +18,7 @@ const WEEKDAY_ALIASES = [
 const CSV_HEADERS = ["name", "weekday", "start", "end"];
 const EXCEPTION_PROPERTIES = ["RDATE", "EXRULE", "RECURRENCE-ID"];
 const EVENT_PROPERTIES = new Set([
-  "SUMMARY", "LOCATION", "DESCRIPTION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", "EXDATE", ...EXCEPTION_PROPERTIES,
+  COURSE_PROPERTY, "SUMMARY", "LOCATION", "DESCRIPTION", "DTSTART", "DTEND", "DURATION", "RRULE", "UID", "STATUS", "EXDATE", ...EXCEPTION_PROPERTIES,
 ]);
 const RULE_PARTS = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "WKST"]);
 
@@ -32,7 +33,14 @@ export function isTime(value) {
 export function scheduleOverlaps(left, right) {
   if (left.weekday !== right.weekday) return false;
   if ((left.parity === "odd" && right.parity === "even") || (left.parity === "even" && right.parity === "odd")) return false;
-  return left.start < right.end && right.start < left.end;
+  if (left.start >= right.end || right.start >= left.end) return false;
+  if (left.weeks && right.weeks) {
+    try {
+      const rightWeeks = new Set(activeWeeks(right, MAX_WEEK));
+      return activeWeeks(left, MAX_WEEK).some(w => rightWeeks.has(w));
+    } catch { /* Unknown legacy weeks may overlap. */ }
+  }
+  return true;
 }
 
 function csvWeekday(value) {
@@ -133,7 +141,12 @@ function parseCsv(text, context) {
       const error = !name ? "nameRequired" : !weekday ? "csvWeekday"
         : !isTime(start) || !isTime(end) || start >= end ? "csvTime" : null;
       const course = { name, weekday, start, end, location };
+      for (const key of ["teacher", "campus"]) {
+        const text = fields[columns.indexOf(key)]?.trim();
+        if (text) course[key] = text;
+      }
       const weeks = fields[columns.indexOf("weeks")]?.trim();
+      if (!error && weeks && !context.parseWeeks) course.weeks = weeks;
       if (!error && weeks && context.parseWeeks) {
         try {
           const parsed = context.parseWeeks(weeks);
@@ -293,7 +306,8 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
   const name = calendarTextValue(summary);
   const invalid = reason => [{ number, name, error: reason }];
   const rule = properties.get("RRULE");
-  if (EXCEPTION_PROPERTIES.some(key => properties.has(key))
+  const extension = properties.get(COURSE_PROPERTY);
+  if (EXCEPTION_PROPERTIES.some(key => properties.has(key) && !(extension && key === "RDATE"))
       || (rule && overriddenIds.has(properties.get("UID")?.value))) return invalid("recurrence");
   const exdates = exdateProps.length ? parseExdates(exdateProps) : [];
   if (exdates === null) return invalid("recurrence");
@@ -333,8 +347,27 @@ function parseEvent({ number, properties, exdates: exdateProps, error, calendar 
   const recurrence = recurrenceRule(rule, start);
   if (!recurrence) return invalid("recurrence");
   const course = { name, start: start.time, end: end.time, location: calendarTextValue(location) };
+  if (extension) {
+    try {
+      const extra = readCourseExtension(extension.value);
+      if (extra.weeks) context.parseWeeks?.(extra.weeks);
+      if (recurrence.days.length !== 1 || recurrence.days[0] !== start.weekday) return invalid("recurrence");
+      const rdate = properties.get("RDATE");
+      if (rdate && (rule || (!extra.weeks && !extra.exdates?.length) || !rdate.value.split(",").every(value => {
+        const date = calendarDateTime(value);
+        return date && date.weekday === start.weekday && date.time === start.time && !date.seconds;
+      }))) return invalid("recurrence");
+      if (recurrence.interval === 2 && !context.calendar) extra.interval ??= 2;
+      if (exdates.length) extra.exdates = [...new Set([...(extra.exdates ?? []), ...exdates])];
+      return [{ number, course: { ...course, weekday: start.weekday, ...extra } }];
+    } catch { return invalid("calendarEvent"); }
+  }
   const descText = calendarTextValue(properties.get("DESCRIPTION"));
-  const weeksMatch = /(?:周次|Weeks)\s*[：:]\s*([^\r\n;]{1,160})/i.exec(descText);
+  const teacher = /(?:教师|Teacher)\s*[：:]\s*([^\r\n;；]+)/i.exec(descText);
+  const campus = /(?:校区|Campus)\s*[：:]\s*([^\r\n;；]+)/i.exec(descText);
+  if (teacher) course.teacher = teacher[1].trim();
+  if (campus) course.campus = campus[1].trim();
+  const weeksMatch = /(?:周次|Weeks)\s*[：:]\s*([^\r\n;；]{1,160})/i.exec(descText);
   if (weeksMatch) course.weeks = weeksMatch[1].trim();
   if (recurrence.interval === 2) {
     course.interval = 2;
@@ -450,6 +483,9 @@ export function parseTimetableImport(filename, bytes, context = {}) {
   if (!text.trim()) return { error: "emptyImport" };
   const result = format === "csv" ? parseCsv(text, context) : parseCalendar(text, context);
   if (result.error) return result;
+  for (const row of result.rows) {
+    if (row.course) row.course = canonicalCourse(row.course, context.periods);
+  }
   return result.rows.length ? { format, rows: result.rows } : { error: "emptyImport" };
 }
 
@@ -459,16 +495,12 @@ export function parseIcsText(rawText, context) {
   return parseTimetableImport("pasted.ics", new TextEncoder().encode(text), context);
 }
 
-function courseKey(course) {
-  return JSON.stringify([course.weekday, course.start, course.end, course.name.normalize("NFC"), (course.location ?? "").normalize("NFC"), course.parity ?? "all"]);
-}
-
 export function previewImportRows(rows, existing) {
-  const keys = new Set(existing.map(courseKey));
+  const keys = new Set(existing.map(c => courseDedupeKey(c)));
   const candidates = [];
   const preview = rows.map(row => {
     if (row.error) return { ...row, state: "invalid" };
-    const key = courseKey(row.course);
+    const key = courseDedupeKey(row.course);
     if (keys.has(key)) return { ...row, state: "duplicate" };
     keys.add(key);
     const clash = existing.find(course => scheduleOverlaps(course, row.course));

@@ -373,6 +373,7 @@ pub async fn serve(port: u16) -> std::result::Result<(), Box<dyn std::error::Err
         "planner",
         "planner-copy",
         "planner-store",
+        "course-model",
         "planner-account",
         "planner-sync",
         "planner-draft",
