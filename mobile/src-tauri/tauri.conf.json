@@ -1,0 +1,14 @@
+{
+  "productName": "工大口袋",
+  "version": "0.1.0",
+  "identifier": "com.bodycmd.campusagent",
+  "build": { "frontendDist": "../frontend-dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "工大口袋" }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": { "icon": ["icons/icon.png"] }
+}
