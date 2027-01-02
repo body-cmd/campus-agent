@@ -7,6 +7,7 @@ import {
   buildOpenMeteoUrl,
   fetchDirectWeather,
   wmoCondition,
+  weatherTime,
 } from '../static/morning-brief.js';
 
 function memoryStorage() {
@@ -74,4 +75,43 @@ test('Morning Brief CSS enforces fixed-height skeleton, 4px scale, reduced motio
   const js = readFileSync(new URL('../static/bento.js', import.meta.url), 'utf8');
   assert.match(js, /include_weather=false/);
   assert.match(js, /未核实快照，请核对来源/);
+});
+
+test('GDUT direct failure uses same-school Open-Meteo and preserves server observation and expiry', async () => {
+  const storage = memoryStorage();
+  const coords = {verified:true,lat:23.039,lon:113.396};
+  const now = Date.parse('2027-01-02T05:09:00Z');
+  const weather = {status:'ok',temperature_c:14.7,weather_code:2,label_zh:'多云',cached:true,
+    timezone:'Asia/Shanghai',observed_at:'2027-01-02T13:00',fetched_at:'2027-01-02T05:01:00Z'};
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    if (url.startsWith('https:')) throw new TypeError('Failed to fetch');
+    return Response.json({school_id:'gdut',weather});
+  };
+  const result = await fetchDirectWeather('gdut',coords,{storage,fetchImpl,now});
+  assert.deepEqual(calls,[buildOpenMeteoUrl(coords.lat,coords.lon),'/campus/context/gdut']);
+  assert.equal(result.temperature_c,14.7);
+  assert.match(weatherTime(result,true),/缓存.*13:00 Asia\/Shanghai/);
+  const offline = async () => { throw new TypeError('offline'); };
+  const stale = await fetchDirectWeather('gdut',coords,{storage,fetchImpl:offline,now:now+40*60000});
+  assert.equal(stale.stale,true);
+  assert.match(weatherTime(stale,false),/Stale cache/);
+});
+
+test('expired GDUT reading survives failed refresh but not indefinitely or across schools', async () => {
+  const storage = memoryStorage(), now = Date.now();
+  const coords = {verified:true,lat:23.039,lon:113.396};
+  const fetchImpl = async () => Response.json({current:{temperature_2m:14.7,weather_code:2,time:'2027-01-02T13:00'},
+    timezone:'Asia/Shanghai',daily:{temperature_2m_max:[20,22]}});
+  const fresh = await fetchDirectWeather('gdut',coords,{storage,fetchImpl,now});
+  assert.equal(fresh.observed_at,'2027-01-02T13:00');
+  const fail = async () => Response.json({current:{}});
+  const read = (id,age) => fetchDirectWeather(id,coords,{storage,fetchImpl:fail,now:now+age});
+  const stale = await read('gdut',WEATHER_TTL_MS+1);
+  assert.equal(stale.temperature_c,14.7);
+  assert.equal(stale.today_high_c,null);
+  assert.match(weatherTime(stale,true),/过期缓存/);
+  assert.equal((await read('gdut',7*3600000)).status,'unavailable');
+  assert.equal((await read('scut',WEATHER_TTL_MS+1)).status,'unavailable');
 });

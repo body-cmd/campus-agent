@@ -131,6 +131,8 @@ async def _fetch_weather(school_id: str, http_client: httpx.AsyncClient | None) 
         if not isinstance(payload, dict) or not isinstance(payload.get("current"), dict):
             raise ValueError("invalid weather response")
         current = payload["current"]
+        if not all(type(current.get(k)) in (float, int) for k in ("temperature_2m", "weather_code")):
+            raise ValueError("missing current weather")
         code = current.get("weather_code")
         code_int = int(code) if isinstance(code, (int, float)) else None
         condition, label_zh, label_en = wmo_condition(code_int)
@@ -143,6 +145,7 @@ async def _fetch_weather(school_id: str, http_client: httpx.AsyncClient | None) 
             "label_zh": label_zh,
             "label_en": label_en,
             "timezone": payload.get("timezone"),
+            "observed_at": current.get("time"),
             "fetched_at": now_iso,
             "cached": False,
             "ttl_seconds": WEATHER_TTL_SECONDS,

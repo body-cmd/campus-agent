@@ -1,8 +1,8 @@
 // Client-only "今日天气" card for the currently selected school (Day 63).
 // Reuses static/morning-brief.js direct Open-Meteo fetcher (free, no key, 45-min cache)
-// and static/data/school-coords.json. Zero backend weather requests.
+// and static/data/school-coords.json. GDUT retries through the same-origin weather service.
 
-import { WEATHER_ATTRIBUTION, beaufortLevel, fetchDirectWeather } from './morning-brief.js';
+import { WEATHER_ATTRIBUTION, beaufortLevel, fetchDirectWeather, weatherTime } from './morning-brief.js';
 
 export const SCHOOL_COORDS_URL = '/static/data/school-coords.json';
 
@@ -13,8 +13,14 @@ export function loadSchoolCoords(fetchImpl = globalThis.fetch) {
   if (coordsPromise) return coordsPromise;
   if (typeof fetchImpl !== 'function') return Promise.resolve({});
   coordsPromise = fetchImpl(SCHOOL_COORDS_URL)
-    .then(r => (r.ok ? r.json() : {}))
-    .catch(() => ({}));
+    .then(r => {
+      if (!r.ok) throw new Error('Coordinates unavailable');
+      return r.json();
+    })
+    .catch(() => {
+      coordsPromise = null;
+      return {};
+    });
   return coordsPromise;
 }
 
@@ -43,6 +49,7 @@ export function buildWeatherView(data, language = 'zh-CN') {
     : '—';
   return {
     unavailable: false,
+    timeText: weatherTime(data,zh),
     tempText: typeof data.temperature_c === 'number' && Number.isFinite(data.temperature_c)
       ? `${data.temperature_c.toFixed(1)}°C`
       : '—',
@@ -95,7 +102,7 @@ function renderCard(container, schoolName, view, zh) {
   );
 
   grid.append(current, forecast);
-  container.replaceChildren(head, grid);
+  container.replaceChildren(head, grid, el('small','sw-time',view.timeText));
 }
 
 export function mountSchoolWeatherCard(container, school, options = {}) {

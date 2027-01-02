@@ -1,7 +1,7 @@
 import { entry, visibleSchools } from './entry-config.js';
 import { agendaFor } from './agenda.js';
 import { newsForDisplay } from './news-display.js';
-import { fetchDirectWeather } from './morning-brief.js';
+import { fetchDirectWeather, weatherTime } from './morning-brief.js';
 import {
   buildFactQuestion, downloadPostcard, hasStamp, loadCampusPhotoElement,
   loadSchoolPhotos, readPassport, recordStamp, renderPostcardCanvas, stampCount,
@@ -298,7 +298,7 @@ function renderMorningBrief(ctx, dashboardData = null) {
     const temp = node('strong', `${w.temperature_c.toFixed(1)}°C · ${label}`);
     const wind = w.wind_speed_kmh !== null && w.wind_speed_kmh !== undefined
       ? ` · ${t('微风')} ${w.wind_speed_kmh} km/h` : '';
-    const meta = node('small', `${w.attribution}${wind} · ${t('更新于')} ${(w.fetched_at || '').slice(11, 16)} UTC`);
+    const meta = node('small', `${w.attribution}${wind} · ${weatherTime(w, zh)}`);
     wText.append(temp, meta);
   } else {
     wText.append(node('strong', t('天气暂不可用')), node('small', w?.attribution || ''));
