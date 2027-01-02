@@ -1,6 +1,6 @@
-/* Pure client-side Open-Meteo weather fetcher with 45-min per-school cache.
+/* Browser-first Open-Meteo weather fetcher with 45-min per-school cache.
  * Uses only fixed verified school coordinates from /campus/context (never user GPS/IP).
- * Fetches directly from the browser so Render cold starts never stall weather.
+ * GDUT can retry via the existing campus context endpoint on direct failure.
  */
 export const WEATHER_TTL_MS = 45 * 60 * 1000;
 export const WEATHER_ATTRIBUTION = 'Weather data by Open-Meteo.com (CC BY 4.0)';
@@ -48,16 +48,31 @@ export function beaufortLevel(kmh) {
   return 12;
 }
 
-export function readCachedWeather(storage, schoolId, now = Date.now()) {
+const usable = data => data?.status === 'ok' && Number.isFinite(data.temperature_c) && Number.isFinite(data.weather_code);
+const MAX_AGE = 6 * 3600000;
+
+export function weatherTime(data, zh) {
+  const label = data.stale ? (zh ? '过期缓存' : 'Stale cache') : data.cached ? (zh ? '缓存' : 'Cached') : '';
+  const stamp = typeof data.observed_at === 'string' && data.observed_at
+    ? [zh ? '数据时间' : 'Data time', data.observed_at.replace('T',' '), data.timezone]
+    : [zh ? '获取时间' : 'Fetched', data.fetched_at];
+  return [label, stamp.filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+}
+
+export function readCachedWeather(storage, schoolId, now = Date.now(), allowStale = false) {
   if (!storage || !schoolId) return null;
   try {
     const raw = storage.getItem(STORAGE_PREFIX + schoolId);
     if (!raw) return null;
     const entry = JSON.parse(raw);
-    if (!entry || typeof entry.expires_at !== 'number' || entry.expires_at <= now) {
-      return null;
-    }
-    return { ...entry.data, cached: true };
+    if (!usable(entry?.data) || !Number.isFinite(entry.expires_at)) return null;
+    const age = now - (entry.expires_at - WEATHER_TTL_MS);
+    if (age < 0 || age > MAX_AGE) return null;
+    if (age < WEATHER_TTL_MS) return { ...entry.data, cached: true };
+    if (!allowStale) return null;
+    // Old daily ranges may refer to yesterday.
+    return { ...entry.data, cached:true, stale:true, today_high_c:null, today_low_c:null,
+      tomorrow_high_c:null, tomorrow_low_c:null };
   } catch {
     return null;
   }
@@ -92,12 +107,43 @@ function unavailableWeather(status, fetchedAt) {
   };
 }
 
-export async function fetchDirectWeather(
+async function requestJSON(fetchImpl, url, signal) {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal?.throwIfAborted();
+  signal?.addEventListener('abort', abort, {once:true});
+  const timer = setTimeout(abort, 8000);
+  try {
+    const response = await fetchImpl(url, { signal: controller.signal });
+    if (!response.ok) throw new Error('Weather HTTP ' + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+// The desk and full card can enter the viewport together. Cancelable
+// requests stay independent so one caller cannot abort another.
+const pending = new Map();
+export function fetchDirectWeather(schoolId, coords, options = {}) {
+  if (options.signal || (options.fetchImpl && options.fetchImpl !== globalThis.fetch)) {
+    return resolveWeather(schoolId, coords, options);
+  }
+  const key = JSON.stringify([schoolId,coords?.lat,coords?.lon,coords?.verified]);
+  if (!pending.has(key)) {
+    pending.set(key, resolveWeather(schoolId, coords, options).finally(() => pending.delete(key)));
+  }
+  return pending.get(key);
+}
+
+async function resolveWeather(
   schoolId,
   coords,
   { storage = null, fetchImpl = globalThis.fetch, signal = undefined, now = Date.now() } = {},
 ) {
-  if (!coords?.verified || typeof coords.lat !== 'number' || typeof coords.lon !== 'number') {
+  const verified = coords?.verified && Number.isFinite(coords.lat) && Number.isFinite(coords.lon);
+  if (!verified && !(schoolId === 'gdut' && !coords)) {
     return unavailableWeather('unverified_coords', null);
   }
   const cached = readCachedWeather(storage, schoolId, now);
@@ -108,9 +154,8 @@ export async function fetchDirectWeather(
     return unavailableWeather('unavailable', fetchedAt);
   }
   try {
-    const resp = await fetchImpl(buildOpenMeteoUrl(coords.lat, coords.lon), { signal });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const payload = await resp.json();
+    if (!verified) throw new Error('Coordinates unavailable');
+    const payload = await requestJSON(fetchImpl, buildOpenMeteoUrl(coords.lat, coords.lon), signal);
     const current = payload?.current || {};
     const daily = payload?.daily || {};
     const maxArr = Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max : [];
@@ -131,16 +176,31 @@ export async function fetchDirectWeather(
       label_zh,
       label_en,
       timezone: payload?.timezone || null,
+      observed_at: current.time || null,
       fetched_at: fetchedAt,
       cached: false,
       ttl_seconds: Math.round(WEATHER_TTL_MS / 1000),
       attribution: WEATHER_ATTRIBUTION,
       source_url: 'https://open-meteo.com/',
     };
+    if (!usable(result)) throw new Error('Incomplete weather');
     writeCachedWeather(storage, schoolId, result, now);
     return result;
-  } catch (err) {
-    if (err?.name === 'AbortError') throw err;
-    return unavailableWeather('unavailable', fetchedAt);
+  } catch {
+    signal?.throwIfAborted();
+    if (schoolId === 'gdut') {
+      try {
+        const {school_id,weather} = await requestJSON(fetchImpl, '/campus/context/gdut', signal);
+        if (school_id === schoolId && usable(weather)) {
+          const fetched = Date.parse(weather.fetched_at);
+          // Preserve the server's original TTL instead of starting a second 45-minute window.
+          if (Number.isFinite(fetched) && now - fetched < WEATHER_TTL_MS) {
+            writeCachedWeather(storage, schoolId, weather, Math.min(now,fetched));
+            return weather;
+          }
+        }
+      } catch { signal?.throwIfAborted(); }
+    }
+    return readCachedWeather(storage,schoolId,now,true) ?? unavailableWeather('unavailable', fetchedAt);
   }
 }

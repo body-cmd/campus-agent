@@ -41,7 +41,7 @@ def test_campus_context_weather_cache_and_attribution(monkeypatch):
         calls.append(request.url)
         return httpx.Response(200, json={
             "timezone": "Asia/Shanghai",
-            "current": {"temperature_2m": 16.5, "weather_code": 0, "wind_speed_10m": 4.2},
+            "current": {"time": "2027-01-02T13:00", "temperature_2m": 16.5, "weather_code": 0, "wind_speed_10m": 4.2},
         })
 
     async def run():
@@ -54,6 +54,7 @@ def test_campus_context_weather_cache_and_attribution(monkeypatch):
     assert len(calls) == 1, "second call must hit TTL cache"
     assert first["weather"]["status"] == "ok"
     assert first["weather"]["temperature_c"] == 16.5
+    assert second["weather"]["observed_at"] == "2027-01-02T13:00"
     assert first["weather"]["condition"] == "clear"
     assert first["weather"]["cached"] is False
     assert second["weather"]["cached"] is True

@@ -265,7 +265,7 @@ function renderWeatherColumn(slot, school, weatherData, language, zh) {
   attr.href = 'https://open-meteo.com/';
   attr.target = '_blank';
   attr.rel = 'noopener noreferrer';
-  body.append(main, detail, attr);
+  body.append(main, detail, el('p', 'td-meta', view.timeText), attr);
   slot.replaceChildren(head, body);
 }
 
