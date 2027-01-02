@@ -1,0 +1,10 @@
+body { background: #f5f0e7; color: #302c26; font: 16px/1.55 system-ui; }
+main { max-width: 38rem; margin: auto; padding: 1rem; }
+header { background: url(/static/campus.svg) right bottom / auto 70% no-repeat; padding-bottom: 2rem; }
+h1, h2 { font-family: "Ma Shan Zheng", serif; margin: 0; }
+nav a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-top: 1px solid #cfc5b5; color: inherit; text-decoration: none; font-weight: bold; }
+small, section p { font: 0.9rem/1.6 system-ui; color: #66594c; }
+section { margin-top: 1rem; padding: 1rem; background: #fffaf1; border-radius: 1rem; }
+textarea, button { box-sizing: border-box; width: 100%; font: inherit; padding: .65rem; border: 1px solid #cfc5b5; border-radius: .5rem; }
+button { background: #a43c27; color: white; }
+[role=status] { white-space: pre-wrap; overflow-wrap: anywhere; }
